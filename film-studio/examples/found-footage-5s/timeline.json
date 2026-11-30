@@ -1,0 +1,22 @@
+{
+  "version": "1.0", "slug": "ff-demo", "aspect": "9:16", "width": 1080, "height": 1920, "fps": 30,
+  "duration_s": 5.0, "target_lufs": -14, "true_peak_dbtp": -1.5, "audio_file": "audio/mix.wav",
+  "picture": { "x": 0, "y": 555, "w": 1080, "h": 810, "internal_w": 720, "internal_h": 540 },
+  "scenes": [
+    { "id": "tape", "start_s": 0.0, "end_s": 5.0, "mood": "suspense", "ambient_motion": true,
+      "beats": [
+        { "t_s": 0.0, "dur_s": 0.45, "hold": false, "flashes_per_sec": 1, "animated_properties": ["tracking.roll", "wb.drift", "osd.on"] },
+        { "t_s": 0.45, "dur_s": 2.55, "hold": false, "flashes_per_sec": 0, "animated_properties": ["focus.hunt", "handheld.breath", "grain.seed"] },
+        { "t_s": 3.0, "dur_s": 1.0, "hold": false, "flashes_per_sec": 1, "animated_properties": ["camera.pan", "light.flicker", "exposure.lag"] },
+        { "t_s": 4.0, "dur_s": 0.72, "hold": false, "flashes_per_sec": 0, "animated_properties": ["handheld.freeze", "fear.tremor"] },
+        { "t_s": 4.72, "dur_s": 0.28, "hold": false, "flashes_per_sec": 1, "animated_properties": ["tracking.tear", "osd.stop"] }
+      ] }
+  ],
+  "events": {
+    "roll_in_end": 0.45, "title_out": 1.2, "focus_lock": [0.9, 2.35], "focus_slip": 2.0,
+    "pan_start": 3.0, "pan_end": 4.0, "flicker": 3.55, "silence": [3.8, 4.05],
+    "knocks": [4.05, 4.37, 4.69], "tear": 4.72, "stop": 4.8
+  },
+  "words": [],
+  "captions": [ { "start_s": 4.05, "end_s": 4.95, "text": "[तीन दस्तकें]", "line_id": "cc1" } ]
+}

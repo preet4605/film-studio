@@ -1,0 +1,207 @@
+{
+  "version": "1.0",
+  "slug": "smoke-voice",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 6.454,
+  "target_lufs": -14,
+  "true_peak_dbtp": -1.5,
+  "audio_file": "voice/voice.wav",
+  "scenes": [
+    {
+      "id": "hook",
+      "start_s": 0.0,
+      "end_s": 6.454,
+      "mood": "suspense",
+      "ambient_motion": true,
+      "beats": [
+        {
+          "t_s": 0.0,
+          "dur_s": 3.227,
+          "hold": false,
+          "flashes_per_sec": 1,
+          "animated_properties": [
+            "camera.drift",
+            "grain.seed",
+            "light.flicker"
+          ]
+        },
+        {
+          "t_s": 3.227,
+          "dur_s": 3.227,
+          "hold": false,
+          "flashes_per_sec": 0,
+          "animated_properties": [
+            "camera.drift",
+            "grain.seed",
+            "light.flicker"
+          ]
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "रात",
+      "start_s": 1.965,
+      "end_s": 2.309,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "तीन",
+      "start_s": 2.309,
+      "end_s": 2.584,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "बजे",
+      "start_s": 2.596,
+      "end_s": 2.917,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "कोई",
+      "start_s": 2.917,
+      "end_s": 3.226,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "तीन",
+      "start_s": 3.249,
+      "end_s": 3.525,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "बार",
+      "start_s": 3.536,
+      "end_s": 3.811,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "दस्तक",
+      "start_s": 3.811,
+      "end_s": 4.224,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "दे",
+      "start_s": 4.224,
+      "end_s": 4.511,
+      "speaker": "NARRATOR",
+      "line_id": "h1"
+    },
+    {
+      "word": "तो",
+      "start_s": 4.836,
+      "end_s": 5.036,
+      "speaker": "CHARACTER",
+      "line_id": "a1"
+    },
+    {
+      "word": "दरवाज़ा",
+      "start_s": 5.048,
+      "end_s": 5.602,
+      "speaker": "CHARACTER",
+      "line_id": "a1"
+    },
+    {
+      "word": "मत",
+      "start_s": 5.614,
+      "end_s": 5.85,
+      "speaker": "CHARACTER",
+      "line_id": "a1"
+    },
+    {
+      "word": "खोलना",
+      "start_s": 5.862,
+      "end_s": 6.404,
+      "speaker": "CHARACTER",
+      "line_id": "a1"
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 1.965,
+      "end_s": 4.826,
+      "text": "रात तीन बजे कोई तीन बार दस्तक दे।",
+      "line_id": "h1"
+    },
+    {
+      "start_s": 4.836,
+      "end_s": 6.444,
+      "text": "तो दरवाज़ा मत खोलना।",
+      "line_id": "a1"
+    }
+  ],
+  "lines": [
+    {
+      "id": "h1",
+      "speaker": "NARRATOR",
+      "text": "रात तीन बजे कोई तीन बार दस्तक दे।",
+      "start_s": 1.94,
+      "end_s": 4.561,
+      "scene_id": "hook"
+    },
+    {
+      "id": "a1",
+      "speaker": "CHARACTER",
+      "text": "तो दरवाज़ा मत खोलना।",
+      "start_s": 4.811,
+      "end_s": 6.454,
+      "scene_id": "hook"
+    }
+  ],
+  "knocks": [
+    {
+      "t_s": 0.3,
+      "kind": "visible",
+      "group": 0,
+      "index": 0
+    },
+    {
+      "t_s": 0.72,
+      "kind": "visible",
+      "group": 0,
+      "index": 1
+    },
+    {
+      "t_s": 1.14,
+      "kind": "visible",
+      "group": 0,
+      "index": 2
+    }
+  ],
+  "cues": [
+    {
+      "t_s": 0.3,
+      "name": "knock",
+      "kind": "visible",
+      "group": 0,
+      "index": 0
+    },
+    {
+      "t_s": 0.72,
+      "name": "knock",
+      "kind": "visible",
+      "group": 0,
+      "index": 1
+    },
+    {
+      "t_s": 1.14,
+      "name": "knock",
+      "kind": "visible",
+      "group": 0,
+      "index": 2
+    }
+  ],
+  "audio_cues": []
+}

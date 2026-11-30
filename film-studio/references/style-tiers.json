@@ -1,0 +1,908 @@
+[
+  {
+    "slug": "my-style",
+    "num": "",
+    "en": "My Style",
+    "cn": "我的风格",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "archive-lighttable",
+    "num": "90",
+    "en": "Archive Light Table",
+    "cn": "档案看片台",
+    "category": "Instruments & Evidence",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "art-deco",
+    "num": "38",
+    "en": "Art Deco",
+    "cn": "装饰艺术",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "ascii-crt",
+    "num": "62",
+    "en": "CRT ASCII Terminal",
+    "cn": "CRT 字符终端",
+    "category": "Film & Tape",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "assembly-line-diagram",
+    "num": "51",
+    "en": "Assembly-Line Diagram",
+    "cn": "流水线图解",
+    "category": "Line Diagrams",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "backrooms",
+    "num": "64",
+    "en": "Liminal Found Footage",
+    "cn": "后室录像带",
+    "category": "Film & Tape",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "bauhaus-shapes",
+    "num": "40",
+    "en": "Bauhaus Shapes",
+    "cn": "包豪斯几何",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "blueprint",
+    "num": "44",
+    "en": "Blueprint",
+    "cn": "工程蓝图",
+    "category": "Line Diagrams",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "brick-toy",
+    "num": "78",
+    "en": "Brick Toy",
+    "cn": "积木玩具",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "briefing-board",
+    "num": "87",
+    "en": "Engineering Briefing Board",
+    "cn": "工程简报板",
+    "category": "Instruments & Evidence",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "caption-news",
+    "num": "01",
+    "en": "Caption News",
+    "cn": "字幕新闻",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "cel-anime-80s",
+    "num": "53",
+    "en": "80s Cel Anime",
+    "cn": "80 年代赛璐璐动画",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "chalkboard",
+    "num": "16",
+    "en": "Chalkboard",
+    "cn": "黑板粉笔",
+    "category": "Sketch & Board",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "circuit-board",
+    "num": "73",
+    "en": "Circuit Board",
+    "cn": "电路板",
+    "category": "Light & Lines",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "city-symphony",
+    "num": "04",
+    "en": "City Symphony",
+    "cn": "城市交响曲",
+    "category": "Edit & Documentary",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "colored-pencil",
+    "num": "13",
+    "en": "Colored-Pencil Science Illustration",
+    "cn": "彩铅科普插画",
+    "category": "Painting & Illustration",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "comic-history",
+    "num": "56",
+    "en": "Comic History Cartoon",
+    "cn": "搞笑历史卡通",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": [
+      "image-generation"
+    ]
+  },
+  {
+    "slug": "countdown",
+    "num": "03",
+    "en": "Live Countdown Split-screen",
+    "cn": "实时倒计时分屏",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "crayon-book",
+    "num": "09",
+    "en": "Crayon Picture Book",
+    "cn": "蜡笔儿童绘本",
+    "category": "Painting & Illustration",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "crayon-world",
+    "num": "85",
+    "en": "Crayon World 3D",
+    "cn": "蜡笔立体世界",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "dark-documentary",
+    "num": "92",
+    "en": "Radar Sweep Documentary",
+    "cn": "雷达扫描纪录片",
+    "category": "Instruments & Evidence",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "dark-keynote",
+    "num": "67",
+    "en": "Dark Tech Keynote",
+    "cn": "暗色科技发布",
+    "category": "Screens & Interfaces",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "data-physical",
+    "num": "96",
+    "en": "Data Physicalization",
+    "cn": "数据实物化",
+    "category": "Data & Maps",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "dataviz",
+    "num": "94",
+    "en": "Data Storytelling",
+    "cn": "数据叙事",
+    "category": "Data & Maps",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "desktop-flythrough",
+    "num": "70",
+    "en": "Tabletop App Flythrough",
+    "cn": "桌面卡片穿梭",
+    "category": "Screens & Interfaces",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "double-exposure",
+    "num": "66",
+    "en": "Double Exposure",
+    "cn": "双重曝光",
+    "category": "Film & Tape",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "engraving",
+    "num": "31",
+    "en": "Copperplate Engraving",
+    "cn": "铜版画",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "firefly-pointillism",
+    "num": "74",
+    "en": "Firefly Pointillism",
+    "cn": "萤火光点",
+    "category": "Light & Lines",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "flat-space-explainer",
+    "num": "41",
+    "en": "Scale Zoom Explainer",
+    "cn": "扁平尺度漫游",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "flow-field",
+    "num": "75",
+    "en": "Flow-field Wind Lines",
+    "cn": "流场风线",
+    "category": "Light & Lines",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "game-show",
+    "num": "61",
+    "en": "Rhythm Game Show",
+    "cn": "节奏综艺",
+    "category": "Games",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "gilded-illumination",
+    "num": "27",
+    "en": "Gilded Illumination",
+    "cn": "金箔彩绘",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "glass-product",
+    "num": "82",
+    "en": "Glass Product Render",
+    "cn": "玻璃质感产品",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "halftone-dossier",
+    "num": "29",
+    "en": "Halftone Dossier",
+    "cn": "网点档案",
+    "category": "Print & Printmaking",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "hardcore-info",
+    "num": "47",
+    "en": "Line-Art Cutaway",
+    "cn": "线稿剖面图解",
+    "category": "Line Diagrams",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "hd-2d",
+    "num": "59",
+    "en": "2.5D Pixel Art",
+    "cn": "2.5D 像素",
+    "category": "Games",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "hologram-hud",
+    "num": "69",
+    "en": "Sci-fi Hologram HUD",
+    "cn": "科幻全息界面",
+    "category": "Screens & Interfaces",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "impasto",
+    "num": "11",
+    "en": "Impasto Oil Painting",
+    "cn": "油画厚涂",
+    "category": "Painting & Illustration",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "ink-wash",
+    "num": "21",
+    "en": "Chinese Ink Wash",
+    "cn": "中国水墨",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "instruction-manual",
+    "num": "49",
+    "en": "Instruction Manual Art",
+    "cn": "说明书插画",
+    "category": "Line Diagrams",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "ipad-sketch",
+    "num": "19",
+    "en": "Tablet Sketch Explainer",
+    "cn": "平板速写讲解",
+    "category": "Sketch & Board",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "iso-infographic",
+    "num": "45",
+    "en": "Isometric Infographic",
+    "cn": "等距信息图",
+    "category": "Line Diagrams",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "isometric-picture-book",
+    "num": "84",
+    "en": "Isometric People Scene",
+    "cn": "等距小人场景",
+    "category": "3D & Miniature",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "kino-montage",
+    "num": "06",
+    "en": "Constructivist Montage",
+    "cn": "构成主义蒙太奇",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "lidar-survey",
+    "num": "88",
+    "en": "LiDAR Survey",
+    "cn": "点云测绘",
+    "category": "Instruments & Evidence",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "living-screencast",
+    "num": "68",
+    "en": "Mascot Screencast",
+    "cn": "像素小人录屏",
+    "category": "Screens & Interfaces",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "lowpoly-island",
+    "num": "81",
+    "en": "Low-poly Isometric Island",
+    "cn": "低多边形等距",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "manga-panels",
+    "num": "57",
+    "en": "Manga Panels",
+    "cn": "黑白漫画分格",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": [
+      "image-generation"
+    ]
+  },
+  {
+    "slug": "map-explainer",
+    "num": "98",
+    "en": "3D Map Explainer",
+    "cn": "立体地图解说",
+    "category": "Data & Maps",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "marker-paper",
+    "num": "20",
+    "en": "Marker on Paper",
+    "cn": "马克笔白纸速写",
+    "category": "Sketch & Board",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "memphis-diorama",
+    "num": "83",
+    "en": "Memphis Diorama",
+    "cn": "孟菲斯微缩景观",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "microgame",
+    "num": "60",
+    "en": "Microgame Frenzy",
+    "cn": "微游戏快闪",
+    "category": "Games",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "microscope",
+    "num": "89",
+    "en": "Under the Microscope",
+    "cn": "显微镜下",
+    "category": "Instruments & Evidence",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "midcentury-toon",
+    "num": "55",
+    "en": "Mid-century Cartoon",
+    "cn": "50s 扁平卡通",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "neon-tubes",
+    "num": "77",
+    "en": "Neon Tubes",
+    "cn": "霓虹灯管",
+    "category": "Light & Lines",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "news-package",
+    "num": "08",
+    "en": "Broadcast News Package",
+    "cn": "电视新闻包装",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "newsreel",
+    "num": "02",
+    "en": "1920s Newsreel",
+    "cn": "1920s 新闻影片",
+    "category": "Edit & Documentary",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "one-bit-dither",
+    "num": "72",
+    "en": "1-bit Dither",
+    "cn": "1-bit 点阵",
+    "category": "Screens & Interfaces",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "one-line",
+    "num": "14",
+    "en": "One-line Drawing",
+    "cn": "一笔画",
+    "category": "Sketch & Board",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "oscilloscope-math",
+    "num": "76",
+    "en": "Oscilloscope Math",
+    "cn": "示波器数学",
+    "category": "Light & Lines",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "paper-lantern",
+    "num": "25",
+    "en": "Paper-cut Lightbox",
+    "cn": "纸雕灯影",
+    "category": "Traditional Crafts",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "paper-popup",
+    "num": "79",
+    "en": "Paper Pop-up Book",
+    "cn": "纸片立体书",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "papercut-red",
+    "num": "24",
+    "en": "Red Paper-cut",
+    "cn": "红色窗花剪纸",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "pen-plotter",
+    "num": "50",
+    "en": "Pen Plotter",
+    "cn": "笔式绘图仪",
+    "category": "Line Diagrams",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "pictogram-motion",
+    "num": "39",
+    "en": "Pictogram Motion",
+    "cn": "象形运动图形",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "pip-simulation",
+    "num": "99",
+    "en": "Blob Simulation",
+    "cn": "小人模拟实验",
+    "category": "Data & Maps",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "pixel-rpg",
+    "num": "58",
+    "en": "16-bit Pixel RPG",
+    "cn": "16-bit 像素 RPG",
+    "category": "Games",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "pop-art",
+    "num": "34",
+    "en": "Pop Art",
+    "cn": "波普艺术",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "precise-mechanism",
+    "num": "48",
+    "en": "Color-Coded Mechanism",
+    "cn": "分色机械图解",
+    "category": "Line Diagrams",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "printed-long-take",
+    "num": "33",
+    "en": "Scratchboard Long Take",
+    "cn": "刮版画长镜头",
+    "category": "Print & Printmaking",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "risograph",
+    "num": "28",
+    "en": "Risograph Print",
+    "cn": "孔版印刷",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "rubber-hose",
+    "num": "52",
+    "en": "1930s Rubber Hose Cartoon",
+    "cn": "1930s 橡皮管卡通",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "satellite-briefing",
+    "num": "86",
+    "en": "Satellite Briefing",
+    "cn": "卫星简报",
+    "category": "Instruments & Evidence",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "scifi-toon",
+    "num": "54",
+    "en": "Sci-Fi Sitcom Toon",
+    "cn": "科幻情景喜剧卡通",
+    "category": "Cartoons",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "scratch-film",
+    "num": "65",
+    "en": "Scratch Film",
+    "cn": "胶片直刻",
+    "category": "Film & Tape",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "security-xray",
+    "num": "91",
+    "en": "Security X-ray",
+    "cn": "安检 X 光",
+    "category": "Instruments & Evidence",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "shadow-puppet",
+    "num": "22",
+    "en": "Shadow Puppetry",
+    "cn": "皮影戏",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "silent-film",
+    "num": "63",
+    "en": "1920s Silent Film",
+    "cn": "1920s 默片",
+    "category": "Film & Tape",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "silhouette-rhythm",
+    "num": "43",
+    "en": "Silhouette Rhythm",
+    "cn": "剪影律动",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "silkscreen-poster",
+    "num": "32",
+    "en": "Silkscreen Travel Poster",
+    "cn": "丝印旅行海报",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "sketchnote",
+    "num": "17",
+    "en": "Sketchnote",
+    "cn": "视觉笔记",
+    "category": "Sketch & Board",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "spreadsheet",
+    "num": "71",
+    "en": "Spreadsheet Film",
+    "cn": "表格动画",
+    "category": "Screens & Interfaces",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "spy-titles",
+    "num": "37",
+    "en": "60s Spy Title Sequence",
+    "cn": "60s 间谍片头",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "stained-glass",
+    "num": "26",
+    "en": "Stained Glass",
+    "cn": "彩色玻璃窗",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "stick-explainer",
+    "num": "18",
+    "en": "Stick-figure Explainer",
+    "cn": "火柴人讲解",
+    "category": "Sketch & Board",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "swiss-motion",
+    "num": "36",
+    "en": "Swiss Motion Graphics",
+    "cn": "瑞士动态排版",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "teardown",
+    "num": "46",
+    "en": "Exploded Teardown",
+    "cn": "产品拆解",
+    "category": "Line Diagrams",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "telestrator",
+    "num": "07",
+    "en": "Sports Telestrator",
+    "cn": "体育战术板",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "text-flash-cuts",
+    "num": "42",
+    "en": "Text Flash Cuts",
+    "cn": "文字闪切",
+    "category": "Graphic & Type",
+    "tier": "B-port",
+    "needs": [
+      "image-generation"
+    ]
+  },
+  {
+    "slug": "thermal-camera",
+    "num": "93",
+    "en": "Thermal Camera",
+    "cn": "热成像",
+    "category": "Instruments & Evidence",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "tilt-shift",
+    "num": "80",
+    "en": "Tilt-Shift Miniature",
+    "cn": "移轴微缩",
+    "category": "3D & Miniature",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "transit-map",
+    "num": "97",
+    "en": "Transit Map",
+    "cn": "地铁线路图",
+    "category": "Data & Maps",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "ukiyoe",
+    "num": "23",
+    "en": "Ukiyo-e",
+    "cn": "浮世绘",
+    "category": "Traditional Crafts",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "urban-sketch",
+    "num": "12",
+    "en": "Urban Sketch · Pen & Wash",
+    "cn": "钢笔淡彩",
+    "category": "Painting & Illustration",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "vintage-collage",
+    "num": "35",
+    "en": "Vintage Engraving Collage",
+    "cn": "复古版画拼贴",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "visual-investigation",
+    "num": "05",
+    "en": "Visual Investigation",
+    "cn": "视觉调查",
+    "category": "Edit & Documentary",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "watercolor",
+    "num": "10",
+    "en": "Watercolor Brush",
+    "cn": "水彩笔刷",
+    "category": "Painting & Illustration",
+    "tier": "B-port",
+    "needs": null
+  },
+  {
+    "slug": "white-model",
+    "num": "95",
+    "en": "Projection-Mapped Model",
+    "cn": "白模投影",
+    "category": "Data & Maps",
+    "tier": "C-3d",
+    "needs": null
+  },
+  {
+    "slug": "whiteboard",
+    "num": "15",
+    "en": "Whiteboard Explainer",
+    "cn": "白板讲解",
+    "category": "Sketch & Board",
+    "tier": "A-native",
+    "needs": null
+  },
+  {
+    "slug": "woodcut",
+    "num": "30",
+    "en": "Woodcut Print",
+    "cn": "木刻版画",
+    "category": "Print & Printmaking",
+    "tier": "B-port",
+    "needs": null
+  }
+]

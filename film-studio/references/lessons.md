@@ -1,0 +1,13 @@
+# Lessons from the films made with this skill (don't repeat them)
+
+1. **Don't speed the voice to hit a length.** A 60 s Hindi horror read at +25% with pauses cut to 30% passed every check but was rushed. Cutting the script from 147 to 116 words at +9% with full pauses fixed it. Horror needs its pauses.
+2. **The voice cache must key on the text.** Line audio keyed only by line id silently reused old audio after the script changed. voice.py now hashes text, voice, rate and pitch.
+3. **Readable hook in the first second.** A reviewer flagged 2 s of dark door with no text before the first caption. Put on-screen text up by about 0.3 s.
+4. **Pops and titles must not cover other text.** "ठक" knock pops landed on the phone clock, the recorder title and the CTA question. A camcorder title covered the rule the shot existed to show. Give every pop/title a fixed safe anchor per scene, and end titles before the shot's key text is in focus.
+5. **The last beat needs screen time.** The final knock's pop was visible for 4 frames before the loop cut. Hold at least 0.25 s.
+6. **Clear captions before the final sting** so the sting lands on a clean frame.
+7. **A presence must be visible.** A silhouette drawn black-on-black in a dead zone was invisible. Put a faint light source behind it (here, the exit sign's red spill) so its dark shape stands out.
+8. **Engagement is built into the film:** a count-the-knocks game (11 knocks, 1 hidden at -17 dB, 1 after the question), a loop where the last frame matches the first, and the answer as a pinned comment after 12–24 h.
+9. **Verify the delivered MP4**, not only the intermediates: frames at each cue, volumedetect on silence windows (digital zero survives loudnorm), knock peaks, flash rate.
+10. **Say what wasn't checked.** Nobody can listen to audio on this phone, so ask the user to listen once for pronunciation and sound character.
+11. **Name the tier honestly.** A 2D port follows the style's rules; it's not Lemo's renderer. Say so in the delivery.
