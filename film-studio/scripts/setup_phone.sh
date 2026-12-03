@@ -15,11 +15,14 @@ find_chrome() {
 }
 
 # ---------------------------------------------------------------- a. engine --
-if [ -d "$SKILL_DIR/engine/node_modules/@napi-rs/canvas" ]; then
+CANVAS_CACHE="${FILM_STUDIO_CACHE:-/root/.cache/film-studio}"
+if [ -d "$SKILL_DIR/engine/node_modules/@napi-rs/canvas" ] || [ -d "$CANVAS_CACHE/node_modules/@napi-rs/canvas" ] || [ -d "$HOME/.cache/film-studio/node_modules/@napi-rs/canvas" ]; then
   echo "ok engine @napi-rs/canvas"
 else
-  ( cd "$SKILL_DIR/engine" && npm install --no-audit --no-fund )
-  echo "installed engine @napi-rs/canvas"
+  mkdir -p "$CANVAS_CACHE"
+  cp "$SKILL_DIR/engine/package.json" "$SKILL_DIR/engine/package-lock.json" "$CANVAS_CACHE/"
+  ( cd "$CANVAS_CACHE" && npm install --no-audit --no-fund )
+  echo "installed engine @napi-rs/canvas ($CANVAS_CACHE)"
 fi
 
 # --------------------------------------------------------------- b. edge-tts --

@@ -5,12 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { createCanvas } from '../engine/lib/canvas.mjs';
 import { registerBundledFonts } from '../engine/scripts/render_and_lint.mjs';
-
-const require = createRequire(new URL('../engine/package.json', import.meta.url));
-const { createCanvas } = require('@napi-rs/canvas');
 
 function parseArgs(argv) {
   const opts = { project: null, width: 540, height: 960, sheet: false, times: [] };

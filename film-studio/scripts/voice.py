@@ -6,18 +6,59 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
+from dataclasses import dataclass, field
 import hashlib
 import json
 import os
+import pwd
 import re
+import shlex
+import shutil
 import subprocess
 import sys
+import tempfile
+from typing import Callable
 import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-import edge_tts
+
+class MissingEdgeTTSError(RuntimeError):
+    """Raised when an Edge TTS voice is requested but edge-tts is not installed."""
+
+
+def load_tts_env(env_path: Path | None = None) -> None:
+    """Load missing TTS env keys from tts.env when KALPA_API_KEY is not already set."""
+    if os.environ.get("KALPA_API_KEY"):
+        return
+    if env_path is not None:
+        path = env_path
+    else:
+        path = Path.home() / ".config" / "code-video-studio" / "tts.env"
+        if not path.is_file():
+            # Under harnesses that override HOME, fall back to the OS user's passwd home.
+            pw_home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+            pw_path = pw_home / ".config" / "code-video-studio" / "tts.env"
+            if pw_path.is_file():
+                path = pw_path
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if len(val) >= 2 and ((val[0] == val[-1] == '"') or (val[0] == val[-1] == "'")):
+            val = val[1:-1]
+        if key and (key not in os.environ or not os.environ[key]):
+            os.environ[key] = val
 
 DEFAULT_VOICES = [
     "N=hi-IN-MadhurNeural:+9%:-4Hz",
@@ -65,6 +106,12 @@ def parse_voice_specs(specs: list[str]) -> dict[str, dict]:
             voice = kparts[0].strip()
             if not voice:
                 raise ValueError(f"Empty Kalpa voice ID in --voice spec: {spec}")
+            if voice in ("HI", "EN"):
+                env_key = f"KALPA_VOICE_ID_{voice}"
+                resolved = os.environ.get(env_key, "").strip()
+                if not resolved:
+                    raise ValueError(f"{env_key} environment variable is required for voice spec: {spec}")
+                voice = resolved
             rate, pitch, is_whisper = "+0%", "+0Hz", False
             if len(kparts) == 1:
                 pass
@@ -175,14 +222,14 @@ def _estimate_word_timings(text: str, start_s: float, end_s: float) -> list[dict
     return words
 
 
-def _synth_kalpa_sync(line_id: str, text: str, cfg: dict, wav_path: Path, words_path: Path) -> list[dict]:
-    """Synthesize a single line via Kalpa Labs TTS API (requires KALPA_API_KEY)."""
+def _kalpa_post_wav(line_id: str, voice_id: str, request_payload: dict, wav_path: Path) -> None:
+    """POST a TTS request to Kalpa Labs and atomically write the decoded WAV."""
     api_key = os.environ.get("KALPA_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("KALPA_API_KEY environment variable is required for kalpa: voices.")
 
-    url = f"https://api.kalpalabs.ai/v1/tts/{cfg['voice']}"
-    body = json.dumps({"text": text}).encode("utf-8")
+    url = f"https://api.kalpalabs.ai/v1/tts/{voice_id}"
+    body = json.dumps(request_payload).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=body,
@@ -202,11 +249,55 @@ def _synth_kalpa_sync(line_id: str, text: str, cfg: dict, wav_path: Path, words_
     tmp_wav.write_bytes(base64.b64decode(audio_b64))
     tmp_wav.replace(wav_path)
 
+
+def _synth_kalpa_sync(line_id: str, text: str, cfg: dict, wav_path: Path, words_path: Path) -> list[dict]:
+    """Synthesize a single line via Kalpa Labs TTS API (requires KALPA_API_KEY)."""
+    _kalpa_post_wav(line_id, cfg["voice"], {"text": text}, wav_path)
+
     raw_dur = ffprobe_duration(wav_path)
     trim_start, trim_end = detect_silence_bounds(wav_path, raw_dur, [])
     words = _estimate_word_timings(text, trim_start, trim_end)
     tmp_words = words_path.with_suffix(".words.json.tmp")
     tmp_words.write_text(json.dumps(words, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_words.replace(words_path)
+    return words
+
+
+async def _synth_edge(line_id: str, text: str, cfg: dict, audio_path: Path, words_path: Path) -> list[dict]:
+    """Synthesize a single line via edge-tts (imported lazily)."""
+    try:
+        import edge_tts
+    except ImportError as exc:
+        raise MissingEdgeTTSError("edge-tts not installed: pip install edge-tts") from exc
+
+    audio_chunks = bytearray()
+    words = []
+    comm = edge_tts.Communicate(
+        text,
+        cfg["voice"],
+        rate=cfg["rate"],
+        pitch=cfg["pitch"],
+        boundary="WordBoundary",
+    )
+    async for chunk in comm.stream():
+        ctype = chunk.get("type")
+        if ctype == "audio":
+            audio_chunks.extend(chunk["data"])
+        elif ctype == "WordBoundary":
+            start_s = chunk["offset"] / 1e7
+            dur_s = chunk["duration"] / 1e7
+            words.append({
+                "word": chunk["text"],
+                "start_s": start_s,
+                "end_s": start_s + dur_s,
+            })
+    if not audio_chunks:
+        raise RuntimeError(f"No audio bytes received for {line_id}")
+    tmp_mp3 = audio_path.with_suffix(".mp3.tmp")
+    tmp_words = words_path.with_suffix(".words.json.tmp")
+    tmp_mp3.write_bytes(bytes(audio_chunks))
+    tmp_words.write_text(json.dumps(words, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_mp3.replace(audio_path)
     tmp_words.replace(words_path)
     return words
 
@@ -224,37 +315,9 @@ async def synth_line(line_id: str, text: str, cfg: dict, audio_path: Path, words
                 return await loop.run_in_executor(
                     None, _synth_kalpa_sync, line_id, text, cfg, audio_path, words_path
                 )
-
-            audio_chunks = bytearray()
-            words = []
-            comm = edge_tts.Communicate(
-                text,
-                cfg["voice"],
-                rate=cfg["rate"],
-                pitch=cfg["pitch"],
-                boundary="WordBoundary",
-            )
-            async for chunk in comm.stream():
-                ctype = chunk.get("type")
-                if ctype == "audio":
-                    audio_chunks.extend(chunk["data"])
-                elif ctype == "WordBoundary":
-                    start_s = chunk["offset"] / 1e7
-                    dur_s = chunk["duration"] / 1e7
-                    words.append({
-                        "word": chunk["text"],
-                        "start_s": start_s,
-                        "end_s": start_s + dur_s,
-                    })
-            if not audio_chunks:
-                raise RuntimeError(f"No audio bytes received for {line_id}")
-            tmp_mp3 = audio_path.with_suffix(".mp3.tmp")
-            tmp_words = words_path.with_suffix(".words.json.tmp")
-            tmp_mp3.write_bytes(bytes(audio_chunks))
-            tmp_words.write_text(json.dumps(words, ensure_ascii=False, indent=2), encoding="utf-8")
-            tmp_mp3.replace(audio_path)
-            tmp_words.replace(words_path)
-            return words
+            return await _synth_edge(line_id, text, cfg, audio_path, words_path)
+        except MissingEdgeTTSError:
+            raise
         except Exception as exc:
             last_err = exc
             if attempt < 3:
@@ -563,6 +626,8 @@ def infer_aspect(width: int, height: int) -> str:
 
 
 async def async_main(args: argparse.Namespace) -> None:
+    load_tts_env()
+
     project_dir = Path(args.project).resolve()
     script_path = project_dir / "script.txt"
     voice_dir = project_dir / "voice"
@@ -754,8 +819,488 @@ async def async_main(args: argparse.Namespace) -> None:
         )
 
 
+KALPA_HINDI_VOICES: dict[str, str] = {
+    "kiara": "5e0c5704-590f-483b-b291-00a2415cb67e",
+    "sana": "902b3219-1f67-40f2-80b9-0c2a28600615",
+    "arjun": "18c26f49-9f9c-400c-bec9-7467f28e1db5",
+    "aman": "1eb6c010-34e0-477c-9d24-e915f853359e",
+    "nikhil": "13604d2a-7a9e-4524-b3b7-32d6372f0e56",
+    "dev": "bc22cae9-0935-4420-bd31-1fd360fc5e71",
+}
+
+DEFAULT_DIRECTED_GAP_MS = 250
+DEFAULT_KALPA_MODEL = "kalpa-tts-1"
+DEFAULT_KALPA_SAMPLE_RATE = 24000
+DEFAULT_KALPA_TEMPERATURE = 0.9
+
+FX_PRESETS: dict[str, str] = {
+    "whisper": (
+        "highpass=f=300,lowpass=f=3200,"
+        "acompressor=threshold=-24dB:ratio=4:attack=5:release=60,"
+        "volume=0.75,aecho=0.6:0.3:35:0.15"
+    ),
+    "shout": (
+        "highpass=f=220,equalizer=f=2800:t=q:w=1.2:g=5,"
+        "acompressor=threshold=-16dB:ratio=6:attack=2:release=40,"
+        "acrusher=bits=12:mode=lin:mix=0.15,alimiter=limit=0.92"
+    ),
+    "exhausted": (
+        "rubberband=tempo=0.88:pitch=0.97,"
+        "highpass=f=150,lowpass=f=4200,tremolo=f=4.5:d=0.25,volume=0.85"
+    ),
+    "radio": (
+        "highpass=f=400,lowpass=f=2600,"
+        "acompressor=threshold=-18dB:ratio=8,"
+        "aphaser=in_gain=0.6:out_gain=0.8:delay=2:decay=0.4:speed=1.5,"
+        "acrusher=bits=8:samples=2:mix=0.3,aecho=0.8:0.7:18:0.25"
+    ),
+    "kid": "rubberband=pitch=1.122462:formant=preserved",
+}
+
+FX_PRESETS_NO_RUBBERBAND: dict[str, str] = {
+    "exhausted": (
+        "atempo=0.88,"
+        "highpass=f=150,lowpass=f=4200,tremolo=f=4.5:d=0.25,volume=0.85"
+    ),
+    "kid": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+}
+
+DIRECTED_SEP_RE = re.compile(
+    r"\|\|\s*([0-9]+(?:\.[0-9]+)?)\s*(ms|s)?\s*\|\||\|",
+    re.IGNORECASE,
+)
+
+_HAS_RUBBERBAND: bool | None = None
+
+
+def ffmpeg_has_rubberband() -> bool:
+    """Detect once via `ffmpeg -filters` whether the rubberband filter is available."""
+    global _HAS_RUBBERBAND
+    if _HAS_RUBBERBAND is None:
+        proc = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-filters"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        _HAS_RUBBERBAND = bool(re.search(r"\brubberband\b", proc.stdout))
+    return _HAS_RUBBERBAND
+
+
+def resolve_kalpa_voice(voice: str) -> str:
+    """Resolve a known Hindi voice name to its Kalpa UUID, or return UUID unchanged."""
+    cleaned = voice.strip()
+    if not cleaned:
+        raise ValueError("Voice must not be empty.")
+    return KALPA_HINDI_VOICES.get(cleaned.lower(), cleaned)
+
+
+def parse_directed_text(
+    text: str,
+    default_gap_ms: int = DEFAULT_DIRECTED_GAP_MS,
+) -> tuple[list[str], list[int | float]]:
+    """Parse text where '|' separates beats and '||300ms||' sets a specific gap."""
+    beats: list[str] = []
+    gaps_ms: list[int | float] = []
+    pos = 0
+    pending_gap: int | float | None = None
+
+    for m in DIRECTED_SEP_RE.finditer(text):
+        chunk = text[pos:m.start()].strip()
+        pos = m.end()
+        if m.group(1) is None:
+            gap: int | float = default_gap_ms
+        else:
+            val = float(m.group(1))
+            unit = (m.group(2) or "ms").lower()
+            if unit == "s":
+                val *= 1000.0
+            gap = int(val) if val.is_integer() else val
+        if chunk:
+            if beats and pending_gap is not None:
+                gaps_ms.append(pending_gap)
+            beats.append(chunk)
+            pending_gap = gap
+        elif pending_gap is not None and m.group(1) is not None:
+            pending_gap = gap
+
+    tail = text[pos:].strip()
+    if tail:
+        if beats and pending_gap is not None:
+            gaps_ms.append(pending_gap)
+        beats.append(tail)
+
+    return beats, gaps_ms
+
+
+_added_temp_mod = False
+if __name__ not in sys.modules:
+    import types as _types
+    _tmp_mod = _types.ModuleType(__name__)
+    _tmp_mod.__dict__.update(globals())
+    sys.modules[__name__] = _tmp_mod
+    _added_temp_mod = True
+try:
+    @dataclass
+    class DirectedLineSpec:
+        """Voice-actor direction spec for synthesizing a scripted line with beats, gaps, takes, and FX."""
+
+        id: str
+        voice: str
+        beats: list[str]
+        gaps_ms: list[int | float] = field(default_factory=list)
+        temperature: float = DEFAULT_KALPA_TEMPERATURE
+        takes: int = 1
+        fx: list[str] = field(default_factory=list)
+        pre_sfx: str | Path | None = None
+        post_sfx: str | Path | None = None
+        rate: float = 1.0
+
+        def __post_init__(self) -> None:
+            self.id = str(self.id).strip()
+            if not self.id:
+                raise ValueError("DirectedLineSpec.id must not be empty.")
+            self.voice = resolve_kalpa_voice(str(self.voice))
+            self.beats = [str(b) for b in self.beats]
+
+            expected_gaps = max(0, len(self.beats) - 1)
+            raw_gaps = [] if self.gaps_ms is None else list(self.gaps_ms)
+            gaps: list[int | float] = []
+            for g in raw_gaps[:expected_gaps]:
+                gf = float(g)
+                if gf < 0:
+                    raise ValueError(f"Gap duration must be >= 0 ms, got {g}")
+                gaps.append(int(gf) if gf.is_integer() else gf)
+            while len(gaps) < expected_gaps:
+                gaps.append(DEFAULT_DIRECTED_GAP_MS)
+            self.gaps_ms = gaps
+
+            self.temperature = float(self.temperature)
+            if not (0.0 <= self.temperature <= 1.5):
+                raise ValueError(f"temperature must be between 0.0 and 1.5, got {self.temperature}")
+
+            self.takes = int(self.takes)
+            if self.takes < 1:
+                raise ValueError(f"takes must be >= 1, got {self.takes}")
+
+            if isinstance(self.fx, str):
+                self.fx = [p.strip() for p in self.fx.split(",") if p.strip()]
+            else:
+                self.fx = [str(p).strip() for p in (self.fx or []) if str(p).strip()]
+            for preset in self.fx:
+                if preset.lower() not in FX_PRESETS:
+                    raise ValueError(
+                        f"Unknown FX preset '{preset}'. Valid presets: {', '.join(sorted(FX_PRESETS))}"
+                    )
+
+            self.rate = float(self.rate)
+            if self.rate <= 0:
+                raise ValueError(f"rate must be > 0, got {self.rate}")
+
+        @classmethod
+        def from_text(cls, id: str, voice: str, text: str, **kwargs) -> DirectedLineSpec:
+            """Construct a DirectedLineSpec from directed text ('|' / '||300ms||')."""
+            beats, parsed_gaps = parse_directed_text(text)
+            kwargs.setdefault("gaps_ms", parsed_gaps)
+            return cls(id=id, voice=voice, beats=beats, **kwargs)
+
+        @classmethod
+        def from_dict(cls, data: dict) -> DirectedLineSpec:
+            """Construct a DirectedLineSpec from a JSON-serializable dictionary."""
+            if "id" not in data or "voice" not in data:
+                raise ValueError("Directed line spec requires 'id' and 'voice'.")
+            if data.get("beats") is not None:
+                beats = [str(b) for b in data["beats"]]
+                gaps_ms = data.get("gaps_ms", [])
+            elif data.get("text") is not None:
+                beats, parsed_gaps = parse_directed_text(str(data["text"]))
+                gaps_ms = data["gaps_ms"] if data.get("gaps_ms") else parsed_gaps
+            else:
+                raise ValueError(f"Directed line '{data['id']}' must include 'beats' or 'text'.")
+            return cls(
+                id=data["id"],
+                voice=data["voice"],
+                beats=beats,
+                gaps_ms=gaps_ms,
+                temperature=data.get("temperature", DEFAULT_KALPA_TEMPERATURE),
+                takes=data.get("takes", 1),
+                fx=data.get("fx", []),
+                pre_sfx=data.get("pre_sfx"),
+                post_sfx=data.get("post_sfx"),
+                rate=data.get("rate", 1.0),
+            )
+finally:
+    if _added_temp_mod:
+        sys.modules.pop(__name__, None)
+
+
+def load_directed_specs(spec_path: Path) -> list[DirectedLineSpec]:
+    """Load directed-line specs from a JSON file (list, {'lines': [...]}, or single object)."""
+    raw = json.loads(spec_path.read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        items = raw
+    elif isinstance(raw, dict) and isinstance(raw.get("lines"), list):
+        items = raw["lines"]
+    elif isinstance(raw, dict):
+        items = [raw]
+    else:
+        raise ValueError(f"Invalid directed spec JSON in {spec_path}")
+    return [DirectedLineSpec.from_dict(item) for item in items]
+
+
+def _build_atempo_filters(rate: float) -> list[str]:
+    if rate <= 0:
+        raise ValueError(f"rate must be > 0, got {rate}")
+    if abs(rate - 1.0) < 1e-6:
+        return []
+    filters: list[str] = []
+    rem = rate
+    while rem < 0.5:
+        filters.append("atempo=0.5")
+        rem /= 0.5
+    while rem > 2.0:
+        filters.append("atempo=2.0")
+        rem /= 2.0
+    if abs(rem - 1.0) >= 1e-6:
+        filters.append(f"atempo={rem:.6g}")
+    return filters
+
+
+def build_fx_chain(fx: list[str], rate: float = 1.0, has_rubberband: bool | None = None) -> str:
+    """Build an ffmpeg -af string combining rate (atempo) and chained FX presets."""
+    parts = _build_atempo_filters(rate)
+    if fx:
+        use_rb = ffmpeg_has_rubberband() if has_rubberband is None else has_rubberband
+        for name in fx:
+            key = name.strip().lower()
+            if key not in FX_PRESETS:
+                raise ValueError(
+                    f"Unknown FX preset '{name}'. Valid presets: {', '.join(sorted(FX_PRESETS))}"
+                )
+            if not use_rb and key in FX_PRESETS_NO_RUBBERBAND:
+                parts.append(FX_PRESETS_NO_RUBBERBAND[key])
+            else:
+                parts.append(FX_PRESETS[key])
+    return ",".join(parts)
+
+
+def _build_kalpa_directed_payload(text: str, temperature: float) -> dict:
+    return {
+        "text": text,
+        "model": DEFAULT_KALPA_MODEL,
+        "output_format": "wav",
+        "sample_rate": DEFAULT_KALPA_SAMPLE_RATE,
+        "params": {
+            "temperature": temperature,
+        },
+    }
+
+
+def _synth_kalpa_directed(text: str, voice_id: str, temperature: float, wav_path: Path) -> Path:
+    """Default directed synth_fn: synthesize one beat via Kalpa Labs TTS API."""
+    payload = _build_kalpa_directed_payload(text, temperature)
+    _kalpa_post_wav(text[:24], resolve_kalpa_voice(voice_id), payload, wav_path)
+    return wav_path
+
+
+def build_directed_ffmpeg_cmd(
+    beat_wavs: list[Path],
+    gaps_ms: list[int | float],
+    out_wav: Path,
+    *,
+    pre_sfx: Path | None = None,
+    post_sfx: Path | None = None,
+    rate: float = 1.0,
+    fx: list[str] | None = None,
+    has_rubberband: bool | None = None,
+) -> list[str]:
+    """Build the ffmpeg command to join beats + silence gaps + optional SFX + rate + FX chain."""
+    inputs: list[str] = []
+    n_segments = 0
+
+    def _add_file(path: Path) -> None:
+        nonlocal n_segments
+        inputs.extend(["-i", str(path)])
+        n_segments += 1
+
+    def _add_silence(ms: int | float) -> None:
+        nonlocal n_segments
+        if ms > 0:
+            inputs.extend([
+                "-f", "lavfi",
+                "-t", f"{ms / 1000.0:.6f}",
+                "-i", f"anullsrc=r={DEFAULT_KALPA_SAMPLE_RATE}:cl=mono",
+            ])
+            n_segments += 1
+
+    if pre_sfx is not None:
+        _add_file(pre_sfx)
+    for idx, bw in enumerate(beat_wavs):
+        _add_file(bw)
+        if idx < len(gaps_ms):
+            _add_silence(gaps_ms[idx])
+    if post_sfx is not None:
+        _add_file(post_sfx)
+
+    norm_fmt = f"aresample={DEFAULT_KALPA_SAMPLE_RATE},aformat=sample_rates={DEFAULT_KALPA_SAMPLE_RATE}:channel_layouts=mono"
+    if n_segments == 1:
+        filter_parts = [f"[0:a]{norm_fmt}[joined]"]
+    else:
+        filter_parts = [f"[{i}:a]{norm_fmt}[s{i}]" for i in range(n_segments)]
+        joined_labels = "".join(f"[s{i}]" for i in range(n_segments))
+        filter_parts.append(f"{joined_labels}concat=n={n_segments}:v=0:a=1[joined]")
+
+    af_chain = build_fx_chain(fx or [], rate=rate, has_rubberband=has_rubberband)
+    if af_chain:
+        filter_parts.append(f"[joined]{af_chain}[out]")
+        out_label = "[out]"
+    else:
+        out_label = "[joined]"
+
+    return [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        *inputs,
+        "-filter_complex", ";".join(filter_parts),
+        "-map", out_label,
+        "-ar", str(DEFAULT_KALPA_SAMPLE_RATE),
+        "-ac", "1",
+        "-c:a", "pcm_s16le",
+        str(out_wav),
+    ]
+
+
+def synth_directed(
+    spec: DirectedLineSpec,
+    out_path: str | Path,
+    synth_fn: Callable[[str, str, float, Path], Path | None] | None = None,
+) -> Path:
+    """Synthesize a directed line (beats, gaps, SFX, rate, FX, takes) and write out_path."""
+    if not spec.beats:
+        raise ValueError(f"DirectedLineSpec '{spec.id}' has no beats.")
+    if spec.takes < 1:
+        raise ValueError(f"DirectedLineSpec '{spec.id}' takes must be >= 1.")
+
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    voice_uuid = resolve_kalpa_voice(spec.voice)
+    fn = synth_fn if synth_fn is not None else _synth_kalpa_directed
+
+    pre_sfx = Path(spec.pre_sfx) if spec.pre_sfx else None
+    post_sfx = Path(spec.post_sfx) if spec.post_sfx else None
+    if pre_sfx is not None and not pre_sfx.is_file():
+        raise FileNotFoundError(f"pre_sfx not found: {pre_sfx}")
+    if post_sfx is not None and not post_sfx.is_file():
+        raise FileNotFoundError(f"post_sfx not found: {post_sfx}")
+
+    suffix = out_p.suffix or ".wav"
+    take_paths: list[Path] = []
+    with tempfile.TemporaryDirectory(prefix=f"directed_{spec.id}_") as tmp_str:
+        tmp_dir = Path(tmp_str)
+        for take_idx in range(1, spec.takes + 1):
+            beat_wavs: list[Path] = []
+            for beat_idx, beat_text in enumerate(spec.beats):
+                beat_wav = tmp_dir / f"t{take_idx}_b{beat_idx}.wav"
+                fn(beat_text, voice_uuid, spec.temperature, beat_wav)
+                beat_wavs.append(beat_wav)
+
+            target = (
+                out_p
+                if spec.takes == 1
+                else out_p.parent / f"{out_p.stem}_t{take_idx}{suffix}"
+            )
+            cmd = build_directed_ffmpeg_cmd(
+                beat_wavs,
+                spec.gaps_ms,
+                target,
+                pre_sfx=pre_sfx,
+                post_sfx=post_sfx,
+                rate=spec.rate,
+                fx=spec.fx,
+            )
+            subprocess.run(cmd, check=True)
+            take_paths.append(target)
+
+    if spec.takes > 1:
+        shutil.copy2(take_paths[0], out_p)
+    return out_p
+
+
+def format_directed_plan(specs: list[DirectedLineSpec], out_dir: Path) -> str:
+    """Format planned API calls and ffmpeg commands without executing them."""
+    lines: list[str] = []
+    for spec in specs:
+        out_p = out_dir / f"{spec.id}.wav"
+        suffix = out_p.suffix or ".wav"
+        voice_uuid = resolve_kalpa_voice(spec.voice)
+        pre_sfx = Path(spec.pre_sfx) if spec.pre_sfx else None
+        post_sfx = Path(spec.post_sfx) if spec.post_sfx else None
+        for take_idx in range(1, spec.takes + 1):
+            target = (
+                out_p
+                if spec.takes == 1
+                else out_p.parent / f"{out_p.stem}_t{take_idx}{suffix}"
+            )
+            lines.append(f"[{spec.id}] take {take_idx}/{spec.takes} -> {target}")
+            beat_wavs: list[Path] = []
+            for beat_idx, beat_text in enumerate(spec.beats):
+                beat_wav = Path(f"<tmp>/{spec.id}_t{take_idx}_b{beat_idx}.wav")
+                beat_wavs.append(beat_wav)
+                payload = _build_kalpa_directed_payload(beat_text, spec.temperature)
+                lines.append(
+                    f"  POST https://api.kalpalabs.ai/v1/tts/{voice_uuid} "
+                    f"body={json.dumps(payload, ensure_ascii=False)} -> {beat_wav}"
+                )
+            cmd = build_directed_ffmpeg_cmd(
+                beat_wavs,
+                spec.gaps_ms,
+                target,
+                pre_sfx=pre_sfx,
+                post_sfx=post_sfx,
+                rate=spec.rate,
+                fx=spec.fx,
+            )
+            lines.append(f"  {shlex.join(cmd)}")
+        if spec.takes > 1:
+            take1 = out_p.parent / f"{out_p.stem}_t1{suffix}"
+            lines.append(f"  cp {take1} -> {out_p}")
+    return "\n".join(lines)
+
+
+def directed_main(args: argparse.Namespace) -> None:
+    specs = load_directed_specs(Path(args.spec))
+    out_dir = Path(args.out_dir)
+    if args.dry_run:
+        print(format_directed_plan(specs, out_dir))
+        return
+    load_tts_env()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for spec in specs:
+        out_path = out_dir / f"{spec.id}.wav"
+        synth_directed(spec, out_path)
+        print(f"Wrote {out_path}")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Synthesize voiceover and build timeline.json.")
+    tokens = sys.argv[1:] if argv is None else list(argv)
+    if tokens and tokens[0] == "directed":
+        directed_parser = argparse.ArgumentParser(
+            prog="voice.py directed",
+            description="Synthesize directed Kalpa TTS lines from a JSON spec.",
+        )
+        directed_parser.add_argument("--spec", required=True, help="JSON file of directed line specs")
+        directed_parser.add_argument("--out-dir", required=True, help="Output directory for WAV files")
+        directed_parser.add_argument(
+            "--dry-run",
+            action="store_true",
+            help="Print planned API calls and ffmpeg commands without network calls",
+        )
+        ns = directed_parser.parse_args(tokens[1:])
+        ns.command = "directed"
+        return ns
+
+    parser = argparse.ArgumentParser(
+        description="Synthesize voiceover and build timeline.json. (Also supports: voice.py directed ...)",
+    )
     parser.add_argument("--project", required=True, help="Project directory containing script.txt")
     parser.add_argument(
         "--voice",
@@ -769,13 +1314,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--width", type=int, default=1080, help="Video width")
     parser.add_argument("--height", type=int, default=1920, help="Video height")
     parser.add_argument("--fps", type=int, default=30, help="Video FPS")
-    return parser.parse_args(argv)
+    ns = parser.parse_args(tokens)
+    ns.command = "build"
+    return ns
 
 
 def main() -> None:
     args = parse_args()
     try:
-        asyncio.run(async_main(args))
+        if getattr(args, "command", "build") == "directed":
+            directed_main(args)
+        else:
+            asyncio.run(async_main(args))
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)

@@ -8,6 +8,8 @@
 6. **Clear captions before the final sting** so the sting lands on a clean frame.
 7. **A presence must be visible.** A silhouette drawn black-on-black in a dead zone was invisible. Put a faint light source behind it (here, the exit sign's red spill) so its dark shape stands out.
 8. **Engagement is built into the film:** a count-the-knocks game (11 knocks, 1 hidden at -17 dB, 1 after the question), a loop where the last frame matches the first, and the answer as a pinned comment after 12–24 h.
-9. **Verify the delivered MP4**, not only the intermediates: frames at each cue, volumedetect on silence windows (digital zero survives loudnorm), knock peaks, flash rate.
+9. **Verify the delivered MP4**, not only the intermediates: frames at each cue, `volumedetect` on tension-hush windows and cue peaks, flash rate, and frame-to-frame motion continuity.
 10. **Say what wasn't checked.** Nobody can listen to audio on this phone, so ask the user to listen once for pronunciation and sound character.
 11. **Name the tier honestly.** A 2D port follows the style's rules; it's not Lemo's renderer. Say so in the delivery.
+12. **Never gate the master bus to digital zero (`volume=0`) or freeze camera motion dead still mid-film.** A hard cut to `-91 dB` silence followed by full ambience snapping back sounds and looks like two separate clips stitched together. Use natural stinger reverb decay, a smooth `-10` to `-12 dB` bed dip over unbroken roomtone/hiss, continuous subtle camera drift, and a smooth final tail fade right up to the loop boundary.
+13. **Never run English-only `ig-human` `humanize.py` on Devanagari text.** It deletes `U+200C`/`U+200D` (ZWNJ/ZWJ) and corrupts Hindi conjuncts. Use `scripts/lint_script.py` (which preserves Indic joiners and catches raw digits in Hindi TTS lines before spending TTS credits).
