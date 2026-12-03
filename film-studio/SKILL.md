@@ -20,6 +20,7 @@ If `doctor.sh` prints **WEBGL OK** (a PC/Mac with a GPU), every Lemo style can r
 Ask only what you can't decide: the topic facts, the language (default: the user's own), the length (Reels: 15–60 s), any material of their own (voice recording, logo, photos), and the style, if they haven't named one. Fill the rest with sensible defaults, then summarise the brief in 3 lines.
 
 ## 2. Style
+- **Horror Reels: fake 3D is the default.** Read `references/fake3d.md`: pick an environment from `$FS/lib/envs3d.mjs` that this account hasn't used in its last 3 films, and vary the seed, camera presets and palette. Every film must look different.
 - The user's own styles first: if `~/lemo-my-styles/README.md` exists, read it.
 - Otherwise use `$LEMO_DIR/styles/README.md` (the full list) and `$FS/references/style-tiers.json` (tier per slug). Show the list in the user's language, suggest 2–3 that fit the topic, and link the gallery https://lemomo-ai.github.io/lemo-opuscar/.
 - No library style fits, or the user wants "your own look": design one and write its rules in `films/<name>/LOOK.md` (palette, light, type, motion, sound) before drawing.
@@ -54,9 +55,10 @@ Ask only what you can't decide: the topic facts, the language (default: the user
 Write `films/<name>/TREATMENT.md`: 3 candidate structures, your choice and why, a beat sheet with times, the look in the style's terms, and the sound (follow the style's sound palette; many forbid a score). Follow `$LEMO_DIR/DIRECTOR.md` for story, rhythm and checks. Only then read `$LEMO_DIR/styles/<slug>/DEMO.md` and the demo, and only for technique, never its story or shots.
 
 For short-form (Reels):
-- A readable hook on screen in the first 0.3–1 s; the first spoken word by ~1.5 s.
-- One engagement mechanic built into the film itself, e.g. a count-the-knocks game, a question at the end, a loop where the last frame matches the first.
-- Safe zone: x 60–900, y 160–1560 of 1080x1920. The right edge and bottom are covered by Instagram's UI.
+- Draft **3 distinct hook options** (different angles, not rewrites of one) before locking `script.txt`. Put a readable visual hook on screen at frame 1 (`0.0–0.3 s`) and land the first spoken hook clause within **`0–2 s`**.
+- Write **on-screen text as a separate script**: `<= 6 words/card`, never duplicating long narration verbatim. Keep all cards/captions inside the safe zone (`x 60–900, y 160–1440` for primary text, `y <= 1560` max on `1080x1920`).
+- One engagement mechanic built into the film itself (a planted rewatch clue, a count-the-cues game, an A/B question, or a seamless loop ending).
+- For horror projects, read `references/horror-craft.md` before locking the beat sheet.
 
 ## 5. Voice (if spoken)
 Write `films/<name>/script.txt`:
@@ -68,10 +70,12 @@ a1 | A | 0.30 | बेटा, वहाँ दो साल से कोई न
 w1 | W | 0.40 | आ रहा हूँ।
 ```
 ```bash
+python3 $FS/scripts/lint_script.py films/<name>/script.txt --target 50
 python3 $FS/scripts/voice.py --project films/<name> --min 52 --max 62 \
   [--voice N=hi-IN-MadhurNeural:+9%:-4Hz --voice A=hi-IN-SwaraNeural:+6%:-2Hz --voice W=hi-IN-MadhurNeural:-15%:-12Hz:whisper]
 node $FS/scripts/check_timeline.mjs --project films/<name> --need-audio [--knocks 11]
 ```
+- **Pre-TTS script hygiene (`lint_script.py`):** Run before `voice.py` (especially before spending Kalpa credits). Spell all numbers in Devanagari Hindi lines as spoken Hindi words (no raw `0-9`/`०-९` digits). Apply the Friend Test out loud: plain spoken phrasing, natural connectors (`क्योंकि`, `तो`), no cryptic 2–3 word AI trailer fragments or stiff textbook translations.
 - Too long? **Shorten the script.** Never push the narrator past about +10% or squeeze pauses: a rushed horror read was rejected in testing.
 - Voices come from Microsoft Edge TTS (online, unofficial client). Tell the user: for monetised work, recording the script themselves or using a licensed TTS is safer. With their own recording, place lines by ear and keep script.txt for captions.
 - Captions come out ≤ 2 lines × 42 chars and ≤ 15 chars/s, with word timings for highlighting.
@@ -82,9 +86,13 @@ Draw the scenes, then render key frames and look at them yourself:
 node $FS/scripts/frames_at.mjs --project films/<name> --size 1080x1920 --sheet 0.5 3 10 25 45
 ```
 Check against STYLE.md: palette, type, readable text (in the safe zone, never covered by pops or titles), and that every presence or detail the story needs is actually visible. In testing, a silhouette drawn black-on-black was invisible until it got a light behind it.
+For fake-3D films, also run `node $FS/scripts/look_check.mjs --video <draft.mp4> --slug <name> --env <env> --account <handle>`. 'too similar' means change the look before the long render. Record with `--record` after posting.
 
 ## 7. Picture (2D engine)
 `scene.mjs` exports `VideoClock = { setTime(t), draw(ctx, width, height, timeline) }`; scale by `s = width/1080`. It must be deterministic: no Math.random/Date.now; use `mulberry32` from `$FS/engine/lib/widgets.mjs`. Reusable pieces (import relatively):
+- `$FS/lib/scene3d.mjs`: fake-3D projector, scene primitives, painter-sorted flat shading; see `references/fake3d.md`
+- `$FS/lib/atmos3d.mjs`: 3D light, fog, letterbox, iris, HUD and fear-meter passes; see `references/fake3d.md`
+- `$FS/lib/envs3d.mjs`: the 6 horror environments, cameras and figure drawing; see `references/fake3d.md`
 - `$FS/lib/fx2d.mjs`: film grain, vignette (with pulse), flicker, handheld (breath/tremor/fear/freeze), knock/cue jolt state
 - `$FS/lib/captions.mjs`: word-highlight captions (Devanagari-ready), hook title, CEA-608 boxed captions
 - `$FS/lib/vhs2d.mjs`: CPU VHS camcorder pass (jitter, chroma smear, AGC noise, dropouts, head-switch band, barrel, tear) on a low-res offscreen canvas
@@ -100,8 +108,10 @@ Run long renders in the background with a log. Android may kill them; rerunning 
 ## 8. Sound
 No downloaded music by default. Build `films/<name>/audio/mix.wav` with ffmpeg:
 - One-shots and beds: `bash $FS/scripts/sfx.sh list` (knock_a/b/c, distant_knock, drone, heartbeat, hiss, stinger, roomtone, fluorescent, af_tick, tape_clack, tape_stop, tape_tear).
-- Mix with `adelay` + `amix normalize=0`. Duck the beds under the voice (sidechaincompress). Silence before a scare must be **digital zero** (gate the final mix, after reverb tails).
+- Mix with `adelay` + `amix normalize=0`. Duck the beds under the voice (`sidechaincompress`).
+- **Pre-scare tension hush (no digital-zero splice):** Never chop the master bus to `-inf dB` (`volume=0`) or freeze video drift dead still — a `0 ms` mute gap followed by full ambience snapping back sounds and looks like two separate clips stitched together. Instead, let stinger reverb decay naturally (`0.6–0.9 s` echo/fade), keep roomtone/hiss unbroken, dip the drone bed smoothly (`-10` to `-12 dB` super-Gaussian envelope), and taper the final `0.3–0.5 s` tail cleanly to the loop boundary.
 - Set `"audio_file": "audio/mix.wav"` in timeline.json. Example: `$FS/examples/found-footage-5s/audio/build_audio.sh`.
+- Cutting to a song: put it at `films/<name>/audio/song.mp3`, run `python3 $FS/scripts/beats.py --project films/<name>` (writes `beats.json`: bpm, beats_s, downbeats_s, hits_s; stdlib + ffmpeg only), place every `timeline.json` cut on a beat or hit, and verify with `node $FS/scripts/check_cuts.mjs --project films/<name>`.
 
 ## 9. Master + QA
 ```bash
@@ -109,7 +119,7 @@ node $FS/engine/scripts/master_and_qa.mjs --project films/<name> --lufs -14 --tp
 ```
 Then verify the delivered MP4 itself, not the intermediates:
 - Extract frames at the key moments (hook, every cue, the reveal, the last frame vs the first).
-- `volumedetect` the silence windows and the cue peaks.
+- `volumedetect` the tension-hush windows (verifying a quiet dip with living roomtone, not `-inf dB` dead mute) and the cue peaks.
 - Captions inside the safe zone.
 - ≤ 3 flashes/s.
 
@@ -117,10 +127,13 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 
 ## 10. Deliver
 - Link the MP4 and a key-frame image.
-- Write `films/<name>/POSTING.md`: caption, single ask, 3 hashtags, a pinned comment (e.g. the answer to the film's game) and quick replies. Use the `ig-caption` and `ig-human` skills when installed.
+- Write `films/<name>/POSTING.md`: caption, single ask, 3 hashtags, a pinned comment (e.g. the answer to the film's game) and quick replies. Lint it with `python3 $FS/scripts/lint_script.py --caption films/<name>/POSTING.md` (use `--fix` to strip invisible junk/em-dashes safely; never run English-only `ig-human` `humanize.py` on Devanagari text because it strips `U+200C`/`U+200D` conjunct joiners). If `POSTING_WORKFLOW.md` exists in the project root, follow it for multi-account posting: one original film per account, never the same video or a lightly edited copy (Instagram detects those and gives the copies 0 reach); to share one film across profiles use a Collab post made in the IG app.
 - Say which tier was used. For a 2D port, say plainly that it follows the style's rules but is not Lemo's own renderer.
 
 ## References
+- `references/fake3d.md`: the fake-3D horror workflow, 6 environments, look targets, variety gate and draft render
+- `references/look_registry.json`: the record of recent films' looks, used by the variety check
+- `references/horror-craft.md`: rotating scare types, horror camera grammar, look bible, and Hindi/Reel pacing rules
 - `references/phone-notes.md`: what works on this phone, the tiers and porting recipes
 - `references/lessons.md`: the mistakes already made once, don't repeat them
 - `references/style-tiers.json`: slug → tier (from Lemo's MIT style.json metadata; regenerate with `node $FS/scripts/style_tier.mjs`)

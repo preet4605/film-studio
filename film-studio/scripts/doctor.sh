@@ -54,8 +54,13 @@ else
 fi
 
 # ---------------------------------------------------------- engine canvas ----
+CANVAS_CACHE="${FILM_STUDIO_CACHE:-/root/.cache/film-studio}"
 if [ -d "$SKILL_DIR/engine/node_modules/@napi-rs/canvas" ]; then
-  pass "engine @napi-rs/canvas"
+  pass "engine @napi-rs/canvas (local)"
+elif [ -d "$CANVAS_CACHE/node_modules/@napi-rs/canvas" ]; then
+  pass "engine @napi-rs/canvas ($CANVAS_CACHE)"
+elif [ -d "$HOME/.cache/film-studio/node_modules/@napi-rs/canvas" ]; then
+  pass "engine @napi-rs/canvas ($HOME/.cache/film-studio)"
 else
   fail "engine @napi-rs/canvas (run scripts/setup_phone.sh)"
 fi
