@@ -6,17 +6,23 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import hashlib
+import http.client
+import inspect
 import json
+import math
 import os
 import pwd
 import re
 import shlex
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 from typing import Callable
 import unicodedata
 import urllib.error
@@ -28,9 +34,17 @@ class MissingEdgeTTSError(RuntimeError):
     """Raised when an Edge TTS voice is requested but edge-tts is not installed."""
 
 
+class FishPlanError(RuntimeError):
+    """Raised when Fish Audio returns HTTP 402 or a credit/plan/payment error."""
+
+
+class StudioEngineError(RuntimeError):
+    """Raised when an engine 'A' (studio) line is passed to local synthesis."""
+
+
 def load_tts_env(env_path: Path | None = None) -> None:
-    """Load missing TTS env keys from tts.env when KALPA_API_KEY is not already set."""
-    if os.environ.get("KALPA_API_KEY"):
+    """Load missing TTS env keys from tts.env when KALPA_API_KEY or FISH_AUDIO_API_KEY is not set."""
+    if os.environ.get("KALPA_API_KEY") and os.environ.get("FISH_AUDIO_API_KEY"):
         return
     if env_path is not None:
         path = env_path
@@ -72,7 +86,10 @@ DEFAULT_SPEAKER_NAMES = {
     "W": "WHISPER",
 }
 
-WHISPER_FX_FILTER = "highpass=f=180,lowpass=f=3800,aecho=0.8:0.6:60|140:0.35|0.2,volume=1.6"
+WHISPER_FX_FILTER = (
+    "highpass=f=220,highshelf=f=4500:g=3,"
+    "acompressor=threshold=-22dB:ratio=2.0:attack=25:release=250:makeup=1.5"
+)
 
 PUNCT_END_RE = re.compile(r"^(.*?)([।,.?!…]+)$")
 
@@ -250,9 +267,39 @@ def _kalpa_post_wav(line_id: str, voice_id: str, request_payload: dict, wav_path
     tmp_wav.replace(wav_path)
 
 
+def _build_kalpa_sync_payload(text: str, cfg: dict | None = None) -> dict:
+    """Build the Kalpa Labs TTS JSON payload for the legacy/sync path."""
+    cfg = cfg or {}
+    raw_sr = cfg.get("sample_rate")
+    sample_rate = (
+        DEFAULT_KALPA_SAMPLE_RATE
+        if raw_sr is None
+        else _validate_kalpa_sample_rate(raw_sr)
+    )
+    raw_aq = cfg.get("audio_quality")
+    audio_quality = (
+        DEFAULT_KALPA_AUDIO_QUALITY
+        if raw_aq is None
+        else _validate_kalpa_audio_quality(raw_aq)
+    )
+    params: dict[str, object] = {
+        "audio_quality": audio_quality,
+    }
+    if cfg.get("temperature") is not None:
+        params["temperature"] = float(cfg["temperature"])
+    return {
+        "text": text,
+        "model": DEFAULT_KALPA_MODEL,
+        "output_format": "wav",
+        "sample_rate": sample_rate,
+        "params": params,
+    }
+
+
 def _synth_kalpa_sync(line_id: str, text: str, cfg: dict, wav_path: Path, words_path: Path) -> list[dict]:
     """Synthesize a single line via Kalpa Labs TTS API (requires KALPA_API_KEY)."""
-    _kalpa_post_wav(line_id, cfg["voice"], {"text": text}, wav_path)
+    payload = _build_kalpa_sync_payload(text, cfg)
+    _kalpa_post_wav(line_id, cfg["voice"], payload, wav_path)
 
     raw_dur = ffprobe_duration(wav_path)
     trim_start, trim_end = detect_silence_bounds(wav_path, raw_dur, [])
@@ -386,36 +433,29 @@ def prepare_line_audio(
     words: list[dict],
     is_whisper: bool,
 ) -> tuple[Path, float, list[dict]]:
-    """Trim leading/trailing silence into a 48kHz stereo wav (plus whisper fx) and shift words."""
+    """Trim leading/trailing silence into a 48kHz stereo wav (plus whisper fx in float) and shift words."""
     raw_dur = ffprobe_duration(mp3_path)
     trim_start, trim_end = detect_silence_bounds(mp3_path, raw_dur, words)
 
-    trimmed_wav = lines_dir / f"{cache_stem}_trimmed.wav"
+    out_wav = lines_dir / (f"{cache_stem}_fx.wav" if is_whisper else f"{cache_stem}_trimmed.wav")
+    af_parts = [
+        "aformat=sample_fmts=flt",
+        f"atrim=start={trim_start:.6f}:end={trim_end:.6f}",
+        "asetpts=PTS-STARTPTS",
+    ]
+    if is_whisper:
+        af_parts.append(WHISPER_FX_FILTER)
+    af_parts.append("aresample=48000")
     subprocess.run(
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", str(mp3_path),
-            "-af", f"atrim=start={trim_start:.6f}:end={trim_end:.6f},asetpts=PTS-STARTPTS",
-            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
-            str(trimmed_wav),
+            "-af", ",".join(af_parts),
+            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le",
+            str(out_wav),
         ],
         check=True,
     )
-
-    out_wav = trimmed_wav
-    if is_whisper:
-        fx_wav = lines_dir / f"{cache_stem}_fx.wav"
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-i", str(trimmed_wav),
-                "-af", WHISPER_FX_FILTER,
-                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
-                str(fx_wav),
-            ],
-            check=True,
-        )
-        out_wav = fx_wav
 
     dur = ffprobe_duration(out_wav)
     shifted_words = []
@@ -597,7 +637,8 @@ def assemble_voice_wav(line_placements: list[dict], duration_s: float, out_wav: 
 
     n_inputs = len(line_placements) + 1
     filter_parts.append(
-        f"{''.join(mix_labels)}amix=inputs={n_inputs}:duration=first:normalize=0[out]"
+        f"{''.join(mix_labels)}amix=inputs={n_inputs}:duration=first:normalize=0,"
+        "aresample=48000:dither_method=triangular[out]"
     )
     filter_complex = ";".join(filter_parts)
 
@@ -830,22 +871,130 @@ KALPA_HINDI_VOICES: dict[str, str] = {
 
 DEFAULT_DIRECTED_GAP_MS = 250
 DEFAULT_KALPA_MODEL = "kalpa-tts-1"
-DEFAULT_KALPA_SAMPLE_RATE = 24000
+DEFAULT_KALPA_SAMPLE_RATE = 48000
+DEFAULT_KALPA_AUDIO_QUALITY = "high"
 DEFAULT_KALPA_TEMPERATURE = 0.9
+KALPA_SAMPLE_RATES = (8000, 16000, 22050, 24000, 32000, 44100, 48000)
+KALPA_AUDIO_QUALITIES = ("low", "medium", "high")
+DEFAULT_DIRECTED_LOUDNESS_LUFS = -16.0
+DEFAULT_DIRECTED_TP_DB = -1.5
+DEFAULT_DIRECTED_LRA = 11.0
+DEFAULT_DIRECTED_OUTPUT_CODEC = "pcm_s24le"
+SHORT_CLIP_LINEAR_GAIN_MAX_S = 2.0
+DEFAULT_M4A_SAMPLE_RATE = 48000
+DEFAULT_M4A_BITRATE = "192k"
+MIN_M4A_BITRATE_KBPS = 160
+
+ENGINE_STUDIO = "studio"
+ENGINE_FISH_FREE = "fish_free"
+ENGINE_KALPA = "kalpa"
+ENGINE_ALIASES: dict[str, str] = {
+    "a": ENGINE_STUDIO,
+    "studio": ENGINE_STUDIO,
+    "b": ENGINE_FISH_FREE,
+    "fish_free": ENGINE_FISH_FREE,
+    "c": ENGINE_KALPA,
+    "kalpa": ENGINE_KALPA,
+}
+ENGINE_TO_LETTER: dict[str, str] = {
+    ENGINE_STUDIO: "A",
+    ENGINE_FISH_FREE: "B",
+    ENGINE_KALPA: "C",
+}
+
+FISH_TTS_URL = "https://api.fish.audio/v1/tts"
+FISH_FREE_MODELS = ("s3-pro-free", "s2.1-pro-free")
+DEFAULT_FISH_FREE_MODEL = "s3-pro-free"
+FALLBACK_FISH_FREE_MODEL = "s2.1-pro-free"
+DEFAULT_FISH_SAMPLE_RATE = 44100
+DEFAULT_FISH_TEMPERATURE = 0.7
+DEFAULT_FISH_TOP_P = 0.7
+FISH_MAX_TEXT_BYTES = 500
+FISH_MAX_RETRIES = 4
+FISH_RETRY_BACKOFF_BASE_S = 1.0
+
+
+def normalize_engine(engine: str | None) -> str:
+    """Normalize engine name or letter ('A'/'B'/'C', 'studio'/'fish_free'/'kalpa')."""
+    if engine is None:
+        return ENGINE_KALPA
+    key = str(engine).strip().lower()
+    if not key:
+        return ENGINE_KALPA
+    if key not in ENGINE_ALIASES:
+        raise ValueError(
+            f"Unknown engine {engine!r}. Valid engines: A (studio), B (fish_free), C (kalpa)."
+        )
+    return ENGINE_ALIASES[key]
+
+
+def _validate_fish_free_model(model: str | None) -> str:
+    """Enforce the free-only Fish model guard so paid models are never called."""
+    if model is None:
+        return DEFAULT_FISH_FREE_MODEL
+    cleaned = str(model).strip()
+    if cleaned not in FISH_FREE_MODELS:
+        raise ValueError(
+            f"Blocked non-free or unknown Fish model {model!r}. "
+            f"Only free models {FISH_FREE_MODELS} are allowed."
+        )
+    return cleaned
+
+
+def _validate_fish_text_bytes(text: str) -> str:
+    """Validate Fish TTS text is non-empty and within the 500 UTF-8 byte per-call limit."""
+    if not text or not text.strip():
+        raise ValueError("Fish TTS text must not be empty.")
+    n_bytes = len(text.encode("utf-8"))
+    if n_bytes > FISH_MAX_TEXT_BYTES:
+        raise ValueError(
+            f"Fish TTS text exceeds {FISH_MAX_TEXT_BYTES} UTF-8 bytes ({n_bytes} bytes)."
+        )
+    return text
+
+
+def _prepend_fish_tags(text: str, fish_tags: str | None) -> str:
+    """Prepend inline Fish emotion/style tags to beat text when provided."""
+    tags = (fish_tags or "").strip()
+    if not tags:
+        return text
+    return f"{tags} {text}"
+
+
+def _validate_kalpa_sample_rate(sample_rate: int | float | str) -> int:
+    if isinstance(sample_rate, bool):
+        raise ValueError(f"sample_rate must be one of {KALPA_SAMPLE_RATES}, got {sample_rate!r}")
+    if isinstance(sample_rate, float) and not sample_rate.is_integer():
+        raise ValueError(f"sample_rate must be one of {KALPA_SAMPLE_RATES}, got {sample_rate!r}")
+    sr = int(sample_rate)
+    if sr not in KALPA_SAMPLE_RATES:
+        raise ValueError(f"sample_rate must be one of {KALPA_SAMPLE_RATES}, got {sample_rate!r}")
+    return sr
+
+
+def _validate_kalpa_audio_quality(audio_quality: str) -> str:
+    aq = str(audio_quality).strip().lower()
+    if aq not in KALPA_AUDIO_QUALITIES:
+        raise ValueError(f"audio_quality must be one of {KALPA_AUDIO_QUALITIES}, got {audio_quality!r}")
+    return aq
+
+
+def _kid_fallback_filter(sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE) -> str:
+    # Fallback pitch shift without librubberband: shifts formants and may sound warbly.
+    return f"asetrate={sample_rate}*1.122462,aresample={sample_rate},atempo=0.890899"
+
 
 FX_PRESETS: dict[str, str] = {
     "whisper": (
-        "highpass=f=300,lowpass=f=3200,"
-        "acompressor=threshold=-24dB:ratio=4:attack=5:release=60,"
-        "volume=0.75,aecho=0.6:0.3:35:0.15"
+        "highpass=f=220,highshelf=f=4500:g=3,"
+        "acompressor=threshold=-22dB:ratio=2.0:attack=25:release=250:makeup=1.5"
     ),
     "shout": (
-        "highpass=f=220,equalizer=f=2800:t=q:w=1.2:g=5,"
-        "acompressor=threshold=-16dB:ratio=6:attack=2:release=40,"
-        "acrusher=bits=12:mode=lin:mix=0.15,alimiter=limit=0.92"
+        "highpass=f=180,equalizer=f=2800:t=q:w=1.0:g=3,"
+        "acompressor=threshold=-16dB:ratio=2.2:attack=25:release=250"
     ),
     "exhausted": (
-        "rubberband=tempo=0.88:pitch=0.97,"
+        "rubberband=tempo=0.88:pitch=0.97:formant=preserved:pitchq=quality,"
         "highpass=f=150,lowpass=f=4200,tremolo=f=4.5:d=0.25,volume=0.85"
     ),
     "radio": (
@@ -854,7 +1003,7 @@ FX_PRESETS: dict[str, str] = {
         "aphaser=in_gain=0.6:out_gain=0.8:delay=2:decay=0.4:speed=1.5,"
         "acrusher=bits=8:samples=2:mix=0.3,aecho=0.8:0.7:18:0.25"
     ),
-    "kid": "rubberband=pitch=1.122462:formant=preserved",
+    "kid": "rubberband=pitch=1.122462:formant=preserved:pitchq=quality",
 }
 
 FX_PRESETS_NO_RUBBERBAND: dict[str, str] = {
@@ -862,7 +1011,8 @@ FX_PRESETS_NO_RUBBERBAND: dict[str, str] = {
         "atempo=0.88,"
         "highpass=f=150,lowpass=f=4200,tremolo=f=4.5:d=0.25,volume=0.85"
     ),
-    "kid": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+    # Note: without rubberband, asetrate pitch-shifting shifts formants and may warble.
+    "kid": _kid_fallback_filter(DEFAULT_KALPA_SAMPLE_RATE),
 }
 
 DIRECTED_SEP_RE = re.compile(
@@ -955,13 +1105,45 @@ try:
         pre_sfx: str | Path | None = None
         post_sfx: str | Path | None = None
         rate: float = 1.0
+        loudness_lufs: float = DEFAULT_DIRECTED_LOUDNESS_LUFS
+        sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE
+        audio_quality: str = DEFAULT_KALPA_AUDIO_QUALITY
+        engine: str = ENGINE_KALPA
+        fish_voice_id: str | None = None
+        fish_model: str = DEFAULT_FISH_FREE_MODEL
+        fish_tags: str = ""
 
         def __post_init__(self) -> None:
             self.id = str(self.id).strip()
             if not self.id:
                 raise ValueError("DirectedLineSpec.id must not be empty.")
-            self.voice = resolve_kalpa_voice(str(self.voice))
+            self.engine = normalize_engine(self.engine)
+            self.fish_tags = "" if self.fish_tags is None else str(self.fish_tags).strip()
             self.beats = [str(b) for b in self.beats]
+
+            if self.engine == ENGINE_KALPA:
+                self.voice = resolve_kalpa_voice(str(self.voice))
+                if self.fish_voice_id is not None:
+                    self.fish_voice_id = str(self.fish_voice_id).strip() or None
+                self.fish_model = _validate_fish_free_model(self.fish_model)
+            elif self.engine == ENGINE_FISH_FREE:
+                raw_fvid = (self.fish_voice_id or "").strip() or str(self.voice or "").strip()
+                if not raw_fvid:
+                    raise ValueError("Fish free directed line requires 'fish_voice_id' or 'voice'.")
+                self.fish_voice_id = raw_fvid
+                self.voice = str(self.voice).strip() if self.voice else raw_fvid
+                self.fish_model = _validate_fish_free_model(self.fish_model)
+                for beat in self.beats:
+                    _validate_fish_text_bytes(_prepend_fish_tags(beat, self.fish_tags))
+            else:
+                self.voice = str(self.voice or "").strip()
+                if self.fish_voice_id is not None:
+                    self.fish_voice_id = str(self.fish_voice_id).strip() or None
+                self.fish_model = (
+                    DEFAULT_FISH_FREE_MODEL
+                    if self.fish_model is None
+                    else (str(self.fish_model).strip() or DEFAULT_FISH_FREE_MODEL)
+                )
 
             expected_gaps = max(0, len(self.beats) - 1)
             raw_gaps = [] if self.gaps_ms is None else list(self.gaps_ms)
@@ -975,10 +1157,14 @@ try:
                 gaps.append(DEFAULT_DIRECTED_GAP_MS)
             self.gaps_ms = gaps
 
+            if self.temperature is None:
+                self.temperature = DEFAULT_KALPA_TEMPERATURE
             self.temperature = float(self.temperature)
             if not (0.0 <= self.temperature <= 1.5):
                 raise ValueError(f"temperature must be between 0.0 and 1.5, got {self.temperature}")
 
+            if self.takes is None:
+                self.takes = 1
             self.takes = int(self.takes)
             if self.takes < 1:
                 raise ValueError(f"takes must be >= 1, got {self.takes}")
@@ -993,9 +1179,27 @@ try:
                         f"Unknown FX preset '{preset}'. Valid presets: {', '.join(sorted(FX_PRESETS))}"
                     )
 
+            if self.rate is None:
+                self.rate = 1.0
             self.rate = float(self.rate)
             if self.rate <= 0:
                 raise ValueError(f"rate must be > 0, got {self.rate}")
+
+            if self.loudness_lufs is None:
+                self.loudness_lufs = DEFAULT_DIRECTED_LOUDNESS_LUFS
+            self.loudness_lufs = float(self.loudness_lufs)
+            if not (-70.0 <= self.loudness_lufs <= -5.0):
+                raise ValueError(
+                    f"loudness_lufs must be between -70.0 and -5.0, got {self.loudness_lufs}"
+                )
+
+            if self.sample_rate is None:
+                self.sample_rate = DEFAULT_KALPA_SAMPLE_RATE
+            self.sample_rate = _validate_kalpa_sample_rate(self.sample_rate)
+
+            if self.audio_quality is None:
+                self.audio_quality = DEFAULT_KALPA_AUDIO_QUALITY
+            self.audio_quality = _validate_kalpa_audio_quality(self.audio_quality)
 
         @classmethod
         def from_text(cls, id: str, voice: str, text: str, **kwargs) -> DirectedLineSpec:
@@ -1007,8 +1211,22 @@ try:
         @classmethod
         def from_dict(cls, data: dict) -> DirectedLineSpec:
             """Construct a DirectedLineSpec from a JSON-serializable dictionary."""
-            if "id" not in data or "voice" not in data:
+            if "id" not in data:
+                raise ValueError("Directed line spec requires 'id'.")
+            engine = normalize_engine(data.get("engine"))
+            raw_voice = data.get("voice")
+            raw_fish_voice_id = data.get("fish_voice_id")
+            if engine == ENGINE_KALPA and not raw_voice:
                 raise ValueError("Directed line spec requires 'id' and 'voice'.")
+            if engine == ENGINE_FISH_FREE and not (raw_fish_voice_id or raw_voice):
+                raise ValueError(
+                    f"Fish free directed line '{data['id']}' requires 'fish_voice_id' or 'voice'."
+                )
+            voice_val = (
+                str(raw_voice)
+                if raw_voice
+                else (str(raw_fish_voice_id) if raw_fish_voice_id else "")
+            )
             if data.get("beats") is not None:
                 beats = [str(b) for b in data["beats"]]
                 gaps_ms = data.get("gaps_ms", [])
@@ -1019,7 +1237,7 @@ try:
                 raise ValueError(f"Directed line '{data['id']}' must include 'beats' or 'text'.")
             return cls(
                 id=data["id"],
-                voice=data["voice"],
+                voice=voice_val,
                 beats=beats,
                 gaps_ms=gaps_ms,
                 temperature=data.get("temperature", DEFAULT_KALPA_TEMPERATURE),
@@ -1028,6 +1246,13 @@ try:
                 pre_sfx=data.get("pre_sfx"),
                 post_sfx=data.get("post_sfx"),
                 rate=data.get("rate", 1.0),
+                loudness_lufs=data.get("loudness_lufs", DEFAULT_DIRECTED_LOUDNESS_LUFS),
+                sample_rate=data.get("sample_rate", DEFAULT_KALPA_SAMPLE_RATE),
+                audio_quality=data.get("audio_quality", DEFAULT_KALPA_AUDIO_QUALITY),
+                engine=engine,
+                fish_voice_id=raw_fish_voice_id,
+                fish_model=data.get("fish_model", DEFAULT_FISH_FREE_MODEL),
+                fish_tags=data.get("fish_tags", ""),
             )
 finally:
     if _added_temp_mod:
@@ -1066,8 +1291,14 @@ def _build_atempo_filters(rate: float) -> list[str]:
     return filters
 
 
-def build_fx_chain(fx: list[str], rate: float = 1.0, has_rubberband: bool | None = None) -> str:
+def build_fx_chain(
+    fx: list[str],
+    rate: float = 1.0,
+    has_rubberband: bool | None = None,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+) -> str:
     """Build an ffmpeg -af string combining rate (atempo) and chained FX presets."""
+    sample_rate = _validate_kalpa_sample_rate(sample_rate)
     parts = _build_atempo_filters(rate)
     if fx:
         use_rb = ffmpeg_has_rubberband() if has_rubberband is None else has_rubberband
@@ -1077,44 +1308,258 @@ def build_fx_chain(fx: list[str], rate: float = 1.0, has_rubberband: bool | None
                 raise ValueError(
                     f"Unknown FX preset '{name}'. Valid presets: {', '.join(sorted(FX_PRESETS))}"
                 )
-            if not use_rb and key in FX_PRESETS_NO_RUBBERBAND:
+            if not use_rb and key == "kid":
+                parts.append(_kid_fallback_filter(sample_rate))
+            elif not use_rb and key in FX_PRESETS_NO_RUBBERBAND:
                 parts.append(FX_PRESETS_NO_RUBBERBAND[key])
             else:
                 parts.append(FX_PRESETS[key])
     return ",".join(parts)
 
 
-def _build_kalpa_directed_payload(text: str, temperature: float) -> dict:
+def _build_kalpa_directed_payload(
+    text: str,
+    temperature: float,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+    audio_quality: str = DEFAULT_KALPA_AUDIO_QUALITY,
+) -> dict:
     return {
         "text": text,
         "model": DEFAULT_KALPA_MODEL,
         "output_format": "wav",
-        "sample_rate": DEFAULT_KALPA_SAMPLE_RATE,
+        "sample_rate": _validate_kalpa_sample_rate(sample_rate),
         "params": {
             "temperature": temperature,
+            "audio_quality": _validate_kalpa_audio_quality(audio_quality),
         },
     }
 
 
-def _synth_kalpa_directed(text: str, voice_id: str, temperature: float, wav_path: Path) -> Path:
+def _synth_kalpa_directed(
+    text: str,
+    voice_id: str,
+    temperature: float,
+    wav_path: Path,
+    *,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+    audio_quality: str = DEFAULT_KALPA_AUDIO_QUALITY,
+) -> Path:
     """Default directed synth_fn: synthesize one beat via Kalpa Labs TTS API."""
-    payload = _build_kalpa_directed_payload(text, temperature)
+    payload = _build_kalpa_directed_payload(
+        text,
+        temperature,
+        sample_rate=sample_rate,
+        audio_quality=audio_quality,
+    )
     _kalpa_post_wav(text[:24], resolve_kalpa_voice(voice_id), payload, wav_path)
     return wav_path
 
 
-def build_directed_ffmpeg_cmd(
+def _build_fish_directed_payload(
+    text: str,
+    voice_id: str,
+    temperature: float = DEFAULT_FISH_TEMPERATURE,
+    *,
+    top_p: float = DEFAULT_FISH_TOP_P,
+    speed: float = 1.0,
+    volume: float = 0.0,
+    sample_rate: int = DEFAULT_FISH_SAMPLE_RATE,
+) -> dict:
+    """Build the Fish Audio /v1/tts JSON body matching the verified bakeoff schema."""
+    clamped_temp = min(1.0, max(0.0, float(temperature)))
+    return {
+        "text": text,
+        "reference_id": voice_id,
+        "format": "wav",
+        "sample_rate": sample_rate,
+        "temperature": clamped_temp,
+        "top_p": top_p,
+        "prosody": {
+            "speed": speed,
+            "volume": volume,
+            "normalize_loudness": True,
+        },
+        "latency": "normal",
+    }
+
+
+@contextmanager
+def _ipv4_only():
+    """Prefer AF_INET results during Fish HTTP requests (avoids PRoot IPv6 Errno 101)."""
+    orig = socket.getaddrinfo
+
+    def _filtered(host, port, family=0, type=0, proto=0, flags=0):
+        res = orig(host, port, family, type, proto, flags)
+        v4 = [r for r in res if r[0] == socket.AF_INET]
+        return v4 or res
+
+    socket.getaddrinfo = _filtered
+    try:
+        yield
+    finally:
+        socket.getaddrinfo = orig
+
+
+def _is_fish_plan_error(status_code: int, body: str) -> bool:
+    if status_code == 402:
+        return True
+    if status_code in (400, 403) and re.search(
+        r"\b(credit|credits|plan|payment|billing|subscription|insufficient[_ ]balance|top[_ -]?up)\b",
+        body,
+        re.I,
+    ):
+        return True
+    return False
+
+
+def _synth_fish_free(
+    text: str,
+    voice_id: str,
+    model: str = DEFAULT_FISH_FREE_MODEL,
+    temperature: float = DEFAULT_FISH_TEMPERATURE,
+    out_wav: str | Path = "",
+    *,
+    top_p: float = DEFAULT_FISH_TOP_P,
+    speed: float = 1.0,
+    volume: float = 0.0,
+    max_retries: int = FISH_MAX_RETRIES,
+    backoff_base_s: float = FISH_RETRY_BACKOFF_BASE_S,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    meta: dict | None = None,
+) -> Path:
+    """Synthesize one beat via Fish Audio free models with backoff retry and s2.1-pro-free fallback."""
+    primary_model = _validate_fish_free_model(model)
+    cleaned_voice = str(voice_id or "").strip()
+    if not cleaned_voice:
+        raise ValueError("Fish voice_id must not be empty.")
+    _validate_fish_text_bytes(text)
+    if not out_wav:
+        raise ValueError("out_wav path must not be empty.")
+    out_p = Path(out_wav)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+
+    api_key = os.environ.get("FISH_AUDIO_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("FISH_AUDIO_API_KEY environment variable is required for fish_free engine.")
+
+    payload_bytes = json.dumps(
+        _build_fish_directed_payload(
+            text,
+            cleaned_voice,
+            temperature,
+            top_p=top_p,
+            speed=speed,
+            volume=volume,
+        )
+    ).encode("utf-8")
+
+    # Try primary model up to max_retries attempts; if s3-pro-free exhausts retries, try s2.1-pro-free once.
+    model_plan: list[tuple[str, int]] = [(primary_model, max(1, int(max_retries)))]
+    if primary_model == DEFAULT_FISH_FREE_MODEL:
+        model_plan.append((FALLBACK_FISH_FREE_MODEL, 1))
+
+    total_attempts = 0
+    last_err: Exception | None = None
+    last_model = primary_model
+
+    for current_model, model_attempts in model_plan:
+        last_model = current_model
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "Accept-Encoding": "identity",
+            "Connection": "close",
+            "model": current_model,
+        }
+        for attempt_idx in range(model_attempts):
+            total_attempts += 1
+            if meta is not None:
+                meta["attempts"] = total_attempts
+                meta["model"] = current_model
+            req = urllib.request.Request(
+                FISH_TTS_URL,
+                data=payload_bytes,
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with _ipv4_only():
+                    with urllib.request.urlopen(req, timeout=90) as resp:
+                        data = resp.read()
+                if not data:
+                    raise RuntimeError(f"Empty audio response from Fish Audio ({current_model})")
+                tmp_wav = out_p.with_suffix(".wav.tmp")
+                tmp_wav.write_bytes(data)
+                tmp_wav.replace(out_p)
+                return out_p
+            except urllib.error.HTTPError as exc:
+                try:
+                    body = exc.read().decode("utf-8", errors="replace")
+                except Exception:
+                    body = ""
+                if _is_fish_plan_error(exc.code, body):
+                    raise FishPlanError(
+                        f"Fish Audio credit/plan error (HTTP {exc.code}) on {current_model}: {body[:300]}"
+                    ) from exc
+                last_err = RuntimeError(
+                    f"Fish Audio HTTP {exc.code} on {current_model}: {body[:300]}"
+                )
+                retryable = exc.code == 429 or 500 <= exc.code < 600
+                if not retryable:
+                    raise last_err from exc
+            except (
+                http.client.IncompleteRead,
+                urllib.error.URLError,
+                TimeoutError,
+                ConnectionError,
+                RuntimeError,
+            ) as exc:
+                last_err = exc
+
+            if attempt_idx + 1 < model_attempts and backoff_base_s > 0:
+                sleep_fn(backoff_base_s * (2 ** attempt_idx))
+
+    raise RuntimeError(
+        f"Fish Audio TTS failed after {total_attempts} attempt(s) (last model={last_model}): {last_err}"
+    ) from last_err
+
+
+def build_loudnorm_filter(
+    loudness_lufs: float = DEFAULT_DIRECTED_LOUDNESS_LUFS,
+    tp_db: float = DEFAULT_DIRECTED_TP_DB,
+    lra: float = DEFAULT_DIRECTED_LRA,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+    *,
+    linear: bool = False,
+    dither: bool = False,
+) -> str:
+    """Build an ffmpeg loudnorm + target-rate resample filter stage."""
+    sample_rate = _validate_kalpa_sample_rate(sample_rate)
+    lin_opt = ":linear=true" if linear else ""
+    resamp = (
+        f"aresample={sample_rate}:dither_method=triangular"
+        if dither
+        else f"aresample={sample_rate}"
+    )
+    return (
+        f"loudnorm=I={loudness_lufs:g}:TP={tp_db:g}:LRA={lra:g}{lin_opt},"
+        f"{resamp}"
+    )
+
+
+def _assemble_directed_graph(
     beat_wavs: list[Path],
     gaps_ms: list[int | float],
-    out_wav: Path,
     *,
     pre_sfx: Path | None = None,
     post_sfx: Path | None = None,
     rate: float = 1.0,
     fx: list[str] | None = None,
     has_rubberband: bool | None = None,
-) -> list[str]:
-    """Build the ffmpeg command to join beats + silence gaps + optional SFX + rate + FX chain."""
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+) -> tuple[list[str], list[str], list[str]]:
+    """Build inputs, concat graph (kept in 32-bit float), and rate+FX filter parts."""
+    sample_rate = _validate_kalpa_sample_rate(sample_rate)
     inputs: list[str] = []
     n_segments = 0
 
@@ -1129,7 +1574,7 @@ def build_directed_ffmpeg_cmd(
             inputs.extend([
                 "-f", "lavfi",
                 "-t", f"{ms / 1000.0:.6f}",
-                "-i", f"anullsrc=r={DEFAULT_KALPA_SAMPLE_RATE}:cl=mono",
+                "-i", f"anullsrc=r={sample_rate}:cl=mono",
             ])
             n_segments += 1
 
@@ -1142,7 +1587,10 @@ def build_directed_ffmpeg_cmd(
     if post_sfx is not None:
         _add_file(post_sfx)
 
-    norm_fmt = f"aresample={DEFAULT_KALPA_SAMPLE_RATE},aformat=sample_rates={DEFAULT_KALPA_SAMPLE_RATE}:channel_layouts=mono"
+    norm_fmt = (
+        f"aresample={sample_rate},"
+        f"aformat=sample_fmts=flt:sample_rates={sample_rate}:channel_layouts=mono"
+    )
     if n_segments == 1:
         filter_parts = [f"[0:a]{norm_fmt}[joined]"]
     else:
@@ -1150,9 +1598,73 @@ def build_directed_ffmpeg_cmd(
         joined_labels = "".join(f"[s{i}]" for i in range(n_segments))
         filter_parts.append(f"{joined_labels}concat=n={n_segments}:v=0:a=1[joined]")
 
-    af_chain = build_fx_chain(fx or [], rate=rate, has_rubberband=has_rubberband)
+    af_chain = build_fx_chain(
+        fx or [],
+        rate=rate,
+        has_rubberband=has_rubberband,
+        sample_rate=sample_rate,
+    )
+    post_parts: list[str] = []
     if af_chain:
-        filter_parts.append(f"[joined]{af_chain}[out]")
+        post_parts.append(af_chain)
+    return inputs, filter_parts, post_parts
+
+
+def build_directed_ffmpeg_cmd(
+    beat_wavs: list[Path],
+    gaps_ms: list[int | float],
+    out_wav: Path,
+    *,
+    pre_sfx: Path | None = None,
+    post_sfx: Path | None = None,
+    rate: float = 1.0,
+    fx: list[str] | None = None,
+    has_rubberband: bool | None = None,
+    loudness_lufs: float | None = DEFAULT_DIRECTED_LOUDNESS_LUFS,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+    output_codec: str = DEFAULT_DIRECTED_OUTPUT_CODEC,
+    linear_loudnorm: bool = False,
+    linear_gain_db: float | None = None,
+) -> list[str]:
+    """Build the single-pass float ffmpeg command to join beats, gaps, SFX, rate, FX, and loudness."""
+    sample_rate = _validate_kalpa_sample_rate(sample_rate)
+    if output_codec not in ("pcm_s24le", "pcm_s16le", "pcm_f32le"):
+        raise ValueError(f"Unsupported directed output codec: {output_codec!r}")
+    needs_dither = output_codec == "pcm_s16le"
+
+    inputs, filter_parts, post_parts = _assemble_directed_graph(
+        beat_wavs,
+        gaps_ms,
+        pre_sfx=pre_sfx,
+        post_sfx=post_sfx,
+        rate=rate,
+        fx=fx,
+        has_rubberband=has_rubberband,
+        sample_rate=sample_rate,
+    )
+
+    if loudness_lufs is not None:
+        if linear_gain_db is not None:
+            resamp = (
+                f"aresample={sample_rate}:dither_method=triangular"
+                if needs_dither
+                else f"aresample={sample_rate}"
+            )
+            post_parts.append(f"volume={linear_gain_db:.4f}dB,{resamp}")
+        else:
+            post_parts.append(
+                build_loudnorm_filter(
+                    loudness_lufs,
+                    sample_rate=sample_rate,
+                    linear=linear_loudnorm,
+                    dither=needs_dither,
+                )
+            )
+    elif needs_dither:
+        post_parts.append(f"aresample={sample_rate}:dither_method=triangular")
+
+    if post_parts:
+        filter_parts.append(f"[joined]{','.join(post_parts)}[out]")
         out_label = "[out]"
     else:
         out_label = "[joined]"
@@ -1162,19 +1674,180 @@ def build_directed_ffmpeg_cmd(
         *inputs,
         "-filter_complex", ";".join(filter_parts),
         "-map", out_label,
-        "-ar", str(DEFAULT_KALPA_SAMPLE_RATE),
+        "-ar", str(sample_rate),
         "-ac", "1",
-        "-c:a", "pcm_s16le",
+        "-c:a", output_codec,
         str(out_wav),
     ]
+
+
+def _estimate_directed_duration_s(
+    beat_wavs: list[Path],
+    gaps_ms: list[int | float],
+    *,
+    pre_sfx: Path | None = None,
+    post_sfx: Path | None = None,
+    rate: float = 1.0,
+    fx: list[str] | None = None,
+) -> float:
+    """Estimate duration before loudness normalization from input beat/SFX lengths and rate."""
+    total = sum(ffprobe_duration(p) for p in beat_wavs)
+    total += sum(float(g) for g in gaps_ms) / 1000.0
+    if pre_sfx is not None:
+        total += ffprobe_duration(pre_sfx)
+    if post_sfx is not None:
+        total += ffprobe_duration(post_sfx)
+    eff_rate = rate
+    if fx and any(p.strip().lower() == "exhausted" for p in fx):
+        eff_rate *= 0.88
+    return total / max(0.05, eff_rate)
+
+
+def _measure_directed_linear_gain_db(
+    beat_wavs: list[Path],
+    gaps_ms: list[int | float],
+    *,
+    pre_sfx: Path | None = None,
+    post_sfx: Path | None = None,
+    rate: float = 1.0,
+    fx: list[str] | None = None,
+    has_rubberband: bool | None = None,
+    loudness_lufs: float = DEFAULT_DIRECTED_LOUDNESS_LUFS,
+    tp_db: float = DEFAULT_DIRECTED_TP_DB,
+    lra: float = DEFAULT_DIRECTED_LRA,
+    sample_rate: int = DEFAULT_KALPA_SAMPLE_RATE,
+) -> float:
+    """Measure short-clip loudness in float (in-memory null sink) and return safe linear gain dB."""
+    inputs, filter_parts, post_parts = _assemble_directed_graph(
+        beat_wavs,
+        gaps_ms,
+        pre_sfx=pre_sfx,
+        post_sfx=post_sfx,
+        rate=rate,
+        fx=fx,
+        has_rubberband=has_rubberband,
+        sample_rate=sample_rate,
+    )
+    probe_parts = list(post_parts) + [
+        f"loudnorm=I={loudness_lufs:g}:TP={tp_db:g}:LRA={lra:g}:print_format=json"
+    ]
+    filter_parts.append(f"[joined]{','.join(probe_parts)}[probe]")
+    cmd = [
+        "ffmpeg", "-hide_banner",
+        *inputs,
+        "-filter_complex", ";".join(filter_parts),
+        "-map", "[probe]",
+        "-f", "null", "-",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    match = re.search(r'\{[^{}]*"input_i"[^{}]*\}', proc.stderr, re.S)
+    if match is None:
+        return 0.0
+    stats = json.loads(match.group(0))
+    try:
+        input_i = float(stats["input_i"])
+        input_tp = float(stats["input_tp"])
+    except (KeyError, TypeError, ValueError):
+        return 0.0
+    if not (math.isfinite(input_i) and math.isfinite(input_tp)):
+        return 0.0
+    gain_db = min(loudness_lufs - input_i, tp_db - input_tp)
+    return max(-30.0, min(30.0, gain_db))
+
+
+def _parse_bitrate_kbps(bitrate: str | int) -> int:
+    if isinstance(bitrate, int):
+        return bitrate // 1000 if bitrate >= 10000 else bitrate
+    s = str(bitrate).strip().lower()
+    if s.endswith("k"):
+        return int(float(s[:-1]))
+    if s.endswith("m"):
+        return int(float(s[:-1]) * 1000)
+    val = int(float(s))
+    return val // 1000 if val >= 10000 else val
+
+
+def build_m4a_ffmpeg_cmd(
+    in_audio: Path,
+    out_m4a: Path,
+    *,
+    sample_rate: int = DEFAULT_M4A_SAMPLE_RATE,
+    bitrate: str = DEFAULT_M4A_BITRATE,
+    channels: int = 1,
+) -> list[str]:
+    """Build ffmpeg command to encode AAC M4A at 48 kHz and >=160 kbps."""
+    if sample_rate != DEFAULT_M4A_SAMPLE_RATE:
+        raise ValueError(f"M4A sample_rate must be {DEFAULT_M4A_SAMPLE_RATE}, got {sample_rate}")
+    kbps = _parse_bitrate_kbps(bitrate)
+    if kbps < MIN_M4A_BITRATE_KBPS:
+        raise ValueError(f"M4A bitrate must be >= {MIN_M4A_BITRATE_KBPS}k, got {bitrate!r}")
+    return [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(in_audio),
+        "-c:a", "aac",
+        "-ar", str(sample_rate),
+        "-ac", str(channels),
+        "-b:a", f"{kbps}k",
+        "-movflags", "+faststart",
+        str(out_m4a),
+    ]
+
+
+def encode_m4a(
+    in_audio: Path,
+    out_m4a: Path,
+    *,
+    sample_rate: int = DEFAULT_M4A_SAMPLE_RATE,
+    bitrate: str = DEFAULT_M4A_BITRATE,
+    channels: int = 1,
+) -> Path:
+    """Encode an audio file to AAC M4A at 48 kHz and >=160 kbps."""
+    out_m4a.parent.mkdir(parents=True, exist_ok=True)
+    cmd = build_m4a_ffmpeg_cmd(
+        in_audio, out_m4a, sample_rate=sample_rate, bitrate=bitrate, channels=channels
+    )
+    subprocess.run(cmd, check=True)
+    return out_m4a
+
+
+def _invoke_fish_synth_fn(
+    fn: Callable[..., Path | None],
+    text: str,
+    voice_id: str,
+    model: str,
+    temperature: float,
+    out_wav: Path,
+    *,
+    meta: dict | None = None,
+) -> None:
+    """Invoke a custom or default Fish synth_fn matching its parameter signature."""
+    params = inspect.signature(fn).parameters
+    param_names = list(params.keys())
+    has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+    extra: dict[str, object] = {}
+    if has_var_kw or "meta" in params:
+        extra["meta"] = meta
+    if len(param_names) >= 5 and param_names[2] == "model":
+        fn(text, voice_id, model, temperature, out_wav, **extra)
+    elif has_var_kw or "model" in params:
+        extra["model"] = model
+        fn(text, voice_id, temperature, out_wav, **extra)
+    else:
+        fn(text, voice_id, temperature, out_wav, **extra)
 
 
 def synth_directed(
     spec: DirectedLineSpec,
     out_path: str | Path,
-    synth_fn: Callable[[str, str, float, Path], Path | None] | None = None,
+    synth_fn: Callable[..., Path | None] | None = None,
+    *,
+    report_meta: dict | None = None,
 ) -> Path:
     """Synthesize a directed line (beats, gaps, SFX, rate, FX, takes) and write out_path."""
+    if spec.engine == ENGINE_STUDIO:
+        raise StudioEngineError(
+            f"Line '{spec.id}' uses engine 'A' (studio) and cannot be synthesized locally."
+        )
     if not spec.beats:
         raise ValueError(f"DirectedLineSpec '{spec.id}' has no beats.")
     if spec.takes < 1:
@@ -1182,8 +1855,30 @@ def synth_directed(
 
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    voice_uuid = resolve_kalpa_voice(spec.voice)
-    fn = synth_fn if synth_fn is not None else _synth_kalpa_directed
+
+    is_fish = spec.engine == ENGINE_FISH_FREE
+    if is_fish:
+        _validate_fish_free_model(spec.fish_model)
+        voice_id = spec.fish_voice_id or spec.voice
+        if not voice_id:
+            raise ValueError(f"DirectedLineSpec '{spec.id}' requires fish_voice_id or voice.")
+    else:
+        voice_id = resolve_kalpa_voice(spec.voice)
+        extra_synth_kwargs: dict[str, object] = {}
+        if synth_fn is None:
+            fn = _synth_kalpa_directed
+            extra_synth_kwargs = {
+                "sample_rate": spec.sample_rate,
+                "audio_quality": spec.audio_quality,
+            }
+        else:
+            fn = synth_fn
+            params = inspect.signature(fn).parameters
+            has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+            if has_var_kw or "sample_rate" in params:
+                extra_synth_kwargs["sample_rate"] = spec.sample_rate
+            if has_var_kw or "audio_quality" in params:
+                extra_synth_kwargs["audio_quality"] = spec.audio_quality
 
     pre_sfx = Path(spec.pre_sfx) if spec.pre_sfx else None
     post_sfx = Path(spec.post_sfx) if spec.post_sfx else None
@@ -1194,44 +1889,117 @@ def synth_directed(
 
     suffix = out_p.suffix or ".wav"
     take_paths: list[Path] = []
-    with tempfile.TemporaryDirectory(prefix=f"directed_{spec.id}_") as tmp_str:
-        tmp_dir = Path(tmp_str)
-        for take_idx in range(1, spec.takes + 1):
-            beat_wavs: list[Path] = []
-            for beat_idx, beat_text in enumerate(spec.beats):
-                beat_wav = tmp_dir / f"t{take_idx}_b{beat_idx}.wav"
-                fn(beat_text, voice_uuid, spec.temperature, beat_wav)
-                beat_wavs.append(beat_wav)
+    total_attempts = 0
+    models_used: list[str] = []
 
-            target = (
-                out_p
-                if spec.takes == 1
-                else out_p.parent / f"{out_p.stem}_t{take_idx}{suffix}"
-            )
-            cmd = build_directed_ffmpeg_cmd(
-                beat_wavs,
-                spec.gaps_ms,
-                target,
-                pre_sfx=pre_sfx,
-                post_sfx=post_sfx,
-                rate=spec.rate,
-                fx=spec.fx,
-            )
-            subprocess.run(cmd, check=True)
-            take_paths.append(target)
+    try:
+        with tempfile.TemporaryDirectory(prefix=f"directed_{spec.id}_") as tmp_str:
+            tmp_dir = Path(tmp_str)
+            for take_idx in range(1, spec.takes + 1):
+                beat_wavs: list[Path] = []
+                for beat_idx, beat_text in enumerate(spec.beats):
+                    beat_wav = tmp_dir / f"t{take_idx}_b{beat_idx}.wav"
+                    if is_fish:
+                        # Fish Audio /v1/tts is stateless per HTTP call, so prepend tags on every beat.
+                        beat_input = _prepend_fish_tags(beat_text, spec.fish_tags)
+                        _validate_fish_text_bytes(beat_input)
+                        beat_meta: dict = {}
+                        try:
+                            if synth_fn is None:
+                                _synth_fish_free(
+                                    beat_input,
+                                    voice_id,
+                                    spec.fish_model,
+                                    spec.temperature,
+                                    beat_wav,
+                                    meta=beat_meta,
+                                )
+                            else:
+                                _invoke_fish_synth_fn(
+                                    synth_fn,
+                                    beat_input,
+                                    voice_id,
+                                    spec.fish_model,
+                                    spec.temperature,
+                                    beat_wav,
+                                    meta=beat_meta,
+                                )
+                        finally:
+                            total_attempts += int(beat_meta.get("attempts", 1))
+                            models_used.append(str(beat_meta.get("model", spec.fish_model)))
+                    else:
+                        total_attempts += 1
+                        models_used.append(DEFAULT_KALPA_MODEL)
+                        fn(beat_text, voice_id, spec.temperature, beat_wav, **extra_synth_kwargs)
+                    beat_wavs.append(beat_wav)
 
-    if spec.takes > 1:
-        shutil.copy2(take_paths[0], out_p)
-    return out_p
+                target = (
+                    out_p
+                    if spec.takes == 1
+                    else out_p.parent / f"{out_p.stem}_t{take_idx}{suffix}"
+                )
+                linear_gain_db: float | None = None
+                if spec.loudness_lufs is not None:
+                    est_dur = _estimate_directed_duration_s(
+                        beat_wavs,
+                        spec.gaps_ms,
+                        pre_sfx=pre_sfx,
+                        post_sfx=post_sfx,
+                        rate=spec.rate,
+                        fx=spec.fx,
+                    )
+                    if est_dur < SHORT_CLIP_LINEAR_GAIN_MAX_S:
+                        linear_gain_db = _measure_directed_linear_gain_db(
+                            beat_wavs,
+                            spec.gaps_ms,
+                            pre_sfx=pre_sfx,
+                            post_sfx=post_sfx,
+                            rate=spec.rate,
+                            fx=spec.fx,
+                            loudness_lufs=spec.loudness_lufs,
+                            sample_rate=spec.sample_rate,
+                        )
+                cmd = build_directed_ffmpeg_cmd(
+                    beat_wavs,
+                    spec.gaps_ms,
+                    target,
+                    pre_sfx=pre_sfx,
+                    post_sfx=post_sfx,
+                    rate=spec.rate,
+                    fx=spec.fx,
+                    loudness_lufs=spec.loudness_lufs,
+                    sample_rate=spec.sample_rate,
+                    linear_gain_db=linear_gain_db,
+                )
+                subprocess.run(cmd, check=True)
+                take_paths.append(target)
+
+        if spec.takes > 1:
+            shutil.copy2(take_paths[0], out_p)
+        return out_p
+    finally:
+        if report_meta is not None:
+            report_meta["attempts"] = total_attempts
+            if models_used:
+                unique_models = list(dict.fromkeys(models_used))
+                report_meta["model"] = (
+                    unique_models[0] if len(unique_models) == 1 else "+".join(unique_models)
+                )
+            else:
+                report_meta["model"] = spec.fish_model if is_fish else DEFAULT_KALPA_MODEL
 
 
 def format_directed_plan(specs: list[DirectedLineSpec], out_dir: Path) -> str:
     """Format planned API calls and ffmpeg commands without executing them."""
     lines: list[str] = []
     for spec in specs:
+        if spec.engine == ENGINE_STUDIO:
+            lines.append(f"[{spec.id}] engine=A (studio) -> SKIPPED (needs_studio)")
+            continue
         out_p = out_dir / f"{spec.id}.wav"
         suffix = out_p.suffix or ".wav"
-        voice_uuid = resolve_kalpa_voice(spec.voice)
+        is_fish = spec.engine == ENGINE_FISH_FREE
+        voice_id = (spec.fish_voice_id or spec.voice) if is_fish else resolve_kalpa_voice(spec.voice)
         pre_sfx = Path(spec.pre_sfx) if spec.pre_sfx else None
         post_sfx = Path(spec.post_sfx) if spec.post_sfx else None
         for take_idx in range(1, spec.takes + 1):
@@ -1240,16 +2008,34 @@ def format_directed_plan(specs: list[DirectedLineSpec], out_dir: Path) -> str:
                 if spec.takes == 1
                 else out_p.parent / f"{out_p.stem}_t{take_idx}{suffix}"
             )
-            lines.append(f"[{spec.id}] take {take_idx}/{spec.takes} -> {target}")
+            lines.append(f"[{spec.id}] engine={spec.engine} take {take_idx}/{spec.takes} -> {target}")
             beat_wavs: list[Path] = []
             for beat_idx, beat_text in enumerate(spec.beats):
                 beat_wav = Path(f"<tmp>/{spec.id}_t{take_idx}_b{beat_idx}.wav")
                 beat_wavs.append(beat_wav)
-                payload = _build_kalpa_directed_payload(beat_text, spec.temperature)
-                lines.append(
-                    f"  POST https://api.kalpalabs.ai/v1/tts/{voice_uuid} "
-                    f"body={json.dumps(payload, ensure_ascii=False)} -> {beat_wav}"
-                )
+                if is_fish:
+                    beat_input = _prepend_fish_tags(beat_text, spec.fish_tags)
+                    _validate_fish_text_bytes(beat_input)
+                    payload = _build_fish_directed_payload(
+                        beat_input,
+                        voice_id,
+                        spec.temperature,
+                    )
+                    lines.append(
+                        f"  POST {FISH_TTS_URL} model={spec.fish_model} "
+                        f"body={json.dumps(payload, ensure_ascii=False)} -> {beat_wav}"
+                    )
+                else:
+                    payload = _build_kalpa_directed_payload(
+                        beat_text,
+                        spec.temperature,
+                        sample_rate=spec.sample_rate,
+                        audio_quality=spec.audio_quality,
+                    )
+                    lines.append(
+                        f"  POST https://api.kalpalabs.ai/v1/tts/{voice_id} "
+                        f"body={json.dumps(payload, ensure_ascii=False)} -> {beat_wav}"
+                    )
             cmd = build_directed_ffmpeg_cmd(
                 beat_wavs,
                 spec.gaps_ms,
@@ -1258,6 +2044,8 @@ def format_directed_plan(specs: list[DirectedLineSpec], out_dir: Path) -> str:
                 post_sfx=post_sfx,
                 rate=spec.rate,
                 fx=spec.fx,
+                loudness_lufs=spec.loudness_lufs,
+                sample_rate=spec.sample_rate,
             )
             lines.append(f"  {shlex.join(cmd)}")
         if spec.takes > 1:
@@ -1266,18 +2054,171 @@ def format_directed_plan(specs: list[DirectedLineSpec], out_dir: Path) -> str:
     return "\n".join(lines)
 
 
+def _flatten_cli_tokens(raw_values: list | str | None) -> list[str]:
+    """Flatten repeatable / space-separated / comma-separated CLI flag tokens."""
+    if not raw_values:
+        return []
+    if isinstance(raw_values, str):
+        raw_values = [raw_values]
+    tokens: list[str] = []
+    for item in raw_values:
+        if isinstance(item, (list, tuple)):
+            for sub in item:
+                tokens.extend(part.strip() for part in str(sub).split(",") if part.strip())
+        else:
+            tokens.extend(part.strip() for part in str(item).split(",") if part.strip())
+    return tokens
+
+
+def filter_directed_specs(
+    specs: list[DirectedLineSpec],
+    *,
+    engines: list[str] | None = None,
+    only_ids: list[str] | None = None,
+) -> list[DirectedLineSpec]:
+    """Filter directed specs by engine ('A'/'B'/'C' or canonical names) and line IDs."""
+    result = list(specs)
+    engine_tokens = _flatten_cli_tokens(engines)
+    if engine_tokens:
+        allowed_engines = {normalize_engine(tok) for tok in engine_tokens}
+        result = [s for s in result if s.engine in allowed_engines]
+    id_tokens = _flatten_cli_tokens(only_ids)
+    if id_tokens:
+        allowed_ids = set(id_tokens)
+        result = [s for s in result if s.id in allowed_ids]
+    return result
+
+
+def run_directed_specs(
+    specs: list[DirectedLineSpec],
+    out_dir: str | Path,
+    *,
+    fish_synth_fn: Callable[..., Path | None] | None = None,
+    kalpa_synth_fn: Callable[..., Path | None] | None = None,
+) -> dict:
+    """Run a batch of directed specs, skipping studio ('A') lines and writing render_report.json."""
+    out_path_dir = Path(out_dir)
+    out_path_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_path_dir / "render_report.json"
+
+    report_lines: list[dict] = []
+    needs_studio: list[dict] = []
+    failed_errors: list[str] = []
+    plan_error: FishPlanError | None = None
+
+    try:
+        for spec in specs:
+            engine_code = ENGINE_TO_LETTER.get(spec.engine, spec.engine)
+            if spec.engine == ENGINE_STUDIO:
+                print(
+                    f"SKIP [{spec.id}] engine=A (studio): requires manual/studio synthesis (listed in needs_studio)"
+                )
+                needs_studio.append({
+                    "id": spec.id,
+                    "engine": spec.engine,
+                    "engine_code": engine_code,
+                    "reason": "Engine 'A' (studio) requires manual/studio synthesis",
+                })
+                report_lines.append({
+                    "id": spec.id,
+                    "engine": spec.engine,
+                    "engine_code": engine_code,
+                    "model": None,
+                    "status": "skipped_studio",
+                    "output_path": None,
+                    "attempts": 0,
+                    "error": None,
+                })
+                continue
+
+            selected_fn = fish_synth_fn if spec.engine == ENGINE_FISH_FREE else kalpa_synth_fn
+            default_model = spec.fish_model if spec.engine == ENGINE_FISH_FREE else DEFAULT_KALPA_MODEL
+            out_wav = out_path_dir / f"{spec.id}.wav"
+            meta: dict = {}
+            try:
+                synth_directed(spec, out_wav, synth_fn=selected_fn, report_meta=meta)
+                print(f"Wrote {out_wav}")
+                report_lines.append({
+                    "id": spec.id,
+                    "engine": spec.engine,
+                    "engine_code": engine_code,
+                    "model": meta.get("model", default_model),
+                    "status": "ok",
+                    "output_path": str(out_wav),
+                    "attempts": int(meta.get("attempts", 1)),
+                    "error": None,
+                })
+            except FishPlanError as exc:
+                err_msg = f"{type(exc).__name__}: {exc}"
+                print(f"FAILED [{spec.id}] ({spec.engine}): {err_msg}", file=sys.stderr)
+                report_lines.append({
+                    "id": spec.id,
+                    "engine": spec.engine,
+                    "engine_code": engine_code,
+                    "model": meta.get("model", default_model),
+                    "status": "failed",
+                    "output_path": None,
+                    "attempts": int(meta.get("attempts", 1)),
+                    "error": err_msg,
+                })
+                plan_error = exc
+                break
+            except Exception as exc:
+                err_msg = f"{type(exc).__name__}: {exc}"
+                print(f"FAILED [{spec.id}] ({spec.engine}): {err_msg}", file=sys.stderr)
+                report_lines.append({
+                    "id": spec.id,
+                    "engine": spec.engine,
+                    "engine_code": engine_code,
+                    "model": meta.get("model", default_model),
+                    "status": "failed",
+                    "output_path": None,
+                    "attempts": int(meta.get("attempts", 1)),
+                    "error": err_msg,
+                })
+                failed_errors.append(f"{spec.id}: {err_msg}")
+    finally:
+        counts = {
+            "total": len(report_lines),
+            "ok": sum(1 for r in report_lines if r["status"] == "ok"),
+            "skipped_studio": sum(1 for r in report_lines if r["status"] == "skipped_studio"),
+            "failed": sum(1 for r in report_lines if r["status"] == "failed"),
+        }
+        report = {
+            "out_dir": str(out_path_dir),
+            "counts": counts,
+            "needs_studio": needs_studio,
+            "lines": report_lines,
+        }
+        tmp_report = report_path.with_suffix(".json.tmp")
+        tmp_report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_report.replace(report_path)
+
+    if needs_studio:
+        ids_str = ", ".join(entry["id"] for entry in needs_studio)
+        print(f"needs_studio ({len(needs_studio)}): {ids_str}")
+    print(f"Wrote {report_path}")
+
+    if plan_error is not None:
+        raise plan_error
+    if failed_errors:
+        raise RuntimeError(f"{len(failed_errors)} directed line(s) failed; see {report_path}")
+    return report
+
+
 def directed_main(args: argparse.Namespace) -> None:
     specs = load_directed_specs(Path(args.spec))
+    specs = filter_directed_specs(
+        specs,
+        engines=getattr(args, "engine", None),
+        only_ids=getattr(args, "only_ids", None),
+    )
     out_dir = Path(args.out_dir)
     if args.dry_run:
         print(format_directed_plan(specs, out_dir))
         return
     load_tts_env()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for spec in specs:
-        out_path = out_dir / f"{spec.id}.wav"
-        synth_directed(spec, out_path)
-        print(f"Wrote {out_path}")
+    run_directed_specs(specs, out_dir)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -1285,7 +2226,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     if tokens and tokens[0] == "directed":
         directed_parser = argparse.ArgumentParser(
             prog="voice.py directed",
-            description="Synthesize directed Kalpa TTS lines from a JSON spec.",
+            description="Synthesize directed TTS lines (Fish free / Kalpa) from a JSON spec.",
         )
         directed_parser.add_argument("--spec", required=True, help="JSON file of directed line specs")
         directed_parser.add_argument("--out-dir", required=True, help="Output directory for WAV files")
@@ -1293,6 +2234,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "--dry-run",
             action="store_true",
             help="Print planned API calls and ffmpeg commands without network calls",
+        )
+        directed_parser.add_argument(
+            "--engine",
+            action="append",
+            nargs="+",
+            default=[],
+            help="Filter by engine (A|B|C or studio|fish_free|kalpa); repeatable or space/comma-separated",
+        )
+        directed_parser.add_argument(
+            "--only-ids",
+            action="append",
+            nargs="+",
+            default=[],
+            help="Filter to specific line IDs; repeatable or comma/space-separated",
         )
         ns = directed_parser.parse_args(tokens[1:])
         ns.command = "directed"
