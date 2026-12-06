@@ -1,0 +1,146 @@
+name: remotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Remotion composition ID"
+        required: true
+        default: "FakeDemo"
+      frames:
+        description: "Frame range e.g. 0-449 (all = full composition)"
+        required: true
+        default: "all"
+      still_frame:
+        description: "Frame index for still PNG"
+        required: true
+        default: "150"
+      scale:
+        description: "Render scale (e.g. 1 or 0.5)"
+        required: true
+        default: "1"
+      concurrency:
+        description: "Remotion --concurrency (empty = default)"
+        required: false
+        default: ""
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COMPOSITION: ${{ inputs.composition }}
+      FRAMES: ${{ inputs.frames }}
+      STILL_FRAME: ${{ inputs.still_frame }}
+      SCALE: ${{ inputs.scale }}
+      CONCURRENCY: ${{ inputs.concurrency }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install Remotion Linux dependencies & Noto fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            libnss3 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libasound2t64 \
+            libxrandr2 \
+            libxkbcommon-dev \
+            libxfixes3 \
+            libxcomposite1 \
+            libxdamage1 \
+            libgbm-dev \
+            libcups2 \
+            libcairo2 \
+            libpango-1.0-0 \
+            libatk-bridge2.0-0 \
+            fonts-noto-core \
+            ffmpeg \
+            time > /dev/null
+
+      - name: Install Remotion npm dependencies
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        working-directory: remotion
+        run: npx remotion browser ensure
+
+      - name: Render still & video with timing
+        working-directory: remotion
+        run: |
+          mkdir -p out
+          case "$COMPOSITION" in *[!A-Za-z0-9_-]*|"") echo "invalid composition"; exit 1;; esac
+
+          STILL_OUT="out/still_${STILL_FRAME}.png"
+          VIDEO_OUT="out/${COMPOSITION}.mp4"
+
+          FRAMES_ARGS=()
+          if [ -n "$FRAMES" ] && [ "$FRAMES" != "all" ]; then
+            FRAMES_ARGS+=(--frames="$FRAMES")
+          fi
+
+          CONC_ARGS=()
+          if [ -n "$CONCURRENCY" ]; then
+            CONC_ARGS+=(--concurrency="$CONCURRENCY")
+          fi
+
+          STILL_T0=$(date +%s.%N)
+          /usr/bin/time -v -o out/still_time.log \
+            npx remotion still src/index.ts "$COMPOSITION" "$STILL_OUT" --frame="$STILL_FRAME"
+          STILL_T1=$(date +%s.%N)
+
+          RENDER_T0=$(date +%s.%N)
+          /usr/bin/time -v -o out/render_time.log \
+            npx remotion render src/index.ts "$COMPOSITION" "$VIDEO_OUT" \
+              "${FRAMES_ARGS[@]}" \
+              --scale="$SCALE" \
+              --codec=h264 \
+              --crf=18 \
+              --pixel-format=yuv420p \
+              "${CONC_ARGS[@]}"
+          RENDER_T1=$(date +%s.%N)
+
+          FRAME_COUNT=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of default=nw=1:nk=1 "$VIDEO_OUT" || echo "0")
+          CPU_COUNT=$(nproc)
+
+          python3 - "$COMPOSITION" "$FRAMES" "$STILL_FRAME" "$SCALE" "$CONCURRENCY" \
+            "$STILL_T0" "$STILL_T1" "$RENDER_T0" "$RENDER_T1" "$FRAME_COUNT" "$CPU_COUNT" <<'PY'
+          import json, sys
+
+          comp, frames, still_frame, scale, conc, st0, st1, rt0, rt1, fcnt, cpus = sys.argv[1:]
+          still_wall = round(float(st1) - float(st0), 3)
+          render_wall = round(float(rt1) - float(rt0), 3)
+          frame_count = int(fcnt) if fcnt.isdigit() else 0
+          ms_per_frame = round((render_wall * 1000.0) / frame_count, 2) if frame_count > 0 else None
+
+          data = {
+              "composition": comp,
+              "frames": frames,
+              "frame_count": frame_count,
+              "still_frame": int(still_frame),
+              "scale": float(scale),
+              "concurrency": conc if conc else None,
+              "nproc": int(cpus),
+              "still_wall_s": still_wall,
+              "render_wall_s": render_wall,
+              "ms_per_frame": ms_per_frame,
+          }
+          with open("out/timing.json", "w") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          print(json.dumps(data, indent=2))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remotion-${{ inputs.composition }}-${{ github.run_id }}
+          path: remotion/out/
+          retention-days: 7
