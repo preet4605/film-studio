@@ -1,0 +1,15 @@
+import assert from 'node:assert';
+import * as F from '../fight.mjs';
+const tl = F.choreo([{ f: 0, pose: { lean: 0 } }, { f: 10, pose: { lean: 1 }, ease: 'overshoot' }], { skel: 'val' });
+assert.ok(tl.sample(8).pose.lean > 0.9);
+assert.equal(tl.sample(10).pose.lean, 1);
+const a = F.fk('val', { tF: 0.5, kF: 0.4, tB: -0.3, kB: 0.2 }).rig;
+assert.ok(Math.abs(a.ft[0][1] - a.ft[1][1]) < 1e-6, 'planted feet share ground');
+const fx = F.fightFX();
+const c1 = fx.contact({ at: 10, hold: 4 });
+assert.equal(fx.toAnim(c1.realAt + 2), 10);
+assert.equal(fx.toReal(20), 23);
+fx.contact({ at: 11, hold: 4, impact: 'ink' });
+assert.ok(fx.ledger.length <= 3, 'impactAllowed gate');
+assert.equal(F.onTwosUnlessFast(7, { speed: () => 5, keys: [] }), 6);
+console.log('fight ok');

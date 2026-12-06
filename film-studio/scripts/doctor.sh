@@ -92,6 +92,12 @@ else
 fi
 
 # ----------------------------------------------------------------- WebGL ----
+# earshot (listening + SFX bank): optional but used by references/earshot-sound.md
+if command -v earshot >/dev/null 2>&1; then
+  if python3 -c "import torch, transformers" >/dev/null 2>&1; then pass "earshot $(earshot --version 2>/dev/null | awk '{print $NF}') (listen extra installed)"
+  else info "earshot installed without the listen extra: sfx/kit/measure work; rank/timeline need pip install \"earshot[listen] @ git+https://github.com/Leonxlnx/earshot\""; fi
+else info "earshot not installed (optional): pip install \"earshot[listen] @ git+https://github.com/Leonxlnx/earshot\""; fi
+
 # INFO only: SwiftShader is expected to be broken on this phone.
 WEBGL_OUT="$(node "$SCRIPT_DIR/webgl_probe.mjs" 2>&1)" || WEBGL_OUT="probe failed: $(echo "$WEBGL_OUT" | tail -1)"
 info "WebGL: $WEBGL_OUT"
