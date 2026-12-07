@@ -1,6 +1,6 @@
 ---
 name: film-studio
-description: Make short films and 9:16 Reels entirely in code on this phone. It combines the code-video-studio 2D engine (canvas + ffmpeg, Hindi/any-language TTS with word timing, captions, mastering) with the Lemo-Opuscar library of 99 film styles (real STYLE.md rules read from a local clone; 12 styles render with Lemo's own engine). Use when the user wants a reel, short film, horror/explainer/story video, "make a video about X", a film "in <style>" (Found Footage, Whiteboard, Shadow Puppetry, Thermal Camera…), asks which styles exist, or wants a demo of a style.
+description: The all-in-one studio for code-made video on this phone or in a cloud session. Short films, 9:16 Reels, horror/explainer/story/anime films, fights and action (impact frames, aura, oners), 99 Lemo film styles, Hindi/Hinglish TTS with captions, Remotion (React) videos, sound (listen with earshot, SFX bank, music picking and edit, real soundtracks, mixing, mastering) and Instagram (reel scripts and hooks, captions, hashtags, viral research, posting plan, stories, carousels, comments, DMs). Use whenever the user wants to make, edit, score, review or post a video or reel, asks for a style, a sound or music decision, a Remotion composition, or anything for Instagram.
 ---
 
 # film-studio
@@ -12,9 +12,17 @@ reuse an existing pipeline/kit before writing code; review with one contact shee
 (`bash $FS/scripts/contact_sheet.sh`), never one image per shot; send each builder its full fix list once;
 resume builders instead of respawning; long logs go to a file and you read `tail`.
 
-**Modes:** horror → §2 fake 3D + `references/horror-craft.md`. **Character / anime action films (fights, aura,
-power-ups)** → `references/anime-action.md` + the engine `$FS/engine/anime/` (impact frames, fight rigs, aura,
-held close-ups, camera FX, physics, satsuei). **Any music or SFX decision** → `references/earshot-sound.md`.
+**Router (read only what the task needs; `$FS/modules/README.md` lists every module):**
+| Task | Read |
+|---|---|
+| Film or Reel, any style (default workflow below) | this file §1–10 |
+| Horror | §2 fake 3D + `references/horror-craft.md` |
+| Characters, fights, aura, power-ups | `references/anime-action.md` + `engine/anime/README.md` |
+| Multi-shot film / several builders / token budget | `references/production-loop.md` |
+| Music or SFX decision, listening, mix check | `references/earshot-sound.md` (tool: `modules/earshot/SKILL.md`) |
+| Realistic soundtrack from licensed recordings | `modules/real-sound/SKILL.md` |
+| Remotion (React) video | `modules/remotion/remotion-best-practices/SKILL.md` |
+| Reel idea → hooks/script, caption, viral research, posting, comments, DMs | `modules/instagram/ig-*/SKILL.md` (see `modules/README.md`) |
 
 `$FS` = this skill's folder. `$LEMO_DIR` = the Lemo-Opuscar clone (default `~/lemo-opuscar`). The film's project folder is `films/<name>/` in the user's project (never inside `$FS` or `$LEMO_DIR`).
 
@@ -133,6 +141,7 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 - `references/anime-action.md`: fight/aura/impact direction for character films (engine: `$FS/engine/anime/README.md`)
 - `references/earshot-sound.md`: pick, arrange, SFX and verify sound with earshot
 - `references/lemo-native.md`: tier A-native steps (Lemo's own renderer)
+- `modules/README.md`: earshot, real-sound, Remotion (14) and Instagram (13) modules, with sources and licences
 - `references/style-tiers.json`: slug → tier (from Lemo's MIT style.json metadata; regenerate with `node $FS/scripts/style_tier.mjs`)
 - `$LEMO_DIR/AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md`, `core/README.md`: Lemo's own guides (read in place)
 
