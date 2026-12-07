@@ -7,6 +7,15 @@ description: Make short films and 9:16 Reels entirely in code on this phone. It 
 
 One workflow for every film: **brief → style → tier → treatment → voice → look check → picture → sound → render → master → QA → posting kit.**
 
+**Token budget (read `references/production-loop.md` before any film over ~30 s or with more than one builder):**
+reuse an existing pipeline/kit before writing code; review with one contact sheet per batch
+(`bash $FS/scripts/contact_sheet.sh`), never one image per shot; send each builder its full fix list once;
+resume builders instead of respawning; long logs go to a file and you read `tail`.
+
+**Modes:** horror → §2 fake 3D + `references/horror-craft.md`. **Character / anime action films (fights, aura,
+power-ups)** → `references/anime-action.md` + the engine `$FS/engine/anime/` (impact frames, fight rigs, aura,
+held close-ups, camera FX, physics, satsuei). **Any music or SFX decision** → `references/earshot-sound.md`.
+
 `$FS` = this skill's folder. `$LEMO_DIR` = the Lemo-Opuscar clone (default `~/lemo-opuscar`). The film's project folder is `films/<name>/` in the user's project (never inside `$FS` or `$LEMO_DIR`).
 
 ## 0. First run on a phone (once)
@@ -28,25 +37,7 @@ Ask only what you can't decide: the topic facts, the language (default: the user
 - **Read `$LEMO_DIR/styles/<slug>/STYLE.md` in full.** It is fixed: keep every invariant. Never copy STYLE.md text into this skill or anywhere shared. The Lemo docs are CC BY-NC 4.0; using them to make the user's own films (commercial included) is allowed, redistributing them is not.
 
 ## 3. Tier: how this style is drawn here (see references/phone-notes.md)
-- **A-native** (12): render with **Lemo's own engine**. The film is your own Lemo page in `films/<name>/` (Lemo mounts folders outside the library under `/@film/`), never the demo edited.
-  1. Start from the 9:16 template, which already reads voice.py's `timeline.json` (captions with the spoken word highlighted, `TEXTS` for readcheck):
-     ```bash
-     cp $FS/templates/lemo-page/* films/<name>/ && mkdir -p films/<name>/fonts
-     cp $FS/engine/fonts/NotoSansDevanagari-Bold.ttf $FS/engine/fonts/NotoSans-Bold.ttf films/<name>/fonts/
-     ```
-  2. AFTER the treatment, study the style's demo for technique: `$LEMO_DIR/styles/<slug>/demo/` (run its `tools/fonts.sh` from `$LEMO_DIR` if it has one; copy the fonts and helper modules you need into `films/<name>/`). Library helpers load by absolute URL, e.g. `import … from '/core/lib.js'`.
-  3. Replace `drawWorld(t)` in `film.js` with the style's look. Demos are 16:9 with fixed 1920x1080 layout, so re-lay out for 9:16: the page takes its size from the viewport (`innerWidth/innerHeight`), so design in units of `s = W/1080` and keep text in the safe zone.
-  4. Voice: `scripts/voice.py` writes `timeline.json` + `voice/voice.wav` straight into the film folder (Lemo's own tts.py/asr_check.py need Python 3.11, which isn't on this phone). Sound: build `audio/mix.wav` as in §8.
-  5. Render with Lemo's tools (tested on this phone: 194 frames at 1080x1920 in 15 s):
-     ```bash
-     source $FS/scripts/lemo_env.sh          # phone default: chrome2d.sh (CPU compositing), LEMO_ANGLE=default
-     D=$(realpath films/<name>)
-     (cd $LEMO_DIR && node core/render/still.mjs $D 0.5 3 10 --size 1080x1920)    # → $D/stills/t_*.jpg
-     (cd $LEMO_DIR && node core/render/readcheck.mjs $D --size 1080x1920)         # Lemo's reading-time check (stricter than ours: chars/15 + 1.5 s)
-     (cd $LEMO_DIR && node core/render/video.mjs $D --fps 30 --size 1080x1920 --workers 2)   # → $D/out/video.mp4
-     sh $LEMO_DIR/core/render/mux.sh $D/out/video.mp4 $D/audio/mix.wav $D/out/<name>.mp4 30   # −14 LUFS, true peak ≤ −1 dBTP
-     ```
-  Preview a library style: `bash $FS/scripts/lemo_still.sh <slug> 5`. Never use `LEMO_GPU=1` on this phone: back-to-back screenshots fail through SwiftShader.
+- **A-native** (12): render with **Lemo's own engine**: own Lemo page in `films/<name>/` from `$FS/templates/lemo-page/`, then Lemo's still/readcheck/video/mux tools. Steps and commands: `references/lemo-native.md`.
 - **B-port** (62) and **C-3d** (26): Lemo's demo needs WebGL, which is broken here. Build a **2D port** with this skill's engine: `films/<name>/scene.mjs` + `timeline.json` → `$FS/engine/scripts/render_and_lint.mjs`. Keep every STYLE.md invariant; translate the GPU techniques into 2D (references/phone-notes.md §Porting).
   - C-3d styles that are about the **camera or the medium** port well: backrooms (proven: `$FS/examples/found-footage-5s`), thermal-camera, dark-documentary, security-xray, one-bit-dither, tilt-shift.
   - Styles that are about **3D objects** (brick-toy, glass-product, lowpoly-island, lidar-survey, teardown, memphis-diorama, paper-popup) lose their point in 2D. Tell the user before starting, and offer a PC render or a close B/A style.
@@ -106,7 +97,9 @@ node $FS/engine/scripts/render_and_lint.mjs --project films/<name>           # 1
 Run long renders in the background with a log. Android may kill them; rerunning resumes from the cache.
 
 ## 8. Sound
-No downloaded music by default. Build `films/<name>/audio/mix.wav` with ffmpeg:
+Listen with **earshot** before any sound decision or claim (pick tracks with `earshot rank`, find sections and beats with `earshot timeline --detail low`, SFX from its bank with `earshot sfx render`, verify the mix with `earshot timeline final.mp4 --cues cues.json` and `earshot sheet`). Recipe: `references/earshot-sound.md`. Music joins: equal-power `qsin` crossfades, checked with `python3 $FS/scripts/join_check.py`.
+
+No downloaded music by default (user-supplied tracks, e.g. Suno beds, are fine). Build `films/<name>/audio/mix.wav` with ffmpeg:
 - One-shots and beds: `bash $FS/scripts/sfx.sh list` (knock_a/b/c, distant_knock, drone, heartbeat, hiss, stinger, roomtone, fluorescent, af_tick, tape_clack, tape_stop, tape_tear).
 - Mix with `adelay` + `amix normalize=0`. Duck the beds under the voice (`sidechaincompress`).
 - **Pre-scare tension hush (no digital-zero splice):** Never chop the master bus to `-inf dB` (`volume=0`) or freeze video drift dead still — a `0 ms` mute gap followed by full ambience snapping back sounds and looks like two separate clips stitched together. Instead, let stinger reverb decay naturally (`0.6–0.9 s` echo/fade), keep roomtone/hiss unbroken, dip the drone bed smoothly (`-10` to `-12 dB` super-Gaussian envelope), and taper the final `0.3–0.5 s` tail cleanly to the loop boundary.
@@ -117,13 +110,13 @@ No downloaded music by default. Build `films/<name>/audio/mix.wav` with ffmpeg:
 ```bash
 node $FS/engine/scripts/master_and_qa.mjs --project films/<name> --lufs -14 --tp -1.5 --json
 ```
-Then verify the delivered MP4 itself, not the intermediates:
+Then verify the delivered MP4 itself, not the intermediates (`bash $FS/scripts/contact_sheet.sh -o review.png --video out.mp4 --every 2` gives the whole film in one image):
 - Extract frames at the key moments (hook, every cue, the reveal, the last frame vs the first).
 - `volumedetect` the tension-hush windows (verifying a quiet dip with living roomtone, not `-inf dB` dead mute) and the cue peaks.
 - Captions inside the safe zone.
 - ≤ 3 flashes/s.
 
-For anything long, hand a read-only review to a reviewer if one is available. Report what was verified and what wasn't (nobody can listen to audio here, so say so).
+For anything long, hand a read-only review to a reviewer if one is available. Report what was verified and what wasn't. Audio: say what earshot heard and measured, and that a human ear still decides.
 
 ## 10. Deliver
 - Link the MP4 and a key-frame image.
@@ -136,6 +129,10 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 - `references/horror-craft.md`: rotating scare types, horror camera grammar, look bible, and Hindi/Reel pacing rules
 - `references/phone-notes.md`: what works on this phone, the tiers and porting recipes
 - `references/lessons.md`: the mistakes already made once, don't repeat them
+- `references/production-loop.md`: token budget, builder brief, the 15-point failure checklist, the episode pipeline shape
+- `references/anime-action.md`: fight/aura/impact direction for character films (engine: `$FS/engine/anime/README.md`)
+- `references/earshot-sound.md`: pick, arrange, SFX and verify sound with earshot
+- `references/lemo-native.md`: tier A-native steps (Lemo's own renderer)
 - `references/style-tiers.json`: slug → tier (from Lemo's MIT style.json metadata; regenerate with `node $FS/scripts/style_tier.mjs`)
 - `$LEMO_DIR/AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md`, `core/README.md`: Lemo's own guides (read in place)
 
