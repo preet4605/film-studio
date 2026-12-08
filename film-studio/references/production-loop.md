@@ -59,6 +59,9 @@ final cached frames. Finish with motion_check + verify. Report one line per shot
     the subject's own pixels (character layer/mask), see `direction-playbook.md` §7.
 21. Direction failures (unclear fight, not catchy, flat, rushed, stitched music): `direction-playbook.md`; the
     pre-production gate (§5) runs BEFORE any build.
+22. Characters tiny, dissolving into a dark background, outlined like stickers, standing like mannequins, or
+    running like they squat: `direction-playbook.md` §9 (size, value-separation, acting and locomotion gates
+    on each character's own pixels; thin lit-side rims of absolute width).
 
 ## 4. Pipeline shape that worked (build once per series, then copy)
 - `render.mjs`: `--shots S10,S12-S14 | --all`, `--draft` (540x960, every 2nd frame, re-timed to 30 fps),

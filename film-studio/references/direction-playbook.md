@@ -78,8 +78,11 @@ director; until ported, use what the project has and keep the numbers below.
   wet/glossy floors, a mirrored reflection at 15-30% opacity with ripple. Feet never hover. Check: crop feet
   zones in 3 frames; shadow present and attached.
 - **Character light pass:** each 2D character gets, per shot, a key tint (side of the scene's key light), a rim
-  light (0.5-1.5% of frame width, from the practical's colour) and a shadow-side multiply 70-80%. Never flat
-  single-tone. Check: sample the subject's own pixels: left/right luminance differ by >=15%.
+  light and a shadow-side multiply 70-80%. Never flat single-tone. The rim is THIN (about 1.5-3 px at 540 wide,
+  0.3-0.6% of frame width, an absolute size, never scaled from the sprite's bbox), in the practical's colour, on
+  the LIT side only and fading along the edge. A rim all the way round is an outline and reads as a sticker
+  (EP02 pilot bug: a bbox-relative rim came out about 20 px white). Check: sample the subject's own pixels:
+  left/right luminance differ by >=15%; the rim band on the shadow side is under 10% of the lit side.
 - **Foreground occluders:** 1-2 near objects (rail, pipe, leaf, sign, shoulder) per wide, soft/blurred, partly
   covering a frame edge but never the face for >6 frames. Check: list the fg element per shot.
 - **Atmosphere:** haze/fog by depth (far = lighter, tinted), light shafts, dust, rain in 3 layers. Check: far
@@ -154,3 +157,34 @@ character layer) and diff that.
 - **Table-read check:** read all lines aloud in order with speaker names hidden; each speaker must still be
   identifiable by rhythm and wording (>=80% correct by a second reader). Then run `ig-human` / an AI-slop check
   (no poetic filler, no em-dashes, no stock phrases). Check: log the result before the gate.
+
+## 9. Character readability and motion (lessons from the EP02 v4 pilot; every one was a real failure)
+- **Subject size (9:16 phone):** main subject bbox height >= 40% of H in a wide, >= 60% in an MS, >= 85% in a
+  CU; a pure establishing "geo" frame >= 28%. Solve the camera from the wanted size and screen position
+  (frame-subject helper); keep the camera low (chest height or below) for action so the ground does not eat
+  the frame. Why: demo wides had subjects at 2-5% of the frame and 40% empty asphalt. Check: per-cut gate on the
+  main subject's own bbox (`meta.framing`).
+- **Value separation:** a dark figure needs a lighter background behind it, a light figure a darker one. Do it
+  with light and set dressing, never with outlines or a per-shot grade: an in-world lit plane (shopfront and neon,
+  a lamp cone with backlit rain, a lit steam plume, a wet wall with a neon stripe) that fades to dark at its
+  edges, covers <= 35% of the frame and changes type from shot to shot; the character's own light source
+  (a glowing weapon, a visor) as a key on their armour; a pool of light under each figure. Why: black armour on a
+  black-blue alley dissolved at phone size; the first fix (flat pastel shutters everywhere) killed the night
+  mood. Check: luminance contrast of the subject's body/rim vs a 3-11 px ring outside its mask >= 0.18.
+- **Acting on the character's own pixels:** each on-screen character changes pose or expression at least every
+  ~1 s outside a scripted freeze (breath, eye darts, head turn on the key word, flinch, weight shift).
+  Camera moves, rain and grade must not count. Check: normalised silhouette diff per character layer.
+- **Locomotion is a cycle, not a held pose:** a run is contact -> down -> passing -> up -> flight. Support or
+  push-off leg nearly straight (knee <= 15 degrees) in >= 35% of frames, swing knee folds 100-130 degrees with
+  the heel kicked high on a sprint, pelvis highest at push-off and only 3-5% below standing at the down pose,
+  both feet off the ground ~2 frames per step above ~4 m/s, torso leaning 10-20 degrees from the ankles (not a
+  hunch from the hips), arms pumping opposite the legs, head level. Why: a crouch key pose held through a charge,
+  with a small thigh scissor on top, looked like "squatting" to the viewer. Check: mean hip height over the run
+  >= 0.92 of standing; a straight-leg phase and a flight phase exist.
+- **Canonical bodies in every shot:** action rigs must drive or skin the canonical character asset (its armour
+  bulk, plates, limb thickness, silhouette). A generic FK skeleton read as thin blocky stick robots. Check: the
+  135 px thumbnail test: the pose and the character are recognisable.
+- **Ownership is obvious in OTS and two-shots:** a glowing weapon must sit clearly in its owner's hand, well
+  away from the foreground character; back details (plates, packs) must not make a hero read as an enemy.
+- **Held stays held in every cut, wides included:** a grabbed character is still in the grip in the geography
+  wide, not standing free (continuity of action).
