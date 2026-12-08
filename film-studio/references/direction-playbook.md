@@ -1,0 +1,129 @@
+# Direction playbook (any scripted or storyboarded video)
+
+Rule-shaped, with numbers. Each rule: **why** (what went wrong once) and **check** (how to verify). Use it at
+three moments: write the shot list, pass the pre-production gate (`production-loop.md` §5), review the draft.
+Origin: ROOT ACCESS EP02 viewer feedback ("couldn't follow the fight", "not catchy / 3D / cinematic", "rushed",
+"different clips with different BGM"). Genre notes: anime fights also read `anime-action.md`; horror `horror-craft.md`.
+Engine side: the kit2 modules (being ported to engine/anime) provide camera3d, set3d, grounding, lightpass,
+director; until ported, use what the project has and keep the numbers below.
+
+## 1. Clarity (the viewer must always know who wants what, and what is at stake)
+- **Telegraph before action.** Before any plan, trick or hit that matters, show the intent first: a line, a
+  glance at the target, a prop insert, a 1 s "plan card". Intent shot precedes execution by 1-4 s.
+  Why: Val's plan was never shown, so the pay-off read as random. Check: for every payoff in the shot list,
+  point to the earlier shot that set it up; none = add one.
+- **One idea per shot.** A shot states one thing (who, where, or what happens), never two turns. Check: write
+  each shot's purpose in <=8 words; if it needs "and", split it.
+- **Exchange grammar HOLD -> BURST -> HOLD.** Stillness/pose (0.5-1.5 s) -> action burst (0.4-1.2 s, cut fast)
+  -> result held (0.5-1.0 s) so the viewer reads it. Never burst-burst-burst for more than 3 s.
+  Why: nonstop motion read as noise. Check: mark each shot H/B in the shot list; no run of >3 s of B.
+- **Countable enemies.** Max 3 enemies on screen at once unless it is a crowd gag; each distinct in silhouette
+  and colour, or numbered by a counter. Check: freeze 3 random frames; can you count and tell them apart?
+- **Persistent stakes / counters.** Whatever is at risk (timer, HP, hostage, distance) is visible or re-shown
+  at least every 8-10 s and changes when the story changes. It never vanishes or contradicts earlier numbers.
+  Why: the clock disappeared mid-fight; a HUD countdown broke continuity. Check: list every HUD value with the
+  timestamps it is shown; values must be monotone/consistent with the script.
+- **Reaction shots.** After each major beat (hit, reveal, line), cut to a face/witness for 0.4-1.0 s. >= 1 per
+  10 s of action. Check: count per 10 s window.
+- **180 rule.** Keep screen direction: A left, B right, until a deliberate cross (neutral shot or visible
+  camera move across the line). Check: tag each shot L->R / R->L / neutral; flag unexplained flips.
+- **Oner length.** A long continuous shot is limited to <=4 s when subjects are < 30% of frame height, <=9 s
+  when they fill >= 50%. Why: long oners with small figures lost the viewer. Check: shot length vs subject
+  height measured on the real frames.
+
+## 2. Hook and retention
+- **First second is a question or a promise**, readable muted: a striking frame + a text/voice that makes the
+  viewer need the answer ("Who locked the door from outside?"). Check: show frame 0 + 1 s of captions to a
+  stranger; they must say what they want to know.
+- **Recap + name cards for episodic content.** Cold open or 3-6 s recap of last episode's stakes; each
+  character gets a name/role card (<=1 s, on first appearance, lower-third). Check: a viewer who skipped EP01
+  can name hero, villain, goal after 15 s.
+- **Series sting.** Every episode after the first: <=3 s title sting with a recurring leitmotif (same notes,
+  same card layout). Why: EP02 had none. Check: timestamp 0-3 s contains the title card and motif.
+- **Named beats / attack cards.** Each signature move gets a 0.5-1.0 s name card (big type, impact-synced) the
+  first time only. <= 1 per 15 s. Check: list names; each appears once on a hit frame.
+- **Muted-viewing captions.** Most reel viewers watch muted: burned-in captions that match the voice exactly,
+  <=2 lines x 42 chars, <=15 chars/s, key word highlighted, inside safe zone (y 160-1440). Check: watch the cut
+  with sound off; the story must still land.
+- **Cut on the beat.** Every cut within +-2 frames of a beat/hit of the score or a picture accent
+  (`scripts/beats.py`, `scripts/check_cuts.mjs`). Check: report cut-vs-beat offsets; >=80% within 2 frames.
+- **Split long content.** If the beat sheet has more story facts than the budget in §3, make two episodes with
+  a cliffhanger, never compress. Check: §3 arithmetic.
+- **Outro/teaser:** ~8 s branded outro naming the next title (episodic), continuing the score (§6).
+
+## 3. Pacing budget
+- **Fact rate:** at most **1 story fact per 4-6 s**; never two turns (reveal, reversal, decision) inside 3 s.
+  A "fact" = new information or a change of goal/power/position. Check: number the facts in the beat sheet with
+  times; flag any pair <4 s apart (3 s for pure action facts).
+- **Density per runtime:** 60 s -> 10-14 facts; 90 s -> 15-20; 120 s -> 20-26 (including intro/outro). Over
+  budget by >20% -> split into two episodes.
+- **Holds:** every 15-20 s one hold of 1-2 s (breath shot, wide, face, ambience) that carries no fact. Scripted
+  silences are named in the script; every other hold must still move (slow push 3-6%).
+- **Breath shots:** after a climax or before the next escalation: a wide, a sky/environment beat or a quiet
+  face, 1-2 s, music keeps pulse. Check: shot list shows >=1 per 20 s.
+- **Rhythm variety:** shot lengths follow a pattern with contrast (e.g. 2.4, 0.8, 0.8, 1.6, 0.6, 3.0) not a
+  uniform 1.5 s. Check: stdev of shot length >= 35% of mean.
+- Why: EP02 felt rushed because 40 shots at ~2.5 s each carried too many turns.
+
+## 4. Depth / 2.5D (when characters are 2D, the world must be 3D)
+- **Virtual camera rig:** one 3D camera (position, target, lens/FOV, roll) drives everything; shots are
+  camera moves, not 2D scale. Uniform zoom is forbidden as the main move: use dolly/orbit/crane with
+  parallax. Move size 10-20% of subject distance; settle with weight (§5).
+- **Parallax layers:** >=3 depth planes (fg occluder, mid with the actors, bg), moving at different rates:
+  bg 0.2-0.4x, mid 1x, fg 1.5-2.5x of camera shift. Check: under a 5% camera move, plane offsets must differ
+  by >=2 px/layer on a 540x960 draft.
+- **Ground plane:** a perspective floor (grid/tiles/puddles/lane marks) with a visible horizon line and vanishing
+  point; actors stand ON it at a depth. Not side-on flat staging: put the camera 15-35 degrees off the action axis.
+- **Grounding:** every actor/prop gets a contact shadow (soft ellipse, 20-40% opacity, scaled to depth) and, on
+  wet/glossy floors, a mirrored reflection at 15-30% opacity with ripple. Feet never hover. Check: crop feet
+  zones in 3 frames; shadow present and attached.
+- **Character light pass:** each 2D character gets, per shot, a key tint (side of the scene's key light), a rim
+  light (0.5-1.5% of frame width, from the practical's colour) and a shadow-side multiply 70-80%. Never flat
+  single-tone. Check: sample the subject's own pixels: left/right luminance differ by >=15%.
+- **Foreground occluders:** 1-2 near objects (rail, pipe, leaf, sign, shoulder) per wide, soft/blurred, partly
+  covering a frame edge but never the face for >6 frames. Check: list the fg element per shot.
+- **Atmosphere:** haze/fog by depth (far = lighter, tinted), light shafts, dust, rain in 3 layers. Check: far
+  plane contrast < near plane contrast.
+- **Real set:** 2.5D/3D backdrop with changing angles per shot; no flat painted wall behind many shots.
+
+## 5. Cinematic
+- **Light from practicals:** every shot has a motivated key (lamp, neon, window, screen) and a rim from the
+  opposite/back; shadows go to <= 25% luminance in some region (not flat even light), faces still readable
+  (>= 40% luminance on the face). Check: histogram of the frame spans shadows to highlights.
+- **One grade per film:** a single base grade (LUT/curves) for the whole episode; per-phase variation is a tint
+  offset only (e.g. +-6 hue, +-10% saturation) on top. Never a different grade per shot (that is what looked
+  "stitched from different clips"). Check: mean colour of each shot vs episode mean: hue within +-12 degrees
+  except named phase changes.
+- **Lens kit:** choose per shot: wide 24 mm (distort slightly, deep), normal 35-50 mm, tele 85-135 mm (flat,
+  shallow). Use depth of field (blur bg 2-6 px at 1080 wide) on CU/MCU; breathing/vignette/chromatic edge 0.3-1 px;
+  anamorphic flare only on the biggest light. Check: shot list names the lens; >=3 different lenses per episode.
+- **Composition:** rule of thirds / diagonals, lead room in the look direction, headroom 5-10%, off-centre by
+  default; centre only for deliberate symmetry or a power beat. Check: subject centre x within 25-40% or
+  60-75% in >=70% of non-symmetry shots.
+- **Camera weight:** moves use anticipation + overshoot + settle (spring, not pure ease-in-out), handheld
+  micro-sway 0.2-0.6% on tense shots, hit-shake decays in 6-10 frames. Check: plot camera position over a move;
+  it overshoots 3-8% then settles.
+- **Shot-variety quota (per 60 s):** >=1 wide/establishing, >=2 low or high angles, >=2 inserts, >=2 CU/ECU,
+  >=1 OTS, >=1 moving crane/orbit, and no identical angle at a repeated location. Check: tag every shot.
+- **Letterbox:** only for the 1-3 biggest beats (e.g. reveal, hero pose, title); bars ease in over 0.4 s, hold,
+  ease out. Never the whole film unless the style requires it.
+
+## 6. Music continuity (details: `earshot-sound.md` §5)
+- **One through-composed score per film** on ONE continuous tempo grid. Sections change by layering, filters,
+  fills, risers and stop-time, never by splicing sections. Why: a bed cut from ten non-adjacent sections of one
+  song sounded like "different clips with different BGM". Check: grid phase check (below).
+- **A continuous pad/drone layer** runs underneath the whole film and hides section changes.
+- **Re-anchor the grid only after a total drop-out,** never in the outro.
+- **Dip depth <= 8 dB** below the surrounding level; quiet parts keep a moving pulse. At most one short,
+  scripted vacuum (<= 1.5 s, faded). Why: "drops are too low". Check: `scripts/score_check.py --valley-db 8`.
+- **Outro continues the grid** and resolves into the song's own ending (stems' last bars), no new bed attached.
+- **Stems method:** demucs htdemucs stems -> grid -> layer plan (recipe in `earshot-sound.md` §5).
+- **Checks over the whole timeline, not at joins only:** sliding RMS step (0.1 s and 0.4 s) with
+  `scripts/score_check.py`; energy-vs-picture plot (music loudness curve overlaid on the shot-intensity list: peaks
+  where the picture peaks, <=3 dB bumps elsewhere); grid phase check (every kick/downbeat onset within 30 ms of
+  the grid, whole film, outro included).
+
+## 7. Subject-pixel checks (applies to every check above)
+Motion, light, depth and size tests must measure the subject's own mask/bbox, not global frame stats: rain,
+grain and bloom make a frozen character pass a global motion check. Check: render the subject alone (or mask by
+character layer) and diff that.

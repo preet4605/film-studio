@@ -12,11 +12,24 @@ reuse an existing pipeline/kit before writing code; review with one contact shee
 (`bash $FS/scripts/contact_sheet.sh`), never one image per shot; send each builder its full fix list once;
 resume builders instead of respawning; long logs go to a file and you read `tail`.
 
+**Non-negotiables for any scripted video (details and checks: `references/direction-playbook.md`):**
+1. Pass the pre-production gate (`production-loop.md` §5) on the shot list before building anything.
+2. Telegraph intent before action; one idea per shot; HOLD → BURST → HOLD; at most 1 story fact per 4–6 s, else split into two episodes.
+3. Hook at 0–1 s is a question; episodic: recap, name cards, ≤3 s title sting; muted-readable captions; cut on the beat.
+4. Keep stakes/counters visible and consistent; ≤3 distinct, countable enemies; no long oners with small figures.
+5. Depth: virtual camera with parallax, ground plane, contact shadows, character light pass, foreground occluders.
+6. One grade per film (phase tints only), motivated key+rim light, lens kit, camera with weight, shot-variety quota.
+7. One through-composed score on one grid, layered not spliced; dips ≤8 dB; outro continues the grid (`earshot-sound.md` §5, `scripts/score_check.py`).
+8. Review real pipeline frames yourself (never stubs or "fixed" claims); motion/light checks measure the subject's pixels.
+9. One owner per shot cache; cache keys hash helpers and assets.
+10. Viewer test with 3–5 people before calling a cut done.
+
 **Router (read only what the task needs; `$FS/modules/README.md` lists every module):**
 | Task | Read |
 |---|---|
 | Film or Reel, any style (default workflow below) | this file §1–10 |
 | Horror | §2 fake 3D + `references/horror-craft.md` |
+| **Any scripted/storyboarded video** (anime, story reel, explainer, horror, music video, Remotion): shot list, hook, pacing, depth, look | `references/direction-playbook.md` (run its gate before any build) |
 | Characters, fights, aura, power-ups | `references/anime-action.md` + `engine/anime/README.md` |
 | Multi-shot film / several builders / token budget | `references/production-loop.md` |
 | Music or SFX decision, listening, mix check | `references/earshot-sound.md` (tool: `modules/earshot/SKILL.md`) |
@@ -105,7 +118,7 @@ node $FS/engine/scripts/render_and_lint.mjs --project films/<name>           # 1
 Run long renders in the background with a log. Android may kill them; rerunning resumes from the cache.
 
 ## 8. Sound
-Listen with **earshot** before any sound decision or claim (pick tracks with `earshot rank`, find sections and beats with `earshot timeline --detail low`, SFX from its bank with `earshot sfx render`, verify the mix with `earshot timeline final.mp4 --cues cues.json` and `earshot sheet`). Recipe: `references/earshot-sound.md`. Music joins: equal-power `qsin` crossfades, checked with `python3 $FS/scripts/join_check.py`.
+Listen with **earshot** before any sound decision or claim (pick tracks with `earshot rank`, find sections and beats with `earshot timeline --detail low`, SFX from its bank with `earshot sfx render`, verify the mix with `earshot timeline final.mp4 --cues cues.json` and `earshot sheet`). Recipe: `references/earshot-sound.md`. Multi-scene films: one continuous score, not spliced sections (`earshot-sound.md` §5, check with `python3 $FS/scripts/score_check.py`). Short beds: equal-power `qsin` crossfades, checked with `python3 $FS/scripts/join_check.py`.
 
 No downloaded music by default (user-supplied tracks, e.g. Suno beds, are fine). Build `films/<name>/audio/mix.wav` with ffmpeg:
 - One-shots and beds: `bash $FS/scripts/sfx.sh list` (knock_a/b/c, distant_knock, drone, heartbeat, hiss, stinger, roomtone, fluorescent, af_tick, tape_clack, tape_stop, tape_tear).
@@ -137,9 +150,10 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 - `references/horror-craft.md`: rotating scare types, horror camera grammar, look bible, and Hindi/Reel pacing rules
 - `references/phone-notes.md`: what works on this phone, the tiers and porting recipes
 - `references/lessons.md`: the mistakes already made once, don't repeat them
-- `references/production-loop.md`: token budget, builder brief, the 15-point failure checklist, the episode pipeline shape
+- `references/direction-playbook.md`: clarity, hook, pacing, depth/2.5D, cinematic and music-continuity rules, each with a check
+- `references/production-loop.md`: token budget, builder brief, failure checklist, pre-production gate, viewer test, pipeline shape
 - `references/anime-action.md`: fight/aura/impact direction for character films (engine: `$FS/engine/anime/README.md`)
-- `references/earshot-sound.md`: pick, arrange, SFX and verify sound with earshot
+- `references/earshot-sound.md`: pick, arrange, SFX, continuous-score recipe and verify sound with earshot
 - `references/lemo-native.md`: tier A-native steps (Lemo's own renderer)
 - `modules/README.md`: earshot, real-sound, Remotion (14) and Instagram (13) modules, with sources and licences
 - `references/style-tiers.json`: slug → tier (from Lemo's MIT style.json metadata; regenerate with `node $FS/scripts/style_tier.mjs`)

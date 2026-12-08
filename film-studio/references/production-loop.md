@@ -47,7 +47,18 @@ final cached frames. Finish with motion_check + verify. Report one line per shot
 13. A "blackout" or "silence" beat that stays bright or noisy.
 14. Stale cache: a frame cache keyed only on the shot file misses helper/asset edits. The cache key must hash
     shots/_*.mjs, lib/, kit and character assets; after editing shared code, render with `--force` if unsure.
-15. Reviewing peek/scratch frames instead of the pipeline's own cached frames.
+15. Reviewing peek/scratch frames instead of the pipeline's own cached frames. Builders must never review stub
+    frames: a stub (placeholder card) is not evidence for a drawn shot.
+16. Duplicate character in one shot (the asset draws the character and the shot draws another): count heads.
+17. HUD/countdown that violates story continuity: list every HUD value with timestamps vs the script.
+18. Concurrent agents rendering the same shot corrupt the cache: one owner per shot range; `--workers 1` per
+    builder; never run two renders on one shot or one cache dir; the Lead stops only processes it started.
+19. A sub-agent claims "fixed" but the frames show otherwise: the Lead opens the frames (contact sheet) for every
+    claimed fix; "done" without a frame check is "unverified".
+20. Motion check passes on rain/grain noise while characters stand still: motion, light and size checks measure
+    the subject's own pixels (character layer/mask), see `direction-playbook.md` §7.
+21. Direction failures (unclear fight, not catchy, flat, rushed, stitched music): `direction-playbook.md`; the
+    pre-production gate (§5) runs BEFORE any build.
 
 ## 4. Pipeline shape that worked (build once per series, then copy)
 - `render.mjs`: `--shots S10,S12-S14 | --all`, `--draft` (540x960, every 2nd frame, re-timed to 30 fps),
@@ -63,7 +74,30 @@ final cached frames. Finish with motion_check + verify. Report one line per shot
   any drawing; then fan out builders by contiguous shot ranges (≈ 10 shots each, 4 in parallel on 4 cores,
   `--workers 1` each).
 
-## 5. Order of work for an episode
-script lock → continuity check vs previous episode → stub render + assemble (timing proof) → builders in
+## 5. Pre-production gate (shot list must pass BEFORE any build)
+Write the shot list as a table (id, start-end, purpose in <=8 words, H/B, shot size, lens, angle/L-R, fg element,
+subject height %, facts, HUD values). Then check against `direction-playbook.md`; fix the list, not the frames:
+- [ ] Facts: <=1 per 4-6 s, no two turns inside 3 s; total within density budget, else split into two episodes (§3).
+- [ ] Every payoff has an earlier telegraph shot (§1); stakes/counter shown every <=10 s and consistent.
+- [ ] HOLD -> BURST -> HOLD marked; no >3 s run of bursts; reaction shot >=1 per 10 s; breath shot >=1 per 20 s.
+- [ ] Enemies <=3 on screen and distinct; oners within the length/size limit; 180 rule tags consistent.
+- [ ] Hook: frame 0 + first second is a question/promise; episodic: recap, name cards, <=3 s title sting; attack
+      name cards; muted captions planned; outro ~8 s teaser.
+- [ ] Variety quota per 60 s (§5), >=3 lenses, no repeated angle at a repeated location, letterbox only on 1-3 beats.
+- [ ] Depth plan: camera rig, 3 planes, ground plane, shadows, light pass, fg occluder noted per shot.
+- [ ] One grade + phase tints defined; practical light sources named per location.
+- [ ] Music plan: one grid, layer plan per scene intensity, one vacuum max, dips <=8 dB (`earshot-sound.md` §5).
+- [ ] Cuts land on beats/hits; continuity vs previous episode verified.
+Do not start stub render or builders until every box is ticked or consciously waived in writing.
+
+## 6. Viewer test (before calling a cut done, after your own review loop)
+Show the draft (muted AND with sound if possible) to 3-5 people who did not make it, with no explanation. Ask:
+"Where did you get lost? Where were you bored? What did you think happened? What do you remember?" Note
+timestamps, count how many flag the same spot (>=2 = fix), and turn each into a shot-list change. Fix and retest
+at least the flagged spots. If no people are available, say so and treat the cut as unverified for clarity.
+
+## 7. Order of work for an episode
+script lock → pre-production gate (§5) → continuity check vs previous episode → stub render + assemble (timing proof) → builders in
 parallel → Lead sheet review → fix round(s) → music arrangement (parallel, see `earshot-sound.md`) → voices →
-mix → full render (segments) → assemble → review the delivered MP4 with sheets and `earshot timeline --video`.
+mix → full render (segments) → assemble → review the delivered MP4 with sheets and `earshot timeline --video` →
+viewer test (§6) → fix → `score_check.py` on the final bed.

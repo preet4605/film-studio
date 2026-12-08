@@ -29,6 +29,8 @@ for t in tracks/*.mp3; do earshot timeline "$t" --detail low > "tl_$(basename "$
   report matches as evidence.
 
 ## 2. Arrange to picture
+(For a multi-scene film or episode, use the continuous score of §5 instead of splicing sections; this section's
+join rules then apply only to short single-scene beds.)
 - Cut on bar lines or on the track's own hits (`python3 $FS/scripts/beats.py` or the timeline's beats).
 - Every join is an equal-power crossfade: `acrossfade=d=0.6:c1=qsin:c2=qsin` (0.3–1.0 s). No butt splices.
 - Land the music's strongest hits on the picture's impact frames (± 2 frames); where the grid can't, cover with an
@@ -62,3 +64,55 @@ earshot realness sfx/*.wav                                                    # 
 ```
   `cues.json` = `{ "fps": 30, "events": [{ "f": 341, "kind": "hit", "id": "S11" }, …] }` (the impact ledger and
   voice line starts). Report what earshot heard, what was only measured, and what still needs a human ear.
+
+## 5. Continuous score (one through-composed bed per film or episode)
+**Never build a bed from non-adjacent sections of one song** (EP02: ten spliced sections sounded like "different
+clips with different BGM", and the outro like "a different cut attached"). Build one score on ONE tempo grid and
+change sections by layering. Rules:
+- One continuous tempo grid for the whole film. Re-anchor it only after a TOTAL drop-out (true silence/vacuum),
+  never at a section change and never in the outro. Outro continues the grid and resolves into the song's own
+  ending (its last bars), not a new bed.
+- Sections change by: adding/removing stem layers, filters (LP/HP sweeps), drum fills, risers, stop-time
+  (kick/bass out for 1 beat, pad stays), never by cutting to another part of the song.
+- A pad/drone layer plays under the entire film (from 0.0 s to the last bar).
+- Dips stay within ~8 dB of the surrounding level; quiet parts keep a moving pulse (hat/shaker/soft kick/arp).
+  At most one short scripted vacuum (<= 1.5 s, faded). Dialogue ducking per §4 still applies on top.
+- No raw butt-splices; any unavoidable edit sits on a bar line with `qsin` crossfade >= 0.3 s and is listed.
+
+Recipe (user's own track; phone: `timeout`, `EARSHOT_THREADS=2`, long jobs to a log, demucs ~10 min per song):
+```bash
+# 1 stems (once per track)
+python3 -m demucs -n htdemucs -o stems --mp3 -j 1 track.mp3 > demucs.log 2>&1   # drums bass other vocals
+# 2 grid: bpm, beats, downbeats, hits (stdlib + ffmpeg); tempo must be constant, else fix the grid by hand
+python3 $FS/scripts/beats.py --project films/<name>            # beats.json (use drums stem as input for clean beats)
+# 3 bar/chord cycle map: earshot timeline on the full track + 'other'/'bass' stems -> table bar -> chord/section
+earshot timeline track.mp3 --detail low > tl.txt               # sections, loudness per bar
+```
+4. **Layer plan per scene intensity.** A table, one row per bar (or scene): intensity 0-5 -> layers on
+   (0 pad; 1 pad+bass; 2 +hats/shaker; 3 +full drums; 4 +other/lead; 5 +fills, riser, all). Loop or extend bars
+   of ONE cycle on the grid (the song's verse/chorus cycles repeat on whole bars, so looping a bar range of a
+   stem is on-grid and seamless when cut at bar lines with a short `qsin` fade). Intensity steps between adjacent
+   scenes <= 1-2 levels except named hits.
+5. **Hit layers for off-grid picture events.** Picture impacts rarely sit on the grid: do not shift the music;
+   add a hit layer at the exact frame (`earshot sfx` impact/cut_hit, `frame/fps - peak`), with a pre-hit
+   0.1-0.3 s duck of the pad (-3 to -5 dB) so it speaks. Optionally quantise a fill to land on the next beat.
+6. **Motif layers rebuilt from the song's own material** (title sting, hero/villain leitmotif): cut 1-4 bar
+   phrases of the song's own stem (lead/other) at bar lines, re-pitch/filter, and reuse the same phrase at each
+   recurrence. Do not synthesise a foreign melody. Run `earshot realness motif.wav` (flag = synth-sounding:
+   rebuild from a real stem or add real texture) and `earshot rank` the finished bed against the intended mood.
+7. **Render** the bed as one stereo WAV on the grid (ffmpeg `amix normalize=0`, `adelay` in whole samples from
+   bar times), true peak <= -1 dBTP, no limiter.
+
+Checks (all must pass before mixing dialogue; run on the music-only bed AND again on the final mix's music stem):
+```bash
+python3 $FS/scripts/score_check.py bed.wav --scripted 41.2 --valley-db 8      # steps + valley depth over the whole file
+python3 $FS/scripts/join_check.py bed.wav <any unavoidable edit times>          # edits only
+earshot timeline bed.wav --detail low                                           # sections follow the layer plan
+```
+- Sliding RMS step: 0.1 s and 0.4 s windows over the whole timeline, step <= 3 dB outside `--scripted` times.
+- Valley depth: local level vs 4 s moving median <= 8 dB below, except the one scripted vacuum.
+- Energy vs picture: plot bed loudness (0.5 s RMS) with shot intensity; peaks align within 1 bar of picture
+  peaks, quiet sections stay >= -8 dB of neighbours.
+- Grid phase: detect kick/downbeat onsets in the bed's drums; each within 30 ms of `grid_t0 + n * 60/bpm`
+  across the entire film including the outro (drift or a jump marks a splice).
+- Outro: the last 8 s keep the same grid and the final chord is the song's own ending.
