@@ -116,3 +116,39 @@ earshot timeline bed.wav --detail low                                           
 - Grid phase: detect kick/downbeat onsets in the bed's drums; each within 30 ms of `grid_t0 + n * 60/bpm`
   across the entire film including the outro (drift or a jump marks a splice).
 - Outro: the last 8 s keep the same grid and the final chord is the song's own ending.
+
+## 6. No mid-sound cuts (every sound plays out; nothing is chopped at a shot cut)
+A cut in the picture is not a cut in the sound. The cheap-sounding edits are: a footstep, whoosh or ring-out that stops dead at the next shot,
+a loop that ends on a click, an ambience that restarts or dips at every cut, a voice that is clipped at the end of its window.
+Build the soundtrack as continuous layers laid over the picture, never as per-shot clips.
+
+Method:
+1. **Full tails across cuts.** Place each sound at its event frame and let it run to its natural end, even into the next shot. Never trim a sound to
+   the shot length. If it is too long for what follows, shorten it with a 0.15-0.5 s fade (cos/qsin), never a cut.
+2. **Sound bridges and J/L cuts.** Start the next shot's ambience, music or key SFX 0.2-0.5 s before the picture cut (J) or let the previous shot's sound
+   carry 0.2-0.5 s past it (L). A voice line may cross a cut (it never restarts at it).
+3. **Loops are sustained layers, not repeated clips.** Baton hum/crackle, capacitor whine, neon buzz: render each as one layer for its whole on-time
+   (start event to stop event) with a fade-in AND fade-out of >= 80 ms (qsin). A loop that has to repeat is crossfaded onto itself (>= 0.5 s, equal power);
+   never a hard loop point.
+4. **One continuous ambience bed** for the whole episode, rendered once (not per shot). Camera distance, phase colour and scene changes are automation curves on the
+   bed (smooth: no 0.1 s level step > 3 dB); a new bed layer enters and leaves by a >= 0.5 s `qsin` crossfade (>= 1 s for phase colour changes).
+5. **Designed hard stops** (a vacuum, a slam-to-black) are the exception: list their times (`--scripted`), keep them to one or two per episode, and still fade >= 4 frames
+   unless the picture hard-cuts to black on the same frame.
+6. **VO tails.** Never clip a line at its window end: trim words instead, let the line's own breath/room tail finish (last 30 ms >= 25 dB under the line body), and
+   ride the music/bed (not the voice) to make room.
+
+Check (stem or final mix; run on the SFX stem, the bed, the VO stem and the final mix):
+```bash
+python3 $FS/scripts/tail_check.py sfx_stem.wav --scripted 41.2 --loops 3.1:9.8 --json tail_sfx.json
+python3 $FS/scripts/tail_check.py bed.wav --bed                      # (d) bed continuity as well
+python3 $FS/scripts/tail_check.py vo_stem.wav --vo                    # (e) VO tail truncation as well
+python3 $FS/scripts/tail_check.py --selftest                          # good + bad synthetic cases must pass
+```
+| check | flags | default threshold |
+|---|---|---|
+| (a) cut-off | 5 ms RMS envelope falls > 30 dB within 10 ms from a level > -45 dBFS, within 25 dB of the previous 150 ms peak, not already falling > 6 dB in the 10 ms before (so the end of a proper fade is fine); not within 0.07 s of a `--scripted` time | `--cut-db 30 --cut-ms 10 --floor-db -45 --cut-rel 25 --cut-prior 6` |
+| (b) click | one-sample spike in the 2nd difference > 20x its local (+-10 ms) RMS and > 0.03 FS; at each `--edits` time a sample step > 0.08 FS or a level step > 6 dB across 5 ms | `--click-k 20 --click-abs 0.03 --edit-step 0.08 --edit-db 6` |
+| (c) loop end | a steady sound (+-3 dB for >= 0.3 s) ends with an estimated fade < 80 ms (fall time -3 -> -24 dB divided by 0.5); `--loops s:e` windows must also start and end >= 12 dB under their body | `--loop-fade-ms 80 --loop-steady-db 3 --loop-min-s 0.3` |
+| (d) bed (`--bed`) | 0.1 s RMS step > 3 dB between neighbouring windows, or a gap > 20 dB under the bed median (or < -75 dBFS) | `--bed-db 3 --gap-db 20 --gap-abs -75` |
+| (e) VO tail (`--vo`) | a line (gate -60 dBFS, words merged over < 0.25 s) whose last 30 ms before its end is within 25 dB of its body level | `--vo-db 25 --vo-gate -60 --vo-min 0.12 --vo-merge 0.25` |
+One event is reported once (a hard cut also looks like a click and a short fade: only (a) is shown). Exit code 1 on any non-scripted finding; JSON has every finding with time and levels.
