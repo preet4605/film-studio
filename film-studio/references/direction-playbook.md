@@ -181,6 +181,12 @@ character layer) and diff that.
   hunch from the hips), arms pumping opposite the legs, head level. Why: a crouch key pose held through a charge,
   with a small thigh scissor on top, looked like "squatting" to the viewer. Check: mean hip height over the run
   >= 0.92 of standing; a straight-leg phase and a flight phase exist.
+- **Gait must match the view:** a 2D side-plane rig only works in profile. Running toward or away from the camera,
+  the stride is foreshortening (front foot lower and larger, back foot tucked, shin shortened toward the lens) and
+  the feet stay about hip-width apart; drawing the profile stride in a front view splays the legs sideways into a
+  straddle that reads as a squat. Stage runs in profile or 3/4-side when the rig is 2D, or project the stride by
+  the actor's yaw to camera. Carry weapons at shoulder height while running; raise them only as anticipation.
+  Check: in front to 3/4 views, lateral foot spread <= 1.4x hip width in >= 85% of run frames.
 - **Canonical bodies in every shot:** action rigs must drive or skin the canonical character asset (its armour
   bulk, plates, limb thickness, silhouette). A generic FK skeleton read as thin blocky stick robots. Check: the
   135 px thumbnail test: the pose and the character are recognisable.
