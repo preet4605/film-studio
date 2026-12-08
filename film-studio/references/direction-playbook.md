@@ -127,3 +127,30 @@ director; until ported, use what the project has and keep the numbers below.
 Motion, light, depth and size tests must measure the subject's own mask/bbox, not global frame stats: rain,
 grain and bloom make a frozen character pass a global motion check. Check: render the subject alone (or mask by
 character layer) and diff that.
+
+## 8. Dialogue craft (generic dialogue was a viewer complaint)
+- **Voice sheet per character** (vocabulary, sentence length/rhythm, verbal habits, 3+ words/topics they never say),
+  written before the script. Lines are not swappable between characters. Why: interchangeable lines read generic.
+  Check: swap two speakers' lines in 5 random exchanges; if nothing feels wrong, rewrite.
+- **Generic test:** if any character in any show could say the line ("We have to stop him", "It's not over"),
+  rewrite it with a detail only this character in this scene would use. Check: <=1 generic line per 10.
+- **Specific world references:** >=1 concrete name, number, place or callback to an earlier episode per 15 s of
+  dialogue (the Rs 40 charger, gali 7, "the tablet from EP01"). Check: highlight them in the script.
+- **Subtext first:** the character says the want sideways (deflects, jokes, orders something else); never
+  narrate what the picture shows ("he's behind you" over a shot of him behind you). Check: delete each line that
+  repeats the frame; the scene must still work.
+- **Every line has a job:** plan, stakes, character, or relationship; tag each line P/S/C/R. Untagged = cut.
+  Check: 100% tagged; cut any line that duplicates the previous line's job.
+- **One quotable signature line** per episode or video (<=8 words, said at a hit or hold, captioned big, reused in
+  the outro or next teaser). Antagonist threats are specific to them (their method, history, the hero's cost), not
+  "you will pay". Check: name the line and its timestamp.
+- **Banter stays in character and degrades with the villain's losses:** crew talk tightens, then breaks (radio
+  protocol slips to names, then panic, then silence). Check: tag each villain line by composure 1-5; the trend
+  falls across the fight.
+- **Code-mixed Hinglish:** Hindi grammar and emotion, English for tech/system/street-English words, Devanagari for
+  Hindi and Latin for English in the TTS text, captions in Latin script (Hinglish) matching the spoken line
+  exactly; each line fits its slot at natural speed (<=1.12x; trim words, never rush). Check: `lint_script.py`
+  plus measured line duration vs slot.
+- **Table-read check:** read all lines aloud in order with speaker names hidden; each speaker must still be
+  identifiable by rhythm and wording (>=80% correct by a second reader). Then run `ig-human` / an AI-slop check
+  (no poetic filler, no em-dashes, no stock phrases). Check: log the result before the gate.

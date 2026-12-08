@@ -87,6 +87,7 @@ subject height %, facts, HUD values). Then check against `direction-playbook.md`
 - [ ] Depth plan: camera rig, 3 planes, ground plane, shadows, light pass, fg occluder noted per shot.
 - [ ] One grade + phase tints defined; practical light sources named per location.
 - [ ] Music plan: one grid, layer plan per scene intensity, one vacuum max, dips <=8 dB (`earshot-sound.md` §5).
+- [ ] Dialogue passes voice-sheet + generic test (`direction-playbook.md` §8).
 - [ ] Cuts land on beats/hits; continuity vs previous episode verified.
 Do not start stub render or builders until every box is ticked or consciously waived in writing.
 
