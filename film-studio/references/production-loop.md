@@ -62,6 +62,9 @@ final cached frames. Finish with motion_check + verify. Report one line per shot
 22. Characters tiny, dissolving into a dark background, outlined like stickers, standing like mannequins, or
     running like they squat: `direction-playbook.md` §9 (size, value-separation, acting and locomotion gates
     on each character's own pixels; thin lit-side rims of absolute width).
+23. Characters missing, black-disk heads, helmet-like hats, kids squatting in a run, gates that never moved:
+    `direction-playbook.md` §10 (per-actor layers, head follows body, register hand-drawn subjects, open the
+    sheet yourself, exact-audio reel workflow).
 
 ## 4. Pipeline shape that worked (build once per series, then copy)
 - `render.mjs`: `--shots S10,S12-S14 | --all`, `--draft` (540x960, every 2nd frame, re-timed to 30 fps),

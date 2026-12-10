@@ -194,3 +194,31 @@ character layer) and diff that.
   away from the foreground character; back details (plates, packs) must not make a hero read as an enemy.
 - **Held stays held in every cut, wides included:** a grabbed character is still in the grip in the geography
   wide, not standing free (continuity of action).
+
+## 10. Lessons from "The Last Visit" (85-shot cut-paper reel on a supplied audio track; every one was a real failure)
+- **One layer per character.** If all actors draw into one shared layer canvas, a nearer actor wipes an earlier one
+  (a toddler vanished mid-shot; multi-actor shots lost people). Give each actor its own layer, composite in depth
+  order. Check: every multi-actor shot on the sheet shows every actor in every cut.
+- **The head follows the body's facing.** Front, 3/4 and profile show the face; a back view only when the shot
+  says the back is to camera. A back-of-head is never a flat near-black disk: mid-dark hair with strands and a
+  lighter highlight arc, ears and a nape (`drawBackHead`). A front-facing body with a back-view head, or a
+  defocused foreground head with no lit rim, reads as a hole in the frame.
+- **Hats and costume must read as the material.** A hard dome with ear-guards read as a steel helmet. Knit hats
+  need rib lines, a soft pom, a folded band and soft flaps; the two kids need distinct silhouettes and colours.
+- **Kids run differently:** the adult stance leg gave hip 0.73 (a squat). Child proportions need an upright stance
+  leg and a higher cadence (hip >= 0.92, spread <= 1.4x). Decide child vs adult by the character's age, not
+  only its height.
+- **Gates must see every character.** Characters drawn by shot-local helpers (OTS stand-ins, dogs) were invisible
+  to the motion check, so their numbers never moved. Register any hand-drawn subject with the checker
+  (`markSubject`). A passing gate on an unregistered actor proves nothing.
+- **Gates pass, frames can still fail.** The black-disk heads passed every gate. The Lead opens a 2 fps sheet of
+  the whole reel and every fixed shot before reporting; never trust a builder's gate table or reclassify a
+  shot type (wide to insert) just to pass.
+- **Exact-audio reels:** transcribe (ASR) and fix by hand, map every line to a shot window, write the shot list
+  and clue ledger from the audio, build to the fixed timeline (no retiming), render segments, concat `-c copy`,
+  mux the original audio with `-c:a copy` and verify it is byte-identical and picture - audio < 0.05 s.
+  Captions must match the spoken line exactly (check proper words, e.g. "Thank you" not "I love you").
+- **A vanish is a dissolve, not a dark shape:** glowing rim fading with the subject, embers or flakes lifting on
+  the light for ~1 s, then a held empty frame. Value-separate it from the sun or sky behind it.
+- **Framing check for CUs:** heads in the upper third with headroom, eyes never cropped, no 50% empty ground;
+  `frameSubject` or hand-set cameras both need a previewed frame.
