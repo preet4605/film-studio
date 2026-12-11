@@ -1,0 +1,6 @@
+{"id": "hook_spf_shlok", "voice_id": "shlok", "status": 200, "ssml": true, "billable": 74, "bytes": 456218}
+{"id": "cue_spf_shlok", "voice_id": "shlok", "status": 200, "ssml": true, "billable": 63, "bytes": 352026}
+{"id": "hook_spf_kathan", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 74, "bytes": 450382}
+{"id": "cue_spf_kathan", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 63, "bytes": 349930}
+{"id": "hook_spf_aditya", "voice_id": "aditya", "status": 200, "ssml": true, "billable": 74, "bytes": 442282}
+{"id": "cue_spf_aditya", "voice_id": "aditya", "status": 200, "ssml": true, "billable": 63, "bytes": 333722}
