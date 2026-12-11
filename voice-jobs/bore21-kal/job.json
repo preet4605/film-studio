@@ -1,0 +1,135 @@
+{
+  "id": "bore21-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "b21_n1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "हॉरर रील का नियम आधा सुना, तो रात को आधा ही बचाएगा।"
+    },
+    {
+      "id": "b21_n2",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और दो बजे के बाद, हर रील का नियम सच होता है।"
+    },
+    {
+      "id": "b21_n3",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु हर रील आधी देखकर लिखती, \"बोर।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।"
+    },
+    {
+      "id": "b21_n4",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "उस रात, अगली रील में उसका अपना कमरा था।"
+    },
+    {
+      "id": "b21_n5",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "गद्दे के नीचे से, ठीक उसके सीने के नीचे, किसी ने खुरचा।"
+    },
+    {
+      "id": "b21_n6",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पहला नियम याद आया। वो रेंगे, तो रोशनी उसकी तरफ़ मत करना।"
+    },
+    {
+      "id": "b21_n7",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "रोशनी में वो तेज़ चलता है। ये हिस्सा, उसने स्किप किया था।"
+    },
+    {
+      "id": "b21_n8",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "फिर चादर नीचे खिसकने लगी। और दूसरा नियम। वो चादर खींचे, तो छोड़ देना।"
+    },
+    {
+      "id": "b21_n9",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "फिर पलंग के नीचे से, आशु की ही आवाज़ में, किसी ने फुसफुसाया,"
+    },
+    {
+      "id": "b21_m1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या बोर रील।"
+    },
+    {
+      "id": "b21_n10",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "उलटा फ़ोन काँपा, और बुझ गया।"
+    },
+    {
+      "id": "b21_n11",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और आख़िरी, तीसरा नियम। उसी सबसे बोर रील से। चालीसा बजाना। ज़ोर से।"
+    },
+    {
+      "id": "b21_n12",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "टेप अटक गया।"
+    },
+    {
+      "id": "b21_a1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "अगर वो बोरिंग रील ना देखी होती, तो आज ना बचती।"
+    },
+    {
+      "id": "b21_a2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तुम भी, रील पूरी देखना।"
+    },
+    {
+      "id": "b21_chal",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि। बुद्धिहीन तनु जानिके, सुमिरौं पवन कुमार। बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार।"
+    }
+  ],
+  "submitted_at": "2026-12-11T10:36:01Z"
+}
