@@ -1,0 +1,143 @@
+{
+  "id": "bore22-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "b22_n3a",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु हर रील आधी देखकर लिखती, \"बोर।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।"
+    },
+    {
+      "id": "b22_n11a",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और आख़िरी, तीसरा नियम। उसी बोर रील से, जो उसने पूरी देखी थी। चालीसा बजाना। ज़ोर से।"
+    },
+    {
+      "id": "b22_m1a",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या बोर रील।"
+    },
+    {
+      "id": "b22_n3b",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु हर रील आधी देखकर लिखती, \"बोर्।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।"
+    },
+    {
+      "id": "b22_n11b",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और आख़िरी, तीसरा नियम। उसी बोर् रील से, जो उसने पूरी देखी थी। चालीसा बजाना। ज़ोर से।"
+    },
+    {
+      "id": "b22_m1b",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या बोर् रील।"
+    },
+    {
+      "id": "b22_n3c",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु हर रील आधी देखकर लिखती, \"bore।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।"
+    },
+    {
+      "id": "b22_n11c",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और आख़िरी, तीसरा नियम। उसी bore रील से, जो उसने पूरी देखी थी। चालीसा बजाना। ज़ोर से।"
+    },
+    {
+      "id": "b22_m1c",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या bore रील।"
+    },
+    {
+      "id": "b22_n3d",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु हर रील आधी देखकर लिखती, \"बॉर।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।"
+    },
+    {
+      "id": "b22_n11d",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और आख़िरी, तीसरा नियम। उसी बॉर रील से, जो उसने पूरी देखी थी। चालीसा बजाना। ज़ोर से।"
+    },
+    {
+      "id": "b22_m1d",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या बॉर रील।"
+    },
+    {
+      "id": "b22_m1e",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये क्या बोऱ रील।"
+    },
+    {
+      "id": "b22_n6",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पहला नियम। वो रेंगे, तो रोशनी उसकी तरफ़ मत करना। ये रील, आशु ने स्किप की थी।"
+    },
+    {
+      "id": "b22_n7",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "रोशनी में, वो और तेज़ चलता है।"
+    },
+    {
+      "id": "b22_n8",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "फिर चादर नीचे खिसकने लगी। दूसरा नियम। वो चादर खींचे, तो छोड़ देना। ये भी, उसने स्किप की थी।"
+    },
+    {
+      "id": "b22_n13",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "उस रात के बाद, आशु हर रील आख़िर तक देखती है। और लाइक भी करती है।"
+    }
+  ],
+  "submitted_at": "2026-12-11T11:20:56Z"
+}
