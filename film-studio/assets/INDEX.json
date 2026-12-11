@@ -256,6 +256,25 @@
    "notes": "drawToon(ctx, CAST.ghost, st); remake toon kit"
   },
   {
+   "name": "ghoul-under-bed",
+   "type": "character",
+   "tags": [
+    "creature",
+    "ghost",
+    "long hair",
+    "one eye",
+    "crawl",
+    "under the bed",
+    "kamra-style",
+    "night"
+   ],
+   "from": "bore-reel",
+   "path": "assets/character/ghoul-under-bed/ghoul.mjs",
+   "thumb": "assets/character/ghoul-under-bed/ghoul_thumb.png",
+   "variants": [],
+   "notes": "ghoulHead(x,{t,eye,mouth,part,look,glow,tilt,hairLen}) and ghoulCrawl(x,{t,reach,eye,mouth,glow}). Pale too-thin girl-shape, wet hair over the face, one big eye, wrong-way jointed arms. Keep it in the dark: light it with one lamp, show the eye and a hair rim. Pair with creatureHand."
+  },
+  {
    "name": "maa",
    "type": "character",
    "tags": [
@@ -581,6 +600,26 @@
    "notes": "full shot code of every finished reel (remakes scene.mjs, originals shots.mjs); copy a shot function and its helpers. Data files derived from creator audio (lines, envelopes, hits) are not included."
   },
   {
+   "name": "rule-card-slam",
+   "type": "kits",
+   "tags": [
+    "rule",
+    "title card",
+    "slam",
+    "smack",
+    "niyam",
+    "hindi text",
+    "hit",
+    "chroma",
+    "flash"
+   ],
+   "from": "bore-reel",
+   "path": "assets/kits/rule-card-slam/rulecard.mjs",
+   "thumb": "assets/kits/rule-card-slam/rulecard_thumb.png",
+   "variants": [],
+   "notes": "ruleCard(ctx,{t,n:1|2|3,title,text,keys,y,dur,canvas}) drawn after the light pass. Scale punch + shake + flash + chroma; card 3 (आख़िरी, तीसरा नियम) red with cracks, hits hardest. Pair each with sfx_horror.slam(1 or 1.45) placed at slam-0.25 s and a spec.hits entry."
+  },
+  {
    "name": "phone-family-chat",
    "type": "prop",
    "tags": [
@@ -614,6 +653,25 @@
    "thumb": "",
    "variants": [],
    "notes": "phone UI for in-reel shots (cool grainy frame, icons, progress bar), phone held to camera, comment-reply sticker with fictional handle"
+  },
+  {
+   "name": "dadi-cassette-recorder",
+   "type": "props",
+   "tags": [
+    "radio",
+    "cassette",
+    "tape recorder",
+    "dadi",
+    "shelf",
+    "hanuman chalisa",
+    "prop",
+    "static"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/dadi-cassette-recorder/radio.mjs",
+   "thumb": "assets/props/dadi-cassette-recorder/radio_thumb.png",
+   "variants": [],
+   "notes": "cassetteRecorder(x,{t,state:'off'|'static'|'play',level,dial}) and radioShelf(x,o). Reels turn and the amber dial glows when playing; LED and dial flicker on static. Sound: sfx_horror.tape_click, radio_static, tape_play(voice)."
   },
   {
    "name": "bedroom-moon-window",
@@ -1007,6 +1065,30 @@
    "thumb": "",
    "variants": [],
    "notes": "procedural, ours"
+  },
+  {
+   "name": "horror-hit-kit",
+   "type": "sound",
+   "tags": [
+    "sub hit",
+    "slam",
+    "reversed scream",
+    "riser",
+    "creature breath",
+    "clicks",
+    "nail scratch",
+    "sheet drag",
+    "bed creak",
+    "ear breath",
+    "glitch",
+    "tape",
+    "radio static"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sound/horror-hit-kit/sfx_horror.py",
+   "thumb": "",
+   "variants": [],
+   "notes": "Synthesized (no samples). Import next to tools/sfx.py. Measured, not heard."
   },
   {
    "name": "parchhai-day-folk-bed",
