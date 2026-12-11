@@ -1,0 +1,479 @@
+[
+  {
+    "id": "aadi",
+    "name": "Aadi",
+    "gender": "male",
+    "locale": "hi-IN",
+    "tags": [
+      "use-case:e-learning",
+      "use-case:work",
+      "age:young-adult",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "use-case:customer-service-ivr",
+      "timbre:neutral",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": true,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "aamir",
+    "name": "Aamir",
+    "gender": "male",
+    "locale": "ur-IN",
+    "tags": [
+      "use-case:e-learning",
+      "use-case:work",
+      "age:young-adult",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "use-case:customer-service-ivr",
+      "timbre:neutral",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "aarav",
+    "name": "Aarav",
+    "gender": "male",
+    "locale": "te-IN",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": 3,
+    "type": "shared"
+  },
+  {
+    "id": "aatos",
+    "name": "Aatos",
+    "gender": "male",
+    "locale": "fi-FI",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": 4,
+    "type": "shared"
+  },
+  {
+    "id": "abai",
+    "name": "Abai",
+    "gender": "male",
+    "locale": "kk-KZ",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": 1,
+    "type": "shared"
+  },
+  {
+    "id": "abhay",
+    "name": "Abhay",
+    "gender": "male",
+    "locale": "hi-IN",
+    "tags": [
+      "age:middle-aged",
+      "use-case:e-learning",
+      "use-case:work",
+      "use-case:audiobook",
+      "use-case:customer-service-ivr",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": true,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "abhijit",
+    "name": "Abhijit",
+    "gender": "male",
+    "locale": "bn-IN",
+    "tags": [
+      "use-case:e-learning",
+      "use-case:work",
+      "age:young-adult",
+      "timbre:relaxed",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "timbre:bright",
+      "use-case:customer-service-ivr",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "aditya",
+    "name": "Aditya",
+    "gender": "male",
+    "locale": "hi-IN",
+    "tags": [
+      "age:middle-aged",
+      "use-case:e-learning",
+      "use-case:work",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "use-case:customer-service-ivr",
+      "timbre:neutral",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": true,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "aftab",
+    "name": "Aftab",
+    "gender": "male",
+    "locale": "ur-IN",
+    "tags": [
+      "use-case:e-learning",
+      "use-case:work",
+      "age:young-adult",
+      "use-case:audiobook",
+      "use-case:customer-service-ivr",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alec",
+    "name": "Alec",
+    "gender": "male",
+    "locale": "en-GB",
+    "tags": [
+      "age:middle-aged",
+      "use-case:voice-agent",
+      "label:new-voice",
+      "use-case:animation",
+      "use-case:narration",
+      "use-case:movies",
+      "pitch:low",
+      "use-case:work",
+      "use-case:video-narration",
+      "timbre:relaxed",
+      "use-case:non-fiction",
+      "pitch:mid",
+      "accent:british",
+      "fictiongenre:mystery",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "use-case:podcast",
+      "content-type:news",
+      "style:classic",
+      "use-case:audiobook-long-form"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.2",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alejandro",
+    "name": "Alejandro",
+    "gender": "male",
+    "locale": "es-MX",
+    "tags": [
+      "use-case:social-media",
+      "use-case:animation",
+      "use-case:work",
+      "age:young-adult",
+      "use-case:video-narration",
+      "use-case:audiobook",
+      "use-case:podcast",
+      "timbre:bright",
+      "use-case:customer-service-ivr",
+      "use-case:advertisement",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alessio-agent",
+    "name": "Alessio",
+    "gender": "male",
+    "locale": "it-IT",
+    "tags": [
+      "use-case:voice-agent",
+      "use-case:conversational-ai",
+      "use-case:movies",
+      "pitch:low",
+      "age:young-adult",
+      "use-case:video-narration",
+      "timbre:relaxed",
+      "pitch:mid",
+      "use-case:conversational",
+      "use-case:customer-service-ivr",
+      "gender:male",
+      "style:vibrant"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alexandre",
+    "name": "Alexandre",
+    "gender": "male",
+    "locale": "fr-FR",
+    "tags": [
+      "age:middle-aged",
+      "use-case:social-media",
+      "use-case:e-learning",
+      "use-case:work",
+      "timbre:relaxed",
+      "use-case:audiobook",
+      "use-case:meditation",
+      "use-case:podcast",
+      "use-case:customer-service-ivr",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alexandru",
+    "name": "Alexandru",
+    "gender": "male",
+    "locale": "ro-RO",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": 1,
+    "type": "shared"
+  },
+  {
+    "id": "alexei",
+    "name": "Alexei",
+    "gender": "male",
+    "locale": "ru-RU",
+    "tags": [
+      "use-case:conversational-ai",
+      "use-case:social-media",
+      "use-case:e-learning",
+      "age:young-adult",
+      "use-case:video-narration",
+      "use-case:podcast",
+      "timbre:bright",
+      "use-case:gaming",
+      "use-case:advertisement",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alfonso",
+    "name": "Alfonso",
+    "gender": "male",
+    "locale": "en-US",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.2",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alok",
+    "name": "Alok",
+    "gender": "male",
+    "locale": "hi-IN",
+    "tags": [
+      "age:middle-aged",
+      "use-case:conversational-ai",
+      "use-case:social-media",
+      "use-case:animation",
+      "use-case:video-narration",
+      "timbre:bright",
+      "use-case:gaming",
+      "use-case:advertisement",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": true,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alper",
+    "name": "Alper",
+    "gender": "male",
+    "locale": "tr-TR",
+    "tags": [
+      "age:middle-aged",
+      "use-case:conversational-ai",
+      "use-case:social-media",
+      "use-case:e-learning",
+      "use-case:video-narration",
+      "use-case:podcast",
+      "timbre:bright",
+      "use-case:gaming",
+      "use-case:advertisement",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "alton",
+    "name": "Alton",
+    "gender": "male",
+    "locale": "en-US",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.2",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "amey",
+    "name": "Amey",
+    "gender": "male",
+    "locale": "mr-IN",
+    "tags": [
+      "use-case:conversational-ai",
+      "use-case:social-media",
+      "use-case:animation",
+      "age:young-adult",
+      "use-case:video-narration",
+      "use-case:podcast",
+      "timbre:bright",
+      "use-case:gaming",
+      "use-case:advertisement",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "amir",
+    "name": "Amir",
+    "gender": "male",
+    "locale": "fr-FR",
+    "tags": [
+      "use-case:social-media",
+      "use-case:animation",
+      "use-case:e-learning",
+      "age:young-adult",
+      "use-case:video-narration",
+      "use-case:podcast",
+      "use-case:audiobook-long-form",
+      "use-case:marketing-content"
+    ],
+    "models": [
+      "simba-3.0",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  },
+  {
+    "id": "amon",
+    "name": "Amon",
+    "gender": "male",
+    "locale": "en-US",
+    "tags": [],
+    "models": [
+      "simba-3.0",
+      "simba-3.2",
+      "simba-3.5"
+    ],
+    "hindi": false,
+    "staff_pick_rank": null,
+    "type": "shared"
+  }
+]

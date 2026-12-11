@@ -1,0 +1,136 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "bore_n1",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 43,
+      "bytes": 237034
+    },
+    {
+      "id": "bore_n2",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 30,
+      "bytes": 208570
+    },
+    {
+      "id": "bore_n3",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 29,
+      "bytes": 151946
+    },
+    {
+      "id": "bore_n4",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 38,
+      "bytes": 212590
+    },
+    {
+      "id": "bore_n5",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 47,
+      "bytes": 273906
+    },
+    {
+      "id": "bore_n6",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 61,
+      "bytes": 333898
+    },
+    {
+      "id": "bore_n7",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 33,
+      "bytes": 216978
+    },
+    {
+      "id": "bore_n8",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 37,
+      "bytes": 210334
+    },
+    {
+      "id": "bore_n9",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 16,
+      "bytes": 118190
+    },
+    {
+      "id": "bore_n9b",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 28,
+      "bytes": 163970
+    },
+    {
+      "id": "bore_n10",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 35,
+      "bytes": 210670
+    },
+    {
+      "id": "bore_n11",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 36,
+      "bytes": 209662
+    },
+    {
+      "id": "bore_n12",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 41,
+      "bytes": 266638
+    },
+    {
+      "id": "bore_n13",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 27,
+      "bytes": 191798
+    },
+    {
+      "id": "bore_n14",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 37,
+      "bytes": 238182
+    },
+    {
+      "id": "bore_n15",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 32,
+      "bytes": 238566
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
