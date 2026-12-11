@@ -1,0 +1,37 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/parch-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/parch-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/dhund_w1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n5.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n7.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n10.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n11.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_d1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n12.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n13.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n14.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n15.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n16.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_d2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n17.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_d3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n18.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n19.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n20.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n21.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n22.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_c1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n23.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_d4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_d5.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n24.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n25.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n26.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/parch_n27.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/parch-kal/render_report.json
+
