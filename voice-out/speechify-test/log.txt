@@ -1,0 +1,4 @@
+{"id": "same-line_speechify_shlok", "voice_id": "shlok", "status": 200, "ssml": false, "billable": 100, "bytes": 715214}
+{"id": "same-line_speechify_kathan", "voice_id": "kathan", "status": 200, "ssml": false, "billable": 100, "bytes": 721038}
+{"id": "same-line_speechify_shlok_ssml-slow-low", "voice_id": "shlok", "status": 200, "ssml": true, "billable": 96, "bytes": 1345794}
+{"id": "same-line_speechify_kathan_ssml-slow-low", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 96, "bytes": 1571022}
