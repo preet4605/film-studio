@@ -1,0 +1,252 @@
+{
+  "id": "parch-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "dhund_w1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।"
+    },
+    {
+      "id": "parch_n1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "इस शहर में झूठ बोलो, तो परछाईं पीछे छूट जाती है।",
+      "takes": 3
+    },
+    {
+      "id": "parch_n2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "सच बोलो, तो लौट आती है।"
+    },
+    {
+      "id": "parch_n3",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "इसलिए यहाँ रिश्ते की बात भरी दोपहर में होती है, आँगन की धूप में खड़े होकर।"
+    },
+    {
+      "id": "parch_n4",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "नेता सिर्फ़ रात को भाषण देते हैं।"
+    },
+    {
+      "id": "parch_n5",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "और गली के बच्चे फ़ीते से नापते हैं, किसकी परछाईं कितनी पीछे है।"
+    },
+    {
+      "id": "parch_n6",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मैं बारह साल की हूँ। कल स्कूल की पिकनिक है। पूरी क्लास जा रही है। मुझे छोड़कर।"
+    },
+    {
+      "id": "parch_n7",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मम्मी कहती हैं, मैं धूप में नहीं जा सकती। मेरा सिर दुखता है।"
+    },
+    {
+      "id": "parch_n8",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "स्कूल की हर फ़ोटो में, मैं बरामदे की छाँव में खड़ी हूँ।"
+    },
+    {
+      "id": "parch_n9",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "और ये बात, डॉक्टर भल्ला ने कही है।"
+    },
+    {
+      "id": "parch_n10",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "डॉक्टर भल्ला, हमारे शहर के सबसे पुराने बच्चों वाले डॉक्टर।"
+    },
+    {
+      "id": "parch_n11",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "हर बच्चे से हँसते हुए कहते हैं,"
+    },
+    {
+      "id": "parch_d1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "बस चींटी काटेगी। इंजेक्शन में दर्द नहीं होगा।"
+    },
+    {
+      "id": "parch_n12",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "और उनकी परछाईं? इतनी पीछे, कि किसी ने कभी देखी ही नहीं।"
+    },
+    {
+      "id": "parch_n13",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मुझे लगा, मेरा सिर-दर्द भी उनका एक झूठ है।"
+    },
+    {
+      "id": "parch_n14",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "पिकनिक से पहले, मैं उनका झूठ पकड़ूँगी।"
+    },
+    {
+      "id": "parch_n15",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "इतवार को मैं उनकी परछाईं के निशान ढूँढने निकली। धुंधले, जैसे मिटा हुआ चॉक।"
+    },
+    {
+      "id": "parch_n16",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "पहला निशान हलवाई की दुकान पर।"
+    },
+    {
+      "id": "parch_d2",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "मैं मीठा नहीं खाता।"
+    },
+    {
+      "id": "parch_n17",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "दूसरा, चश्मे वाले के यहाँ।"
+    },
+    {
+      "id": "parch_d3",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "मुझे सब साफ़ दिखता है।"
+    },
+    {
+      "id": "parch_n18",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "फिर निशान आगे बढ़ते गए। नहर के पुल के पार। शहर के आख़िरी छोर तक।"
+    },
+    {
+      "id": "parch_n19",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "सरकारी अस्पताल। बच्चों वाले वार्ड के बाहर, एक लोहे की बेंच।"
+    },
+    {
+      "id": "parch_n20",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "बेंच पर डॉक्टर अंकल की परछाईं बैठी थी। बारह साल से।",
+      "takes": 3
+    },
+    {
+      "id": "parch_n21",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "गोद में कुछ बहुत छोटा पकड़े हुए।"
+    },
+    {
+      "id": "parch_n22",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मैं उनके क्लिनिक गई और पूछा,"
+    },
+    {
+      "id": "parch_c1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मेरा सिर-दर्द झूठ है ना?"
+    },
+    {
+      "id": "parch_n23",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "वो बहुत देर चुप रहे। फिर धीमी आवाज़ में बोले,"
+    },
+    {
+      "id": "parch_d4",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "बारह साल पहले, यहाँ एक बच्ची पैदा हुई थी। साँस नहीं ले रही थी।",
+      "takes": 3
+    },
+    {
+      "id": "parch_d5",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "मैंने उसकी माँ का हाथ पकड़ा, और कहा, बच्ची बिल्कुल ठीक है।",
+      "takes": 3
+    },
+    {
+      "id": "parch_n24",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "उस शाम, मैं पहली बार आँगन की धूप में गई।"
+    },
+    {
+      "id": "parch_n25",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मेरे पैरों के नीचे, कुछ नहीं था।",
+      "takes": 3
+    },
+    {
+      "id": "parch_n26",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "उस दिन के बाद, डॉक्टर अंकल ने एक बात कभी नहीं कही।"
+    },
+    {
+      "id": "parch_n27",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "कि वो झूठ था।",
+      "takes": 3
+    }
+  ],
+  "submitted_at": "2026-12-11T05:38:46Z"
+}
