@@ -1,0 +1,1068 @@
+{
+ "slug": "naai-ki-dukaan-v3",
+ "title": "Naai ki dukaan (v3, rebuilt from a plan)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/naai-plan/build",
+ "out_dir": "/mnt/project-files/films/originals/naai/v3",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/naai/v3/voice.wav",
+  "note": "Kalpa Dev narrator, Aman for Dadaji and the customer; takes picked by Whisper score; 1.3x with n6, n7, c1, n11, n12, n13 slower"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "speaker": "N",
+   "scene": "rule",
+   "text": "सुबह चार बजे नाई की दुकान पर कोई खटखटाए, तो दरवाज़ा खोल देना।",
+   "captions": [
+    {
+     "dev": "सुबह चार बजे",
+     "roman": "सुबह चार बजे"
+    },
+    {
+     "dev": "नाई की दुकान पर",
+     "roman": "नाई की दुकान पर"
+    },
+    {
+     "dev": "कोई खटखटाए,",
+     "roman": "कोई खटखटाए,"
+    },
+    {
+     "dev": "तो दरवाज़ा खोल देना।",
+     "roman": "तो दरवाज़ा खोल देना।"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "speaker": "D",
+   "scene": "rule",
+   "text": "और हजामत पूरी करना। बीच में कभी मत छोड़ना।",
+   "captions": [
+    {
+     "dev": "और हजामत पूरी करना।",
+     "roman": "और हजामत पूरी करना।"
+    },
+    {
+     "dev": "बीच में कभी मत छोड़ना।",
+     "roman": "बीच में कभी मत छोड़ना।"
+    }
+   ],
+   "delivery": "slow"
+  },
+  {
+   "id": "n1",
+   "speaker": "N",
+   "scene": "rule",
+   "text": "दादाजी हर रात यही दोहराते थे। उस सर्दी वो बीमार पड़े, तो दुकान सोनू ने संभाली।",
+   "captions": [
+    {
+     "dev": "दादाजी हर रात",
+     "roman": "दादाजी हर रात"
+    },
+    {
+     "dev": "यही दोहराते थे।",
+     "roman": "यही दोहराते थे।"
+    },
+    {
+     "dev": "उस सर्दी वो बीमार पड़े,",
+     "roman": "उस सर्दी वो बीमार पड़े,"
+    },
+    {
+     "dev": "तो दुकान सोनू ने संभाली।",
+     "roman": "तो दुकान सोनू ने संभाली।"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "scene": "knock",
+   "text": "पहली ही रात, ठीक चार बजे... खट। खट। खट।",
+   "captions": [
+    {
+     "dev": "पहली ही रात,",
+     "roman": "पहली ही रात,"
+    },
+    {
+     "dev": "ठीक चार बजे...",
+     "roman": "ठीक चार बजे..."
+    },
+    {
+     "dev": "खट।",
+     "roman": "खट।"
+    },
+    {
+     "dev": "खट।",
+     "roman": "खट।"
+    },
+    {
+     "dev": "खट।",
+     "roman": "खट।"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "scene": "knock",
+   "text": "बाहर एक बूढ़ा खड़ा था। सफ़ेद धोती, आँखें बंद।",
+   "captions": [
+    {
+     "dev": "बाहर एक बूढ़ा खड़ा था।",
+     "roman": "बाहर एक बूढ़ा खड़ा था।"
+    },
+    {
+     "dev": "सफ़ेद धोती,",
+     "roman": "सफ़ेद धोती,"
+    },
+    {
+     "dev": "आँखें बंद।",
+     "roman": "आँखें बंद।"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "scene": "knock",
+   "text": "वो चुपचाप कुर्सी पर बैठ गया।",
+   "captions": [
+    {
+     "dev": "वो चुपचाप कुर्सी पर बैठ गया।",
+     "roman": "वो चुपचाप कुर्सी पर बैठ गया।"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "scene": "mirror",
+   "text": "सोनू ने झाग लगाया, उस्तरा उठाया, और शीशे में देखा।",
+   "captions": [
+    {
+     "dev": "सोनू ने झाग लगाया,",
+     "roman": "सोनू ने झाग लगाया,"
+    },
+    {
+     "dev": "उस्तरा उठाया,",
+     "roman": "उस्तरा उठाया,"
+    },
+    {
+     "dev": "और शीशे में देखा।",
+     "roman": "और शीशे में देखा।"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "scene": "mirror",
+   "text": "शीशे में कुर्सी खाली थी।",
+   "captions": [
+    {
+     "dev": "शीशे में कुर्सी खाली थी।",
+     "roman": "शीशे में कुर्सी खाली थी।"
+    }
+   ],
+   "delivery": "slow"
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "scene": "mirror",
+   "text": "बस झाग, हवा में एक चेहरे की शक्ल में टँगा था।",
+   "captions": [
+    {
+     "dev": "बस झाग,",
+     "roman": "बस झाग,"
+    },
+    {
+     "dev": "हवा में एक चेहरे की",
+     "roman": "हवा में एक चेहरे की"
+    },
+    {
+     "dev": "शक्ल में टँगा था।",
+     "roman": "शक्ल में टँगा था।"
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "scene": "mirror",
+   "text": "सोनू का हाथ, आधे गाल पर रुक गया। तब कुर्सी से बहुत धीमी आवाज़ आई,",
+   "captions": [
+    {
+     "dev": "सोनू का हाथ,",
+     "roman": "सोनू का हाथ,"
+    },
+    {
+     "dev": "आधे गाल पर रुक गया।",
+     "roman": "आधे गाल पर रुक गया।"
+    },
+    {
+     "dev": "तब कुर्सी से",
+     "roman": "तब कुर्सी से"
+    },
+    {
+     "dev": "बहुत धीमी आवाज़ आई,",
+     "roman": "बहुत धीमी आवाज़ आई,"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "speaker": "C",
+   "scene": "mirror",
+   "text": "रुक क्यों गया? पूरा कर।",
+   "captions": [
+    {
+     "dev": "रुक क्यों गया?",
+     "roman": "रुक क्यों गया?"
+    },
+    {
+     "dev": "पूरा कर।",
+     "roman": "पूरा कर।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "scene": "mirror",
+   "text": "सोनू उस्तरा फेंककर भाग गया।",
+   "captions": [
+    {
+     "dev": "सोनू उस्तरा फेंककर",
+     "roman": "सोनू उस्तरा फेंककर"
+    },
+    {
+     "dev": "भाग गया।",
+     "roman": "भाग गया।"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "सुबह घर से रोने की आवाज़ आई। दादाजी रात में गुज़र गए थे।",
+   "captions": [
+    {
+     "dev": "सुबह घर से",
+     "roman": "सुबह घर से"
+    },
+    {
+     "dev": "रोने की आवाज़ आई।",
+     "roman": "रोने की आवाज़ आई।"
+    },
+    {
+     "dev": "दादाजी रात में",
+     "roman": "दादाजी रात में"
+    },
+    {
+     "dev": "गुज़र गए थे।",
+     "roman": "गुज़र गए थे।"
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "आख़िरी स्नान के लिए उन्हें लिटाया गया...",
+   "captions": [
+    {
+     "dev": "आख़िरी स्नान के लिए",
+     "roman": "आख़िरी स्नान के लिए"
+    },
+    {
+     "dev": "उन्हें लिटाया गया...",
+     "roman": "उन्हें लिटाया गया..."
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "तो सबने देखा, दादाजी की आधी दाढ़ी बनी हुई थी।",
+   "captions": [
+    {
+     "dev": "तो सबने देखा,",
+     "roman": "तो सबने देखा,"
+    },
+    {
+     "dev": "दादाजी की आधी दाढ़ी",
+     "roman": "दादाजी की आधी दाढ़ी"
+    },
+    {
+     "dev": "बनी हुई थी।",
+     "roman": "बनी हुई थी।"
+    }
+   ],
+   "delivery": "low, slow"
+  },
+  {
+   "id": "n13",
+   "speaker": "N",
+   "scene": "sting",
+   "text": "और अगली सुबह चार बजे... दरवाज़ा फिर खटखटाया।",
+   "captions": [
+    {
+     "dev": "और अगली सुबह चार बजे...",
+     "roman": "और अगली सुबह चार बजे..."
+    },
+    {
+     "dev": "दरवाज़ा फिर खटखटाया।",
+     "roman": "दरवाज़ा फिर खटखटाया।"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "K1": "n2.w6",
+  "K2": "n2.w7",
+  "K3": "n2.w8",
+  "HIT1": "n6.w3",
+  "HIT2": "c1.end+0.1",
+  "HIT3": "n12.w5",
+  "KF1": "n13.end+0.35",
+  "KF2": "n13.end+0.8",
+  "KF3": "n13.end+1.25",
+  "END": "n13.end+2.9"
+ },
+ "picture": {
+  "shotpack": "naai-barber-shop",
+  "cap_y": 1270,
+  "fade_in": 0.1,
+  "params": {
+   "scares": [
+    "@K1",
+    "@K2",
+    "@K3",
+    "@HIT1",
+    "@HIT2",
+    "@HIT3",
+    "@KF1",
+    "@KF2",
+    "@KF3"
+   ]
+  },
+  "keywords": {
+   "h1": [
+    "चार",
+    "खोल"
+   ],
+   "d1": [
+    "पूरी",
+    "कभी"
+   ],
+   "n1": [
+    "सोनू"
+   ],
+   "n2": [
+    "चार",
+    "खट।"
+   ],
+   "n3": [
+    "आँखें",
+    "बंद।"
+   ],
+   "n4": [
+    "कुर्सी"
+   ],
+   "n5": [
+    "शीशे"
+   ],
+   "n6": [
+    "खाली"
+   ],
+   "n7": [
+    "चेहरे"
+   ],
+   "n8": [
+    "आधे"
+   ],
+   "c1": [
+    "पूरा"
+   ],
+   "n9": [
+    "भाग"
+   ],
+   "n10": [
+    "गुज़र"
+   ],
+   "n11": [
+    "आख़िरी"
+   ],
+   "n12": [
+    "आधी",
+    "दाढ़ी"
+   ],
+   "n13": [
+    "फिर"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@K1",
+    "amt": 0.5,
+    "len": 0.3
+   },
+   {
+    "at": "@K2",
+    "amt": 0.5,
+    "len": 0.3
+   },
+   {
+    "at": "@K3",
+    "amt": 0.5,
+    "len": 0.3
+   },
+   {
+    "at": "@HIT1",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@HIT2",
+    "amt": 0.7,
+    "len": 0.6
+   },
+   {
+    "at": "@HIT3",
+    "amt": 1,
+    "len": 1.1
+   },
+   {
+    "at": "@KF1",
+    "amt": 0.5,
+    "len": 0.35
+   },
+   {
+    "at": "@KF2",
+    "amt": 0.75,
+    "len": 0.35
+   },
+   {
+    "at": "@KF3",
+    "amt": 1.0,
+    "len": 0.35
+   }
+  ],
+  "no_captions": [
+   [
+    "@KF1-0.2",
+    999
+   ]
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "moonlight on the lane, the shop sign and the door slats lit amber from inside",
+     "amb": 0.26,
+     "pow": 1.2,
+     "gain": 2.5
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@h1.w9",
+    "light": {
+     "source": "one bulb over the shop wall clock, 3:59, the rest in shadow",
+     "amb": 0.22,
+     "pow": 1.2,
+     "gain": 2.4
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@d1.start",
+    "light": {
+     "source": "warm lantern from the left on Dadaji's face, side-lit, black corners",
+     "amb": 0.2,
+     "pow": 1.25,
+     "gain": 2.0
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@n1.w6",
+    "light": {
+     "source": "a single bedside diya, Dadaji sick in bed, Sonu takes the key",
+     "amb": 0.2,
+     "pow": 1.25,
+     "gain": 2.0
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@n1.end",
+    "light": {
+     "source": "blue moonlight through the shop window, Sonu asleep on the bench, clock towards 4",
+     "amb": 0.38,
+     "pow": 1.1,
+     "gain": 3.0
+    },
+    "lead": -0.05
+   },
+   {
+    "id": "S6",
+    "start": "@K1",
+    "light": {
+     "source": "moonlight on Sonu's face, eyes snap open on the first knock",
+     "amb": 0.4,
+     "pow": 1.05,
+     "gain": 3.4
+    },
+    "lead": 0.02
+   },
+   {
+    "id": "S7",
+    "start": "@K2",
+    "light": {
+     "source": "moonlight through the door slats, the door rattles from outside",
+     "amb": 0.4,
+     "pow": 1.05,
+     "gain": 3.4
+    },
+    "lead": 0.08
+   },
+   {
+    "id": "S8",
+    "start": "@n3.start",
+    "light": {
+     "source": "cold moonlight behind the old man in the doorway, his face edge-lit only",
+     "amb": 0.34,
+     "pow": 1.1,
+     "gain": 2.1
+    },
+    "override": {
+     "vig": 0.55,
+     "grade": [
+      "#1c2848",
+      0.4,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@n4.start",
+    "light": {
+     "source": "one bulb over the chair, mirror view, everything past the chair in shadow",
+     "amb": 0.22,
+     "pow": 1.15,
+     "gain": 2.1
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@n5.start",
+    "light": {
+     "source": "the same bulb, lather and razor, his closed eyes towards the mirror",
+     "amb": 0.18,
+     "pow": 1.2,
+     "gain": 1.5
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@n6.start",
+    "light": {
+     "source": "the bulb in the mirror: the chair empty in its reflection",
+     "amb": 0.18,
+     "pow": 1.2,
+     "gain": 1.5
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@n7.start",
+    "light": {
+     "source": "cold blue spill on the mirror, the lather face hanging in the air",
+     "amb": 0.22,
+     "pow": 1.15,
+     "gain": 2.1
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@n8.start",
+    "light": {
+     "source": "the bulb on Sonu's hand, razor stopped on half the cheek",
+     "amb": 0.22,
+     "pow": 1.15,
+     "gain": 2.1
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@c1.start",
+    "light": {
+     "source": "cold blue light on the customer, eyes closed, speaking",
+     "amb": 0.34,
+     "pow": 1.0,
+     "gain": 4.2
+    },
+    "override": {
+     "vig": 0.6,
+     "grade": [
+      "#3050b0",
+      0.22
+     ]
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@n9.start",
+    "light": {
+     "source": "moonlight through the open door, the razor on the floor, Sonu running out",
+     "amb": 0.26,
+     "pow": 1.1,
+     "gain": 3.0
+    }
+   },
+   {
+    "id": "S16",
+    "start": "@n10.start",
+    "light": {
+     "source": "grey dawn at the house door, Sonu frozen in the doorway"
+    }
+   },
+   {
+    "id": "S17",
+    "start": "@n11.start",
+    "light": {
+     "source": "lamps around the mat, crane down from his feet to his head"
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@n12.start",
+    "light": {
+     "source": "dawn window light on Dadaji's face: half the beard shaved",
+     "amb": 0.4,
+     "pow": 1.1,
+     "gain": 2.6
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@n13.start",
+    "light": {
+     "source": "moonlight on the shop door again, the knocking (loops to frame 1)",
+     "amb": 0.24,
+     "pow": 1.15,
+     "gain": 2.6
+    }
+   }
+  ]
+ },
+ "sound": {
+  "seed": 41,
+  "voice_fx": [
+   {
+    "line": "c1",
+    "echo": [
+     [
+      0.22,
+      0.28
+     ],
+     [
+      0.45,
+      0.12
+     ]
+    ],
+    "echo_lp": 2200
+   }
+  ],
+  "bed": {
+   "key": 55.0,
+   "seed": 7,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@n5.start",
+     "@n9.start"
+    ],
+    [
+     "@n11.start",
+     "@HIT3+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@n5.start+0.5",
+     "@HIT1-0.7"
+    ],
+    [
+     "@n7.start",
+     "@c1.start"
+    ]
+   ],
+   "drops": [
+    [
+     "@K1",
+     0.8
+    ],
+    [
+     "@HIT1",
+     0.7
+    ],
+    [
+     "@HIT2",
+     0.6
+    ],
+    [
+     "@HIT3",
+     0.6
+    ],
+    [
+     "@KF1",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "motifs": [
+   {
+    "fn": "tick",
+    "from": "@n1.start",
+    "to": "@K1-0.9",
+    "every": 1.0,
+    "jitter": 0,
+    "floor": -35,
+    "close_db": 0,
+    "keys": [
+     [
+      "@n1.start",
+      -20
+     ],
+     [
+      "@K1-1",
+      -16
+     ]
+    ],
+    "note": "the shop clock; stops dead before the first knock"
+   }
+  ],
+  "events": [
+   {
+    "at": "@K1-0.02",
+    "fn": "knock",
+    "rel": 0,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@K2-0.02",
+    "fn": "knock",
+    "rel": 1,
+    "args": [
+     1.15
+    ]
+   },
+   {
+    "at": "@K3-0.02",
+    "fn": "knock",
+    "rel": 2,
+    "args": [
+     1.3
+    ]
+   },
+   {
+    "at": "@n3.start-0.3",
+    "fn": "creak",
+    "rel": -8,
+    "args": [
+     1.8
+    ],
+    "note": "the door opens"
+   },
+   {
+    "at": "@n5.w2",
+    "fn": "brush",
+    "rel": -12,
+    "args": [
+     1.3
+    ],
+    "note": "lather"
+   },
+   {
+    "at": "@n5.w4",
+    "fn": "scrape",
+    "rel": -14,
+    "args": [
+     0.3
+    ],
+    "note": "razor picked up"
+   },
+   {
+    "at": "@n6.start-0.85",
+    "fn": "breath_in",
+    "rel": -6,
+    "args": [
+     0.8
+    ]
+   },
+   {
+    "at": "@n8.start+0.2",
+    "fn": "scrape",
+    "rel": -10,
+    "args": [
+     0.6
+    ],
+    "note": "razor on the cheek"
+   },
+   {
+    "at": "@n9.w2",
+    "fn": "metal_drop",
+    "rel": -6,
+    "args": [],
+    "note": "razor hits the floor"
+   },
+   {
+    "at": "@n9.w3",
+    "fn": "footsteps",
+    "rel": -8,
+    "args": [
+     7,
+     0.2
+    ]
+   },
+   {
+    "at": "@KF1-1.4",
+    "fn": "riser",
+    "rel": -10,
+    "args": [
+     1.4
+    ],
+    "bus": "fx"
+   },
+   {
+    "at": "@KF1",
+    "fn": "knock",
+    "rel": 2,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@KF2",
+    "fn": "knock",
+    "rel": 4,
+    "args": [
+     1.3
+    ]
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      3.0
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "knock",
+     "args": [
+      1.6
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      40
+     ],
+     "offset": 0.02
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@HIT1",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@HIT2",
+    "rel": 5,
+    "kind": "soft"
+   },
+   {
+    "at": "@HIT3",
+    "rel": 9,
+    "kind": "reveal"
+   },
+   {
+    "at": "@KF3",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -14,
+   "lead": 0.3,
+   "len": 0.45,
+   "at": [
+    "@d1.start",
+    "@n1.w6",
+    "@n1.end",
+    "@n3.start",
+    "@n4.start",
+    "@n6.start",
+    "@n7.start",
+    "@c1.start",
+    "@n10.start",
+    "@n12.start",
+    "@n13.start"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -17,
+  "tp": -1.5
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 540,
+  "lines": [
+   "सुबह *4 बजे*",
+   "दरवाज़ा खटखटाए तो..."
+  ]
+ },
+ "ship": {
+  "variety_slug": "naai-ki-dukaan-v3",
+  "posting": "/mnt/project-files/films/originals/naai/v3/POSTING.md",
+  "pace_band": [
+   2.6,
+   3.8
+  ],
+  "key_words": [
+   "हजामत",
+   "दाढ़ी"
+  ],
+  "variety": {
+   "subgenre": "folk supernatural (family rule)",
+   "format": "storyteller",
+   "ending": "loop"
+  },
+  "twist_t": "@HIT3",
+  "cover_no_twist": "The barber shop door in the lane at 4 AM with the rule text (the hook, first 2 s). No customer, no mirror, no lather face, no Dadaji on the mat.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "sonu-barber",
+   "dada-naai",
+   "dada-ghost",
+   "originals-amber-room",
+   "originals-night-rooftops-road",
+   "naai-barber-shop"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 90,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@n3.start",
+     "@n6.start"
+    ],
+    [
+     "@n7.start",
+     "@n9.start"
+    ],
+    [
+     "@n12.start",
+     "@n13.start"
+    ]
+   ],
+   "holds": [
+    [
+     "@KF3+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

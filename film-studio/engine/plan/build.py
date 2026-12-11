@@ -61,7 +61,13 @@ def main():
         run('sound', [sys.executable, os.path.join(HERE, 'sound.py'), build])
         M = plan.get('master', {})
         run('master', [sys.executable, os.path.join(HERE, 'master.py'), os.path.join(build, 'mix_raw.wav'), os.path.join(build, 'mix_m.wav'), str(M.get('lufs', -17)), str(M.get('tp', -1.5))])
-    if os.path.exists(pic_mp4) and os.path.exists(os.path.join(build, 'mix_m.wav')): run('mux', ['ffmpeg', '-v', 'error', '-y', '-i', pic_mp4, '-i', os.path.join(build, 'mix_m.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', video])
+    fresh = os.path.exists(video) and all(os.path.getmtime(video) > os.path.getmtime(f) for f in (pic_mp4, os.path.join(build, 'mix_m.wav')) if os.path.exists(f))
+    if os.path.exists(pic_mp4) and os.path.exists(os.path.join(build, 'mix_m.wav')) and not fresh:  # x264 output differs run to run: don't re-mux an unchanged film (the hosted copy must match)
+        # delivery: the per-shot files are crf 17 for re-cutting; film grain can push them past 8 Mbps (Boring 135 MB, Naai 97 MB),
+        # too big for GitHub hosting (100 MB cap) and slow for Instagram's fetch, so cap the final video at 8 Mbps when needed
+        mbps = os.path.getsize(pic_mp4) * 8 / 1e6 / max(1.0, tl['duration_s'])
+        vc = ['-c:v', 'copy'] if mbps <= 8.5 else ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p']
+        run('mux', ['ffmpeg', '-v', 'error', '-y', '-i', pic_mp4, '-i', os.path.join(build, 'mix_m.wav'), '-map', '0:v', '-map', '1:a', *vc, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', video])
 
     if 'cover' not in skip and plan.get('cover'):
         C = resolve(plan['cover'], A); frame = os.path.join(build, 'cover_frame.png'); cover = os.path.join(out_dir, f'{slug}-cover.jpg')

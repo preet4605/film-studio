@@ -4415,6 +4415,44 @@
    "thumb": "assets/shotpacks/night-bedroom-creature/thumb.jpg",
    "variants": [],
    "notes": "28 drawn shots from Boring reel v2c by id (S1..S20): phone reel hook, under-bed creature, light-pool snap, sheet drag, mimic face, phone dies, run to the recorder, the rise, Hanuman ji impact frame, safe nights, tape cliffhanger. export shotpack(timeline, T, params) -> {shots, light, post}; the plan (engine/plan, reels/bore-reel/plan.json) gives order, timing, light, cards, flicker and red lifts."
+  },
+  {
+   "name": "naai-barber-shop",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "night",
+    "barber shop",
+    "mirror",
+    "razor",
+    "lather",
+    "ghost customer",
+    "dadaji",
+    "dawn",
+    "last bath",
+    "4 am knock",
+    "plan engine"
+   ],
+   "from": "naai-ki-dukaan-v3",
+   "path": "assets/shotpacks/naai-barber-shop/index.mjs",
+   "thumb": "assets/shotpacks/naai-barber-shop/thumb.jpg",
+   "variants": [],
+   "notes": "19 drawn shots from Naai ki dukaan by id (S1..S19): lane and shop door at night, clock 3:59, Dadaji gives the rule, sick in bed, Sonu asleep, knocks, the old man at the door, chair and mirror, empty chair in the mirror, lather face in the air, razor stopped, the customer speaks, Sonu runs, dawn crying, body on the mat, half-shaved beard, door again. export shotpack(timeline, T, params {scares}) -> {shots, light, post}; reads words n2.w6-8, n5, n6, c1, n12 and n13 from the timeline; the plan (reels/naai-ki-dukaan/plan.json) gives order, timing and light."
+  },
+  {
+   "name": "naai-ki-dukaan-v3-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "naai-ki-dukaan-v3"
+   ],
+   "from": "naai-ki-dukaan-v3",
+   "path": "assets/scene/naai-ki-dukaan-v3-kit",
+   "thumb": "assets/scene/naai-ki-dukaan-v3-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-11: 1 source files. Functions: "
   }
  ]
 }

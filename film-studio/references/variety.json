@@ -22,5 +22,11 @@
   "subgenre": "urban survival",
   "format": "radio show + second person",
   "ending": "viewer instruction"
+ },
+ {
+  "slug": "naai-ki-dukaan-v3",
+  "subgenre": "folk supernatural (family rule)",
+  "format": "storyteller",
+  "ending": "loop"
  }
 ]
