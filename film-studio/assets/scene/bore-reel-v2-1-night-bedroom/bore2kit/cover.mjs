@@ -1,0 +1,21 @@
+// cover.mjs <frame.png> <out.jpg>: a film frame + "रील पूरी देखना" ("पूरी" yellow), big, outlined, top third
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { FONT, W, H } from '../kit/core.mjs';
+import fs from 'node:fs';
+const [src, out] = process.argv.slice(2);
+const img = await loadImage(fs.readFileSync(src));
+const c = createCanvas(W, H), x = c.getContext('2d');
+x.drawImage(img, 0, 0, W, H);
+const g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 640);
+const parts = [['रील ', '#ffffff'], ['पूरी', '#ffd21f'], [' देखना', '#ffffff']];
+x.font = `bold 150px ${FONT}`; x.textBaseline = 'middle';
+const tw = parts.reduce((s, [t]) => s + x.measureText(t).width, 0);
+let px = (W - tw) / 2; const py = 300;
+x.save(); x.translate(W / 2, py); x.rotate(-0.03); x.translate(-W / 2, -py);
+for (const [t, col] of parts) {
+  x.lineJoin = 'round'; x.lineWidth = 22; x.strokeStyle = '#0a0608'; x.strokeText(t, px, py);
+  x.fillStyle = col; x.fillText(t, px, py); px += x.measureText(t).width;
+}
+x.restore();
+fs.writeFileSync(out, c.toBuffer('image/jpeg', 90));
+console.log('cover', out);

@@ -34,9 +34,9 @@ if HAVE_VOICE:
     voice[: min(N, len(v))] = v[:N]
     # the mimic: Aashu's own line under the bed, ~3 semitones down, dry, with a ~0.5 s echo tail
     a, b = int((L['m1']['start_s'] - 0.05) * SR), int((L['m1']['end_s'] + 0.1) * SR)
-    seg = voice[a:b].copy(); low = signal.resample(seg, int(len(seg) * 2 ** (3 / 12)))  # ~3 semitones down (also ~19% slower)
+    seg = voice[a:b].copy(); low = seg  # already pitched ~3 semitones down before assembly (vj_out/b21_m1_low.wav)
     out = np.zeros(len(seg) + int(1.6 * SR)); out[: len(low)] += low
-    for k, g in [(1, 0.45), (2, 0.22), (3, 0.1)]: i = int(k * 0.5 * SR); out[i:i + len(low)] += lp(low, 2500) * g
+    for k, g in [(1, 0.35), (2, 0.14)]: i = int(k * 0.5 * SR); out[i:i + len(low)] += lp(low, 2500) * g
     voice[a:b] = 0; place(voice, out, a / SR, 0)
 
 def seg_rms(x, a, b):
@@ -143,7 +143,7 @@ put(fx, bare_steps(1, 0.3), L['n11']['end_s'] + 0.6, -6); put(fx, bare_steps(3, 
 put(fx, nail_scratch(0.35, 2200), L['n11']['end_s'] + 2.0, -3)              # fingers brush her heel
 put(fx, tape_click(), L['n12']['start_s'] - 0.35, -2)
 put(fx, squeal(1.4), L['n12']['start_s'] - 0.2, 0)
-st = radio_static(PLAY - L['n12']['start_s'] + 0.6); st *= np.minimum(1, T(len(st) / SR) / 0.2)
+st = radio_static(PLAY - L['n12']['start_s'] + 0.6); st *= np.minimum(1, (np.arange(len(st)) / SR) / 0.2)
 put(fx, st, L['n12']['start_s'] + 0.9, -2)
 put(fx, ear_breath(1.4), RISE + 0.3, -2)
 put(fx, knock(1.2, 220), RISE + 1.4, -1)                                     # she slams the recorder
@@ -173,8 +173,11 @@ chal = np.zeros(N); HAVE_CHAL = os.path.exists(CH)
 if HAVE_CHAL:
     c, sr = sf.read(CH, dtype='float64'); c = c.mean(1) if c.ndim > 1 else c
     if sr != SR: c = signal.resample_poly(c, SR, sr)
-    d = L['a1']['start_s'] - PLAY + 0.4; c = c[: int(d * SR)]; c = tape_play(c, -30) * np.minimum(1, np.minimum(T(len(c) / SR) / 0.08, (len(c) / SR - T(len(c) / SR)) / 1.2))
-    c *= 10 ** ((VREF + 2.5 - seg_rms(c, 0.2, min(3.0, len(c) / SR))) / 20)
+    d = EYES0 - PLAY - 0.2; c = c[: int(d * SR)]; c = tape_play(c, -30) * np.minimum(1, np.minimum((np.arange(len(c)) / SR) / 0.08, (len(c) / SR - (np.arange(len(c)) / SR)) / 1.5))
+    c *= 10 ** ((VREF + 0.3 - seg_rms(c, 0.2, min(1.6, len(c) / SR))) / 20)
+    # loud from the cassette until Aashu speaks at dawn, then it keeps playing ~14 dB under her
+    tt_c = (np.arange(len(c)) / SR) + PLAY + 0.05; k = (L['a1']['start_s'] - 0.4, L['a1']['start_s'] + 0.2)
+    c *= np.interp(tt_c, [k[0], k[1]], [1.0, 10 ** (-16.5 / 20)])
     place(chal, c, PLAY + 0.05, 0)
 else:  # placeholder until our own Kalpa reading exists: the recorder's hiss and motor only
     put(chal, hp(noise(L['a1']['start_s'] - PLAY), 3000) * 0.3, PLAY + 0.05, -18)

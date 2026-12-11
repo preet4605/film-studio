@@ -5,7 +5,7 @@
 import { W, H, composeLayers, fog, glow, ellipse, rrect, poly, fillStroke, radial, linear, lerp, smooth, easeInOut, clamp, noise1, mulberry32, talkAmt, FONT, blink, vignette, grain } from '../kit/core.mjs';
 import { lamp, keep, lightPost } from '../kit/light.mjs';
 import { aashuHead, aashuUpper, aashuLying, aashuBack, terrorEyes, bow, gingham, AASHU_SKIN, PINK, PINK_D, HAIR } from './chars_aashu.mjs';
-import { creatureCrawl, creatureStand, creatureFace } from './creature.mjs';
+import { creatureCrawl, creatureStand, creatureFace, creatureArm } from './creature.mjs';
 import { cassetteRecorder, radioShelf } from './radio.mjs';
 import { ruleCard } from './rulecard.mjs';
 import { OUT, PHONE_C, wall, curtainWindow, poster, fairyLights, bedBack, pillow, phoneFront, screenUI, reelFrame, reelUI, sticker, glitch } from './sets.mjs';
@@ -192,7 +192,7 @@ export default function spec(tl) {
           { z: 2.4, draw: (x) => { wall(x, { col: '#5a6284' }); x.fillStyle = '#3e3448'; x.fillRect(-500, 760, W + 1000, 40); floor(x, 800, '#4c4460');
             x.fillStyle = '#05060a'; x.fillRect(-500, -500, W + 1000, 520); rrect(x, -500, 0, W + 1000, 70, 10); x.fillStyle = '#6a5a80'; x.fill(); // bed edge overhead
             lamp(x, 560, 1250, 820 * (1 - 0.8 * pull), PHONE_C, 1.0 * (1 - 0.85 * pull)); lamp(x, 1000, 1000, 800, MOON, 0.5, 'moon'); } },
-          { z: 1.6, draw: (x) => { x.save(); x.translate(lerp(440, 640, tw), lerp(1380, 1560, tw)); x.scale(lerp(1.0, 1.3, tw), lerp(1.0, 1.3, tw)); creatureCrawl(x, { t: env.t, eye: 1, stride: snapped ? 0.5 : env.t * 0.4 }); x.restore(); } },
+          { z: 1.6, draw: (x) => { x.save(); x.translate(lerp(380, 520, tw), lerp(1380, 1500, tw)); x.scale(lerp(0.82, 1.02, tw), lerp(0.82, 1.02, tw)); creatureCrawl(x, { t: env.t, eye: 1, stride: snapped ? 0.5 : env.t * 0.4 }); x.restore(); } },
           { z: 1.1, draw: (x) => dust(x, env.t, 900, 900, 0.35) },
         ], cam(env, 1.0, 1.06, 0, 0, 0, 20), env.t);
       },
@@ -235,8 +235,7 @@ export default function spec(tl) {
             x.save(); x.translate(820, 1450 + 60 * sl); x.rotate(-1.4); x.scale(1.2, 1.2); x.restore(); } },
           { z: 1.5, draw: (x) => { // its hand and forearm coming up out of the gap, fingers hooked on the hem
             x.save(); x.translate(780, 1380 + 120 * sl); x.scale(1.5, 1.5);
-            x.lineCap = 'round'; x.beginPath(); x.moveTo(-60, 200); x.quadraticCurveTo(-30, 80, 0, 0); x.lineWidth = 46; x.strokeStyle = OUT; x.stroke(); x.lineWidth = 36; x.strokeStyle = '#9a9f98'; x.stroke();
-            for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(-14 + k * 10, -6); x.quadraticCurveTo(-30 + k * 14, -60, -10 + k * 12, -80 + Math.abs(k - 1.5) * 6); x.lineWidth = 16; x.strokeStyle = OUT; x.stroke(); x.lineWidth = 10; x.strokeStyle = '#9a9f98'; x.stroke(); }
+            creatureArm(x, { a: [60, 420], j: [-70, 200], b: [-10, 10], ha: -1.75, w: 44, s: 1.15, curl: 0.45 + 0.1 * Math.sin(env.t * 3) });
             x.restore(); lamp(x, 780, 1300, 380, MOON, 0.5, 'moon'); } },
         ], cam(env, 1.0, 1.1, 0, 20, 0, 40), env.t);
       },
@@ -269,7 +268,7 @@ export default function spec(tl) {
           { z: 2.6, draw: (x) => { roomWall(x, env.t, { shelf: false }); } },
           { z: 1.0, draw: (x) => { x.save(); x.translate(500, 900); x.scale(3.0, 3.0); aashuHead(x, { t: env.t, eyes: terrorEyes(env.t, { lookY: 0.7, lookX: 0.5 }), brows: 'worried', pressed: true, handMouth: 1, tremble: 1.5, tears: 1, sweat: [[-78, -40, 0.9], [80, -30, 0.7]], bowShake: 1 }); x.restore();
             lamp(x, 900, 700, 800, MOON, 0.7, 'moon'); } },
-          { z: 0.8, draw: (x) => { x.lineCap = 'round'; x.beginPath(); x.moveTo(1200, 1900); x.quadraticCurveTo(1000, 1650, 900, 1560 - 120 * ease(env.p)); x.lineWidth = 70; x.strokeStyle = OUT; x.stroke(); x.lineWidth = 56; x.strokeStyle = '#9a9f98'; x.stroke(); } },
+          { z: 0.8, draw: (x) => { const r = 120 * ease(env.p); creatureArm(x, { a: [1250, 2050], j: [1060, 1800 - r * 0.5], b: [930, 1600 - r], ha: -2.2, w: 70, s: 1.6, curl: 0.4 }); } },
         ], cam(env, 1.0, 1.08, 0, 0, 0, -30), env.t);
       },
     },

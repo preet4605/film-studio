@@ -103,3 +103,7 @@ export function creatureStand(x, o = {}) {
 export function creatureFace(x, o = {}) {
   ghoulHead(x, { t: o.t || 0, eye: o.eye ?? 1, mouth: o.mouth ?? 0.3, part: o.part ?? 0.78, glow: o.glow ?? 0.6, look: o.look || [0, 0], hairLen: o.hairLen ?? 320, tilt: o.tilt ?? 0.08 });
 }
+// a single bony arm with its long-fingered hand: shoulder a -> elbow j -> wrist b, fingers along angle ha
+export function creatureArm(x, { a, j, b, ha = -1.6, w = 40, s = 1, spread = 0.28, curl = 0.35 }) {
+  arm2(x, a, j, b, w, w * 0.7); hand(x, b, ha, s, spread, curl);
+}
