@@ -1,0 +1,91 @@
+{
+  "id": "sametest-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "dhund_hook_kal_dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_kal_dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_kal_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_kal_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_kal_aman",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_kal_aman",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_kal_nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_kal_nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "parch_hook_kal_kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "इस शहर में झूठ बोलो, तो परछाईं पीछे छूट जाती है। सच बोलो, तो लौट आती है।"
+    },
+    {
+      "id": "parch_stake_kal_kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "text": "मैं बारह साल की हूँ। कल स्कूल की पिकनिक है। पूरी क्लास जा रही है। मुझे छोड़कर।"
+    },
+    {
+      "id": "parch_hook_kal_sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "text": "इस शहर में झूठ बोलो, तो परछाईं पीछे छूट जाती है। सच बोलो, तो लौट आती है।"
+    },
+    {
+      "id": "parch_stake_kal_sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "text": "मैं बारह साल की हूँ। कल स्कूल की पिकनिक है। पूरी क्लास जा रही है। मुझे छोड़कर।"
+    }
+  ],
+  "submitted_at": "2026-12-11T05:33:06Z"
+}
