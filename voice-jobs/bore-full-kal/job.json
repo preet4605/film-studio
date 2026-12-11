@@ -1,0 +1,47 @@
+{
+  "id": "bore-full-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "bore_p1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आशु?"
+    },
+    {
+      "id": "bore_b1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तीसरा स्टेप तो तूने कभी सुना ही नहीं। बोर।"
+    },
+    {
+      "id": "bore_a1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "जय हनुमान ज्ञान गुन सागर..."
+    },
+    {
+      "id": "bore_a2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "अगर वो बोरिंग रील ना देखी होती, तो आज ना बचती।"
+    },
+    {
+      "id": "bore_a3",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तुम भी पूरी देखना।"
+    }
+  ],
+  "submitted_at": "2026-12-11T07:33:19Z"
+}
