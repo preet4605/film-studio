@@ -1,0 +1,87 @@
+{
+  "id": "bore-full-spf3",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "bore_n1",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">इस शहर में, हर हॉरर रील का नियम सच होता है।</prosody></speak>"
+    },
+    {
+      "id": "bore_n2",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">बस, ज़रूरत एक ही रात पड़ती है।</prosody></speak>"
+    },
+    {
+      "id": "bore_n3",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">यहाँ कोई रील स्किप नहीं करता।</prosody></speak>"
+    },
+    {
+      "id": "bore_n4",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">आशु रोज़ दो बजे तक रील्स स्क्रॉल करती।</prosody></speak>"
+    },
+    {
+      "id": "bore_n5",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">हर रील आधी देखकर कमेंट करती, \"ये क्या बोर रील।\"</prosody></speak>"
+    },
+    {
+      "id": "bore_n6",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">बस एक रील पूरी देखी थी, गुस्से में, ताकि लिख सके, \"सबसे बोर।\"</prosody></speak>"
+    },
+    {
+      "id": "bore_n7",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">दो बजकर चार मिनट। फ़ोन नौ परसेंट।</prosody></speak>"
+    },
+    {
+      "id": "bore_n8",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">अगली रील में, आधी जलती फ़ेयरी लाइट्स।</prosody></speak>"
+    },
+    {
+      "id": "bore_n9",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">आशु ने ऊपर देखा।</prosody></speak>"
+    },
+    {
+      "id": "bore_n9b",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">उसकी लाइट्स भी आधी जलती हैं।</prosody></speak>"
+    },
+    {
+      "id": "bore_n10",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">रील में, पलंग के नीचे से कुछ रेंगा।</prosody></speak>"
+    },
+    {
+      "id": "bore_n11",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+38%\">और उसके फ़र्श पर, नाख़ूनों की आवाज़।</prosody></speak>"
+    },
+    {
+      "id": "bore_n12",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">एक रील याद आई। पहला स्टेप, साँस धीमी रखो।</prosody></speak>"
+    },
+    {
+      "id": "bore_n13",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">साँस धीमी की। आवाज़ रुक गई।</prosody></speak>"
+    },
+    {
+      "id": "bore_n14",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+22%\">रील में, वो चीज़ कैमरे की तरफ़ मुड़ी।</prosody></speak>"
+    },
+    {
+      "id": "bore_n15",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+22%\">फिर फ़ोन से, किसी ने नाम पुकारा।</prosody></speak>"
+    }
+  ],
+  "submitted_at": "2026-12-11T07:41:31Z"
+}
