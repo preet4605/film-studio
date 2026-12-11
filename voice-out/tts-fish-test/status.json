@@ -1,0 +1,15 @@
+{
+  "id": "tts-fish-test",
+  "status": "error",
+  "error": "missing repo secret(s): FISH_AUDIO_API_KEY. Add them in GitHub: repo Settings > Secrets and variables > Actions.",
+  "files": [
+    "log.txt"
+  ],
+  "started": 1796957363.2326834,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "fish_free"
+  ],
+  "finished": 1796957363.263933
+}
