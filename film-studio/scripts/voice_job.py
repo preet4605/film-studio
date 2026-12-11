@@ -40,6 +40,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 VOICE_PY = HERE / "voice.py"
 SECRET_FOR = {"kalpa": "KALPA_API_KEY", "fish_free": "FISH_AUDIO_API_KEY"}
+# Speechify: the repo secret's exact name is not readable from here, so voice.yml passes a few likely
+# names explicitly; the first one that is set is used and only its NAME is reported.
+SPEECHIFY_NAMES = ["SPEECHIFY_API_KEY", "SPEECHIFY_KEY", "SPEECHIFY_TOKEN", "SPEECHIFY_API_TOKEN", "SPEECHIFY",
+                   "SPECHIFY_API_KEY", "SPECHIFY_KEY", "SPECHIFY", "SPEECHIFY_AI_KEY", "SPEECHIFY_API"]
+SPEECHIFY_API = "https://api.speechify.ai/v1"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
@@ -50,8 +55,16 @@ def load_voice_module():
     return mod
 
 
+def speechify_key() -> tuple[str | None, str]:
+    for n in SPEECHIFY_NAMES:
+        v = os.environ.get(n, "").strip()
+        if v:
+            return n, v
+    return None, ""
+
+
 def scrub(text: str) -> str:
-    for key in SECRET_FOR.values():
+    for key in list(SECRET_FOR.values()) + SPEECHIFY_NAMES:
         val = os.environ.get(key, "").strip()
         if len(val) >= 6:
             text = text.replace(val, "***")
@@ -62,6 +75,8 @@ def engines_needed(job: dict, vm) -> set[str]:
     mode = job.get("mode", "directed")
     if mode == "fish_voices":
         return {"fish_free"}
+    if mode == "speechify":
+        return set()
     if mode == "directed":
         return {vm.normalize_engine(line.get("engine")) for line in job.get("lines", [])} & set(SECRET_FOR)
     voices = job.get("voices") or []
@@ -139,6 +154,9 @@ def main() -> int:
     if missing:
         log.append("dry run: secrets not set (" + ", ".join(missing) + "), continuing without network")
 
+    if mode == "speechify":
+        return run_speechify(job, out, status, log, finish)
+
     if mode == "fish_voices":
         # List public Fish Audio voices (e.g. Hindi) into fish_voices.json; needs FISH_AUDIO_API_KEY.
         import urllib.parse, urllib.request
@@ -211,6 +229,77 @@ def main() -> int:
         status["error"] = f"voice.py exited {rc}; see log.txt"
         return finish(rc)
     status["status"] = "dry_run" if dry else "ok"
+    return finish(0)
+
+
+def run_speechify(job: dict, out: Path, status: dict, log: list, finish) -> int:
+    """List Speechify voices (Hindi + male) and render job['lines'] [{id, voice_id, text|ssml, model?, language?}]."""
+    import base64, urllib.request
+    name, key = speechify_key()
+    status["speechify_secret_name"] = name
+    status["speechify_names_checked"] = SPEECHIFY_NAMES
+    if not key:
+        status["error"] = "no Speechify secret found under any of: " + ", ".join(SPEECHIFY_NAMES)
+        return finish(3)
+    hdr = {"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"}
+
+    def call(method, path, body=None):
+        req = urllib.request.Request(SPEECHIFY_API + path, method=method, headers=hdr,
+                                     data=json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.status, json.loads(r.read().decode("utf-8"))
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            body_txt = exc.read()[:500].decode("utf-8", "replace") if hasattr(exc, "read") else str(exc)
+            return code, {"error": scrub(body_txt)}
+
+    report = {"secret_name": name, "lines": []}
+    code, voices = call("GET", "/voices")
+    report["voices_status"] = code
+    if code == 200 and isinstance(voices, list):
+        keep = []
+        for v in voices:
+            langs = sorted({l.get("locale", "") for m in v.get("models", []) for l in m.get("languages", [])})
+            models = [m.get("name") for m in v.get("models", [])]
+            hindi = str(v.get("locale", "")).startswith("hi") or any(l.startswith("hi") for l in langs)
+            if hindi or v.get("gender") == "male":
+                keep.append({"id": v.get("id"), "name": v.get("display_name"), "gender": v.get("gender"), "locale": v.get("locale"),
+                             "tags": v.get("tags"), "models": models, "hindi": hindi, "staff_pick_rank": v.get("staff_pick_rank"),
+                             "type": v.get("type")})
+        report["voices_total"] = len(voices)
+        (out / "speechify_voices.json").write_text(json.dumps(keep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        report["voices_error"] = voices
+    code_m, models = call("GET", "/audio/models")
+    report["models_status"] = code_m
+    if code_m == 200:
+        (out / "speechify_models.json").write_text(json.dumps(models, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ok = 0
+    for ln in job.get("lines", []):
+        lid = re.sub(r"[^a-z0-9_-]", "", str(ln.get("id", "")).lower()) or "line"
+        body = {"input": ln.get("ssml") or ln["text"], "voice_id": ln["voice_id"], "audio_format": "wav",
+                "model": ln.get("model", "simba-3.5"), "language": ln.get("language", "hi-IN")}
+        code, res = call("POST", "/audio/speech", body)
+        entry = {"id": lid, "voice_id": ln["voice_id"], "status": code, "ssml": bool(ln.get("ssml"))}
+        if code == 200 and res.get("audio_data"):
+            wav = out / f"{lid}.wav"
+            wav.write_bytes(base64.b64decode(res["audio_data"]))
+            entry.update(billable=res.get("billable_characters_count"), bytes=wav.stat().st_size)
+            ok += 1
+        else:
+            entry["error"] = res.get("error") if isinstance(res, dict) else str(res)[:300]
+        report["lines"].append(entry)
+        log.append(json.dumps(entry, ensure_ascii=False))
+        time.sleep(1.2)  # free plan: 1 request/s sustained
+    (out / "speechify_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if job.get("lines") and ok == 0:
+        status["error"] = "no Speechify line rendered; see speechify_report.json"
+        return finish(4)
+    if report.get("voices_status") != 200 and not job.get("lines"):
+        status["error"] = f"voice list failed ({report.get('voices_status')})"
+        return finish(4)
+    status["status"] = "ok"
     return finish(0)
 
 

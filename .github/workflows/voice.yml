@@ -67,6 +67,16 @@ jobs:
         env:
           KALPA_API_KEY: ${{ secrets.KALPA_API_KEY }}
           FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+          SPEECHIFY_KEY: ${{ secrets.SPEECHIFY_KEY }}
+          SPEECHIFY_TOKEN: ${{ secrets.SPEECHIFY_TOKEN }}
+          SPEECHIFY_API_TOKEN: ${{ secrets.SPEECHIFY_API_TOKEN }}
+          SPEECHIFY: ${{ secrets.SPEECHIFY }}
+          SPECHIFY_API_KEY: ${{ secrets.SPECHIFY_API_KEY }}
+          SPECHIFY_KEY: ${{ secrets.SPECHIFY_KEY }}
+          SPECHIFY: ${{ secrets.SPECHIFY }}
+          SPEECHIFY_AI_KEY: ${{ secrets.SPEECHIFY_AI_KEY }}
+          SPEECHIFY_API: ${{ secrets.SPEECHIFY_API }}
           IDS: ${{ steps.pick.outputs.ids }}
         run: |
           set -uo pipefail
