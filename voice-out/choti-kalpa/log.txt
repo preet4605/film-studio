@@ -1,0 +1,23 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n5.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/x1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n7.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n11.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n12.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n14.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/x2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/h1_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n5_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/render_report.json
+

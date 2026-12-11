@@ -1,0 +1,212 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa",
+  "counts": {
+    "total": 20,
+    "ok": 20,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "h1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/h1.wav",
+      "attempts": 6,
+      "error": null
+    },
+    {
+      "id": "s1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s1.wav",
+      "attempts": 6,
+      "error": null
+    },
+    {
+      "id": "n1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n1.wav",
+      "attempts": 4,
+      "error": null
+    },
+    {
+      "id": "n2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n2.wav",
+      "attempts": 3,
+      "error": null
+    },
+    {
+      "id": "n3",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n3.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "n4",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n4.wav",
+      "attempts": 12,
+      "error": null
+    },
+    {
+      "id": "n5",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n5.wav",
+      "attempts": 12,
+      "error": null
+    },
+    {
+      "id": "n6",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n6.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "x1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/x1.wav",
+      "attempts": 6,
+      "error": null
+    },
+    {
+      "id": "n7",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n7.wav",
+      "attempts": 9,
+      "error": null
+    },
+    {
+      "id": "n8",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n8.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "n9",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n9.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "n11",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n11.wav",
+      "attempts": 4,
+      "error": null
+    },
+    {
+      "id": "n12",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n12.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "s2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s2.wav",
+      "attempts": 9,
+      "error": null
+    },
+    {
+      "id": "s3",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/s3.wav",
+      "attempts": 6,
+      "error": null
+    },
+    {
+      "id": "n14",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n14.wav",
+      "attempts": 12,
+      "error": null
+    },
+    {
+      "id": "x2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/x2.wav",
+      "attempts": 6,
+      "error": null
+    },
+    {
+      "id": "h1_arjun",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/h1_arjun.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "n5_arjun",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-kalpa/n5_arjun.wav",
+      "attempts": 4,
+      "error": null
+    }
+  ]
+}
