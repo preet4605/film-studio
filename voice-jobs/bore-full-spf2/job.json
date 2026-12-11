@@ -1,0 +1,67 @@
+{
+  "id": "bore-full-spf2",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "bore_n3",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">इसलिए यहाँ कोई रील स्किप नहीं करता।</prosody></speak>"
+    },
+    {
+      "id": "bore_n5",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">हर रील आधी देखकर कमेंट करती, \"ये क्या बोर रील।\"</prosody></speak>"
+    },
+    {
+      "id": "bore_n6",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">बस एक रील पूरी देखी थी, गुस्से में, ताकि लिख सके, \"सबसे बोर।\"</prosody></speak>"
+    },
+    {
+      "id": "bore_n12",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+24%\">एक रील याद आई। पहला स्टेप, साँस धीमी रखो।</prosody></speak>"
+    },
+    {
+      "id": "bore_n15",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+16%\">फिर फ़ोन के अंदर से, किसी ने नाम पुकारा।</prosody></speak>"
+    },
+    {
+      "id": "bore_n16",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+18%\">एक और रील याद आई। उसका नाम ही था, आवाज़ मत देना।</prosody></speak>"
+    },
+    {
+      "id": "bore_n17",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+18%\">आशु ने होंठ दबा लिए। फ़ोन, चार परसेंट।</prosody></speak>"
+    },
+    {
+      "id": "bore_n18",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+18%\">तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,</prosody></speak>"
+    },
+    {
+      "id": "bore_n19",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+18%\">फ़ोन, एक परसेंट। चादर के किनारे पर, एक हाथ।</prosody></speak>"
+    },
+    {
+      "id": "bore_n21",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+16%\">और अँधेरे में आशु को याद आई, वही सबसे बोर रील।</prosody></speak>"
+    },
+    {
+      "id": "bore_n22",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+16%\">\"तीसरा स्टेप सबसे ज़रूरी है।\" आँखें बंद, और होंठों पर हनुमान चालीसा।</prosody></speak>"
+    },
+    {
+      "id": "bore_n23",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+16%\">चादर से हाथ हट गया। नाख़ूनों की आवाज़, पलंग के नीचे लौट गई।</prosody></speak>"
+    }
+  ],
+  "submitted_at": "2026-12-11T07:37:32Z"
+}
