@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/sametest-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_hook_kal_dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_rj_kal_dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_hook_kal_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_rj_kal_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_hook_kal_aman.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_rj_kal_aman.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_hook_kal_nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/dhund_rj_kal_nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/parch_hook_kal_kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/parch_stake_kal_kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/parch_hook_kal_sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/parch_stake_kal_sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/sametest-kal/render_report.json
+

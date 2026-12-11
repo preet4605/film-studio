@@ -1,0 +1,28 @@
+{
+  "id": "sametest-kal",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "dhund_hook_kal_aman.wav",
+    "dhund_hook_kal_arjun.wav",
+    "dhund_hook_kal_dev.wav",
+    "dhund_hook_kal_nikhil.wav",
+    "dhund_rj_kal_aman.wav",
+    "dhund_rj_kal_arjun.wav",
+    "dhund_rj_kal_dev.wav",
+    "dhund_rj_kal_nikhil.wav",
+    "log.txt",
+    "parch_hook_kal_kiara.wav",
+    "parch_hook_kal_sana.wav",
+    "parch_stake_kal_kiara.wav",
+    "parch_stake_kal_sana.wav",
+    "render_report.json"
+  ],
+  "started": 1796967214.5098188,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1796967248.2598329
+}
