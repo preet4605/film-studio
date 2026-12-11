@@ -1,0 +1,19 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/naai-v3/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/naai-v3
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_d1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n5.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n7.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_c1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n10.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n11.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n12.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/nk_n13.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-v3/render_report.json
+
