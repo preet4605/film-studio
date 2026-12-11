@@ -1,0 +1,37 @@
+{
+  "id": "bore-vt-spf",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "hook_spf_shlok",
+      "voice_id": "shlok",
+      "ssml": "<speak><prosody rate=\"+30%\">इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।</prosody></speak>"
+    },
+    {
+      "id": "cue_spf_shlok",
+      "voice_id": "shlok",
+      "ssml": "<speak><prosody rate=\"+30%\">तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,</prosody></speak>"
+    },
+    {
+      "id": "hook_spf_kathan",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।</prosody></speak>"
+    },
+    {
+      "id": "cue_spf_kathan",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"+30%\">तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,</prosody></speak>"
+    },
+    {
+      "id": "hook_spf_aditya",
+      "voice_id": "aditya",
+      "ssml": "<speak><prosody rate=\"+30%\">इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।</prosody></speak>"
+    },
+    {
+      "id": "cue_spf_aditya",
+      "voice_id": "aditya",
+      "ssml": "<speak><prosody rate=\"+30%\">तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,</prosody></speak>"
+    }
+  ],
+  "submitted_at": "2026-12-11T07:19:22Z"
+}
