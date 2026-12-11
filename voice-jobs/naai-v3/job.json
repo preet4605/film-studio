@@ -1,0 +1,135 @@
+{
+  "id": "naai-v3",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "nk_h1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "सुबह चार बजे नाई की दुकान पर कोई खटखटाए, तो दरवाज़ा खोल देना।"
+    },
+    {
+      "id": "nk_d1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और हजामत पूरी करना। बीच में कभी मत छोड़ना।"
+    },
+    {
+      "id": "nk_n1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "दादाजी हर रात यही दोहराते थे। उस सर्दी वो बीमार पड़े, तो दुकान सोनू ने संभाली।"
+    },
+    {
+      "id": "nk_n2",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पहली ही रात, ठीक चार बजे... खट। खट। खट।"
+    },
+    {
+      "id": "nk_n3",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "बाहर एक बूढ़ा खड़ा था। सफ़ेद धोती, आँखें बंद।"
+    },
+    {
+      "id": "nk_n4",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "वो चुपचाप कुर्सी पर बैठ गया।"
+    },
+    {
+      "id": "nk_n5",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सोनू ने झाग लगाया, उस्तरा उठाया, और शीशे में देखा।"
+    },
+    {
+      "id": "nk_n6",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "शीशे में कुर्सी खाली थी।"
+    },
+    {
+      "id": "nk_n7",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "बस झाग, हवा में एक चेहरे की शक्ल में टँगा था।"
+    },
+    {
+      "id": "nk_n8",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सोनू का हाथ, आधे गाल पर रुक गया। तब कुर्सी से बहुत धीमी आवाज़ आई,"
+    },
+    {
+      "id": "nk_c1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "रुक क्यों गया? पूरा कर।"
+    },
+    {
+      "id": "nk_n9",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सोनू उस्तरा फेंककर भाग गया।"
+    },
+    {
+      "id": "nk_n10",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सुबह घर से रोने की आवाज़ आई। दादाजी रात में गुज़र गए थे।"
+    },
+    {
+      "id": "nk_n11",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "आख़िरी स्नान के लिए उन्हें लिटाया गया..."
+    },
+    {
+      "id": "nk_n12",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "तो सबने देखा, दादाजी की आधी दाढ़ी बनी हुई थी।"
+    },
+    {
+      "id": "nk_n13",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "और अगली सुबह चार बजे... दरवाज़ा फिर खटखटाया।"
+    }
+  ],
+  "submitted_at": "2026-12-11T18:34:28Z"
+}
