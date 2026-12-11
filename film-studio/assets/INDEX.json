@@ -143,6 +143,25 @@
    "notes": "drawToon(ctx, CAST.boy, st); remake toon kit"
   },
   {
+   "name": "creature-grey-crawler",
+   "type": "character",
+   "tags": [
+    "creature",
+    "crawler",
+    "wrong-way joints",
+    "grey",
+    "tall",
+    "face down",
+    "one eye",
+    "night"
+   ],
+   "from": "bore-reel-v2.1",
+   "path": "assets/character/creature-grey-crawler/creature.mjs",
+   "thumb": "assets/character/creature-grey-crawler/th_creature.png",
+   "variants": [],
+   "notes": "creatureCrawl (side view, face hangs down, elbows/knees jut up), creatureStand (front-on ~1280 px tall, ragged shift, arms past knees), creatureFace. Needs ghoul.mjs (ghoulHead) beside it."
+  },
+  {
    "name": "creature-hand-eyes",
    "type": "character",
    "tags": [
@@ -623,6 +642,24 @@
    "notes": "ruleCard(ctx,{t,n:1|2|3,title,text,keys,y,dur,canvas}) drawn after the light pass. Scale punch + shake + flash + chroma; card 3 (आख़िरी, तीसरा नियम) red with cracks, hits hardest. Pair each with sfx_horror.slam(1 or 1.45) placed at slam-0.25 s and a spec.hits entry."
   },
   {
+   "name": "rule-card-wood-tag",
+   "type": "kits",
+   "tags": [
+    "rule card",
+    "niyam",
+    "wooden board",
+    "tag",
+    "slam",
+    "red pin",
+    "night"
+   ],
+   "from": "bore-reel-v2.1",
+   "path": "assets/kits/rule-card-wood-tag/rulecard.mjs",
+   "thumb": "assets/kits/rule-card-wood-tag/th_card.png",
+   "variants": [],
+   "notes": "ruleCard(ctx,{t,n,title,text,keys,hold,until,y}): wooden board with red pin smash-zooms in on a hit (red edge pulse, 0.3 s shake, no white flash), then shrinks to a tag at the top. Replaces rule-card-slam for new reels (Love's board look from part 1+2). Text '|' = line break."
+  },
+  {
    "name": "phone-family-chat",
    "type": "prop",
    "tags": [
@@ -922,6 +959,26 @@
    "thumb": "assets/scene/bore-reel-night-bedroom/sheet.png",
    "variants": [],
    "notes": "NIGHT bedroom lit by a phone: half-dead fairy lights, curtain window with moon/dawn, under-bed floor shot, lock screen and battery 9/4/1, cover-only shot (globalThis.BORE_COVER)"
+  },
+  {
+   "name": "bore-reel-v2-1-night-bedroom",
+   "type": "scene",
+   "tags": [
+    "night bedroom",
+    "moonlit",
+    "under bed",
+    "cassette recorder",
+    "phone reel",
+    "aashu",
+    "creature",
+    "rule cards",
+    "sound"
+   ],
+   "from": "bore-reel-v2.1",
+   "path": "assets/scene/bore-reel-v2-1-night-bedroom/bore2kit",
+   "thumb": "assets/scene/bore-reel-v2-1-night-bedroom/th_scene.png",
+   "variants": [],
+   "notes": "Full v2.1 film code: 21 shots in a readable moonlit room (creature shots ~40 luma, <25% black), red lifts at 3 moments, sound.py (bed 15 dB under voice, 8 hits +6..+11, drops before cards, joint-click pulse, tape squeal/static, chalisa through tape_play). timeline.json is provisional. No voice or creator audio inside."
   },
   {
    "name": "dhund-night-highway",

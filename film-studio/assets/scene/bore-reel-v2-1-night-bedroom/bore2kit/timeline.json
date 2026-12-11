@@ -1,0 +1,1453 @@
+{
+ "version": "1.0",
+ "slug": "bore2",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_s": 85.2,
+ "provisional": true,
+ "audio_file": null,
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "N",
+   "text": "हॉरर रील का नियम आधा सुना, तो रात को आधा ही बचाएगा।",
+   "start_s": 0.1,
+   "end_s": 4.524
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "text": "और दो बजे के बाद, हर रील का नियम सच होता है।",
+   "start_s": 5.0,
+   "end_s": 9.424
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "text": "आशु हर रील आधी देखकर लिखती, \"बोर।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।",
+   "start_s": 9.5,
+   "end_s": 15.538
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "text": "उस रात, अगली रील में उसका अपना कमरा था।",
+   "start_s": 15.6,
+   "end_s": 18.933
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "text": "गद्दे के नीचे से, ठीक उसके सीने के नीचे, किसी ने खुरचा।",
+   "start_s": 21.0,
+   "end_s": 25.504
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "text": "पहला नियम याद आया। वो रेंगे, तो रोशनी उसकी तरफ़ मत करना।",
+   "start_s": 27.0,
+   "end_s": 31.504
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "text": "रोशनी में वो तेज़ चलता है। ये हिस्सा, उसने स्किप किया था।",
+   "start_s": 35.0,
+   "end_s": 39.504
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "text": "फिर चादर नीचे खिसकने लगी। और दूसरा नियम। वो चादर खींचे, तो छोड़ देना।",
+   "start_s": 42.0,
+   "end_s": 47.311
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "text": "फिर पलंग के नीचे से, आशु की ही आवाज़ में, किसी ने फुसफुसाया,",
+   "start_s": 51.0,
+   "end_s": 55.867
+  },
+  {
+   "id": "m1",
+   "speaker": "M",
+   "text": "\"ये क्या बोर रील।\"",
+   "start_s": 56.0,
+   "end_s": 57.435
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "text": "उलटा फ़ोन काँपा, और बुझ गया।",
+   "start_s": 58.0,
+   "end_s": 60.242
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "text": "और आख़िरी, तीसरा नियम। उसी सबसे बोर रील से। चालीसा बजाना। ज़ोर से।",
+   "start_s": 61.0,
+   "end_s": 66.027
+  },
+  {
+   "id": "n12",
+   "speaker": "N",
+   "text": "टेप अटक गया।",
+   "start_s": 69.0,
+   "end_s": 70.071
+  },
+  {
+   "id": "a1",
+   "speaker": "A",
+   "text": "\"अगर वो बोरिंग रील ना देखी होती, तो आज ना बचती।\"",
+   "start_s": 76.0,
+   "end_s": 80.06
+  },
+  {
+   "id": "a2",
+   "speaker": "A",
+   "text": "\"तुम भी, रील पूरी देखना।\"",
+   "start_s": 80.3,
+   "end_s": 82.178
+  }
+ ],
+ "words": [
+  {
+   "word": "हॉरर",
+   "start_s": 0.1,
+   "end_s": 0.409,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "रील",
+   "start_s": 0.464,
+   "end_s": 0.773,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "का",
+   "start_s": 0.827,
+   "end_s": 1.136,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "नियम",
+   "start_s": 1.191,
+   "end_s": 1.5,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "आधा",
+   "start_s": 1.555,
+   "end_s": 1.864,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "सुना,",
+   "start_s": 1.918,
+   "end_s": 2.295,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "तो",
+   "start_s": 2.362,
+   "end_s": 2.671,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "रात",
+   "start_s": 2.725,
+   "end_s": 3.035,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "को",
+   "start_s": 3.089,
+   "end_s": 3.398,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "आधा",
+   "start_s": 3.453,
+   "end_s": 3.762,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "ही",
+   "start_s": 3.816,
+   "end_s": 4.125,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "बचाएगा।",
+   "start_s": 4.18,
+   "end_s": 4.557,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "और",
+   "start_s": 5.0,
+   "end_s": 5.309,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "दो",
+   "start_s": 5.364,
+   "end_s": 5.673,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "बजे",
+   "start_s": 5.727,
+   "end_s": 6.036,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "के",
+   "start_s": 6.091,
+   "end_s": 6.4,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "बाद,",
+   "start_s": 6.455,
+   "end_s": 6.832,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "हर",
+   "start_s": 6.898,
+   "end_s": 7.207,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "रील",
+   "start_s": 7.262,
+   "end_s": 7.571,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "का",
+   "start_s": 7.625,
+   "end_s": 7.935,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "नियम",
+   "start_s": 7.989,
+   "end_s": 8.298,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "सच",
+   "start_s": 8.353,
+   "end_s": 8.662,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "होता",
+   "start_s": 8.716,
+   "end_s": 9.025,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "है।",
+   "start_s": 9.08,
+   "end_s": 9.457,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "आशु",
+   "start_s": 9.5,
+   "end_s": 9.809,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "हर",
+   "start_s": 9.864,
+   "end_s": 10.173,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "रील",
+   "start_s": 10.227,
+   "end_s": 10.536,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "आधी",
+   "start_s": 10.591,
+   "end_s": 10.9,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "देखकर",
+   "start_s": 10.955,
+   "end_s": 11.264,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "लिखती,",
+   "start_s": 11.318,
+   "end_s": 11.695,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "\"बोर।\"",
+   "start_s": 11.762,
+   "end_s": 12.139,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "बस",
+   "start_s": 12.205,
+   "end_s": 12.515,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "एक",
+   "start_s": 12.569,
+   "end_s": 12.878,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "रील",
+   "start_s": 12.933,
+   "end_s": 13.242,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "पूरी",
+   "start_s": 13.296,
+   "end_s": 13.605,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "देखी",
+   "start_s": 13.66,
+   "end_s": 13.969,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "थी,",
+   "start_s": 14.024,
+   "end_s": 14.401,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "मज़ाक",
+   "start_s": 14.467,
+   "end_s": 14.776,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "उड़ाने",
+   "start_s": 14.831,
+   "end_s": 15.14,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "को।",
+   "start_s": 15.195,
+   "end_s": 15.572,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "उस",
+   "start_s": 15.6,
+   "end_s": 15.909,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "रात,",
+   "start_s": 15.964,
+   "end_s": 16.341,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "अगली",
+   "start_s": 16.407,
+   "end_s": 16.716,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "रील",
+   "start_s": 16.771,
+   "end_s": 17.08,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "में",
+   "start_s": 17.135,
+   "end_s": 17.444,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "उसका",
+   "start_s": 17.498,
+   "end_s": 17.807,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "अपना",
+   "start_s": 17.862,
+   "end_s": 18.171,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "कमरा",
+   "start_s": 18.225,
+   "end_s": 18.535,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "था।",
+   "start_s": 18.589,
+   "end_s": 18.966,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "गद्दे",
+   "start_s": 21.0,
+   "end_s": 21.309,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "के",
+   "start_s": 21.364,
+   "end_s": 21.673,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "नीचे",
+   "start_s": 21.727,
+   "end_s": 22.036,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "से,",
+   "start_s": 22.091,
+   "end_s": 22.468,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "ठीक",
+   "start_s": 22.535,
+   "end_s": 22.844,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "उसके",
+   "start_s": 22.898,
+   "end_s": 23.207,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "सीने",
+   "start_s": 23.262,
+   "end_s": 23.571,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "के",
+   "start_s": 23.625,
+   "end_s": 23.935,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "नीचे,",
+   "start_s": 23.989,
+   "end_s": 24.366,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "किसी",
+   "start_s": 24.433,
+   "end_s": 24.742,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "ने",
+   "start_s": 24.796,
+   "end_s": 25.105,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "खुरचा।",
+   "start_s": 25.16,
+   "end_s": 25.537,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "पहला",
+   "start_s": 27.0,
+   "end_s": 27.309,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "नियम",
+   "start_s": 27.364,
+   "end_s": 27.673,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "याद",
+   "start_s": 27.727,
+   "end_s": 28.036,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "आया।",
+   "start_s": 28.091,
+   "end_s": 28.468,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "वो",
+   "start_s": 28.535,
+   "end_s": 28.844,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "रेंगे,",
+   "start_s": 28.898,
+   "end_s": 29.275,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "तो",
+   "start_s": 29.342,
+   "end_s": 29.651,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "रोशनी",
+   "start_s": 29.705,
+   "end_s": 30.015,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "उसकी",
+   "start_s": 30.069,
+   "end_s": 30.378,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "तरफ़",
+   "start_s": 30.433,
+   "end_s": 30.742,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "मत",
+   "start_s": 30.796,
+   "end_s": 31.105,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "करना।",
+   "start_s": 31.16,
+   "end_s": 31.537,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "रोशनी",
+   "start_s": 35.0,
+   "end_s": 35.309,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "में",
+   "start_s": 35.364,
+   "end_s": 35.673,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "वो",
+   "start_s": 35.727,
+   "end_s": 36.036,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "तेज़",
+   "start_s": 36.091,
+   "end_s": 36.4,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "चलता",
+   "start_s": 36.455,
+   "end_s": 36.764,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "है।",
+   "start_s": 36.818,
+   "end_s": 37.195,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "ये",
+   "start_s": 37.262,
+   "end_s": 37.571,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "हिस्सा,",
+   "start_s": 37.625,
+   "end_s": 38.003,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "उसने",
+   "start_s": 38.069,
+   "end_s": 38.378,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "स्किप",
+   "start_s": 38.433,
+   "end_s": 38.742,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "किया",
+   "start_s": 38.796,
+   "end_s": 39.105,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "था।",
+   "start_s": 39.16,
+   "end_s": 39.537,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "फिर",
+   "start_s": 42.0,
+   "end_s": 42.309,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "चादर",
+   "start_s": 42.364,
+   "end_s": 42.673,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "नीचे",
+   "start_s": 42.727,
+   "end_s": 43.036,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "खिसकने",
+   "start_s": 43.091,
+   "end_s": 43.4,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "लगी।",
+   "start_s": 43.455,
+   "end_s": 43.832,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "और",
+   "start_s": 43.898,
+   "end_s": 44.207,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "दूसरा",
+   "start_s": 44.262,
+   "end_s": 44.571,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "नियम।",
+   "start_s": 44.625,
+   "end_s": 45.003,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "वो",
+   "start_s": 45.069,
+   "end_s": 45.378,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "चादर",
+   "start_s": 45.433,
+   "end_s": 45.742,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "खींचे,",
+   "start_s": 45.796,
+   "end_s": 46.173,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "तो",
+   "start_s": 46.24,
+   "end_s": 46.549,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "छोड़",
+   "start_s": 46.604,
+   "end_s": 46.913,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "देना।",
+   "start_s": 46.967,
+   "end_s": 47.344,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "फिर",
+   "start_s": 51.0,
+   "end_s": 51.309,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "पलंग",
+   "start_s": 51.364,
+   "end_s": 51.673,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "के",
+   "start_s": 51.727,
+   "end_s": 52.036,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "नीचे",
+   "start_s": 52.091,
+   "end_s": 52.4,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "से,",
+   "start_s": 52.455,
+   "end_s": 52.832,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "आशु",
+   "start_s": 52.898,
+   "end_s": 53.207,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "की",
+   "start_s": 53.262,
+   "end_s": 53.571,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "ही",
+   "start_s": 53.625,
+   "end_s": 53.935,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "आवाज़",
+   "start_s": 53.989,
+   "end_s": 54.298,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "में,",
+   "start_s": 54.353,
+   "end_s": 54.73,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "किसी",
+   "start_s": 54.796,
+   "end_s": 55.105,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "ने",
+   "start_s": 55.16,
+   "end_s": 55.469,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "फुसफुसाया,",
+   "start_s": 55.524,
+   "end_s": 55.901,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "\"ये",
+   "start_s": 56.0,
+   "end_s": 56.309,
+   "speaker": "M",
+   "line_id": "m1"
+  },
+  {
+   "word": "क्या",
+   "start_s": 56.364,
+   "end_s": 56.673,
+   "speaker": "M",
+   "line_id": "m1"
+  },
+  {
+   "word": "बोर",
+   "start_s": 56.727,
+   "end_s": 57.036,
+   "speaker": "M",
+   "line_id": "m1"
+  },
+  {
+   "word": "रील।\"",
+   "start_s": 57.091,
+   "end_s": 57.468,
+   "speaker": "M",
+   "line_id": "m1"
+  },
+  {
+   "word": "उलटा",
+   "start_s": 58.0,
+   "end_s": 58.309,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "फ़ोन",
+   "start_s": 58.364,
+   "end_s": 58.673,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "काँपा,",
+   "start_s": 58.727,
+   "end_s": 59.104,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "और",
+   "start_s": 59.171,
+   "end_s": 59.48,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "बुझ",
+   "start_s": 59.535,
+   "end_s": 59.844,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "गया।",
+   "start_s": 59.898,
+   "end_s": 60.275,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "और",
+   "start_s": 61.0,
+   "end_s": 61.309,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "आख़िरी,",
+   "start_s": 61.364,
+   "end_s": 61.741,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "तीसरा",
+   "start_s": 61.807,
+   "end_s": 62.116,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "नियम।",
+   "start_s": 62.171,
+   "end_s": 62.548,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "उसी",
+   "start_s": 62.615,
+   "end_s": 62.924,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "सबसे",
+   "start_s": 62.978,
+   "end_s": 63.287,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "बोर",
+   "start_s": 63.342,
+   "end_s": 63.651,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "रील",
+   "start_s": 63.705,
+   "end_s": 64.015,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "से।",
+   "start_s": 64.069,
+   "end_s": 64.446,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "चालीसा",
+   "start_s": 64.513,
+   "end_s": 64.822,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "बजाना।",
+   "start_s": 64.876,
+   "end_s": 65.253,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "ज़ोर",
+   "start_s": 65.32,
+   "end_s": 65.629,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "से।",
+   "start_s": 65.684,
+   "end_s": 66.061,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "टेप",
+   "start_s": 69.0,
+   "end_s": 69.309,
+   "speaker": "N",
+   "line_id": "n12"
+  },
+  {
+   "word": "अटक",
+   "start_s": 69.364,
+   "end_s": 69.673,
+   "speaker": "N",
+   "line_id": "n12"
+  },
+  {
+   "word": "गया।",
+   "start_s": 69.727,
+   "end_s": 70.104,
+   "speaker": "N",
+   "line_id": "n12"
+  },
+  {
+   "word": "\"अगर",
+   "start_s": 76.0,
+   "end_s": 76.309,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "वो",
+   "start_s": 76.364,
+   "end_s": 76.673,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "बोरिंग",
+   "start_s": 76.727,
+   "end_s": 77.036,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "रील",
+   "start_s": 77.091,
+   "end_s": 77.4,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "ना",
+   "start_s": 77.455,
+   "end_s": 77.764,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "देखी",
+   "start_s": 77.818,
+   "end_s": 78.127,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "होती,",
+   "start_s": 78.182,
+   "end_s": 78.559,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "तो",
+   "start_s": 78.625,
+   "end_s": 78.935,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "आज",
+   "start_s": 78.989,
+   "end_s": 79.298,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "ना",
+   "start_s": 79.353,
+   "end_s": 79.662,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "बचती।\"",
+   "start_s": 79.716,
+   "end_s": 80.093,
+   "speaker": "A",
+   "line_id": "a1"
+  },
+  {
+   "word": "\"तुम",
+   "start_s": 80.3,
+   "end_s": 80.609,
+   "speaker": "A",
+   "line_id": "a2"
+  },
+  {
+   "word": "भी,",
+   "start_s": 80.664,
+   "end_s": 81.041,
+   "speaker": "A",
+   "line_id": "a2"
+  },
+  {
+   "word": "रील",
+   "start_s": 81.107,
+   "end_s": 81.416,
+   "speaker": "A",
+   "line_id": "a2"
+  },
+  {
+   "word": "पूरी",
+   "start_s": 81.471,
+   "end_s": 81.78,
+   "speaker": "A",
+   "line_id": "a2"
+  },
+  {
+   "word": "देखना।\"",
+   "start_s": 81.835,
+   "end_s": 82.212,
+   "speaker": "A",
+   "line_id": "a2"
+  }
+ ],
+ "captions": [
+  {
+   "start_s": 0.1,
+   "end_s": 2.312,
+   "text": "हॉरर रील का नियम आधा सुना,",
+   "line_id": "n1"
+  },
+  {
+   "start_s": 2.362,
+   "end_s": 4.574,
+   "text": "तो रात को आधा ही बचाएगा।",
+   "line_id": "n1"
+  },
+  {
+   "start_s": 5.0,
+   "end_s": 6.848,
+   "text": "और दो बजे के बाद,",
+   "line_id": "n2"
+  },
+  {
+   "start_s": 6.898,
+   "end_s": 9.03,
+   "text": "हर रील का नियम सच होता",
+   "line_id": "n2"
+  },
+  {
+   "start_s": 9.08,
+   "end_s": 9.474,
+   "text": "है।",
+   "line_id": "n2"
+  },
+  {
+   "start_s": 9.5,
+   "end_s": 11.712,
+   "text": "आशु हर रील आधी देखकर लिखती,",
+   "line_id": "n3"
+  },
+  {
+   "start_s": 11.762,
+   "end_s": 12.155,
+   "text": "\"बोर।\"",
+   "line_id": "n3"
+  },
+  {
+   "start_s": 12.205,
+   "end_s": 14.417,
+   "text": "बस एक रील पूरी देखी थी,",
+   "line_id": "n3"
+  },
+  {
+   "start_s": 14.467,
+   "end_s": 15.588,
+   "text": "मज़ाक उड़ाने को।",
+   "line_id": "n3"
+  },
+  {
+   "start_s": 15.6,
+   "end_s": 16.357,
+   "text": "उस रात,",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 16.407,
+   "end_s": 18.539,
+   "text": "अगली रील में उसका अपना कमरा",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 18.589,
+   "end_s": 18.983,
+   "text": "था।",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 21.0,
+   "end_s": 22.485,
+   "text": "गद्दे के नीचे से,",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 22.535,
+   "end_s": 24.383,
+   "text": "ठीक उसके सीने के नीचे,",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 24.433,
+   "end_s": 25.554,
+   "text": "किसी ने खुरचा।",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 27.0,
+   "end_s": 28.485,
+   "text": "पहला नियम याद आया।",
+   "line_id": "n6"
+  },
+  {
+   "start_s": 28.535,
+   "end_s": 29.292,
+   "text": "वो रेंगे,",
+   "line_id": "n6"
+  },
+  {
+   "start_s": 29.342,
+   "end_s": 31.554,
+   "text": "तो रोशनी उसकी तरफ़ मत करना।",
+   "line_id": "n6"
+  },
+  {
+   "start_s": 35.0,
+   "end_s": 37.212,
+   "text": "रोशनी में वो तेज़ चलता है।",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 37.262,
+   "end_s": 38.019,
+   "text": "ये हिस्सा,",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 38.069,
+   "end_s": 39.554,
+   "text": "उसने स्किप किया था।",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 42.0,
+   "end_s": 43.848,
+   "text": "फिर चादर नीचे खिसकने लगी।",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 43.898,
+   "end_s": 45.019,
+   "text": "और दूसरा नियम।",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 45.069,
+   "end_s": 46.19,
+   "text": "वो चादर खींचे,",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 46.24,
+   "end_s": 47.361,
+   "text": "तो छोड़ देना।",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 51.0,
+   "end_s": 52.848,
+   "text": "फिर पलंग के नीचे से,",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 52.898,
+   "end_s": 54.746,
+   "text": "आशु की ही आवाज़ में,",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 54.796,
+   "end_s": 55.917,
+   "text": "किसी ने फुसफुसाया,",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 56.0,
+   "end_s": 57.485,
+   "text": "\"ये क्या बोर रील।\"",
+   "line_id": "m1"
+  },
+  {
+   "start_s": 58.0,
+   "end_s": 59.121,
+   "text": "उलटा फ़ोन काँपा,",
+   "line_id": "n10"
+  },
+  {
+   "start_s": 59.171,
+   "end_s": 60.292,
+   "text": "और बुझ गया।",
+   "line_id": "n10"
+  },
+  {
+   "start_s": 61.0,
+   "end_s": 61.757,
+   "text": "और आख़िरी,",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 61.807,
+   "end_s": 62.565,
+   "text": "तीसरा नियम।",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 62.615,
+   "end_s": 64.463,
+   "text": "उसी सबसे बोर रील से।",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 64.513,
+   "end_s": 65.27,
+   "text": "चालीसा बजाना।",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 65.32,
+   "end_s": 66.077,
+   "text": "ज़ोर से।",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 69.0,
+   "end_s": 70.121,
+   "text": "टेप अटक गया।",
+   "line_id": "n12"
+  },
+  {
+   "start_s": 76.0,
+   "end_s": 78.132,
+   "text": "\"अगर वो बोरिंग रील ना देखी",
+   "line_id": "a1"
+  },
+  {
+   "start_s": 78.182,
+   "end_s": 78.575,
+   "text": "होती,",
+   "line_id": "a1"
+  },
+  {
+   "start_s": 78.625,
+   "end_s": 80.11,
+   "text": "तो आज ना बचती।\"",
+   "line_id": "a1"
+  },
+  {
+   "start_s": 80.3,
+   "end_s": 81.057,
+   "text": "\"तुम भी,",
+   "line_id": "a2"
+  },
+  {
+   "start_s": 81.107,
+   "end_s": 82.228,
+   "text": "रील पूरी देखना।\"",
+   "line_id": "a2"
+  }
+ ],
+ "cues": [],
+ "scenes": []
+}
