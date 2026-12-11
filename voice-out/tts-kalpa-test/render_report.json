@@ -1,0 +1,22 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test",
+  "counts": {
+    "total": 1,
+    "ok": 1,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "kalpa_arjun",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test/kalpa_arjun.wav",
+      "attempts": 2,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test
+Wrote /home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test/kalpa_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/tts-kalpa-test/render_report.json
+
