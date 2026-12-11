@@ -18,6 +18,7 @@ One workflow for every film: **brief → asset search → style → tier → tre
 8. **Remakes:** the creator's audio stays bit-exact and untouched, every visual is new, no creator frames. That audio never goes into the asset library.
 9. **Instagram caption = one human line + 3 hashtags.** 1–8 words, casual Hinglish in Roman script, usually one emoji, like "jwab matt dena 💀" or "voh mummy na huyi toh 💀". Then exactly 3 hashtags. No sentences, no story recap, no slop words (§10).
 10. **Every reel ships with its best thumbnail** (designed cover or strongest frame, §10).
+11. **Ship gate, no exceptions.** Before hosting a reel or writing POSTING.md, write `<reel>/ship.json` (copy the fields from `/root/work/bore2/ship.json` or `references/ship-gate.md`) and run `bash $FS/tools/ship_gate.sh <reel>/ship.json --push`. It checks script, voice (Whisper per line, key words, pace), caption sync to heard words, picture, sound, cover, Instagram caption, review files, library (auto-registers new drawing/sound code, syncs the durable copy, pushes) and rights/keys. Any FAIL = not shippable: fix and rerun. Paste the gate's full table and its `SHIP GATE:` line in the reply that hands the reel over. A reel without a pasted PASS is not finished.
 
 **Token budget (read `references/production-loop.md` before any film over ~30 s or with more than one builder):**
 reuse an existing pipeline/kit before writing code; review with one contact sheet per batch
