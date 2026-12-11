@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_dev_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_dev_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_arjun_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_arjun_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_nikhil_o2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_nikhil_m1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_aman_o2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_aman_m1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_arjun_o2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/nt_arjun_m1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-vtest-k/render_report.json
+
