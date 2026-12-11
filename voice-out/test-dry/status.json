@@ -1,0 +1,16 @@
+{
+  "id": "test-dry",
+  "status": "dry_run",
+  "error": null,
+  "files": [
+    "log.txt"
+  ],
+  "started": 1796957289.07353,
+  "mode": "directed",
+  "dry_run": true,
+  "engines": [
+    "fish_free",
+    "kalpa"
+  ],
+  "finished": 1796957289.1955364
+}
