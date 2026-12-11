@@ -257,6 +257,8 @@ def run_speechify(job: dict, out: Path, status: dict, log: list, finish) -> int:
     report = {"secret_name": name, "lines": []}
     code, voices = call("GET", "/voices")
     report["voices_status"] = code
+    if code == 200 and isinstance(voices, dict) and "voices" in voices:  # API wraps the list
+        voices = voices["voices"]
     if code == 200 and isinstance(voices, list):
         keep = []
         for v in voices:
