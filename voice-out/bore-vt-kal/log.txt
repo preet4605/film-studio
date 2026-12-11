@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/hook_kal_Arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/cue_kal_Arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/hook_kal_Dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/cue_kal_Dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/hook_kal_Nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/cue_kal_Nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/end_kal_Kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/bed_kal_Kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/end_kal_Sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/bed_kal_Sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-vt-kal/render_report.json
+

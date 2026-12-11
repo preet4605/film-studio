@@ -1,0 +1,26 @@
+{
+  "id": "bore-vt-kal",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "bed_kal_Kiara.wav",
+    "bed_kal_Sana.wav",
+    "cue_kal_Arjun.wav",
+    "cue_kal_Dev.wav",
+    "cue_kal_Nikhil.wav",
+    "end_kal_Kiara.wav",
+    "end_kal_Sana.wav",
+    "hook_kal_Arjun.wav",
+    "hook_kal_Dev.wav",
+    "hook_kal_Nikhil.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1796973758.418476,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1796973781.8340583
+}
