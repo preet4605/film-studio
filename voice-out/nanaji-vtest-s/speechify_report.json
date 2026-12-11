@@ -1,0 +1,104 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "nt_aditya_h1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 404878
+    },
+    {
+      "id": "nt_aditya_n9",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 102,
+      "bytes": 717198
+    },
+    {
+      "id": "nt_kathan_h1",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 421262
+    },
+    {
+      "id": "nt_kathan_n9",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 102,
+      "bytes": 736398
+    },
+    {
+      "id": "nt_shlok_h1",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 403918
+    },
+    {
+      "id": "nt_shlok_n9",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 102,
+      "bytes": 757518
+    },
+    {
+      "id": "nt_alok_o2",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 45,
+      "bytes": 371150
+    },
+    {
+      "id": "nt_alok_m1",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 245838
+    },
+    {
+      "id": "nt_abhay_o2",
+      "voice_id": "abhay",
+      "status": 200,
+      "ssml": false,
+      "billable": 45,
+      "bytes": 342798
+    },
+    {
+      "id": "nt_abhay_m1",
+      "voice_id": "abhay",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 244878
+    },
+    {
+      "id": "nt_aadi_o2",
+      "voice_id": "aadi",
+      "status": 200,
+      "ssml": false,
+      "billable": 45,
+      "bytes": 359118
+    },
+    {
+      "id": "nt_aadi_m1",
+      "voice_id": "aadi",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 208270
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
