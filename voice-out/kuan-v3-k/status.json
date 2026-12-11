@@ -1,0 +1,36 @@
+{
+  "id": "kuan-v3-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "kn_b1.wav",
+    "kn_b1_t1.wav",
+    "kn_b1_t2.wav",
+    "kn_b1_t3.wav",
+    "kn_c1.wav",
+    "kn_c1_t1.wav",
+    "kn_c1_t2.wav",
+    "kn_c1_t3.wav",
+    "kn_d1.wav",
+    "kn_d1_t1.wav",
+    "kn_d1_t2.wav",
+    "kn_d1_t3.wav",
+    "kn_d2.wav",
+    "kn_d2_t1.wav",
+    "kn_d2_t2.wav",
+    "kn_d2_t3.wav",
+    "kn_e1.wav",
+    "kn_e1_t1.wav",
+    "kn_e1_t2.wav",
+    "kn_e1_t3.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797019604.9173334,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797019627.2472558
+}

@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/kn_d1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/kn_b1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/kn_e1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/kn_d2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/kn_c1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-v3-k/render_report.json
+
