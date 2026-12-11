@@ -1,0 +1,87 @@
+{
+  "id": "bore-vt-kal",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "hook_kal_Arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।"
+    },
+    {
+      "id": "cue_kal_Arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,"
+    },
+    {
+      "id": "hook_kal_Dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।"
+    },
+    {
+      "id": "cue_kal_Dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,"
+    },
+    {
+      "id": "hook_kal_Nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "इस शहर में, हर हॉरर रील का नियम सच होता है। बस, ज़रूरत एक ही रात पड़ती है।"
+    },
+    {
+      "id": "cue_kal_Nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "तब पलंग के नीचे से, आशु की अपनी आवाज़ में, किसी ने धीरे से कहा,"
+    },
+    {
+      "id": "end_kal_Kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "अगर वो बोरिंग रील ना देखी होती, तो आज ना बचती।"
+    },
+    {
+      "id": "bed_kal_Kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "तीसरा स्टेप तो तूने कभी सुना ही नहीं। बोर।"
+    },
+    {
+      "id": "end_kal_Sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "अगर वो बोरिंग रील ना देखी होती, तो आज ना बचती।"
+    },
+    {
+      "id": "bed_kal_Sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 1,
+      "text": "तीसरा स्टेप तो तूने कभी सुना ही नहीं। बोर।"
+    }
+  ],
+  "submitted_at": "2026-12-11T07:21:16Z"
+}
