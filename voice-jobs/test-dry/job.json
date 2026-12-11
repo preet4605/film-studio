@@ -1,0 +1,21 @@
+{
+  "id": "test-dry",
+  "mode": "directed",
+  "dry_run": true,
+  "lines": [
+    {
+      "id": "kalpa_1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "रात के ठीक तीन बजकर तेरह मिनट पर... | दरवाजे पर दस्तक हुई।"
+    },
+    {
+      "id": "fish_1",
+      "engine": "fish_free",
+      "fish_voice_id": "b080019dc38545f39def724726386d30",
+      "fish_tags": "[whispering, scared]",
+      "text": "रात के ठीक तीन बजकर तेरह मिनट पर... | दरवाजे पर दस्तक हुई।"
+    }
+  ],
+  "submitted_at": "2026-12-11T02:47:41Z"
+}
