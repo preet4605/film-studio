@@ -1,0 +1,39 @@
+{
+  "id": "nanaji-v3-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "nn_o1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पिंकी... खाना खा लिया बेटा?"
+    },
+    {
+      "id": "nn_o2",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पिंकी... मेरी दवाई की पत्ती... किसने बदली थी?"
+    },
+    {
+      "id": "nn_m1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पिंकी... मैंने बदली थी।"
+    },
+    {
+      "id": "nn_o3",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पिंकी..."
+    }
+  ],
+  "submitted_at": "2026-12-11T21:36:21Z"
+}
