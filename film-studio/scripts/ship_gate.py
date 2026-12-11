@@ -140,16 +140,22 @@ def stem_offset(stem, mix):
         v = float(np.dot(x[seg], y[L + lag:n - L + lag])); best = max(best, (lag, v), key=lambda t: t[1])
     return best[0] / sr
 
-def check_voice_sync(c, P, a, work):
-    video = P(c['video']); wav = extract_audio(video, os.path.join(work, 'gate_audio.wav'))
+def check_voice_sync(c, P, a, work, stage='full'):
+    vs = P(c['voice_stem']) if c.get('voice_stem') and c['kind'] != 'remake' else None
+    if stage == 'voice':  # before any picture: the voice take alone, so a bad line is re-voiced before 4 minutes of render
+        if not vs or not os.path.exists(vs):
+            res('2 voice', False, 'voice stem', 'stage voice needs "voice_stem" in the config'); return 0
+        video = vs; wav = extract_audio(vs, os.path.join(work, 'gate_voice16.wav'))
+    else:
+        video = P(c['video']); wav = extract_audio(video, os.path.join(work, 'gate_audio.wav'))
     dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video).stdout)
-    if c['kind'] == 'remake' and c.get('source_audio'):
+    if c['kind'] == 'remake' and c.get('source_audio') and stage != 'voice':
         def adts(p): return hashlib.md5(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-c', 'copy', '-f', 'adts', '-'], capture_output=True).stdout).hexdigest()
         s, d = adts(P(c['source_audio'])), adts(video)
         res('2 voice', s == d, 'remake audio byte-identical', f'source {s[:12]} vs reel {d[:12]}')
     tl = json.load(open(P(c['timeline']))) if c.get('timeline') else {}
     caps = tl.get('captions') or [{'start_s': l['start_s'], 'end_s': l['end_s'], 'text_dev': l['text'], 'line_id': l['id']} for l in tl.get('lines', [])]
-    heard = heard_words(wav, os.path.join(work, 'gate_heard.json'), a.skip_whisper)
+    heard = heard_words(wav, os.path.join(work, 'gate_voice_heard.json' if stage == 'voice' else 'gate_heard.json'), a.skip_whisper)
     if heard is None:
         res('2 voice', False, 'whisper transcript', 'skipped (--skip-whisper and no cached transcript): run without it'); res('3 sync', False, 'captions vs heard', 'needs the transcript'); return dur
     # per line: words heard
@@ -178,8 +184,8 @@ def check_voice_sync(c, P, a, work):
     # captions vs heard first word. On an original with its voice stem, measure on the stem: Whisper and the onset finder
     # are pulled off the words by the bed and hits in the mix (a scrape or whoosh before a line reads as its onset).
     # First prove the stem sits in the mix where the captions think it does (cross-correlation offset).
-    vs = P(c['voice_stem']) if c.get('voice_stem') and c['kind'] != 'remake' else None
-    if vs and os.path.exists(vs):
+    if stage == 'voice': sync_src = 'voice stem'
+    elif vs and os.path.exists(vs):
         swav = extract_audio(vs, os.path.join(work, 'gate_voice16.wav')); off = stem_offset(swav, wav)
         res('3 sync', abs(off) <= 0.04, 'voice stem sits in the mix', f'offset {off:+.3f} s (max 0.04)')
         heard = [[h[0], round(h[1] + off, 3), round(h[2] + off, 3)] for h in heard_words(swav, os.path.join(work, 'gate_voice_heard.json'), a.skip_whisper) or []]
@@ -222,25 +228,68 @@ def parallax(video):
         moving += 1; depth += int(np.abs(top - bot).max() >= 1 or (np.abs(a[40:200] - b[40:200]).mean() > 1.3 * np.abs(a[300:460] - b[300:460]).mean() + 0.3) or (np.abs(a[300:460] - b[300:460]).mean() > 1.3 * np.abs(a[40:200] - b[40:200]).mean() + 0.3))
     return depth, moving
 
-def check_reel_gate(c, P, dur):
+def check_reel_gate(c, P, dur, stage='full'):
     args = [P(x) if isinstance(x, str) and ('/' in x or x.endswith(('.wav', '.jpg', '.md', '.mp4'))) and not x.startswith('-') else str(x) for x in c.get('reel_gate', [])]
     if c['kind'] == 'remake' and '--remake' not in args: args.append('--remake')
-    p = sh(sys.executable, os.path.join(ROOT, 'scripts', 'reel_gate.py'), '--video', P(c['video']), *args, cwd=P('.'))
+    video = picture_file(c, P) if stage == 'picture' else P(c['video'])
+    if stage == 'picture': args.append('--only=picture')
+    p = sh(sys.executable, os.path.join(ROOT, 'scripts', 'reel_gate.py'), '--video', video, *args, cwd=P('.'))
     for ln in p.stdout.splitlines():
         m = re.match(r'\s*(PASS|FAIL|WARN)\s+(.+?)\s{2,}(.*)', ln)
         if not m: continue
         st, name, det = m.groups(); g = '5 sound' if re.search(r'loud|peak|range|hit|bed|dead|stem', name) else ('6 cover' if 'cover' in name else ('8 review' if 'GATES' in name or 'manual' in name else '4 picture'))
         R.append((g, st, name, det))
     if not any(r[0] == '4 picture' for r in R): res('4 picture', False, 'reel_gate.py', (p.stdout + p.stderr)[-300:])
-    d, mv = parallax(P(c['video']))
+    if stage == 'sound': return
+    d, mv = parallax(video)
+    if stage == 'picture':
+        res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'{100 * d / max(1, mv):.0f}% of moving frame pairs (need >= 40%)'); per_shot(c, P, video); return
     res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'depth motion (top and bottom of frame move differently) in {d}/{mv} moving frame pairs = {100 * d / max(1, mv):.0f}% (need >= 40%)')
     ll = c.get('listen_log'); ok = ll and os.path.exists(P(ll)) and os.path.getmtime(P(ll)) >= os.path.getmtime(P(c['video'])) - 60
     res('5 sound', bool(ok), 'earshot listen pass logged', f'{ll} newer than the video' if ok else f'no listen log newer than the video ({ll or "none given"}): run the earshot listen pass and write what was heard')
 
-def check_cover(c, P, dur):
+def picture_file(c, P):
+    return P(c.get('picture') or os.path.join(os.path.dirname(P(c['timeline'])), 'picture.mp4'))
+
+def per_shot(c, P, video):
+    # which shots to re-render: each shot's median luma and black % on the picture; a threat window that fails names its shots
+    spec_p = os.path.join(os.path.dirname(P(c['timeline'])), 'spec.json')
+    if not os.path.exists(spec_p): return
+    S = json.load(open(spec_p)); ts = [s['t0'] for s in S['shots']] + [S['duration']]
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'fps=10,scale=135:240,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    F = np.frombuffer(raw, np.uint8).reshape(-1, 240, 135); med = np.median(F.reshape(len(F), -1), 1); blk = (F < 16).reshape(len(F), -1).mean(1) * 100
+    rg = c.get('reel_gate', []); thr = []
+    for i, x in enumerate(rg):
+        if x == '--threat': thr = [tuple(map(float, w.split('-'))) for w in rg[i + 1].split(',') if w]
+    lo, hi = 40, 55; bad = []; rows = []
+    for i, s in enumerate(S['shots']):
+        a_, b_ = int(ts[i] * 10), max(int(ts[i] * 10) + 1, int(ts[i + 1] * 10)); mm, bb = float(np.median(med[a_:b_])), float(np.median(blk[a_:b_]))
+        hot = any(w0 < ts[i + 1] and w1 > ts[i] for w0, w1 in thr)
+        if hot and c.get('light') == 'night' and not (lo <= mm <= hi + 4 and bb <= 25): bad.append(s['id'])
+        rows.append(f"{s['id']} {mm:.0f}/{bb:.0f}%" + ('*' if hot else ''))
+    R.append(('4 picture', 'NOTE', 'per shot luma/black (* = threat)', ', '.join(rows)))
+    res('4 picture', not bad, 'threat shots seen (per shot)', 'all threat shots inside luma 40-59, black <= 25%' if not bad else
+        f'fix light on {bad}, then re-render only those: node engine/plan/render.mjs <build> --only {",".join(bad)}')
+
+def check_plan(c, P):
+    # before rendering: every asset named exists with a thumb, every shot exists in the pack and names its light, cover timing
+    check_assets_used(c)
+    build = os.path.dirname(P(c['timeline'])); spec_p = os.path.join(build, 'spec.json')
+    if not os.path.exists(spec_p): res('3 plan', False, 'spec.json', f'missing in {build}: run build.py --skip picture,sound,cover,review'); return 0
+    S = json.load(open(spec_p)); dur = S['duration']
+    nolight = [s['id'] for s in S['shots'] if not s.get('light')]
+    res('3 plan', not nolight, 'every shot names its light', f'{len(S["shots"])} shots' + (f'; no light: {nolight}' if nolight else ''))
+    order = [s['t0'] for s in S['shots']]
+    res('3 plan', order == sorted(order) and order[0] <= 0.05 and order[-1] < dur, 'shots in order and inside the reel', f'first {order[0]:.2f} s, last {order[-1]:.2f} s of {dur:.2f} s')
+    p = sh('node', os.path.join(ROOT, 'engine', 'plan', 'render.mjs'), build, '--check', cwd=ROOT)
+    res('3 plan', p.returncode == 0, 'every shot draws (one frame each)', (p.stdout.strip().splitlines() or [''])[-1][:200] if p.returncode == 0 else (p.stdout + p.stderr).strip()[-300:])
+    return dur
+
+def check_cover(c, P, dur, stage='full'):
     ct, tw = c.get('cover_t'), c.get('twist_t')
     res('6 cover', ct is not None and ct <= 0.2 * dur, 'cover frame from the first 20%', f'{ct} s of {dur:.1f} s = {100 * (ct or 0) / dur:.0f}%')
     res('6 cover', ct is not None and tw is not None and ct < tw, 'cover before the twist', f'cover {ct} s, twist {tw} s')
+    if stage == 'plan': return
     ys = c.get('cover_text_y', [])
     if c.get('cover') and os.path.exists(P(c['cover'])):  # measure the caption block: bright white + key yellow rows
         from PIL import Image
@@ -282,10 +331,13 @@ def mirror(src, dst, skip=('node_modules',)):
             if os.path.relpath(t, dst) not in keep: os.remove(t); n_rm += 1
     return n_cp, n_rm
 
-def check_library(c, P, a):
-    d = index(); names = {x['name']: x for x in d['assets']}
+def check_assets_used(c):
+    names = {x['name']: x for x in index()['assets']}
     miss = [n for n in c.get('assets_used', []) if n not in names or not names[n].get('thumb') or not os.path.exists(os.path.join(ROOT, names[n]['thumb']))]
     res('9 library', not miss, 'assets used are in the library with a thumb', f'{len(c.get("assets_used", []))} named' + (f'; missing: {miss}' if miss else ''))
+
+def check_library(c, P, a):
+    d = index(); check_assets_used(c)
     src = P(c.get('src_dir', '.')); creator = {md5(P(x)) for x in c.get('creator_audio', []) if os.path.exists(P(x))}
     have = {}
     for f in glob.glob(os.path.join(ROOT, 'assets', '**', '*'), recursive=True):
@@ -333,10 +385,13 @@ def check_rights(c, P, creator, posting):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('config'); ap.add_argument('--push', action='store_true'); ap.add_argument('--skip-whisper', action='store_true')
+    ap.add_argument('--stage', default='full', choices=['script', 'voice', 'plan', 'picture', 'sound', 'full'],
+                    help='gate one build step as soon as it exists (script, voice take, plan/spec, picture-only render, mixed sound); full = before hosting')
     a = ap.parse_args(); c = json.load(open(a.config)); base = os.path.dirname(os.path.abspath(a.config))
     P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
     work = os.path.join(base, '.gate'); os.makedirs(work, exist_ok=True)
     t0 = time.time()
+    if a.stage != 'full': return stage_main(a, c, P, work, t0)
     check_script(c, P)
     dur = check_voice_sync(c, P, a, work)
     check_reel_gate(c, P, dur)
@@ -357,6 +412,25 @@ def main():
         json.dump(rec, open(vf, 'w'), ensure_ascii=False, indent=1)
     print(f"\nSHIP GATE: {'PASS' if not fails else 'FAIL'}  ({len(R) - len(fails)} ok, {len(fails)} FAIL)  {c['slug']}  -> {P(c['video'])}.ship.json")
     if fails: print('Fix before hosting or POSTING.md:\n' + '\n'.join(f'  - [{g}] {n}: {dt}' for g, _, n, dt in fails))
+    sys.exit(1 if fails else 0)
+
+def stage_main(a, c, P, work, t0):
+    st = a.stage
+    if st == 'script': check_script(c, P)
+    elif st == 'voice': check_voice_sync(c, P, a, work, 'voice')
+    elif st == 'plan': dur = check_plan(c, P); dur and check_cover(c, P, dur, 'plan')
+    elif st == 'picture': check_reel_gate(c, P, 0, 'picture')
+    elif st == 'sound':
+        check_reel_gate(c, P, 0, 'sound'); R[:] = [r for r in R if r[0] == '5 sound']
+        ll = c.get('listen_log'); ok = ll and os.path.exists(P(ll)) and os.path.getmtime(P(ll)) >= os.path.getmtime(P(c['video'])) - 60
+        res('5 sound', bool(ok), 'earshot listen pass logged', f'{ll} newer than the video' if ok else f'no listen log newer than the video ({ll or "none given"})')
+    R.sort(key=lambda r: int(r[0].split()[0]))
+    for g, s_, n, dt in R: print(f'{s_:4}  {g:10}  {n:44}  {dt}')
+    fails = [r for r in R if r[1] == 'FAIL']
+    json.dump({'config': os.path.abspath(a.config), 'stage': st, 'when': time.strftime('%Y-%m-%d %H:%M:%S'), 'seconds': round(time.time() - t0), 'results': R, 'pass': not fails},
+              open(os.path.join(work, f'stage-{st}.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f"\nSTAGE {st.upper()}: {'PASS' if not fails else 'FAIL'}  ({len(R) - len(fails)} ok, {len(fails)} FAIL)  {c['slug']}")
+    if fails: print('Fix before the next step:\n' + '\n'.join(f'  - [{g}] {n}: {dt}' for g, _, n, dt in fails))
     sys.exit(1 if fails else 0)
 
 if __name__ == '__main__': main()

@@ -3,7 +3,10 @@
 // The reel itself holds no drawing code: shots come from assets/shotpacks/<name>/index.mjs by id; the plan gives order, timing, light,
 // cards, hits and captions.
 // usage: node render.mjs <build_dir> [--stills t1,t2,... --sheet out.png [--cols 4] [--full frame.png]] [--workers 4] [--out file]
-//        [--from s --to s]   (render only that time range to --out; used for per-shot re-renders)
+//        --check              draw one frame of every shot (plan stage gate: catches a missing shot, light or a crash) and exit
+//        --only S9a,S10       re-render just these shots, keep every other shot file as it is, then join
+//        (default)            render shot by shot into build/shots/<id>.mp4; a shot whose inputs are unchanged is reused
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -18,7 +21,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const S = JSON.parse(fs.readFileSync(path.join(build, 'spec.json'), 'utf8'));
 const timeline = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json'), 'utf8'));
 const { makeFilm } = await import(pathToFileURL(path.join(ROOT, 'assets/kit/film.mjs')));
-const packMod = await import(pathToFileURL(path.join(ROOT, 'assets/shotpacks', S.shotpack, 'index.mjs')));
+const packFile = S.shotpack.includes('/') ? path.resolve(build, S.shotpack) : path.join(ROOT, 'assets/shotpacks', S.shotpack, 'index.mjs');  // a path = a pack still being made, outside the library
+const packMod = await import(pathToFileURL(packFile));
 const pack = packMod.shotpack(timeline, S.times, S.params || {});
 
 const shots = S.shots.map((p) => {
@@ -33,6 +37,14 @@ const spec = { post: pack.post, duration: S.duration, shots, capY: S.cap_y, fade
 const film = makeFilm(timeline, spec);
 const FPS = S.fps || 30;
 const snapshot = (x) => { const c = createCanvas(1080, 1920); c.getContext('2d').putImageData(x.getImageData(0, 0, 1080, 1920), 0, 0); return c; };
+
+if (args.includes('--check')) {
+  const c = createCanvas(1080, 1920); const x = c.getContext('2d'); const ends = [...shots.slice(1).map((s) => s.start), film.duration];
+  for (const [i, s] of shots.entries()) {
+    try { x.clearRect(0, 0, 1080, 1920); film.draw(x, (s.start + ends[i]) / 2, c); } catch (e) { console.log(`shot ${s.id} at ${((s.start + ends[i]) / 2).toFixed(2)} s: ${e.message}`); process.exit(1); }
+  }
+  console.log(`${shots.length} shots from ${S.shotpack} draw, every one names its light`); process.exit(0);
+}
 
 if (opt('--stills')) {
   const ts = opt('--stills').split(',').map(Number);
@@ -67,18 +79,42 @@ if (f0 >= 0) {
   process.exit(0);
 }
 
-// master: split the range across workers, then join
+// master: one file per shot, so fixing one shot re-renders one shot
 const total = Math.round(film.duration * FPS);
-const a = Math.max(0, Math.round(parseFloat(opt('--from', '0')) * FPS)), b = Math.min(total, Math.round(parseFloat(opt('--to', `${film.duration}`)) * FPS));
-const nW = Math.max(1, Math.min(parseInt(opt('--workers', '4')), Math.ceil((b - a) / 30)));
-const outDir = path.join(build, 'frames'); fs.mkdirSync(outDir, { recursive: true });
-const per = Math.ceil((b - a) / nW); const t0 = Date.now();
-await Promise.all(Array.from({ length: nW }, (_, i) => new Promise((res, rej) => {
-  const seg = path.join(outDir, `seg${i}.mp4`);
-  const p = spawn(process.execPath, [process.argv[1], build, '--f0', `${a + i * per}`, '--f1', `${Math.min(b, a + (i + 1) * per)}`, '--seg', seg], { stdio: 'inherit' });
-  p.on('close', (code) => code === 0 ? res() : rej(new Error('worker ' + i)));
-})));
-fs.writeFileSync(path.join(outDir, 'segs.txt'), Array.from({ length: nW }, (_, i) => `file 'seg${i}.mp4'`).join('\n'));
+const bounds = [...S.shots.map((p, i) => (i === 0 ? 0 : Math.round(p.t0 * FPS))), total];
+const shotDir = path.join(build, 'shots'); fs.mkdirSync(shotDir, { recursive: true });
+// a shot's key: everything that can change its pixels. Code (pack, kit) and reel-wide inputs, then what falls inside its frames.
+const sha = (x) => crypto.createHash('sha1').update(x).digest('hex');
+const codeFiles = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? codeFiles(path.join(d, e.name)) : /\.(mjs|js)$/.test(e.name) ? [path.join(d, e.name)] : []));
+const code = sha([path.join(ROOT, 'assets/kit'), path.dirname(packFile)].flatMap(codeFiles).sort().map((f) => fs.readFileSync(f)).join('\n'));
+const global = sha(JSON.stringify([code, S.params, S.times, S.duration, FPS, S.cap_y, S.keywords, S.no_captions, S.fade_in, S.fade_out, pack.post ? String(pack.post) : '', process.env.NOCAP || '']));
+const inRange = (t0, t1) => (o) => (o.start_s ?? o.at) < t1 + 0.6 && (o.end_s ?? (o.at + (o.len || 0))) > t0 - 0.6;
+const keyOf = (i) => {
+  const t0 = bounds[i] / FPS, t1 = bounds[i + 1] / FPS, f = inRange(t0, t1);
+  return sha(JSON.stringify([global, bounds[i], bounds[i + 1], S.shots[i], (timeline.captions || []).filter(f), (timeline.words || []).filter(f), (S.hits || []).filter(f)])).slice(0, 16);
+};
+const only = opt('--only') ? new Set(opt('--only').split(',')) : null;
+if (only) for (const id of only) if (!S.shots.some((p) => p.id === id)) throw new Error(`--only names ${id}, which the plan does not have`);
+const files = S.shots.map((p, i) => path.join(shotDir, `${String(i).padStart(2, '0')}-${p.id}.mp4`));
+const keysP = path.join(shotDir, 'keys.json'); const keys = fs.existsSync(keysP) ? JSON.parse(fs.readFileSync(keysP, 'utf8')) : {};
+const jobs = S.shots.map((p, i) => i).filter((i) => {
+  if (bounds[i + 1] <= bounds[i]) return false;
+  if (only) return only.has(S.shots[i].id) || !fs.existsSync(files[i]);
+  return keys[files[i]] !== keyOf(i) || !fs.existsSync(files[i]);
+});
+const t0 = Date.now(); const nW = Math.max(1, Math.min(parseInt(opt('--workers', '4')), jobs.length)); let next = 0;
+await Promise.all(Array.from({ length: nW }, () => (async () => {
+  while (next < jobs.length) {
+    const i = jobs[next++];
+    await new Promise((res, rej) => spawn(process.execPath, [process.argv[1], build, '--f0', `${bounds[i]}`, '--f1', `${bounds[i + 1]}`, '--seg', files[i]], { stdio: 'inherit' })
+      .on('close', (code) => (code === 0 ? res() : rej(new Error(`shot ${S.shots[i].id}`)))));
+    keys[files[i]] = keyOf(i);
+  }
+})()));
+fs.writeFileSync(keysP, JSON.stringify(keys, null, 1));
+const list = files.filter((f, i) => bounds[i + 1] > bounds[i]);
+fs.writeFileSync(path.join(shotDir, 'shots.txt'), list.map((f) => `file '${path.basename(f)}'`).join('\n'));
 const outFile = opt('--out', path.join(build, 'picture.mp4'));
-await new Promise((r) => spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(outDir, 'segs.txt'), '-c', 'copy', outFile], { stdio: 'inherit' }).on('close', r));
-console.log('rendered', outFile, b - a, 'frames in', ((Date.now() - t0) / 1000).toFixed(1), 's');
+await new Promise((r) => spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(shotDir, 'shots.txt'), '-c', 'copy', outFile], { stdio: 'inherit' }).on('close', r));
+const fr = jobs.reduce((n, i) => n + bounds[i + 1] - bounds[i], 0);
+console.log(`rendered ${jobs.length}/${S.shots.length} shots (${jobs.map((i) => S.shots[i].id).join(',') || 'none changed'}), ${fr} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s -> ${outFile}`);

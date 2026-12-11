@@ -82,6 +82,7 @@ def main():
     ap.add_argument('--cover'); ap.add_argument('--cover-t', type=float, help='time of the cover frame in the reel')
     ap.add_argument('--setup-frac', type=float, default=0.25, help='cover frame must come from the first N of the reel (no twist)')
     ap.add_argument('--gates', help='GATES.md: every manual box must be [x] with a note')
+    ap.add_argument('--only', choices=['picture'], help='stage gate: picture checks only (render before sound)')
     a = ap.parse_args()
 
     dur = probe_dur(a.video)
@@ -117,6 +118,8 @@ def main():
     k = int(0.5 * fps); fast = [(i / fps, float(d[i:i + k].min())) for i in range(len(d) - k) if d[i:i + k].min() > a.max_motion and not inside(i / fps, hw, 0.6)]
     worst = max(fast, key=lambda z: z[1]) if fast else None
     res(not fast, 'camera not too fast', f'sustained frame change > {a.max_motion:g} at {worst[0]:.1f} s ({worst[1]:.1f})' if worst else f'max sustained {max([d[i:i+k].min() for i in range(len(d)-k) if not inside(i / fps, hw, 0.6)] or [0]):.1f} outside hit windows (limit {a.max_motion:g})')
+
+    if a.only == 'picture': finish(a, dur)  # the picture-only render has no audio yet
 
     # ---------- sound ----------
     if not a.remake:
@@ -176,6 +179,9 @@ def main():
     else:
         res(False, 'GATES.md', 'pass --gates films/<name>/GATES.md (copy templates/GATES.md)')
 
+    finish(a, dur)
+
+def finish(a, dur):
     w = max(len(n) for _, n, _ in R)
     for st, n, dt in R: print(f'{st:4}  {n:<{w}}  {dt}')
     fails = [r for r in R if r[0] == 'FAIL']
