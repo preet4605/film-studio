@@ -685,6 +685,62 @@
    "notes": ""
   },
   {
+   "name": "dhund-night-highway",
+   "type": "scene",
+   "tags": [
+    "night",
+    "fog",
+    "highway",
+    "car",
+    "headlights",
+    "roadPool",
+    "silhouettes",
+    "radio display",
+    "battery",
+    "truck cab",
+    "turban",
+    "rear-view mirror",
+    "windshield POV",
+    "petrol pump",
+    "milestone"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/scene/dhund-night-highway/shots.mjs",
+   "thumb": "assets/scene/dhund-night-highway/dh_final.png",
+   "variants": [],
+   "notes": "helpers: nightAir, highway, beams, roadPool, carRear, walker, radioPanel, battery, turban, dashboard, wheel, windshieldView, windowFrame, mirror; final encode lifts with curves 0/0 0.06/0.12 0.3/0.48 0.7/0.85 1/1 to luma ~41"
+  },
+  {
+   "name": "parchhai-day-town",
+   "type": "scene",
+   "tags": [
+    "day",
+    "bright",
+    "gali",
+    "haveli",
+    "laundry line",
+    "cast shadows",
+    "full-body figure with legs",
+    "school girl plaits",
+    "old doctor coat stethoscope",
+    "mummy saree",
+    "clinic",
+    "fridge note",
+    "halwai kadhai",
+    "optician chart",
+    "canal bridge",
+    "mustard field",
+    "hospital ward",
+    "iron bench",
+    "courtyard"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/scene/parchhai-day-town/shots.mjs",
+   "thumb": "assets/scene/parchhai-day-town/pa_final.png",
+   "variants": [],
+   "notes": "helpers: daySky, haveliRow, ground, laundry, castShadow(lag), legs, fig, plaits, chhavi/bhalla/mummy, coat, doorway, chalkPrint, sunWash, benchAt, seatedShadow"
+  },
+  {
    "name": "whoosh-low",
    "type": "sfx",
    "tags": [
@@ -711,6 +767,64 @@
    "thumb": "",
    "variants": [],
    "notes": "made for Saas ki choti; ours"
+  },
+  {
+   "name": "dhund-night-car-bed",
+   "type": "sound",
+   "tags": [
+    "night",
+    "drone",
+    "tyre hiss",
+    "wipers",
+    "radio crackle",
+    "radio click",
+    "battery blip",
+    "truck pass",
+    "drop then hit"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sound/dhund-night-car-bed/sound.py",
+   "thumb": "",
+   "variants": [],
+   "notes": "procedural, ours"
+  },
+  {
+   "name": "parchhai-day-folk-bed",
+   "type": "sound",
+   "tags": [
+    "day",
+    "harmonium drone",
+    "santoor",
+    "birds",
+    "chalk scrape motif",
+    "ward fan",
+    "soft low note"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/sound/parchhai-day-folk-bed/sound.py",
+   "thumb": "",
+   "variants": [],
+   "notes": "procedural, ours"
+  },
+  {
+   "name": "assemble-multi-voice",
+   "type": "tool",
+   "tags": [
+    "voice",
+    "multi provider",
+    "speechify",
+    "kalpa",
+    "edge",
+    "radio fx",
+    "phone fx",
+    "timeline",
+    "word timing"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/tool/assemble-multi-voice/assemble_multi.py",
+   "thumb": "",
+   "variants": [],
+   "notes": "build voice.wav + timeline.json from per-line WAVs of any provider; phrase-level silence alignment"
   }
  ]
 }
