@@ -1,0 +1,28 @@
+{
+  "id": "naai-vtest-k2",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "log.txt",
+    "nt_aman_h1.wav",
+    "nt_aman_h1_t1.wav",
+    "nt_aman_h1_t2.wav",
+    "nt_aman_n6.wav",
+    "nt_aman_n6_t1.wav",
+    "nt_aman_n6_t2.wav",
+    "nt_dev_h1.wav",
+    "nt_dev_h1_t1.wav",
+    "nt_dev_h1_t2.wav",
+    "nt_dev_n6.wav",
+    "nt_dev_n6_t1.wav",
+    "nt_dev_n6_t2.wav",
+    "render_report.json"
+  ],
+  "started": 1797013762.6479945,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797013786.299556
+}

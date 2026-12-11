@@ -1,0 +1,7 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_aman_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_aman_n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_dev_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_dev_n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/render_report.json
+

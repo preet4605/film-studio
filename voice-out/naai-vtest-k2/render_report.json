@@ -1,0 +1,52 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2",
+  "counts": {
+    "total": 4,
+    "ok": 4,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "nt_aman_h1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_aman_h1.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "nt_aman_n6",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_aman_n6.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "nt_dev_h1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_dev_h1.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "nt_dev_n6",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/naai-vtest-k2/nt_dev_n6.wav",
+      "attempts": 2,
+      "error": null
+    }
+  ]
+}
