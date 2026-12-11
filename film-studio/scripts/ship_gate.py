@@ -72,7 +72,9 @@ def check_script(c, P):
     vf = os.path.join(ROOT, 'references', 'variety.json'); v = c.get('variety')
     if c['kind'] == 'remake': res('1 script', True, 'variety', 'remake: story is the creator\'s'); return
     if not v: res('1 script', False, 'variety vs last 3', 'ship.json has no "variety" {subgenre, format, ending}'); return
-    recent = [r for r in (json.load(open(vf)) if os.path.exists(vf) else []) if r.get('slug') != c['slug']][-3:]
+    allr = json.load(open(vf)) if os.path.exists(vf) else []
+    own = [i for i, r in enumerate(allr) if r.get('slug') == c['slug']]
+    recent = allr[:own[0]][-3:] if own else allr[-3:]  # a rebuild is checked against what came before the reel it rebuilds
     clash = [f"{r['slug']}:{k}" for r in recent for k in ('subgenre', 'format', 'ending') if norm(str(r.get(k, ''))) == norm(str(v.get(k, '')))]
     res('1 script', not clash, 'variety vs last 3', ('same as ' + ', '.join(clash) if clash else f'differs from {[r["slug"] for r in recent] or "nothing recorded yet"}') + ' (references/variety.json)')
 
@@ -118,11 +120,25 @@ def energy_onset(wav):
     hop = int(sr * 0.01); e = np.sqrt(np.convolve(y ** 2, np.ones(hop * 3) / (hop * 3), 'same')[::hop]); return 20 * np.log10(e + 1e-9)
 
 def refine(ed, s0, s_end):
-    i0, i1 = int(max(0, s0 - 0.05) * 100), int((s0 + 1.2) * 100); seg = ed[i0:i1]
+    # Whisper stretches a word's start back over the silence before it, so search the whole heard span, and never call
+    # anything quieter than 30 dB under the voice's speech level an onset (a breath tail or noise in a pause is not the word)
+    i0, i1 = int(max(0, s0 - 0.05) * 100), int(max(s0 + 1.2, s_end) * 100); seg = ed[i0:i1]
     if len(seg) < 3: return s0
-    lo = np.percentile(seg, 10); hi = np.percentile(ed[i0:i1 + 100], 90); thr = lo + 0.5 * (hi - lo)
+    lo = np.percentile(seg, 10); hi = np.percentile(ed[i0:i1 + 100], 90); thr = max(lo + 0.5 * (hi - lo), np.percentile(ed, 90) - 30)
     k = int(np.argmax(seg > thr)) if (seg > thr).any() else 0
     return min((i0 + k) / 100, s_end - 0.2)
+
+def stem_offset(stem, mix):
+    # where the voice stem sits in the mix, by cross-correlating band-passed envelopes (10 ms hop, +/- 1 s), refined to 1 ms
+    import soundfile as sf, scipy.signal as ss
+    x, sr = sf.read(stem); y, _ = sf.read(mix); n = min(len(x), len(y)); x, y = x[:n], y[:n]
+    b, a = ss.butter(4, [300 / (sr / 2), 3000 / (sr / 2)], 'band'); x, y = ss.filtfilt(b, a, x), ss.filtfilt(b, a, y)
+    L = sr; seg = slice(L, n - L); best = (0, -1e18)
+    for lag in range(-L, L + 1, sr // 100):
+        v = float(np.dot(x[seg], y[L + lag:n - L + lag])); best = max(best, (lag, v), key=lambda t: t[1])
+    for lag in range(best[0] - sr // 100, best[0] + sr // 100 + 1, max(1, sr // 1000)):
+        v = float(np.dot(x[seg], y[L + lag:n - L + lag])); best = max(best, (lag, v), key=lambda t: t[1])
+    return best[0] / sr
 
 def check_voice_sync(c, P, a, work):
     video = P(c['video']); wav = extract_audio(video, os.path.join(work, 'gate_audio.wav'))
@@ -159,7 +175,16 @@ def check_voice_sync(c, P, a, work):
             if hk: inside += heard[max(hk)][2] - heard[min(hk)][1]
         span = (heard[-1][2] - heard[0][1]) if heard else dur
         wps = nw / max(1, inside); res('2 voice', lo <= wps <= hi, 'pace inside lines', f'{wps:.2f} words/s inside lines ({inside:.1f} s of speech; {nw / max(1, span):.2f} over the whole span {span:.1f} s incl. pauses and silent beats; band {lo}-{hi}, originals 1.3x = 3.25)', warn=c.get('pace_warn_only', False))
-    # captions vs heard first word
+    # captions vs heard first word. On an original with its voice stem, measure on the stem: Whisper and the onset finder
+    # are pulled off the words by the bed and hits in the mix (a scrape or whoosh before a line reads as its onset).
+    # First prove the stem sits in the mix where the captions think it does (cross-correlation offset).
+    vs = P(c['voice_stem']) if c.get('voice_stem') and c['kind'] != 'remake' else None
+    if vs and os.path.exists(vs):
+        swav = extract_audio(vs, os.path.join(work, 'gate_voice16.wav')); off = stem_offset(swav, wav)
+        res('3 sync', abs(off) <= 0.04, 'voice stem sits in the mix', f'offset {off:+.3f} s (max 0.04)')
+        heard = [[h[0], round(h[1] + off, 3), round(h[2] + off, 3)] for h in heard_words(swav, os.path.join(work, 'gate_voice_heard.json'), a.skip_whisper) or []]
+        wav = swav; sync_src = 'voice stem'
+    else: sync_src = 'mix'
     ed = energy_onset(wav); cw = [(ci, w) for ci, cp in enumerate(caps) for w in (cp.get('text_dev') or cp.get('text', '')).split() if wn(w)]
     m2 = align([w for _, w in cw], heard); drifts = []
     for ci, cp in enumerate(caps):
@@ -172,7 +197,7 @@ def check_voice_sync(c, P, a, work):
     over = [d for d in drifts if abs(d[0]) > 0.15]
     med = float(np.median([abs(d[0]) for d in drifts])) if drifts else 0
     res('3 sync', drifts and len(over) <= max(1, len(drifts) // 20), 'captions start on the heard word (<= 0.15 s)',
-        f'{len(drifts)} captions, median drift {med:.2f} s, {len(over)} over 0.15 s' + (': ' + '; '.join(f'{d[1]:.1f}s {d[0]:+.2f}' for d in sorted(over, key=lambda d: -abs(d[0]))[:6]) if over else ''))
+        f'measured on the {sync_src}; {len(drifts)} captions, median drift {med:.2f} s, {len(over)} over 0.15 s' + (': ' + '; '.join(f'{d[1]:.1f}s {d[0]:+.2f}' for d in sorted(over, key=lambda d: -abs(d[0]))[:6]) if over else ''))
     # cuts on the line map
     p = subprocess.run(['ffmpeg', '-v', 'info', '-i', video, '-vf', "select='gt(scene,0.32)',showinfo", '-f', 'null', '-'], capture_output=True, text=True)
     cuts = [float(x) for x in re.findall(r'pts_time:([0-9.]+)', p.stderr)]
@@ -327,7 +352,8 @@ def main():
     json.dump(out, open(P(c['video']) + '.ship.json', 'w'), ensure_ascii=False, indent=1)
     if not fails and c.get('variety'):  # the next script's variety check reads this
         vf = os.path.join(ROOT, 'references', 'variety.json'); os.makedirs(os.path.dirname(vf), exist_ok=True)
-        rec = [r for r in (json.load(open(vf)) if os.path.exists(vf) else []) if r.get('slug') != c['slug']] + [dict(slug=c['slug'], **c['variety'])]
+        rec = json.load(open(vf)) if os.path.exists(vf) else []; mine = dict(slug=c['slug'], **c['variety'])
+        rec = [mine if r.get('slug') == c['slug'] else r for r in rec] if any(r.get('slug') == c['slug'] for r in rec) else rec + [mine]  # a rebuild keeps its place
         json.dump(rec, open(vf, 'w'), ensure_ascii=False, indent=1)
     print(f"\nSHIP GATE: {'PASS' if not fails else 'FAIL'}  ({len(R) - len(fails)} ok, {len(fails)} FAIL)  {c['slug']}  -> {P(c['video'])}.ship.json")
     if fails: print('Fix before hosting or POSTING.md:\n' + '\n'.join(f'  - [{g}] {n}: {dt}' for g, _, n, dt in fails))

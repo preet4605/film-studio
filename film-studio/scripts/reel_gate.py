@@ -116,7 +116,7 @@ def main():
     res(best / fps <= a.still, 'no frozen picture', f'longest still {best / fps:.1f} s at {best_t:.1f} s (max {a.still:g} s outside --holds)')
     k = int(0.5 * fps); fast = [(i / fps, float(d[i:i + k].min())) for i in range(len(d) - k) if d[i:i + k].min() > a.max_motion and not inside(i / fps, hw, 0.6)]
     worst = max(fast, key=lambda z: z[1]) if fast else None
-    res(not fast, 'camera not too fast', f'sustained frame change > {a.max_motion:g} at {worst[0]:.1f} s ({worst[1]:.1f})' if worst else f'max sustained {max(d[i:i+k].min() for i in range(len(d)-k)):.1f} (limit {a.max_motion:g})')
+    res(not fast, 'camera not too fast', f'sustained frame change > {a.max_motion:g} at {worst[0]:.1f} s ({worst[1]:.1f})' if worst else f'max sustained {max([d[i:i+k].min() for i in range(len(d)-k) if not inside(i / fps, hw, 0.6)] or [0]):.1f} outside hit windows (limit {a.max_motion:g})')
 
     # ---------- sound ----------
     if not a.remake:

@@ -1,5 +1,26 @@
 [
- {"slug": "parchhai-ka-jhooth", "subgenre": "magical realism", "format": "first-person", "ending": "quiet re-read"},
- {"slug": "kal-ka-akhbaar", "subgenre": "magical realism", "format": "first-person", "ending": "narrator becomes the price"},
- {"slug": "dhund-fm-v3", "subgenre": "urban survival", "format": "radio show + second person", "ending": "viewer instruction"}
+ {
+  "slug": "parchhai-ka-jhooth",
+  "subgenre": "magical realism",
+  "format": "first-person",
+  "ending": "quiet re-read"
+ },
+ {
+  "slug": "kal-ka-akhbaar",
+  "subgenre": "magical realism",
+  "format": "first-person",
+  "ending": "narrator becomes the price"
+ },
+ {
+  "slug": "bore-reel-v2c",
+  "subgenre": "tech/app horror + creature",
+  "format": "storyteller with action beats",
+  "ending": "viewer instruction"
+ },
+ {
+  "slug": "dhund-fm-v3",
+  "subgenre": "urban survival",
+  "format": "radio show + second person",
+  "ending": "viewer instruction"
+ }
 ]

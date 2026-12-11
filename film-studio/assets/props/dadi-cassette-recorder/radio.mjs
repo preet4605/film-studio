@@ -18,7 +18,7 @@ export function cassetteRecorder(x, o = {}) {
   rrect(x, -210, -125, 420, 250, 26); x.fillStyle = g; x.fill();
   rrect(x, -196, -112, 392, 30, 8); fillStroke(x, '#c9c2b4', OUT, 3); // silver top strip
   // keys on top
-  for (let i = 0; i < 6; i++) { const down = play && i === 1; rrect(x, -120 + i * 42, -142 + (down ? 8 : 0), 34, 24, 4); fillStroke(x, i === 0 ? '#b8322c' : '#2a2624', OUT, 3); }
+  for (let i = 0; i < 6; i++) { const down = (play || o.keyDown) && i === 1; rrect(x, -120 + i * 42, -142 + (down ? 8 : 0), 34, 24, 4); fillStroke(x, i === 0 ? '#b8322c' : '#2a2624', OUT, 3); }
   // speaker grille (left)
   const pulse = play ? lv * (0.6 + 0.4 * Math.abs(Math.sin(t * 18))) : stat ? 0.25 * Math.abs(noise1(t * 40, 3)) : 0;
   ellipse(x, -100, 20, 82 + pulse * 4, 82 + pulse * 4); fillStroke(x, '#1c1716', OUT, 5);
@@ -30,10 +30,17 @@ export function cassetteRecorder(x, o = {}) {
   rrect(x, 10, -62, 180, 118, 10); fillStroke(x, '#151214', OUT, 4);
   rrect(x, 24, -50, 152, 92, 6); fillStroke(x, '#e7dcc2', OUT, 3); // the tape label
   x.fillStyle = '#b8322c'; x.fillRect(24, -50, 152, 16); // red band
-  x.font = 'bold 15px "Noto Sans Devanagari", sans-serif'; x.fillStyle = '#3a2a20'; x.textAlign = 'center'; x.fillText('हनुमान चालीसा', 100, 6); x.textAlign = 'left';
+  x.save(); x.translate(100, 4); x.rotate(-0.06); x.font = 'bold 30px "Noto Sans Devanagari", sans-serif'; x.fillStyle = '#2a3a8a'; x.textAlign = 'center'; x.fillText('दादी', 0, 0); x.restore(); x.textAlign = 'left'; // Dadi's handwriting: the chalisa stays hidden until it plays
+  // window in the label: the two tape packs (o.tape = share of tape still on the left reel; 0 = only clear leader left)
+  const tp = o.tape ?? 0.55, spd = play ? (o.speed ?? 1) : 0;
+  x.save(); rrect(x, 38, 4, 124, 40, 6); x.fillStyle = o.window ?? '#100c0a'; x.fill(); x.clip();
+  const rl = 17 + 34 * Math.sqrt(Math.max(0, tp)), rr = 17 + 34 * Math.sqrt(Math.max(0, 1 - tp));
+  for (const [cx, r] of [[62, rl], [138, rr]]) { ellipse(x, cx, 24, r, r); x.fillStyle = o.pack ?? '#4e2e1c'; x.fill(); if (o.pack) { x.strokeStyle = '#1a0e08'; x.lineWidth = 2.5; ellipse(x, cx, 24, r, r); x.stroke(); } x.strokeStyle = 'rgba(160,110,70,0.5)'; x.lineWidth = 1.5; for (let q = 20; q < r; q += 5) { ellipse(x, cx, 24, q, q); x.stroke(); } }
+  if (tp < 0.02) { x.strokeStyle = o.pack ? 'rgba(250,250,245,0.95)' : 'rgba(230,225,210,0.55)'; x.lineWidth = o.pack ? 2 : 3; x.beginPath(); x.moveTo(62 - 17, 24); x.lineTo(138 - rr, 30); x.stroke(); } // clear leader
+  x.restore(); rrect(x, 38, 4, 124, 40, 6); x.lineWidth = 3; x.strokeStyle = OUT; x.stroke();
   for (const cx of [62, 138]) { // reels: turn while playing
     ellipse(x, cx, 24, 17, 17); fillStroke(x, '#f2ece0', OUT, 3);
-    x.save(); x.translate(cx, 24); x.rotate(play ? t * 5 : 0.3);
+    x.save(); x.translate(cx, 24); x.rotate(o.spin ?? (play ? t * 5 * spd : 0.3));
     for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.fillStyle = OUT; x.fillRect(-2, 6, 4, 8); }
     x.restore();
   }
@@ -46,8 +53,7 @@ export function cassetteRecorder(x, o = {}) {
   ellipse(x, 190, -96, 7, 7); x.fillStyle = on ? '#ff3a2a' : '#4a1410'; x.fill();
   if (on) { const lg = x.createRadialGradient(190, -96, 2, 190, -96, 30); lg.addColorStop(0, 'rgba(255,60,40,0.6)'); lg.addColorStop(1, 'rgba(255,60,40,0)'); x.fillStyle = lg; ellipse(x, 190, -96, 30, 30); x.fill(); }
   if (dial > 0) { const dg = x.createRadialGradient(100, 87, 10, 100, 87, 170); dg.addColorStop(0, `rgba(255,190,110,${0.28 * dial})`); dg.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = dg; ellipse(x, 100, 87, 170, 120); x.fill(); }
-  // Dadi's touches: an old Om sticker, a strip of tape on the corner
-  ellipse(x, -170, -70, 18, 18); fillStroke(x, '#e88a1a', OUT, 2.5); x.font = 'bold 20px "Noto Sans Devanagari", sans-serif'; x.fillStyle = '#7a1a10'; x.textAlign = 'center'; x.fillText('ॐ', -170, -63); x.textAlign = 'left';
+  // Dadi's touch: a strip of tape on the corner (no devotional mark anywhere on the recorder: the chalisa must stay a surprise)
   x.save(); x.translate(176, 104); x.rotate(-0.5); x.fillStyle = 'rgba(230,220,180,0.7)'; x.fillRect(-26, -9, 52, 18); x.restore();
   x.restore();
 }

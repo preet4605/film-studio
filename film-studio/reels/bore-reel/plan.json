@@ -1,0 +1,1591 @@
+{
+ "slug": "bore-reel-plan",
+ "title": "Boring reel (v2c, rebuilt from a plan)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/bore-plan/build",
+ "out_dir": "/mnt/project-files/films/originals/bore-reel/plan-build",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/bore-reel/plan-build/voice.wav",
+  "note": "the v2c voice take (Kalpa Aman narrator, Aashu lines, mixed pace); not rebuilt"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "हॉरर रील का नियम आधा सुना, तो रात को आधा ही बचाएगा।",
+   "captions": [
+    {
+     "dev": "हॉरर रील का नियम आधा सुना,",
+     "roman": "Horror reel ka niyam aadha suna,"
+    },
+    {
+     "dev": "तो रात को आधा ही बचाएगा।",
+     "roman": "toh raat ko aadha hi bachayega."
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "और दो बजे के बाद, हर रील का नियम सच होता है।",
+   "captions": [
+    {
+     "dev": "और दो बजे के बाद,",
+     "roman": "Aur do baje ke baad,"
+    },
+    {
+     "dev": "हर रील का नियम सच होता है।",
+     "roman": "har reel ka niyam sach hota hai."
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "आशु हर रील आधी देखकर लिखती, \"बोरिंग।\" बस एक रील पूरी देखी थी, मज़ाक उड़ाने को।",
+   "captions": [
+    {
+     "dev": "आशु हर रील आधी देखकर लिखती,",
+     "roman": "Aashu har reel aadhi dekhkar likhti,"
+    },
+    {
+     "dev": "\"बोरिंग।\" बस एक रील पूरी देखी थी,",
+     "roman": "\"boring.\" Bas ek reel poori dekhi thi,"
+    },
+    {
+     "dev": "मज़ाक उड़ाने को।",
+     "roman": "mazaak udaane ko."
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "scene": "night",
+   "text": "उस रात, अगली रील में उसका अपना कमरा था।",
+   "captions": [
+    {
+     "dev": "उस रात,",
+     "roman": "Us raat,"
+    },
+    {
+     "dev": "अगली रील में उसका अपना कमरा था।",
+     "roman": "agli reel mein uska apna kamra tha."
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "scene": "night",
+   "text": "गद्दे के नीचे से, ठीक उसके सीने के नीचे, किसी ने खुरचा।",
+   "captions": [
+    {
+     "dev": "गद्दे के नीचे से,",
+     "roman": "Gadde ke neeche se,"
+    },
+    {
+     "dev": "ठीक उसके सीने के नीचे,",
+     "roman": "theek uske seene ke neeche,"
+    },
+    {
+     "dev": "किसी ने खुरचा।",
+     "roman": "kisi ne khurcha."
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "scene": "night",
+   "text": "पहला नियम। वो रेंगे, तो रोशनी उसकी तरफ़ मत करना। ये रील, आशु ने स्किप की थी।",
+   "captions": [
+    {
+     "dev": "पहला नियम।",
+     "roman": "Pehla niyam."
+    },
+    {
+     "dev": "वो रेंगे,",
+     "roman": "Woh rengey,"
+    },
+    {
+     "dev": "तो रोशनी उसकी तरफ़ मत करना।",
+     "roman": "toh roshni uski taraf mat karna."
+    },
+    {
+     "dev": "ये रील,",
+     "roman": "Ye reel,"
+    },
+    {
+     "dev": "आशु ने स्किप की थी।",
+     "roman": "Aashu ne skip ki thi."
+    }
+   ],
+   "delivery": "low, slow"
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "scene": "night",
+   "text": "रोशनी में, वो और तेज़ चलता है।",
+   "captions": [
+    {
+     "dev": "रोशनी में,",
+     "roman": "Roshni mein,"
+    },
+    {
+     "dev": "वो और तेज़ चलता है।",
+     "roman": "woh aur tez chalta hai."
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "scene": "night",
+   "text": "फिर चादर नीचे खिसकने लगी। दूसरा नियम। वो चादर खींचे, तो छोड़ देना। ये भी, उसने स्किप की थी।",
+   "captions": [
+    {
+     "dev": "फिर चादर नीचे खिसकने लगी।",
+     "roman": "Phir chaadar neeche khisakne lagi."
+    },
+    {
+     "dev": "दूसरा नियम।",
+     "roman": "Doosra niyam."
+    },
+    {
+     "dev": "वो चादर खींचे,",
+     "roman": "Woh chaadar kheenche,"
+    },
+    {
+     "dev": "तो छोड़ देना।",
+     "roman": "toh chhod dena."
+    },
+    {
+     "dev": "ये भी,",
+     "roman": "Ye bhi,"
+    },
+    {
+     "dev": "उसने स्किप की थी।",
+     "roman": "usne skip ki thi."
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "scene": "night",
+   "text": "फिर पलंग के नीचे से, आशु की ही आवाज़ में, किसी ने फुसफुसाया,",
+   "captions": [
+    {
+     "dev": "फिर पलंग के नीचे से,",
+     "roman": "Phir palang ke neeche se,"
+    },
+    {
+     "dev": "आशु की ही आवाज़ में,",
+     "roman": "Aashu ki hi awaaz mein,"
+    },
+    {
+     "dev": "किसी ने फुसफुसाया,",
+     "roman": "kisi ne phusphusaya,"
+    }
+   ],
+   "delivery": "fast whisper"
+  },
+  {
+   "id": "m1",
+   "speaker": "M",
+   "scene": "night",
+   "text": "\"ये क्या बोरिंग रील।\"",
+   "captions": [
+    {
+     "dev": "\"ये क्या बोरिंग रील।\"",
+     "roman": "\"Ye kya boring reel.\""
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "scene": "night",
+   "text": "उलटा फ़ोन काँपा, और बुझ गया।",
+   "captions": [
+    {
+     "dev": "उलटा फ़ोन काँपा,",
+     "roman": "Ulta phone kaanpa,"
+    },
+    {
+     "dev": "और बुझ गया।",
+     "roman": "aur bujh gaya."
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "scene": "end",
+   "text": "और जब कोई नियम याद नहीं आया, तब याद आया, आख़िरी, तीसरा नियम। उसी बोरिंग रील से, जो उसने पूरी देखी थी। वो झटके से उठी, और दादी के टेप रिकॉर्डर की तरफ़ भागी।",
+   "captions": [
+    {
+     "dev": "और जब कोई नियम याद नहीं आया,",
+     "roman": "Aur jab koi niyam yaad nahi aaya,"
+    },
+    {
+     "dev": "तब याद आया,",
+     "roman": "tab yaad aaya,"
+    },
+    {
+     "dev": "आख़िरी,",
+     "roman": "aakhri,"
+    },
+    {
+     "dev": "तीसरा नियम।",
+     "roman": "teesra niyam."
+    },
+    {
+     "dev": "उसी बोरिंग रील से,",
+     "roman": "Usi boring reel se,"
+    },
+    {
+     "dev": "जो उसने पूरी देखी थी।",
+     "roman": "jo usne poori dekhi thi."
+    },
+    {
+     "dev": "वो झटके से उठी,",
+     "roman": "Woh jhatke se uthi,"
+    },
+    {
+     "dev": "और दादी के टेप रिकॉर्डर की तरफ़ भागी।",
+     "roman": "aur Dadi ke tape recorder ki taraf bhaagi."
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "speaker": "N",
+   "scene": "end",
+   "text": "टेप अटक गया।",
+   "captions": [
+    {
+     "dev": "टेप अटक गया।",
+     "roman": "Tape atak gaya."
+    }
+   ],
+   "delivery": "tense whisper, slow"
+  },
+  {
+   "id": "n13",
+   "speaker": "N",
+   "scene": "end",
+   "text": "उस रात के बाद, आशु हर रील आख़िर तक देखती है। और लाइक भी करती है।",
+   "captions": [
+    {
+     "dev": "उस रात के बाद,",
+     "roman": "Us raat ke baad,"
+    },
+    {
+     "dev": "आशु हर रील आख़िर तक देखती है।",
+     "roman": "Aashu har reel aakhir tak dekhti hai."
+    },
+    {
+     "dev": "और लाइक भी करती है।",
+     "roman": "Aur like bhi karti hai."
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "speaker": "A",
+   "scene": "end",
+   "text": "\"तुम भी, रील पूरी देखना।\"",
+   "captions": [
+    {
+     "dev": "\"तुम भी,",
+     "roman": "\"Tum bhi,"
+    },
+    {
+     "dev": "रील पूरी देखना।\"",
+     "roman": "reel poori dekhna.\""
+    }
+   ],
+   "delivery": "shaking"
+  }
+ ],
+ "anchors": {
+  "C1": "n6.w0+0.45",
+  "C2": "n8.w5",
+  "C3": "n11.w10",
+  "SNAP": "n7.start-0.7",
+  "DRAG": "n8.end+0.55",
+  "BORE": "m1.w2",
+  "FB0": "n11.w13-0.1",
+  "FB1": "n11.w22-0.1",
+  "RUN": "n11.w26-0.1",
+  "PRESS": "n12.w0-0.05",
+  "JAM": "n12.w1+0.1",
+  "RISE0": "n12.end+0.5",
+  "RISE": "n12.end+1.1",
+  "SLAM": "RISE+1.0",
+  "PLAY": "SLAM+0.12",
+  "HAN": "PLAY+0.2",
+  "RET": "HAN+0.7",
+  "GRAB": "HAN+0.95",
+  "FULL": "n13.w8",
+  "FLIP": "n13.w9",
+  "LIKE": "n13.w12",
+  "TAPE0": "a2.end+0.4",
+  "TAPEEND": "TAPE0+2.4",
+  "SCR": "TAPEEND+0.4",
+  "CUT": "TAPEEND+0.75",
+  "END": "CUT+0.5"
+ },
+ "picture": {
+  "shotpack": "night-bedroom-creature",
+  "cap_y": 1600,
+  "fade_in": 0.1,
+  "keywords": {
+   "n1": [
+    "aadha"
+   ],
+   "n2": [
+    "do",
+    "sach"
+   ],
+   "n3": [
+    "aadhi",
+    "\"boring.\"",
+    "poori"
+   ],
+   "n4": [
+    "apna",
+    "kamra"
+   ],
+   "n5": [
+    "seene",
+    "khurcha."
+   ],
+   "n6": [
+    "Pehla",
+    "roshni",
+    "skip"
+   ],
+   "n7": [
+    "tez"
+   ],
+   "n8": [
+    "chaadar",
+    "Doosra",
+    "chhod",
+    "skip"
+   ],
+   "n9": [
+    "Aashu",
+    "awaaz"
+   ],
+   "m1": [
+    "boring"
+   ],
+   "n10": [
+    "bujh"
+   ],
+   "n11": [
+    "aakhri,",
+    "teesra",
+    "boring",
+    "bhaagi."
+   ],
+   "n12": [
+    "atak"
+   ],
+   "n13": [
+    "aakhir",
+    "like"
+   ],
+   "a2": [
+    "poori"
+   ]
+  },
+  "params": {
+   "cards": [
+    {
+     "at": "@C1",
+     "n": 1,
+     "title": "PEHLA NIYAM",
+     "text": "Woh rengey, toh roshni | uski taraf mat karna",
+     "keys": [
+      "roshni"
+     ],
+     "until": "@n7.end"
+    },
+    {
+     "at": "@C2",
+     "n": 2,
+     "title": "DOOSRA NIYAM",
+     "text": "Chaadar kheenche, | toh chhod dena",
+     "keys": [
+      "Chaadar",
+      "chhod"
+     ],
+     "until": "@DRAG+3"
+    },
+    {
+     "at": "@C3",
+     "n": 3,
+     "title": "TEESRA NIYAM",
+     "pre": "AAKHRI,",
+     "text": "",
+     "until": "@SLAM-0.3",
+     "hold": "@FB0-C3-0.15"
+    }
+   ],
+   "flicker": [
+    "@SNAP",
+    "@DRAG",
+    "@BORE",
+    "@RISE"
+   ],
+   "reds": [
+    "@BORE",
+    "@C3+0.3",
+    "@RISE"
+   ]
+  },
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5476"
+    }
+   },
+   {
+    "id": "S1b",
+    "start": "@n2.start",
+    "light": {
+     "gain": 2.1,
+     "ambient": "#5a6490",
+     "filter": "saturate(0.7) contrast(1.08) brightness(1.08)"
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@n3.start",
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5274"
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@n4.start",
+    "light": {
+     "gain": 1.8,
+     "ambient": "#566088"
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@n4.end",
+    "lead": 0,
+    "light": {
+     "gain": 1.6,
+     "ambient": "#3a4262"
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@n5.start",
+    "light": {
+     "gain": 1.8,
+     "ambient": "#424a6a"
+    }
+   },
+   {
+    "id": "S6a",
+    "start": "@n6.start",
+    "light": {
+     "gain": 1.8,
+     "ambient": "#424a6a"
+    }
+   },
+   {
+    "id": "S6b",
+    "start": "@SNAP-0.9",
+    "lead": 0,
+    "light": {
+     "gain": 1.9,
+     "ambient": "#4a5476"
+    }
+   },
+   {
+    "id": "S6c",
+    "start": "@n7.start",
+    "light": {
+     "gain": 1.7,
+     "ambient": "#3e4664"
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@n7.end",
+    "lead": 0.05,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@n8.start",
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S9a",
+    "start": "@n8.end",
+    "lead": 0,
+    "light": {
+     "gain": 2.25,
+     "ambient": "#56608a",
+     "filter": "saturate(0.7) contrast(1.0) brightness(1.12)"
+    }
+   },
+   {
+    "id": "S9b",
+    "start": "@DRAG+1.6",
+    "lead": 0,
+    "light": {
+     "gain": 2.1,
+     "ambient": "#4a5276",
+     "filter": "saturate(0.7) contrast(1.0) brightness(1.1)"
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@n9.start",
+    "light": {
+     "gain": 2.1,
+     "ambient": "#464e70"
+    }
+   },
+   {
+    "id": "S10b",
+    "start": "@m1.start",
+    "lead": 0.05,
+    "light": {
+     "gain": 2.6,
+     "ambient": "#5a5a7a",
+     "filter": "saturate(0.85) contrast(0.95) brightness(1.1)"
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@n10.start",
+    "light": {
+     "gain": 1.7,
+     "ambient": "#3a4260"
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@n11.start",
+    "lead": 0.05,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S12b",
+    "start": "@FB0",
+    "lead": 0,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5274"
+    }
+   },
+   {
+    "id": "S12c",
+    "start": "@FB1",
+    "lead": 0,
+    "light": {
+     "gain": 1.9,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@RUN",
+    "lead": 0,
+    "light": {
+     "gain": 2.0,
+     "ambient": "#525c80"
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@PRESS-0.35",
+    "lead": 0,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S14b",
+    "start": "@RISE0",
+    "lead": 0,
+    "light": {
+     "gain": 2.0,
+     "ambient": "#525a80"
+    }
+   },
+   {
+    "id": "S14c",
+    "start": "@SLAM-0.15",
+    "lead": 0,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S14d",
+    "start": "@HAN",
+    "lead": 0,
+    "light": {
+     "gain": 0,
+     "ambient": "#ffffff",
+     "filter": "none"
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@RET",
+    "lead": 0,
+    "light": {
+     "gain": 1.9,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@n13.start",
+    "lead": 0.05,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4a5276"
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@a2.start",
+    "lead": 0.1,
+    "light": {
+     "gain": 1.8,
+     "ambient": "#4e5678"
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@TAPE0",
+    "lead": 0,
+    "light": {
+     "gain": 1.9,
+     "ambient": "#465072"
+    }
+   }
+  ],
+  "hits": [
+   {
+    "at": "@C1",
+    "amt": 0.5,
+    "len": 0.3
+   },
+   {
+    "at": "@SNAP",
+    "amt": 0.6,
+    "len": 0.35
+   },
+   {
+    "at": "@C2",
+    "amt": 0.5,
+    "len": 0.3
+   },
+   {
+    "at": "@DRAG",
+    "amt": 0.6,
+    "len": 0.35
+   },
+   {
+    "at": "@BORE",
+    "amt": 0.62,
+    "len": 0.35
+   },
+   {
+    "at": "@C3",
+    "amt": 0.78,
+    "len": 0.42
+   },
+   {
+    "at": "@RISE",
+    "amt": 0.62,
+    "len": 0.35
+   },
+   {
+    "at": "@SLAM",
+    "amt": 0.35,
+    "len": 0.2
+   },
+   {
+    "at": "@HAN",
+    "amt": 0.6,
+    "len": 0.3
+   }
+  ],
+  "no_captions": [
+   [
+    "@HAN",
+    "@RET"
+   ],
+   [
+    "@CUT",
+    999
+   ]
+  ]
+ },
+ "sound": {
+  "seed": 41,
+  "voice_fx": [
+   {
+    "line": "m1",
+    "echo": [
+     [
+      0.5,
+      0.35
+     ],
+     [
+      1.0,
+      0.14
+     ]
+    ],
+    "echo_lp": 2500
+   }
+  ],
+  "bed": {
+   "key": 49.0,
+   "seed": 7,
+   "rel": -15,
+   "measure": [
+    5,
+    60
+   ],
+   "tense": [
+    [
+     "@SNAP-2",
+     "@C3+5"
+    ],
+    [
+     "@n12.start-1",
+     "@PLAY"
+    ]
+   ],
+   "heart": [
+    [
+     "@n8.start",
+     "@DRAG"
+    ],
+    [
+     "@n11.end",
+     "@RISE"
+    ]
+   ],
+   "drops": [
+    [
+     "@C1",
+     0.7
+    ],
+    [
+     "@SNAP",
+     0.7
+    ],
+    [
+     "@BORE",
+     0.8
+    ],
+    [
+     "@C3",
+     0.7
+    ]
+   ],
+   "drop_db": -30,
+   "thin_from": "@PLAY",
+   "thin_keep": 0.4,
+   "dips": [
+    {
+     "from": "@n13.start-0.4",
+     "to": "@TAPEEND",
+     "amt": 0.6,
+     "fi": 0.8,
+     "fo": 0.1
+    },
+    {
+     "from": "@TAPEEND",
+     "to": "@END",
+     "amt": 0.97,
+     "fi": 0.01,
+     "fo": 0.01
+    }
+   ]
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18,
+   "dips": [
+    {
+     "from": "@TAPEEND+0.02",
+     "to": "@END",
+     "amt": 0.85,
+     "fi": 0.01,
+     "fo": 0.01
+    }
+   ]
+  },
+  "motifs": [
+   {
+    "fn": "joint_click",
+    "from": "@n4.start+0.2",
+    "to": "@GRAB+2.2",
+    "every": 0.7,
+    "jitter": 0.3,
+    "floor": -35,
+    "close_db": -12,
+    "keys": [
+     [
+      "@n4.start",
+      -18
+     ],
+     [
+      "@SNAP-1",
+      -14
+     ],
+     [
+      "@SNAP+0.5",
+      -9
+     ],
+     [
+      "@n7.end",
+      -9
+     ],
+     [
+      "@DRAG",
+      -6
+     ],
+     [
+      "@n9.start",
+      -9
+     ],
+     [
+      "@BORE-0.9",
+      -40
+     ],
+     [
+      "@n10.start",
+      -10
+     ],
+     [
+      "@n11.end",
+      -4
+     ],
+     [
+      "@RISE",
+      -1
+     ],
+     [
+      "@PLAY",
+      -2
+     ],
+     [
+      "@GRAB+0.9",
+      -6
+     ],
+     [
+      "@GRAB+1.8",
+      -40
+     ],
+     [
+      "@GRAB+2.2",
+      -60
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "phone_reel_audio",
+    "args": [
+     "@n3.start-0.1"
+    ],
+    "rel": -16,
+    "note": "the reel on her phone, through its speaker"
+   },
+   {
+    "at": "@n4.start-0.1",
+    "fn": "phone_reel_audio",
+    "args": [
+     "@n4.end-n4.start+0.1"
+    ],
+    "rel": -16
+   },
+   {
+    "at": "@n5.end+0.1",
+    "fn": "nail_scratch",
+    "rel": -3,
+    "args": [
+     0.5,
+     1800
+    ],
+    "mix": [
+     {
+      "fn": "scrape",
+      "args": [
+       0.5
+      ],
+      "lp": 1200,
+      "gain": 0.8
+     }
+    ],
+    "note": "three scrapes through the mattress"
+   },
+   {
+    "at": "@n5.end+0.6",
+    "fn": "nail_scratch",
+    "rel": -2,
+    "args": [
+     0.5,
+     1800
+    ],
+    "mix": [
+     {
+      "fn": "scrape",
+      "args": [
+       0.5
+      ],
+      "lp": 1200,
+      "gain": 0.8
+     }
+    ]
+   },
+   {
+    "at": "@n5.end+1.1",
+    "fn": "nail_scratch",
+    "rel": -1,
+    "args": [
+     0.5,
+     1800
+    ],
+    "mix": [
+     {
+      "fn": "scrape",
+      "args": [
+       0.5
+      ],
+      "lp": 1200,
+      "gain": 0.8
+     }
+    ]
+   },
+   {
+    "at": "@n5.end+0.2",
+    "fn": "bed_creak_weight",
+    "rel": -6,
+    "args": [
+     1.2
+    ]
+   },
+   {
+    "at": "@SNAP-1.4",
+    "fn": "creature_breath",
+    "rel": -8,
+    "args": [
+     1.6
+    ]
+   },
+   {
+    "at": "@SNAP-0.05",
+    "fn": "croak_clicks",
+    "rel": 0,
+    "args": [
+     0.6,
+     30
+    ],
+    "note": "the snap"
+   },
+   {
+    "at": "@n7.start-0.08",
+    "fn": "thud",
+    "rel": 0,
+    "args": [
+     0.3
+    ],
+    "note": "phone slapped face down"
+   },
+   {
+    "at": "@n7.end+0.2",
+    "fn": "creature_breath",
+    "rel": -5,
+    "args": [
+     2.0,
+     1.2
+    ]
+   },
+   {
+    "at": "@n8.start+0.2",
+    "fn": "sheet_drag",
+    "rel": -7,
+    "args": [
+     "@n8.end-n8.start"
+    ]
+   },
+   {
+    "at": "@DRAG-0.02",
+    "fn": "sheet_drag",
+    "rel": 0,
+    "args": [
+     0.5
+    ],
+    "gain": 2
+   },
+   {
+    "at": "@DRAG",
+    "fn": "bed_creak_weight",
+    "rel": -2,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@DRAG+1.6",
+    "fn": "sheet_drag",
+    "rel": -8,
+    "args": [
+     2.0
+    ]
+   },
+   {
+    "at": "@n9.start+0.6",
+    "fn": "creature_breath",
+    "rel": -7,
+    "args": [
+     2.2,
+     1.3
+    ]
+   },
+   {
+    "at": "@n10.w4",
+    "fn": "thud",
+    "rel": -4,
+    "args": [
+     0.25
+    ],
+    "note": "phone dies"
+   },
+   {
+    "at": "@n10.w3-0.1",
+    "fn": "phone_die_beep",
+    "rel": -14
+   },
+   {
+    "at": "@n11.end+0.4",
+    "fn": "bare_steps",
+    "rel": -6,
+    "args": [
+     1,
+     0.3
+    ]
+   },
+   {
+    "at": "@n11.end+0.6",
+    "fn": "bare_steps",
+    "rel": -4,
+    "args": [
+     4,
+     0.24
+    ]
+   },
+   {
+    "at": "@n11.end+1.05",
+    "fn": "whoosh",
+    "rel": -6,
+    "args": [
+     0.3
+    ]
+   },
+   {
+    "at": "@n11.end+1.2",
+    "fn": "croak_clicks",
+    "rel": -3,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@PRESS",
+    "fn": "tape_click",
+    "rel": -2
+   },
+   {
+    "at": "@JAM-0.05",
+    "fn": "squeal",
+    "rel": 0,
+    "args": [
+     1.3
+    ]
+   },
+   {
+    "at": "@JAM+0.3",
+    "fn": "radio_static",
+    "rel": -2,
+    "args": [
+     "@SLAM-JAM+0.1"
+    ],
+    "fade_in": 0.2
+   },
+   {
+    "at": "@RISE-0.7",
+    "fn": "croak_clicks",
+    "rel": -3,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@RISE-0.35",
+    "fn": "croak_clicks",
+    "rel": -2,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@RISE+0.3",
+    "fn": "ear_breath",
+    "rel": -2,
+    "args": [
+     1.2
+    ]
+   },
+   {
+    "at": "@SLAM",
+    "fn": "knock",
+    "rel": -0.5,
+    "args": [
+     1.2,
+     220
+    ],
+    "note": "her palm slams the recorder"
+   },
+   {
+    "at": "@PLAY-0.03",
+    "fn": "tape_click",
+    "rel": 0
+   },
+   {
+    "at": "@GRAB",
+    "fn": "reversed_scream_riser",
+    "rel": -1,
+    "args": [
+     0.9
+    ],
+    "reverse": true
+   },
+   {
+    "at": "@GRAB+0.25",
+    "fn": "croak_clicks",
+    "rel": -2,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@GRAB+0.5",
+    "fn": "croak_clicks",
+    "rel": -1,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@GRAB+0.75",
+    "fn": "croak_clicks",
+    "rel": 0,
+    "args": [
+     0.25,
+     30
+    ]
+   },
+   {
+    "at": "@GRAB+0.95",
+    "fn": "sheet_drag",
+    "rel": -5,
+    "args": [
+     0.85
+    ],
+    "mix": [
+     {
+      "fn": "scrape",
+      "args": [
+       0.85
+      ],
+      "lp": 900,
+      "gain": 0.6
+     },
+     {
+      "fn": "nail_scratch",
+      "args": [
+       0.85,
+       2000
+      ],
+      "gain": 0.6
+     }
+    ]
+   },
+   {
+    "at": "@HAN",
+    "fn": "sub_hit",
+    "rel": -3,
+    "args": [
+     1.6,
+     40,
+     0.8
+    ]
+   },
+   {
+    "at": "@LIKE-0.02",
+    "fn": "tape_click",
+    "rel": -14
+   },
+   {
+    "at": "@TAPEEND",
+    "fn": "tape_click",
+    "rel": -10,
+    "slice": [
+     0,
+     0.045
+    ]
+   },
+   {
+    "at": "@TAPEEND+0.06",
+    "fn": "tape_click",
+    "rel": -15,
+    "slice": [
+     0,
+     0.045
+    ],
+    "lp": 1500
+   },
+   {
+    "at": "@SCR",
+    "fn": "nail_scratch",
+    "rel": -17,
+    "args": [
+     0.35,
+     1400
+    ],
+    "lp": 2500
+   }
+  ],
+  "hit_kinds": {
+   "card": [
+    {
+     "fn": "slam",
+     "args": [
+      1.0
+     ],
+     "offset": -0.25
+    }
+   ],
+   "card3": [
+    {
+     "fn": "slam",
+     "args": [
+      1.45
+     ],
+     "offset": -0.25
+    }
+   ],
+   "rise": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4,
+      30,
+      1.2
+     ]
+    },
+    {
+     "fn": "reversed_scream_riser",
+     "args": [
+      1.6
+     ],
+     "offset": -1.6,
+     "bus": "fx",
+     "rel_add": -11
+    }
+   ],
+   "eyes": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.0,
+      28,
+      1.4
+     ]
+    }
+   ],
+   "sub": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.0,
+      34,
+      1.0
+     ]
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@C1",
+    "rel": 6,
+    "kind": "card"
+   },
+   {
+    "at": "@SNAP",
+    "rel": 8,
+    "kind": "sub"
+   },
+   {
+    "at": "@C2",
+    "rel": 6,
+    "kind": "card"
+   },
+   {
+    "at": "@DRAG",
+    "rel": 8,
+    "kind": "sub"
+   },
+   {
+    "at": "@BORE",
+    "rel": 9,
+    "kind": "sub"
+   },
+   {
+    "at": "@C3",
+    "rel": 9,
+    "kind": "card3"
+   },
+   {
+    "at": "@RISE",
+    "rel": 9,
+    "kind": "rise"
+   },
+   {
+    "at": "@CUT",
+    "rel": 10.5,
+    "kind": "eyes"
+   }
+  ],
+  "whoosh": {
+   "rel": -12,
+   "lead": 0.3,
+   "len": 0.45,
+   "at": [
+    "@n2.start",
+    "@n3.start",
+    "@n4.start",
+    "@n4.end",
+    "@n5.start",
+    "@n6.start",
+    "@SNAP-0.9",
+    "@n7.start",
+    "@n7.end",
+    "@n8.start",
+    "@n8.end",
+    "@DRAG+1.6",
+    "@n9.start",
+    "@m1.start",
+    "@n10.start",
+    "@FB0",
+    "@FB1",
+    "@RUN",
+    "@PRESS-0.35",
+    "@RISE0",
+    "@SLAM-0.15",
+    "@RET",
+    "@n13.start",
+    "@a2.start",
+    "@TAPE0"
+   ]
+  },
+  "music": [
+   {
+    "file": "/mnt/project-files/films/originals/bore-reel/plan-build/chalisa_love.wav",
+    "creator_audio": true,
+    "at": "@PLAY+0.05",
+    "until": "@TAPEEND",
+    "through": "cassette_speaker",
+    "slow": [
+     [
+      "@TAPE0+0.6",
+      1.0
+     ],
+     [
+      "@TAPEEND",
+      0.965
+     ]
+    ],
+    "wobble": {
+     "amt": 0.004,
+     "hz": 3.1,
+     "from": "@TAPE0",
+     "ramp": 1.5
+    },
+    "open": [
+     "@HAN-0.05",
+     "@HAN+0.02",
+     "@RET",
+     "@RET+0.35"
+    ],
+    "rel": 3.1,
+    "fade_in": 0.08,
+    "fade_out": 0.012,
+    "gain_env": [
+     [
+      "@n13.start-0.5",
+      0
+     ],
+     [
+      "@n13.start+0.1",
+      -14
+     ],
+     [
+      "@a2.end-0.1",
+      -14
+     ],
+     [
+      "@TAPE0+0.2",
+      -5
+     ]
+    ],
+    "stem": "chal_stem.wav",
+    "measure_to": "@n13.start-0.6"
+   }
+  ]
+ },
+ "master": {
+  "lufs": -17,
+  "tp": -1.5
+ },
+ "cover": {
+  "at": 3.6,
+  "y": 470,
+  "lines": [
+   "reel *POORI* dekhna"
+  ]
+ },
+ "ship": {
+  "variety_slug": "bore-reel-v2c",
+  "posting": "/mnt/project-files/films/originals/bore-reel/POSTING.md",
+  "pace_band": [
+   2.3,
+   3.0
+  ],
+  "key_words": [
+   "बोरिंग"
+  ],
+  "variety": {
+   "subgenre": "tech/app horror + creature",
+   "format": "storyteller with action beats",
+   "ending": "viewer instruction"
+  },
+  "twist_t": "@BORE",
+  "cover_no_twist": "Aashu bored behind her phone with the grey thing crawling inside the reel on it (the hook at 0-4 s). No recorder, no chalisa, no Hanuman frame, no mimic.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "aashu",
+   "creature-grey-crawler",
+   "aashu-bedroom-night",
+   "dadi-cassette-recorder",
+   "rule-card-wood-tag",
+   "hanuman-ji-impact-frame"
+  ],
+  "creator_audio": [
+   "/mnt/project-files/films/originals/bore-reel/plan-build/chalisa_love.wav"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 90,
+   "gates": "GATES.md",
+   "stem": [
+    "chalisa=chal_stem.wav:5"
+   ],
+   "threat": [
+    [
+     0,
+     "@n1.end+0.2"
+    ],
+    [
+     "@n2.start+0.5",
+     "@n3.start+0.8"
+    ],
+    [
+     "@SNAP-1.07",
+     "@n7.start+2.2"
+    ],
+    [
+     "@n8.end-0.45",
+     "@n9.start+0.6"
+    ],
+    [
+     "@m1.start-0.18",
+     "@n10.start+0.33"
+    ],
+    [
+     "@RISE0-1.34",
+     "@SLAM+1.06"
+    ]
+   ],
+   "holds": [
+    [
+     "@CUT",
+     "@END"
+    ]
+   ],
+   "quiet": [
+    [
+     "@TAPEEND",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

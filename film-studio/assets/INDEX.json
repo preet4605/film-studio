@@ -1360,7 +1360,7 @@
    "path": "assets/sets/aashu-bedroom-night/index.mjs",
    "thumb": "assets/sets/aashu-bedroom-night/thumb.jpg",
    "variants": [],
-   "notes": "Aashu's moonlit bedroom: wall, curtain window, bed side, almirah. Module: META, draw = assets/scene/bore-reel-v2-2-kit/b22kit/shots.mjs#roomWall, preview."
+   "notes": "Aashu's moonlit bedroom: wall, curtain window, bed side, almirah. Module: META, draw = assets/scene/bore-reel-v2-2-kit/b22kit/shots.mjs#roomWall, preview. Canonical parts module: assets/sets/aashu-bedroom-night/parts.mjs (wall, curtainWindow, poster, bedBack, phoneFront, reelUI, sticker...)."
   },
   {
    "name": "bedroom-moon-window",
@@ -3941,16 +3941,21 @@
    "name": "sfx-core",
    "type": "sound",
    "tags": [
-    "sfx",
     "bgm",
+    "cassette speaker",
+    "joint click",
+    "kit",
+    "phone speaker",
+    "sfx",
     "synth",
-    "kit"
+    "tape",
+    "whoosh"
    ],
    "from": "all originals",
    "path": "assets/sound/sfx-core/",
    "thumb": "assets/thumbs/sound-sfx-core.jpg",
    "variants": [],
-   "notes": "sfx.py + sfx_horror.py: every synthesized SFX, BGM bed, ducking, reverb, whisper, tape. Samples in assets/sfx/."
+   "notes": "sfx.py + sfx_horror.py + sfx_extra.py: every synthesized SFX, BGM bed, ducking, reverb, whisper, tape; sfx_extra adds whoosh, joint_click, thud, squeal, bare_steps, chirp, phone_die_beep, phone_reel_audio and the cassette_speaker chain (used by engine/plan/sound.py). Samples in assets/sfx/."
   },
   {
    "name": "akhbaar-day-home",
@@ -4388,6 +4393,28 @@
    "thumb": "assets/scene/bore-reel-v2c-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-11: 1 source files. Functions: shots.mjs#almirah, shots.mjs#roomWall, shots.mjs#floor, shots.mjs#bedSide, shots.mjs#aashuSit, shots.mjs#stickerText"
+  },
+  {
+   "name": "night-bedroom-creature",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "night",
+    "bedroom",
+    "creature",
+    "girl",
+    "phone",
+    "rule cards",
+    "cassette",
+    "chalisa",
+    "hanuman impact",
+    "plan engine"
+   ],
+   "from": "bore-reel-v2c",
+   "path": "assets/shotpacks/night-bedroom-creature/index.mjs",
+   "thumb": "assets/shotpacks/night-bedroom-creature/thumb.jpg",
+   "variants": [],
+   "notes": "28 drawn shots from Boring reel v2c by id (S1..S20): phone reel hook, under-bed creature, light-pool snap, sheet drag, mimic face, phone dies, run to the recorder, the rise, Hanuman ji impact frame, safe nights, tape cliffhanger. export shotpack(timeline, T, params) -> {shots, light, post}; the plan (engine/plan, reels/bore-reel/plan.json) gives order, timing, light, cards, flicker and red lifts."
   }
  ]
 }

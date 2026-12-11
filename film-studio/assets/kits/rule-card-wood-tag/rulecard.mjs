@@ -35,19 +35,20 @@ function board(ctx, bw, bh, seed) {
 
 export function ruleCard(ctx, o) {
   const t = o.t; if (t < 0) return;
-  const n = o.n || 1, big = n === 3 ? 1.18 : 1;
+  const n = o.n || 1, big = n === 3 ? 1.1 : 1, TF = n === 3 ? 76 : 62;
   const hold = o.hold ?? (n === 3 ? 3.0 : 2.5), until = o.until ?? hold + 4;
   if (t > until + 0.3) return;
   const title = o.title || ['पहला नियम', 'दूसरा नियम', 'आख़िरी, तीसरा नियम'][n - 1];
-  ctx.save(); ctx.font = `bold 62px ${FONT}`;
+  ctx.save(); ctx.font = `bold ${TF}px ${FONT}`;
   const words = (o.text || '').split(/\s+/).filter(Boolean), keys = o.keys || [];
-  const lines = (o.text || '').includes('|') ? o.text.split('|').map((l) => l.trim().split(/\s+/)) : wrap(ctx, words, 800); ctx.restore();
-  const bw = 940, bh = 250 + lines.length * 84;
+  const lines = (o.text || '').includes('|') ? o.text.split('|').map((l) => l.trim().split(/\s+/)) : wrap(ctx, words, n === 3 ? 760 : 800); ctx.restore();
+  const only = !words.length; if (only) lines.length = 0;
+  const bw = n === 3 ? 880 : 940, bh = only ? 330 : 250 + lines.length * (n === 3 ? 96 : 84);
   // phases: slam (0..0.12) -> hold -> shrink to the top tag (0.45 s) -> stays -> fades at `until`
   const SL = 0.12, sh = clamp((t - hold) / 0.45), shE = easeIO(sh);
   let sc = t < SL ? 1 + 1.6 * big * (1 - easeOut(t / SL)) : 1 + 0.05 * big * Math.exp(-(t - SL) * 11) * Math.sin((t - SL) * 44);
   sc *= big * (1 - shE) + 0.34 * shE;
-  const shake = t < 0.3 ? (n === 3 ? 10 : 8) * (1 - t / 0.3) : 0;
+  const SD = n === 3 ? 0.42 : 0.3, shake = t < SD ? (n === 3 ? 16 : 8) * (1 - t / SD) : 0;
   const cx = W / 2 + noise1(t * 40, 61) * shake, cy = (1 - shE) * (o.y ?? 860) + shE * 230 + noise1(t * 37, 62) * shake;
   const alpha = clamp(t / 0.03) * (1 - smooth((t - until) / 0.3));
   if (t < 0.35) { const a = (n === 3 ? 0.42 : 0.3) * (1 - t / 0.35); const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); g.addColorStop(0, 'rgba(200,10,8,0)'); g.addColorStop(1, `rgba(200,10,8,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
@@ -55,14 +56,15 @@ export function ruleCard(ctx, o) {
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.rotate(n === 2 ? 0.015 : -0.012);
   board(ctx, bw, bh, 11 + n * 7);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const ty = -bh / 2 + 95;
-  ctx.font = `900 ${n === 3 ? 92 : 104}px ${FONT}`;
+  const ty = only ? 50 : -bh / 2 + 95;
+  if (o.pre) { ctx.font = `900 74px ${FONT}`; ctx.fillStyle = '#2a1608'; ctx.fillText(o.pre, 0, ty - 112); }
+  ctx.font = `900 ${only ? 112 : n === 3 ? 98 : 104}px ${FONT}`;
   ctx.fillStyle = n === 3 ? '#b5120d' : '#2a1608'; ctx.fillText(title, 0, ty);
   const tw = Math.min(ctx.measureText(title).width, bw - 80);
-  ctx.fillStyle = '#b5120d'; ctx.fillRect(-tw / 2, ty + 56, tw * clamp((t - 0.04) / 0.14), 9);
-  ctx.font = `bold 62px ${FONT}`; ctx.textAlign = 'left';
+  ctx.fillStyle = '#b5120d'; ctx.fillRect(-tw / 2, ty + (only ? 72 : 56), tw * clamp((t - 0.04) / 0.14), 9);
+  ctx.font = `bold ${TF}px ${FONT}`; ctx.textAlign = 'left';
   lines.forEach((ln, i) => {
-    const lw = ctx.measureText(ln.join(' ')).width; let xx = -lw / 2; const yy = ty + 150 + i * 84;
+    const lw = ctx.measureText(ln.join(' ')).width; let xx = -lw / 2; const yy = ty + 150 + i * (n === 3 ? 96 : 84);
     for (const wd of ln) { ctx.fillStyle = keys.includes(wd) ? '#b5120d' : '#1d1208'; ctx.fillText(wd, xx, yy); xx += ctx.measureText(wd + ' ').width; }
   });
   if (o.wave && sh < 1) { ctx.strokeStyle = 'rgba(60,30,10,0.7)'; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 60; i++) { const xx = -300 + i * 10, a = o.wave(i / 60) * 22; ctx.lineTo(xx, bh / 2 - 30 + (i % 2 ? a : -a)); } ctx.stroke(); }
