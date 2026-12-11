@@ -60,6 +60,8 @@ def scrub(text: str) -> str:
 
 def engines_needed(job: dict, vm) -> set[str]:
     mode = job.get("mode", "directed")
+    if mode == "fish_voices":
+        return {"fish_free"}
     if mode == "directed":
         return {vm.normalize_engine(line.get("engine")) for line in job.get("lines", [])} & set(SECRET_FOR)
     voices = job.get("voices") or []
@@ -136,6 +138,28 @@ def main() -> int:
         return finish(3)
     if missing:
         log.append("dry run: secrets not set (" + ", ".join(missing) + "), continuing without network")
+
+    if mode == "fish_voices":
+        # List public Fish Audio voices (e.g. Hindi) into fish_voices.json; needs FISH_AUDIO_API_KEY.
+        import urllib.parse, urllib.request
+        q = {"page_size": int(job.get("page_size", 30)), "page_number": 1,
+             "language": job.get("language", "hi"), "sort_by": job.get("sort_by", "task_count")}
+        if job.get("title"):
+            q["title"] = job["title"]
+        req = urllib.request.Request("https://api.fish.audio/model?" + urllib.parse.urlencode(q),
+                                     headers={"Authorization": "Bearer " + os.environ["FISH_AUDIO_API_KEY"].strip()})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except Exception as exc:
+            body = getattr(exc, "read", lambda: b"")()[:300].decode("utf-8", "replace") if hasattr(exc, "read") else ""
+            status["error"] = f"fish model list failed: {exc} {body}"
+            return finish(4)
+        keep = [{k: m.get(k) for k in ("_id", "title", "description", "languages", "tags", "task_count", "like_count", "visibility")}
+                for m in data.get("items", [])]
+        (out / "fish_voices.json").write_text(json.dumps({"total": data.get("total"), "items": keep}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        status["status"] = "ok"
+        return finish(0)
 
     if mode == "directed":
         lines = job.get("lines") or []
