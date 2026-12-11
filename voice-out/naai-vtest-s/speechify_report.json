@@ -1,0 +1,56 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "nt_shlok_h1",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 61,
+      "bytes": 438798
+    },
+    {
+      "id": "nt_shlok_n6",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 70,
+      "bytes": 504078
+    },
+    {
+      "id": "nt_kathan_h1",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 61,
+      "bytes": 421518
+    },
+    {
+      "id": "nt_kathan_n6",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 70,
+      "bytes": 506958
+    },
+    {
+      "id": "nt_aditya_h1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 61,
+      "bytes": 411918
+    },
+    {
+      "id": "nt_aditya_n6",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 70,
+      "bytes": 518606
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
