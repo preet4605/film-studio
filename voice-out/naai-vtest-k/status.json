@@ -1,0 +1,16 @@
+{
+  "id": "naai-vtest-k",
+  "status": "error",
+  "error": "missing repo secret(s): FISH_AUDIO_API_KEY. Add them in GitHub: repo Settings > Secrets and variables > Actions.",
+  "files": [
+    "log.txt"
+  ],
+  "started": 1797013636.7456787,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "fish_free",
+    "kalpa"
+  ],
+  "finished": 1797013636.7965832
+}
