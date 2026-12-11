@@ -4453,6 +4453,45 @@
    "thumb": "assets/scene/naai-ki-dukaan-v3-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-11: 1 source files. Functions: "
+  },
+  {
+   "name": "kunde-well",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "night",
+    "village",
+    "dry well",
+    "echo",
+    "dare",
+    "kids",
+    "window",
+    "possessed child",
+    "dadi",
+    "lanterns",
+    "well shaft",
+    "plan engine"
+   ],
+   "from": "kunde-ka-kuan-v3",
+   "path": "assets/shotpacks/kunde-well/index.mjs",
+   "thumb": "assets/shotpacks/kunde-well/thumb.jpg",
+   "variants": [],
+   "notes": "20 drawn shots from Kunde ka kuan by id (S1..S20): the dry well at the village edge, looking down the shaft (9 parallax rings), Dadi warns, the dare at dusk, his face from inside the well, echo pulses, kids at the rim, Bunty lit from below, something climbing the shaft, a head at the window, eyes open on the pillow, Maa calls, blank face, Dadi studies him, over her shoulder, he turns with black eyes, villagers' lanterns, down the well to the real Bunty, him crying up at the sky, the viewer's own view down a well with small hands climbing. export shotpack(timeline, T, params {scares}); reads n1, n3, n4, n6, n7, n8, n11, c1 and the echo line e1 (or n2 words 2-4) from the timeline; the plan (reels/kunde-ka-kuan/plan.json) gives order, timing and light."
+  },
+  {
+   "name": "kunde-ka-kuan-v3-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "kunde-ka-kuan-v3"
+   ],
+   "from": "kunde-ka-kuan-v3",
+   "path": "assets/scene/kunde-ka-kuan-v3-kit",
+   "thumb": "assets/scene/kunde-ka-kuan-v3-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-11: 1 source files. Functions: "
   }
  ]
 }

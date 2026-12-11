@@ -66,7 +66,7 @@ def check_script(c, P):
     first = norm(lines[0]) if lines else ''
     is_place = bool(re.match(r'^इस \S+ (में|मे)', first))
     res('1 script', not (is_place and c['light'] != 'day'), '"इस <place> में" only on DAY', f'first line: {lines[0][:50] if lines else ""} ({c["light"]})')
-    cue = sum(text.count(norm(k)) for k in CUES) + len(re.findall(r'\((?:low|slow|whisper|fast|tense|shaking)[^)]*\)', open(P(c['script']), encoding='utf-8').read(), re.I))
+    cue = sum(text.count(k) for k in dict.fromkeys(norm(k) for k in CUES))  # spellings that normalise alike count once + len(re.findall(r'\((?:low|slow|whisper|fast|tense|shaking)[^)]*\)', open(P(c['script']), encoding='utf-8').read(), re.I))
     if c['kind'] == 'remake': res('1 script', True, 'voice cues', 'remake: creator audio, not scored')
     else: res('1 script', 2 <= cue <= 6, 'voice cues 2-4', f'{cue} spoken or marked cues found (need 2-4; up to 6 tolerated when marks repeat)')
     vf = os.path.join(ROOT, 'references', 'variety.json'); v = c.get('variety')
@@ -164,6 +164,13 @@ def check_voice_sync(c, P, a, work, stage='full'):
     for li, l in enumerate(lines):
         ks = [k for k, (lj, _) in enumerate(sw) if lj == li]; got = sum(1 for k in ks if k in m)
         frac = got / max(1, len(ks))
+        if frac < 0.6 and l.get('end_s', 0) - l.get('start_s', 0) > 0.2:  # Whisper drops short repeated shouts/echoes in the long pass: hear the line's own span alone
+            import soundfile as _sf
+            x, sr = _sf.read(wav); a0, b0 = max(0, l['start_s'] - 0.15), l['end_s'] + 0.25
+            clip = os.path.join(work, f"gate_line_{l['id']}{'_v' if stage == 'voice' else ''}.wav"); _sf.write(clip, x[int(a0 * sr):int(b0 * sr)], sr)
+            h2 = heard_words(clip, clip + '.json', a.skip_whisper) or []; m2 = align([sw[k][1] for k in ks], h2); got2 = len(m2)
+            if got2 / max(1, len(ks)) >= 0.6:
+                R.append(('2 voice', 'NOTE', f"line {l['id']} heard alone", f"{got}/{len(ks)} in the long pass, {got2}/{len(ks)} when its own span is heard alone: {' '.join(h[0] for h in h2)[:60]}")); got, frac = got2, got2 / max(1, len(ks))
         if frac < 0.6: bad.append(f"{l['id']} {got}/{len(ks)}")
         for k in ks:
             w = wn(sw[k][1])

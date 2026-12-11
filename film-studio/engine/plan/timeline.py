@@ -39,6 +39,21 @@ def main():
     for k in range(len(toks)):
         if k in m:
             h = heard[m[k][0]]; starts[k] = G.refine(ed, h[1], h[2]); ends[k] = offset(ed, starts[k], h[2])
+    # lines Whisper dropped in the long pass (it skips short repeated shouts and echoes in context): hear that line's own stretch alone
+    for li, l in enumerate(lines):
+        ks = [k for k, (lj, _) in enumerate(toks) if lj == li]
+        if not ks or sum(starts[k] is not None for k in ks) >= max(1, 0.5 * len(ks)): continue
+        prev = [ends[k] for k in range(ks[0]) if ends[k] is not None]; nxt = [starts[k] for k in range(ks[-1] + 1, len(toks)) if starts[k] is not None]
+        a = (prev[-1] if prev else 0) + 0.05; b = (nxt[0] if nxt else a + 6) - 0.05
+        if b - a < 0.3: continue
+        import soundfile as sf
+        x, sr = sf.read(wav16); clip = os.path.join(build, f'reheard_{l["id"]}.wav'); sf.write(clip, x[int(a * sr):int(b * sr)], sr)
+        h2 = [[w, s0 + a, s1 + a] for w, s0, s1 in G.heard_words(clip, clip + '.json', False)]
+        m2 = G.align([toks[k][1] for k in ks], h2)
+        for j, k in enumerate(ks):
+            if j in m2 and starts[k] is None:
+                h = h2[m2[j][0]]; starts[k] = G.refine(ed, h[1], h[2]); ends[k] = offset(ed, starts[k], h[2])
+        print(f"timeline: {l['id']} re-heard alone ({a:.2f}-{b:.2f} s): {sum(starts[k] is not None for k in ks)}/{len(ks)} words")
     # words Whisper missed: spread between their heard neighbours inside the same line
     problems = []
     for li, l in enumerate(lines):

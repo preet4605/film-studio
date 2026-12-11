@@ -1,0 +1,1220 @@
+{
+ "slug": "kunde-ka-kuan-v3",
+ "title": "Kunde ka kuan (v3, rebuilt from a plan)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/kuan-plan/build",
+ "out_dir": "/mnt/project-files/films/originals/kuan/v3",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/kuan/v3/voice.wav",
+  "note": "Speechify Aditya narrator at natural speed (no stretch), Kalpa Kiara for Bunty (+3 st), Kalpa Sana for Dadi; takes picked by Whisper score"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "speaker": "N",
+   "scene": "rule",
+   "text": "सूखे कुएँ में झाँककर, कभी अपना नाम मत लेना।",
+   "captions": [
+    {
+     "dev": "सूखे कुएँ में झाँककर,",
+     "roman": "सूखे कुएँ में झाँककर,"
+    },
+    {
+     "dev": "कभी अपना नाम मत लेना।",
+     "roman": "कभी अपना नाम मत लेना।"
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "speaker": "N",
+   "scene": "rule",
+   "text": "दादी ये बात हमेशा धीमी आवाज़ में कहती थीं,",
+   "captions": [
+    {
+     "dev": "दादी ये बात हमेशा",
+     "roman": "दादी ये बात हमेशा"
+    },
+    {
+     "dev": "धीमी आवाज़ में कहती थीं,",
+     "roman": "धीमी आवाज़ में कहती थीं,"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "speaker": "D",
+   "scene": "rule",
+   "text": "कुआँ नाम याद रख लेता है।",
+   "captions": [
+    {
+     "dev": "कुआँ नाम याद रख लेता है।",
+     "roman": "कुआँ नाम याद रख लेता है।"
+    }
+   ],
+   "delivery": "slow"
+  },
+  {
+   "id": "n1",
+   "speaker": "N",
+   "scene": "dare",
+   "text": "बंटी ने शर्त लगाई। सारे बच्चों के सामने, उसने कुएँ में सिर डाला, और चिल्लाया...",
+   "captions": [
+    {
+     "dev": "बंटी ने शर्त लगाई।",
+     "roman": "बंटी ने शर्त लगाई।"
+    },
+    {
+     "dev": "सारे बच्चों के सामने,",
+     "roman": "सारे बच्चों के सामने,"
+    },
+    {
+     "dev": "उसने कुएँ में सिर डाला,",
+     "roman": "उसने कुएँ में सिर डाला,"
+    },
+    {
+     "dev": "और चिल्लाया...",
+     "roman": "और चिल्लाया..."
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "speaker": "B",
+   "scene": "dare",
+   "text": "बंटी!",
+   "captions": [
+    {
+     "dev": "बंटी!",
+     "roman": "बंटी!"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "scene": "dare",
+   "text": "आवाज़ लौटी।",
+   "captions": [
+    {
+     "dev": "आवाज़ लौटी।",
+     "roman": "आवाज़ लौटी।"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "speaker": "B",
+   "scene": "dare",
+   "text": "बंटी। बंटी। बंटी।",
+   "captions": [
+    {
+     "dev": "बंटी।",
+     "roman": "बंटी।"
+    },
+    {
+     "dev": "बंटी।",
+     "roman": "बंटी।"
+    },
+    {
+     "dev": "बंटी।",
+     "roman": "बंटी।"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "scene": "dare",
+   "text": "पर तीसरी आवाज़ नीचे से नहीं आई थी। वो ऊपर चढ़ रही थी।",
+   "captions": [
+    {
+     "dev": "पर तीसरी आवाज़",
+     "roman": "पर तीसरी आवाज़"
+    },
+    {
+     "dev": "नीचे से नहीं आई थी।",
+     "roman": "नीचे से नहीं आई थी।"
+    },
+    {
+     "dev": "वो ऊपर चढ़ रही थी।",
+     "roman": "वो ऊपर चढ़ रही थी।"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "scene": "night",
+   "text": "उस रात, खिड़की के बाहर से, किसी ने बहुत धीरे से कहा... बंटी।",
+   "captions": [
+    {
+     "dev": "उस रात,",
+     "roman": "उस रात,"
+    },
+    {
+     "dev": "खिड़की के बाहर से,",
+     "roman": "खिड़की के बाहर से,"
+    },
+    {
+     "dev": "किसी ने बहुत धीरे से कहा...",
+     "roman": "किसी ने बहुत धीरे से कहा..."
+    },
+    {
+     "dev": "बंटी।",
+     "roman": "बंटी।"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "scene": "night",
+   "text": "बंटी की ही आवाज़ में।",
+   "captions": [
+    {
+     "dev": "बंटी की ही आवाज़ में।",
+     "roman": "बंटी की ही आवाज़ में।"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "scene": "night",
+   "text": "सुबह माँ ने पुकारा, बंटी! उसने मुड़कर नहीं देखा।",
+   "captions": [
+    {
+     "dev": "सुबह माँ ने पुकारा,",
+     "roman": "सुबह माँ ने पुकारा,"
+    },
+    {
+     "dev": "बंटी!",
+     "roman": "बंटी!"
+    },
+    {
+     "dev": "उसने मुड़कर नहीं देखा।",
+     "roman": "उसने मुड़कर नहीं देखा।"
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "scene": "night",
+   "text": "कोई भी उसे बंटी कहता, तो वो ऐसे देखता, जैसे किसी और को बुलाया हो।",
+   "captions": [
+    {
+     "dev": "कोई भी उसे बंटी कहता,",
+     "roman": "कोई भी उसे बंटी कहता,"
+    },
+    {
+     "dev": "तो वो ऐसे देखता,",
+     "roman": "तो वो ऐसे देखता,"
+    },
+    {
+     "dev": "जैसे किसी और को बुलाया हो।",
+     "roman": "जैसे किसी और को बुलाया हो।"
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "scene": "night",
+   "text": "दादी ने उसे गौर से देखा, और काँपती आवाज़ में पुकारा...",
+   "captions": [
+    {
+     "dev": "दादी ने उसे गौर से देखा,",
+     "roman": "दादी ने उसे गौर से देखा,"
+    },
+    {
+     "dev": "और काँपती आवाज़ में पुकारा...",
+     "roman": "और काँपती आवाज़ में पुकारा..."
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "speaker": "D",
+   "scene": "night",
+   "text": "कुएँ।",
+   "captions": [
+    {
+     "dev": "कुएँ।",
+     "roman": "कुएँ।"
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "scene": "night",
+   "text": "बंटी मुस्कुराकर मुड़ गया।",
+   "captions": [
+    {
+     "dev": "बंटी मुस्कुराकर मुड़ गया।",
+     "roman": "बंटी मुस्कुराकर मुड़ गया।"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "scene": "end",
+   "text": "उस दिन से, गाँव वाले रात को कुएँ के पास से नहीं गुज़रते।",
+   "captions": [
+    {
+     "dev": "उस दिन से,",
+     "roman": "उस दिन से,"
+    },
+    {
+     "dev": "गाँव वाले रात को",
+     "roman": "गाँव वाले रात को"
+    },
+    {
+     "dev": "कुएँ के पास से नहीं गुज़रते।",
+     "roman": "कुएँ के पास से नहीं गुज़रते।"
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "scene": "end",
+   "text": "क्योंकि अंदर से, कोई बच्चा रो रोकर एक ही बात कहता है...",
+   "captions": [
+    {
+     "dev": "क्योंकि अंदर से,",
+     "roman": "क्योंकि अंदर से,"
+    },
+    {
+     "dev": "कोई बच्चा रो रोकर",
+     "roman": "कोई बच्चा रो रोकर"
+    },
+    {
+     "dev": "एक ही बात कहता है...",
+     "roman": "एक ही बात कहता है..."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "speaker": "B",
+   "scene": "end",
+   "text": "मेरा नाम मुझे वापस दे दो।",
+   "captions": [
+    {
+     "dev": "मेरा नाम",
+     "roman": "मेरा नाम"
+    },
+    {
+     "dev": "मुझे वापस दे दो।",
+     "roman": "मुझे वापस दे दो।"
+    }
+   ],
+   "delivery": "crying, from the well"
+  },
+  {
+   "id": "n12",
+   "speaker": "N",
+   "scene": "end",
+   "text": "अगर कभी किसी कुएँ में झाँको, तो अपना नाम मत लेना। नीचे वाले को, अभी भी एक नाम चाहिए।",
+   "captions": [
+    {
+     "dev": "अगर कभी किसी कुएँ में झाँको,",
+     "roman": "अगर कभी किसी कुएँ में झाँको,"
+    },
+    {
+     "dev": "तो अपना नाम मत लेना।",
+     "roman": "तो अपना नाम मत लेना।"
+    },
+    {
+     "dev": "नीचे वाले को,",
+     "roman": "नीचे वाले को,"
+    },
+    {
+     "dev": "अभी भी एक नाम चाहिए।",
+     "roman": "अभी भी एक नाम चाहिए।"
+    }
+   ],
+   "delivery": "slow, to the viewer"
+  }
+ ],
+ "anchors": {
+  "E1": "e1.w0",
+  "E2": "e1.w1",
+  "E3": "e1.w2",
+  "CLIMB": "n3.w10",
+  "WIN": "n4.w12",
+  "TURN": "n9.w1",
+  "CRY": "c1.start",
+  "LAST": "n12.end+0.35",
+  "END": "n12.end+2.6"
+ },
+ "picture": {
+  "shotpack": "kunde-well",
+  "cap_y": 1270,
+  "fade_in": 0.1,
+  "params": {
+   "scares": [
+    "@E3",
+    "@CLIMB",
+    "@WIN",
+    "@TURN",
+    "@CRY",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "h1": [
+    "नाम"
+   ],
+   "h2": [
+    "धीमी"
+   ],
+   "d1": [
+    "याद"
+   ],
+   "n1": [
+    "शर्त"
+   ],
+   "b1": [
+    "बंटी!"
+   ],
+   "n2": [
+    "लौटी।"
+   ],
+   "e1": [
+    "बंटी।"
+   ],
+   "n3": [
+    "ऊपर",
+    "चढ़"
+   ],
+   "n4": [
+    "बंटी।"
+   ],
+   "n5": [
+    "आवाज़"
+   ],
+   "n6": [
+    "नहीं"
+   ],
+   "n7": [
+    "और"
+   ],
+   "n8": [
+    "काँपती"
+   ],
+   "d2": [
+    "कुएँ।"
+   ],
+   "n9": [
+    "मुस्कुराकर"
+   ],
+   "n10": [
+    "रात"
+   ],
+   "n11": [
+    "बच्चा"
+   ],
+   "c1": [
+    "नाम"
+   ],
+   "n12": [
+    "नाम",
+    "चाहिए।"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@b1.start",
+    "amt": 0.4,
+    "len": 0.4
+   },
+   {
+    "at": "@E3",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@CLIMB",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@WIN",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@TURN",
+    "amt": 1,
+    "len": 1.0
+   },
+   {
+    "at": "@CRY",
+    "amt": 0.5,
+    "len": 0.7
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "blue moonlight on the dry well at the edge of the village, the pulley frame edge-lit",
+     "amb": 0.3,
+     "pow": 1.1,
+     "gain": 2.8
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@h1.w4",
+    "light": {
+     "source": "moonlight down the shaft, ring after ring into black",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@h2.start",
+    "light": {
+     "source": "one lantern from the left on Dadi's face, side-lit, black corners"
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@n1.start",
+    "light": {
+     "source": "last dusk light, blue, on the kids around the well; Bunty leans in",
+     "amb": 0.3,
+     "pow": 1.1,
+     "gain": 2.8
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@b1.start",
+    "light": {
+     "source": "from inside the well: his face in the circle of moonlit sky",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "lead": 0.25,
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@n2.start",
+    "light": {
+     "source": "moonlight down the shaft, the echo rings pulse",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@E2",
+    "light": {
+     "source": "from just inside the well mouth: moonlight behind the kids' heads, faces rim-lit",
+     "amb": 0.5,
+     "pow": 0.95,
+     "gain": 3.4
+    },
+    "lead": 0.0,
+    "override": {
+     "vig": 0.4,
+     "grade": [
+      "#1c2848",
+      0.55,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@n3.start",
+    "light": {
+     "source": "cold light from below the rim on Bunty's face, eyes widen",
+     "amb": 0.32,
+     "pow": 1.05,
+     "gain": 3.0
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@n3.w8",
+    "light": {
+     "source": "deep in the shaft: something pale climbs toward the circle of light",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@n4.start",
+    "light": {
+     "source": "moonlight through the window bars on the charpai, a small head at the window",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.4
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@n5.start",
+    "light": {
+     "source": "window-bar moonlight across Bunty's face on the pillow, eyes open",
+     "amb": 0.38,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@n6.start",
+    "light": {
+     "source": "grey morning through the doorway, Maa calls, he does not turn",
+     "amb": 0.12,
+     "pow": 1.45,
+     "gain": 1.05
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@n7.start",
+    "light": {
+     "source": "flat morning light, his blank face",
+     "amb": 0.12,
+     "pow": 1.4,
+     "gain": 1.1
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@n8.start",
+    "light": {
+     "source": "the chulha fire on Dadi's face, everything behind her dark"
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@d2.start",
+    "light": {
+     "source": "over Dadi's shoulder, the fire on his back",
+     "amb": 0.12,
+     "pow": 1.3,
+     "gain": 1.45
+    },
+    "lead": 0.3
+   },
+   {
+    "id": "S16",
+    "start": "@n9.start",
+    "light": {
+     "source": "cold flash on his face as he turns, eyes black",
+     "amb": 0.42,
+     "pow": 1.0,
+     "gain": 3.6
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S17",
+    "start": "@n10.start",
+    "light": {
+     "source": "villagers' lanterns swinging wide of the dark well",
+     "amb": 0.32,
+     "pow": 1.05,
+     "gain": 3.0
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@n11.start",
+    "light": {
+     "source": "moonlight dying down the shaft, at the bottom a pale face",
+     "amb": 0.46,
+     "pow": 1.0,
+     "gain": 3.7
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@c1.start",
+    "light": {
+     "source": "the circle of moonlit sky far above the real Bunty, crying",
+     "amb": 0.58,
+     "pow": 0.9,
+     "gain": 4.4
+    },
+    "lead": 0.2,
+    "override": {
+     "vig": 0.3,
+     "grade": [
+      "#34466e",
+      0.6,
+      "screen"
+     ]
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@n12.start",
+    "light": {
+     "source": "your own view down a well in moonlight, two small grey hands climbing",
+     "amb": 0.4,
+     "pow": 1.0,
+     "gain": 3.2
+    },
+    "override": {
+     "vig": 0.5,
+     "grade": [
+      "#1c2848",
+      0.42,
+      "screen"
+     ]
+    }
+   }
+  ]
+ },
+ "sound": {
+  "seed": 43,
+  "voice_fx": [
+   {
+    "line": "e1",
+    "echo": [
+     [
+      0.33,
+      0.45
+     ],
+     [
+      0.66,
+      0.25
+     ],
+     [
+      0.99,
+      0.12
+     ]
+    ],
+    "echo_lp": 1800
+   },
+   {
+    "line": "c1",
+    "echo": [
+     [
+      0.18,
+      0.35
+     ],
+     [
+      0.36,
+      0.2
+     ],
+     [
+      0.54,
+      0.1
+     ]
+    ],
+    "echo_lp": 2000
+   },
+   {
+    "line": "b1",
+    "echo": [
+     [
+      0.3,
+      0.3
+     ],
+     [
+      0.6,
+      0.14
+     ]
+    ],
+    "echo_lp": 2200
+   }
+  ],
+  "bed": {
+   "key": 52.0,
+   "seed": 11,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@n2.start",
+     "@n4.start"
+    ],
+    [
+     "@n8.start",
+     "@n10.start"
+    ],
+    [
+     "@n11.start",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@n4.start",
+     "@n6.start"
+    ],
+    [
+     "@n8.start",
+     "@TURN"
+    ]
+   ],
+   "drops": [
+    [
+     "@E3",
+     0.6
+    ],
+    [
+     "@CLIMB",
+     0.7
+    ],
+    [
+     "@WIN",
+     0.6
+    ],
+    [
+     "@TURN",
+     0.8
+    ],
+    [
+     "@CRY",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "motifs": [
+   {
+    "fn": "scrape",
+    "from": "@n3.w5",
+    "to": "@n4.start-0.5",
+    "every": 0.9,
+    "jitter": 0.1,
+    "floor": -32,
+    "close_db": -4,
+    "keys": [
+     [
+      "@n3.w5",
+      -24
+     ],
+     [
+      "@n4.start-1",
+      -12
+     ]
+    ],
+    "note": "stones scraping in the shaft: the thing climbing, closer each time"
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "crickets",
+    "rel": -26,
+    "args": [
+     14.0
+    ],
+    "note": "night outside the village"
+   },
+   {
+    "at": "@n1.start",
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     8.0
+    ]
+   },
+   {
+    "at": "@h1.w4",
+    "fn": "creak",
+    "rel": -16,
+    "args": [
+     1.6
+    ],
+    "note": "the pulley"
+   },
+   {
+    "at": "@n4.start",
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@n4.w9",
+    "fn": "knock",
+    "rel": -10,
+    "args": [
+     0.5
+    ],
+    "note": "a tap on the window bars"
+   },
+   {
+    "at": "@WIN-0.8",
+    "fn": "ear_breath",
+    "rel": -8,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@n9.start-0.6",
+    "fn": "breath_in",
+    "rel": -8,
+    "args": [
+     0.7
+    ]
+   },
+   {
+    "at": "@n10.w5",
+    "fn": "footsteps",
+    "rel": -14,
+    "args": [
+     6,
+     0.3
+    ],
+    "note": "villagers walking wide"
+   },
+   {
+    "at": "@n11.w3",
+    "fn": "crickets",
+    "rel": -30,
+    "args": [
+     5.0
+    ]
+   },
+   {
+    "at": "@LAST-1.4",
+    "fn": "riser",
+    "rel": -10,
+    "args": [
+     1.4
+    ],
+    "bus": "fx"
+   },
+   {
+    "at": "@n9.w3",
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.3
+    ],
+    "note": "his head stops turning"
+   },
+   {
+    "at": "@n12.end-0.2",
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.3
+    ]
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      3.0
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@E3",
+    "rel": 4,
+    "kind": "soft"
+   },
+   {
+    "at": "@CLIMB",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@WIN",
+    "rel": 5,
+    "kind": "soft"
+   },
+   {
+    "at": "@TURN",
+    "rel": 9,
+    "kind": "reveal"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -15,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@h1.w4-0.12",
+    "@h2.start-0.12",
+    "@n1.start-0.12",
+    "@b1.start-0.25",
+    "@n2.start-0.12",
+    "@E2-0.0",
+    "@n3.start-0.12",
+    "@n3.w8-0.12",
+    "@n4.start-0.12",
+    "@n5.start-0.12",
+    "@n6.start-0.12",
+    "@n7.start-0.12",
+    "@n8.start-0.12",
+    "@d2.start-0.3",
+    "@n9.start-0.12",
+    "@n10.start-0.12",
+    "@n11.start-0.12",
+    "@c1.start-0.2",
+    "@n12.start-0.12"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -17,
+  "tp": -1.5
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "कुएँ में *अपना नाम*",
+   "मत लेना"
+  ]
+ },
+ "ship": {
+  "variety_slug": "kunde-ka-kuan-v3",
+  "posting": "/mnt/project-files/films/originals/kuan/v3/POSTING.md",
+  "pace_band": [
+   2.6,
+   3.9
+  ],
+  "key_words": [
+   "नाम",
+   "कुएँ"
+  ],
+  "variety": {
+   "subgenre": "folk supernatural (name theft)",
+   "format": "storyteller",
+   "ending": "instruction to the viewer"
+  },
+  "twist_t": "@TURN",
+  "cover_no_twist": "The dry well at the edge of the village in moonlight with the rule text (the hook, first 2 s). No black eyes, no smile, no hands, no child in the well.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "bunty",
+   "bunty-possessed",
+   "dadi-kuan",
+   "maa-kuan",
+   "well-ring",
+   "well-side",
+   "originals-night-rooftops-road",
+   "kuan-sound-design",
+   "kunde-well"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 90,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@n3.start",
+     "@n6.start"
+    ],
+    [
+     "@d2.start",
+     "@n10.start"
+    ],
+    [
+     "@n11.start",
+     "@n12.end"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

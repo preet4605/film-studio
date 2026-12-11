@@ -128,7 +128,7 @@ def main():
         res(TP <= a.tp, 'true peak', f'{TP:.1f} dBTP (max {a.tp:g})')
         res(2 <= LRA <= 7, 'loudness range', f'{LRA:.1f} LU (Love\'s reels 2-4.5)', warn=True)
         if a.voice and a.sfx:
-            sr = 48000; v = load_mono(a.voice); s = load_mono(a.sfx); n = min(len(v), len(s)); v, s = v[:n], s[:n]
+            sr = 48000; v = load_mono(a.voice); s = load_mono(a.sfx); n = max(len(v), len(s)); v, s = np.pad(v, (0, n - len(v))), np.pad(s, (0, n - len(s)))  # pad, don't cut: the last hit often lands after the last word
             V4 = rms_db(v, sr, 0.4); act = V4 > np.percentile(V4, 95) - 20
             vref = float(np.median(V4[act]))
             S4 = rms_db(s, sr, 0.4)
