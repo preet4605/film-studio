@@ -1,14 +1,14 @@
 // "कमरा नंबर 13" v2 — account cartoon look on a multiplane fake-3D camera, locked to the creator's audio (audio-only permission).
 import fs from 'node:fs';
-const T = await import('/root/work/lib/toon.mjs');
-const M = await import('/root/work/lib/mp.mjs');
-const E = await import('/root/work/lib/env2d.mjs');
+const T = await import('../kits/remake-toon/toon.mjs');
+const M = await import('../kits/remake-toon/mp.mjs');
+const E = await import('../kits/remake-toon/env2d.mjs');
 const { clamp, lerp, ease, easeOut, hash, rgba, mix, CAST, glow, INK } = T;
 const { G } = E;
 
 const DUR = 110.92;
-const LINES = JSON.parse(fs.readFileSync('/root/work/reel3/lines_kw.json', 'utf8'));
-const VENV = JSON.parse(fs.readFileSync('/root/work/reel3/voice_env.json', 'utf8'));
+const LINES = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/lines_kw.json' : '/root/work/reel3/lines_kw.json', 'utf8')); } catch { return []; } })();
+const VENV = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/voice_env.json' : '/root/work/reel3/voice_env.json', 'utf8')); } catch { return {}; } })();
 const voice = (t) => VENV[Math.min(VENV.length - 1, Math.max(0, Math.round(t * 30)))] || 0;
 const HITS = [0.3, 1.37, 9.7, 10.93, 15.4, 18.23, 20.03, 23.4, 30.8, 33.77, 37.87, 40.27, 41.73, 42.23, 43.0, 43.8, 46.5, 52.17, 54.37, 57.27, 59.83, 60.63, 63.0, 67.0, 71.03, 71.47, 72.13, 73.67, 77.8, 79.57, 83.53, 84.27, 85.97, 87.53, 88.6, 94.97, 99.13, 100.4, 102.6, 103.9, 106.1, 109.4];
 const BIG = new Set([0.3, 10.93, 43.8, 59.83, 72.13, 84.27, 88.6, 99.13, 103.9, 109.4]);

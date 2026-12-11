@@ -1,5 +1,5 @@
 // raw RGBA frames [f0,f1) to stdout
-const FS = '/root/film-studio/film-studio';
+const FS = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '');
 const { createCanvas } = await import(FS + '/engine/lib/canvas.mjs');
 const { registerBundledFonts } = await import(FS + '/engine/scripts/render_and_lint.mjs');
 registerBundledFonts();

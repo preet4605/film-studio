@@ -1,6 +1,6 @@
 import { createCanvas } from '@napi-rs/canvas';
 import fs from 'fs';
-import { aashuHead, aashuUpper, aashuLying, aashuBack } from '../chars_aashu.mjs';
+import { aashuHead, aashuUpper, aashuLying, aashuBack } from './chars_aashu.mjs';
 const c = createCanvas(2000, 900), x = c.getContext('2d');
 x.fillStyle = '#7a8094'; x.fillRect(0, 0, 2000, 900);
 x.save(); x.translate(250, 260); x.scale(0.8, 0.8); aashuUpper(x, { arms: 'down' }); aashuHead(x, { eyes: { lids: 0.4, lidColor: '#c99070' }, mouth: 'smile' }); x.restore();

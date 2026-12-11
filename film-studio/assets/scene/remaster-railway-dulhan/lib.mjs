@@ -1,7 +1,7 @@
 // lib.mjs: math, pinhole camera, environment pieces, light and film post for the Saajan remaster.
 // Logical frame 1080x1920 (callers scale). World: X right, Y up, Z forward, metres.
 import { readFileSync } from 'node:fs';
-const FS = '/root/film-studio/film-studio';
+const FS = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '');
 const { createCanvas } = await import(FS + '/engine/lib/canvas.mjs');
 export { createCanvas };
 
@@ -17,7 +17,7 @@ export const noise = (x) => { const i = Math.floor(x), f = x - i; const u = f * 
 export function rgba(c, a) { return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a)})`; }
 
 // ---------------- audio events (measured) ----------------
-const HITS = JSON.parse(readFileSync(new URL('../analysis/hits.json', import.meta.url)));
+const HITS = (() => { try { return JSON.parse(readFileSync(new URL('../analysis/hits.json', import.meta.url))); } catch { return { snare: [], sub_hits: [] }; } })();
 const drumHits = [...HITS.snare.map(([t, s]) => [t, s]), ...HITS.sub_hits.filter(([t]) => t > 14.7).map(([t, s]) => [t, s * 0.8])]
   .sort((a, b) => a[0] - b[0]);
 export function hitPulse(t) {
@@ -279,7 +279,7 @@ export function text(ctx, s, x, y, size, { color = '#fff', glow = null, alpha = 
 
 // ---------------- film post ----------------
 const pool = {};
-function buf(name, w, h) {
+export function buf(name, w, h) {
   let c = pool[name]; if (!c || c.width !== w || c.height !== h) { c = createCanvas(w, h); pool[name] = c; }
   const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, w, h);
   return [c, x];

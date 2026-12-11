@@ -1,21 +1,2982 @@
 {
  "version": 1,
- "note": "Reusable assets from every reel. Search: python3 scripts/assets.py search \"<words>\". Never remake creator audio or frames.",
+ "note": "Reusable assets from every reel, grouped by type. Search: python3 scripts/assets.py search \"<words>\". Every entry has a thumb; per-type sheets in assets/sheets/. Never creator (remake) audio, never keys.",
  "assets": [
   {
-   "name": "procedural-beds",
-   "type": "bed",
+   "name": "aashu",
+   "type": "character",
    "tags": [
-    "creepy bgm",
-    "drone",
-    "low volume",
-    "under voice"
+    "girl",
+    "child",
+    "pink dress",
+    "bow",
+    "phone",
+    "night",
+    "bedroom"
+   ],
+   "from": "bore-reel",
+   "path": "assets/characters/aashu/index.mjs",
+   "thumb": "assets/characters/aashu/thumb.jpg",
+   "variants": [],
+   "notes": "Aashu, girl who calls every reel boring. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "backseat-oldman",
+   "type": "character",
+   "tags": [
+    "old man",
+    "sleeping",
+    "passenger",
+    "glasses",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/characters/backseat-oldman/index.mjs",
+   "thumb": "assets/characters/backseat-oldman/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "old man asleep upright in a back seat. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "boy-akhbaar",
+   "type": "character",
+   "tags": [
+    "boy",
+    "child",
+    "narrator",
+    "day"
+   ],
+   "from": "kal-ka-akhbaar",
+   "path": "assets/characters/boy-akhbaar/index.mjs",
+   "thumb": "assets/characters/boy-akhbaar/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "narrator boy. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "boy-toon",
+   "type": "character",
+   "tags": [
+    "boy",
+    "child",
+    "kid",
+    "curly hair",
+    "remake look"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/characters/boy-toon/index.mjs",
+   "thumb": "assets/characters/boy-toon/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "ten-year-old boy. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bride-1",
+   "type": "character",
+   "tags": [
+    "woman",
+    "bride",
+    "open hair",
+    "earlier bahu"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/bride-1/index.mjs",
+   "thumb": "assets/characters/bride-1/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "earlier bride (photo). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bride-2",
+   "type": "character",
+   "tags": [
+    "woman",
+    "bride",
+    "open hair",
+    "mole",
+    "earlier bahu"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/bride-2/index.mjs",
+   "thumb": "assets/characters/bride-2/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "earlier bride (photo). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bride-shaved-1",
+   "type": "character",
+   "tags": [
+    "woman",
+    "shaved head",
+    "victim",
+    "pale",
+    "bride"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/bride-shaved-1/index.mjs",
+   "thumb": "assets/characters/bride-shaved-1/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "earlier bride after the curse. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bride-shaved-2",
+   "type": "character",
+   "tags": [
+    "woman",
+    "shaved head",
+    "victim",
+    "pale",
+    "bride"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/bride-shaved-2/index.mjs",
+   "thumb": "assets/characters/bride-shaved-2/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "earlier bride after the curse. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bunty",
+   "type": "character",
+   "tags": [
+    "boy",
+    "child",
+    "kid",
+    "smile"
+   ],
+   "from": "kunde-ka-kuan",
+   "path": "assets/characters/bunty/index.mjs",
+   "thumb": "assets/characters/bunty/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "boy. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "bunty-possessed",
+   "type": "character",
+   "tags": [
+    "possessed",
+    "boy",
+    "child",
+    "black eyes",
+    "glowing pupils",
+    "creature"
+   ],
+   "from": "kunde-ka-kuan",
+   "path": "assets/characters/bunty-possessed/index.mjs",
+   "thumb": "assets/characters/bunty-possessed/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "possessed boy. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "chhavi",
+   "type": "character",
+   "tags": [
+    "girl",
+    "child",
+    "12",
+    "plaits",
+    "school",
+    "day"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/characters/chhavi/index.mjs",
+   "thumb": "assets/characters/chhavi/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "Chhavi, 12, the girl who is a lie (no shadow). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "cyclist-muffler",
+   "type": "character",
+   "tags": [
+    "man",
+    "cyclist",
+    "bicycle",
+    "topi",
+    "muffler",
+    "winter",
+    "village",
+    "night"
+   ],
+   "from": "remaster-railway-dulhan",
+   "path": "assets/characters/cyclist-muffler/index.mjs",
+   "thumb": "assets/characters/cyclist-muffler/thumb.jpg",
+   "variants": [],
+   "notes": "cyclist at the railway crossing. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dada-ghost",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "old man",
+    "dead",
+    "pale",
+    "closed eyes"
+   ],
+   "from": "naai-ki-dukaan",
+   "path": "assets/characters/dada-ghost/index.mjs",
+   "thumb": "assets/characters/dada-ghost/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "dadaji as a ghost. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dada-naai",
+   "type": "character",
+   "tags": [
+    "old man",
+    "dadaji",
+    "shawl",
+    "beard",
+    "mole"
+   ],
+   "from": "naai-ki-dukaan",
+   "path": "assets/characters/dada-naai/index.mjs",
+   "thumb": "assets/characters/dada-naai/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "last customer. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dadaji-akhbaar",
+   "type": "character",
+   "tags": [
+    "old man",
+    "grandfather",
+    "dadaji",
+    "glasses",
+    "newspaper"
+   ],
+   "from": "kal-ka-akhbaar",
+   "path": "assets/characters/dadaji-akhbaar/index.mjs",
+   "thumb": "assets/characters/dadaji-akhbaar/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "grandfather who reads tomorrow's paper. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dadi-kuan",
+   "type": "character",
+   "tags": [
+    "old woman",
+    "grandmother",
+    "dadi",
+    "shawl",
+    "bindi"
+   ],
+   "from": "kunde-ka-kuan",
+   "path": "assets/characters/dadi-kuan/index.mjs",
+   "thumb": "assets/characters/dadi-kuan/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "grandmother. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dadi-pillow-topdown",
+   "type": "character",
+   "tags": [
+    "grandmother",
+    "lying",
+    "top-down",
+    "pillow",
+    "eyes closed"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (dadi_speaks)",
+   "thumb": "assets/thumbs/char-dadi-pillow.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "dadi-toon",
+   "type": "character",
+   "tags": [
+    "old woman",
+    "grandmother",
+    "dadi",
+    "saree",
+    "glasses",
+    "remake look"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/characters/dadi-toon/index.mjs",
+   "thumb": "assets/characters/dadi-toon/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "dadi (remake look). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dr-bhalla",
+   "type": "character",
+   "tags": [
+    "old man",
+    "doctor",
+    "glasses",
+    "coat",
+    "stethoscope",
+    "day"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/characters/dr-bhalla/index.mjs",
+   "thumb": "assets/characters/dr-bhalla/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "Dr Bhalla, old kind doctor. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dr-verma",
+   "type": "character",
+   "tags": [
+    "doctor",
+    "man",
+    "hospital",
+    "glasses",
+    "angry"
+   ],
+   "from": "bed-number-6",
+   "path": "assets/characters/dr-verma/index.mjs",
+   "thumb": "assets/characters/dr-verma/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "doctor. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dulhan",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "bride",
+    "dulhan",
+    "chudail",
+    "backward feet",
+    "red",
+    "veil",
+    "night"
+   ],
+   "from": "remaster-railway-dulhan",
+   "path": "assets/characters/dulhan/index.mjs",
+   "thumb": "assets/characters/dulhan/thumb.jpg",
+   "variants": [],
+   "notes": "ghost bride (chudail, backward feet). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "ghost-girl-kamra",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "girl",
+    "child",
+    "pale",
+    "white saree",
+    "sockets",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/characters/ghost-girl-kamra/index.mjs",
+   "thumb": "assets/characters/ghost-girl-kamra/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "ghost girl of room 13. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "ghost-raghav",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "possessed",
+    "ash",
+    "pale",
+    "sockets",
+    "dead",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/characters/ghost-raghav/index.mjs",
+   "thumb": "assets/characters/ghost-raghav/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "Raghav possessed / ash ghost. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "girl-woh",
+   "type": "character",
+   "tags": [
+    "girl",
+    "teen",
+    "young woman",
+    "open hair",
+    "phone"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/characters/girl-woh/index.mjs",
+   "thumb": "assets/characters/girl-woh/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "girl alone at home. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "groom-sehra",
+   "type": "character",
+   "tags": [
+    "man",
+    "groom",
+    "wedding",
+    "sehra",
+    "night"
+   ],
+   "from": "remaster-railway-dulhan",
+   "path": "assets/characters/groom-sehra/index.mjs",
+   "thumb": "assets/characters/groom-sehra/thumb.jpg",
+   "variants": [],
+   "notes": "groom. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "maa-kuan",
+   "type": "character",
+   "tags": [
+    "woman",
+    "mother",
+    "maa",
+    "saree",
+    "braid",
+    "sindoor"
+   ],
+   "from": "kunde-ka-kuan",
+   "path": "assets/characters/maa-kuan/index.mjs",
+   "thumb": "assets/characters/maa-kuan/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "mother. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "maa-toon",
+   "type": "character",
+   "tags": [
+    "woman",
+    "mother",
+    "maa",
+    "saree",
+    "sindoor",
+    "bindi",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/characters/maa-toon/index.mjs",
+   "thumb": "assets/characters/maa-toon/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "mother (remake look). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "mama-nanaji",
+   "type": "character",
+   "tags": [
+    "man",
+    "uncle",
+    "mama",
+    "mustache",
+    "adult"
+   ],
+   "from": "nanaji-ka-voice-note",
+   "path": "assets/characters/mama-nanaji/index.mjs",
+   "thumb": "assets/characters/mama-nanaji/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "uncle. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "meera",
+   "type": "character",
+   "tags": [
+    "young woman",
+    "bride",
+    "bahu",
+    "saree",
+    "braid",
+    "sindoor"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/meera/index.mjs",
+   "thumb": "assets/characters/meera/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "new bride. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "mummy-akhbaar",
+   "type": "character",
+   "tags": [
+    "woman",
+    "mother",
+    "saree",
+    "day"
+   ],
+   "from": "kal-ka-akhbaar",
+   "path": "assets/characters/mummy-akhbaar/index.mjs",
+   "thumb": "assets/characters/mummy-akhbaar/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "mother. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "mummy-ghost-grin",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "imposter",
+    "mother",
+    "grin",
+    "open eyes",
+    "night"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/characters/mummy-ghost-grin/index.mjs",
+   "thumb": "assets/characters/mummy-ghost-grin/thumb.jpg",
+   "variants": [],
+   "notes": "imposter mother, grinning. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "mummy-parchhai",
+   "type": "character",
+   "tags": [
+    "woman",
+    "mother",
+    "saree",
+    "sindoor",
+    "day"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/characters/mummy-parchhai/index.mjs",
+   "thumb": "assets/characters/mummy-parchhai/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "mother, saree. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "mummy-woh",
+   "type": "character",
+   "tags": [
+    "woman",
+    "mother",
+    "saree",
+    "imposter"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/characters/mummy-woh/index.mjs",
+   "thumb": "assets/characters/mummy-woh/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "mother (and the thing using her voice). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "nanaji",
+   "type": "character",
+   "tags": [
+    "old man",
+    "grandfather",
+    "nanaji",
+    "glasses",
+    "mustache",
+    "dead"
+   ],
+   "from": "nanaji-ka-voice-note",
+   "path": "assets/characters/nanaji/index.mjs",
+   "thumb": "assets/characters/nanaji/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "grandfather (dead, sends voice notes). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "nani",
+   "type": "character",
+   "tags": [
+    "old woman",
+    "grandmother",
+    "nani",
+    "saree",
+    "glasses"
+   ],
+   "from": "nanaji-ka-voice-note",
+   "path": "assets/characters/nani/index.mjs",
+   "thumb": "assets/characters/nani/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "grandmother. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "narrator",
+   "type": "character",
+   "tags": [
+    "boy",
+    "teen",
+    "narrator",
+    "curly hair",
+    "kurta",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/characters/narrator/index.mjs",
+   "thumb": "assets/characters/narrator/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "narrator boy (curly hair, white kurta). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "nurse-bed6",
+   "type": "character",
+   "tags": [
+    "nurse",
+    "man",
+    "hospital",
+    "icu",
+    "scrubs"
+   ],
+   "from": "bed-number-6",
+   "path": "assets/characters/nurse-bed6/index.mjs",
+   "thumb": "assets/characters/nurse-bed6/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "ward nurse. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "pandit",
+   "type": "character",
+   "tags": [
+    "old man",
+    "priest",
+    "pandit",
+    "tilak",
+    "choti",
+    "mala",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/characters/pandit/index.mjs",
+   "thumb": "assets/characters/pandit/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "cremation pandit. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "patient-bed6",
+   "type": "character",
+   "tags": [
+    "patient",
+    "man",
+    "hospital",
+    "icu",
+    "closed eyes",
+    "sick"
+   ],
+   "from": "bed-number-6",
+   "path": "assets/characters/patient-bed6/index.mjs",
+   "thumb": "assets/characters/patient-bed6/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "patient in bed 6 (you). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "pinky",
+   "type": "character",
+   "tags": [
+    "young woman",
+    "girl",
+    "teen",
+    "open hair",
+    "bindi"
+   ],
+   "from": "nanaji-ka-voice-note",
+   "path": "assets/characters/pinky/index.mjs",
+   "thumb": "assets/characters/pinky/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "granddaughter, narrator. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "pump-attendant",
+   "type": "character",
+   "tags": [
+    "man",
+    "shawl",
+    "winter",
+    "petrol pump",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/characters/pump-attendant/index.mjs",
+   "thumb": "assets/characters/pump-attendant/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "petrol pump attendant in a shawl. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "raghav",
+   "type": "character",
+   "tags": [
+    "young man",
+    "friend",
+    "kurta",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/characters/raghav/index.mjs",
+   "thumb": "assets/characters/raghav/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "Raghav, the dead friend. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "rahul",
+   "type": "character",
+   "tags": [
+    "man",
+    "husband",
+    "young",
+    "sleeping"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/rahul/index.mjs",
+   "thumb": "assets/characters/rahul/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "husband. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "rahul-kamra",
+   "type": "character",
+   "tags": [
+    "young man",
+    "hotel guest",
+    "sleeper",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/characters/rahul-kamra/index.mjs",
+   "thumb": "assets/characters/rahul-kamra/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "guest in room 13. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "saas",
+   "type": "character",
+   "tags": [
+    "old woman",
+    "mother-in-law",
+    "saas",
+    "saree",
+    "glasses"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/characters/saas/index.mjs",
+   "thumb": "assets/characters/saas/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "mother-in-law. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "sister-mercy",
+   "type": "character",
+   "tags": [
+    "nurse",
+    "woman",
+    "ghost",
+    "hospital",
+    "icu",
+    "sister mercy"
+   ],
+   "from": "bed-number-6",
+   "path": "assets/characters/sister-mercy/index.mjs",
+   "thumb": "assets/characters/sister-mercy/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "Sister Mercy (the loop). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "sonu-barber",
+   "type": "character",
+   "tags": [
+    "man",
+    "barber",
+    "naai",
+    "young",
+    "mustache"
+   ],
+   "from": "naai-ki-dukaan",
+   "path": "assets/characters/sonu-barber/index.mjs",
+   "thumb": "assets/characters/sonu-barber/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "barber. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "trucker-paaji",
+   "type": "character",
+   "tags": [
+    "man",
+    "sikh",
+    "turban",
+    "trucker",
+    "beard",
+    "punjabi",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/characters/trucker-paaji/index.mjs",
+   "thumb": "assets/characters/trucker-paaji/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "Punjabi trucker (turban). Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "uncle-kamra",
+   "type": "character",
+   "tags": [
+    "old man",
+    "uncle",
+    "hotel owner",
+    "mustache",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/characters/uncle-kamra/index.mjs",
+   "thumb": "assets/characters/uncle-kamra/thumb.jpg",
+   "variants": [
+    "neutral",
+    "scared",
+    "sleep",
+    "possessed",
+    "walk",
+    "sit"
+   ],
+   "notes": "hotel owner uncle. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "woman-caller",
+   "type": "character",
+   "tags": [
+    "woman",
+    "driver",
+    "scared",
+    "sweat",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/characters/woman-caller/index.mjs",
+   "thumb": "assets/characters/woman-caller/thumb.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "talk",
+    "scared",
+    "eyes",
+    "angry",
+    "sleep",
+    "eyes"
+   ],
+   "notes": "scared woman driver on the phone. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "claw-hand-under-cot",
+   "type": "creature",
+   "tags": [
+    "hand",
+    "claw",
+    "ghost",
+    "reach",
+    "remake look"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/creatures/claw-hand-under-cot/index.mjs",
+   "thumb": "assets/creatures/claw-hand-under-cot/thumb.jpg",
+   "variants": [],
+   "notes": "grey claw hand reaching up from under the cot. Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#clawHand, preview."
+  },
+  {
+   "name": "creature-eyes-dark",
+   "type": "creature",
+   "tags": [
+    "eyes",
+    "dark",
+    "creature",
+    "glow"
+   ],
+   "from": "bore-reel",
+   "path": "assets/creatures/creature-eyes-dark/index.mjs",
+   "thumb": "assets/creatures/creature-eyes-dark/thumb.jpg",
+   "variants": [],
+   "notes": "two eyes opening in the dark. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#creatureEyes, preview."
+  },
+  {
+   "name": "creature-grey-crawler",
+   "type": "creature",
+   "tags": [
+    "creature",
+    "monster",
+    "crawler",
+    "grey",
+    "glowing eye",
+    "under bed",
+    "night"
+   ],
+   "from": "bore-reel",
+   "path": "assets/characters/creature-grey-crawler/index.mjs",
+   "thumb": "assets/characters/creature-grey-crawler/thumb.jpg",
+   "variants": [],
+   "notes": "creature under the bed. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "creature-hand-bore",
+   "type": "creature",
+   "tags": [
+    "hand",
+    "creature",
+    "grey",
+    "claw"
+   ],
+   "from": "bore-reel",
+   "path": "assets/creatures/creature-hand-bore/index.mjs",
+   "thumb": "assets/creatures/creature-hand-bore/thumb.jpg",
+   "variants": [],
+   "notes": "the grey crawler's long hand. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#creatureHand, preview."
+  },
+  {
+   "name": "creature-hand-eyes",
+   "type": "creature",
+   "tags": [
+    "creature",
+    "hand",
+    "eyes",
+    "dark",
+    "under bed",
+    "night"
+   ],
+   "from": "bore-reel",
+   "path": "assets/characters/creature-hand-eyes/index.mjs",
+   "thumb": "assets/characters/creature-hand-eyes/thumb.jpg",
+   "variants": [],
+   "notes": "hand and eyes of the thing. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "dangling-foot",
+   "type": "creature",
+   "tags": [
+    "foot",
+    "leg",
+    "cot",
+    "remake look"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/creatures/dangling-foot/index.mjs",
+   "thumb": "assets/creatures/dangling-foot/thumb.jpg",
+   "variants": [],
+   "notes": "foot hanging off the cot edge (the bait). Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#footDangle, preview."
+  },
+  {
+   "name": "fog-walker",
+   "type": "creature",
+   "tags": [
+    "silhouette",
+    "ghost",
+    "fog",
+    "walker",
+    "faceless",
+    "crowd",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/characters/fog-walker/index.mjs",
+   "thumb": "assets/characters/fog-walker/thumb.jpg",
+   "variants": [],
+   "notes": "the ones who walk in the fog. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "fog-walker-dhund",
+   "type": "creature",
+   "tags": [
+    "figure",
+    "fog",
+    "walker",
+    "silhouette",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/creatures/fog-walker-dhund/index.mjs",
+   "thumb": "assets/creatures/fog-walker-dhund/thumb.jpg",
+   "variants": [],
+   "notes": "figure walking in fog at the beam edge. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#walker, preview."
+  },
+  {
+   "name": "ghoul-under-bed",
+   "type": "creature",
+   "tags": [
+    "creature",
+    "ghoul",
+    "under bed",
+    "grey",
+    "night"
+   ],
+   "from": "bore-reel",
+   "path": "assets/characters/ghoul-under-bed/index.mjs",
+   "thumb": "assets/characters/ghoul-under-bed/thumb.jpg",
+   "variants": [],
+   "notes": "ghoul under the bed. Module: spec, META, LOOKS, draw(ctx,x,y,s,...), preview."
+  },
+  {
+   "name": "aashu-bedroom-night",
+   "type": "set",
+   "tags": [
+    "bedroom",
+    "night",
+    "bed",
+    "almirah",
+    "moonlight",
+    "girl room"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sets/aashu-bedroom-night/index.mjs",
+   "thumb": "assets/sets/aashu-bedroom-night/thumb.jpg",
+   "variants": [],
+   "notes": "Aashu's moonlit bedroom: wall, curtain window, bed side, almirah. Module: META, draw = assets/scene/bore-reel-v2-2-kit/b22kit/shots.mjs#roomWall, preview."
+  },
+  {
+   "name": "bedroom-moon-window",
+   "type": "set",
+   "tags": [
+    "bedroom",
+    "window",
+    "moon",
+    "clock",
+    "night"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/room-bedroom-moon-window.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "cot-pillow-topdown",
+   "type": "set",
+   "tags": [
+    "cot",
+    "pillow",
+    "top-down",
+    "bed"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (boyTop)",
+   "thumb": "assets/thumbs/room-cot-pillow-topdown.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "dhund-car-cabin",
+   "type": "set",
+   "tags": [
+    "car",
+    "cabin",
+    "interior",
+    "dashboard",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sets/dhund-car-cabin/index.mjs",
+   "thumb": "assets/sets/dhund-car-cabin/thumb.jpg",
+   "variants": [],
+   "notes": "car cabin interior, dashboard glow. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#cabin, preview."
+  },
+  {
+   "name": "dhund-fog-highway",
+   "type": "set",
+   "tags": [
+    "highway",
+    "fog",
+    "road",
+    "headlights",
+    "windshield",
+    "car",
+    "night"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sets/dhund-fog-highway/index.mjs",
+   "thumb": "assets/sets/dhund-fog-highway/thumb.jpg",
+   "variants": [],
+   "notes": "foggy highway through the windshield, headlight beams, figures at the beam edge, km milestone. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#windshieldView, preview."
+  },
+  {
+   "name": "door-light-under",
+   "type": "set",
+   "tags": [
+    "door",
+    "light under door",
+    "knock",
+    "night corridor"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/set-door-light-under.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": " Thumb: frame from the finished reel."
+  },
+  {
+   "name": "home-interior",
+   "type": "set",
+   "tags": [
+    "living room",
+    "sofa",
+    "photo frame with garland",
+    "amber",
+    "lamp"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#backWall,photoFrame,sofa,lantern",
+   "thumb": "assets/thumbs/room-home-interior.jpg",
+   "variants": [
+    "amber day",
+    "lights-off one lamp"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "hotel-corridor-rooms",
+   "type": "set",
+   "tags": [
+    "hotel",
+    "corridor",
+    "room 13",
+    "night"
+   ],
+   "from": "kamra-13",
+   "path": "assets/scenes/kamra-13.scene.mjs",
+   "thumb": "assets/thumbs/k13-30.jpg",
+   "variants": [
+    "amber",
+    "blue night"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "house-door-night",
+   "type": "set",
+   "tags": [
+    "house front",
+    "open door",
+    "warm doorway",
+    "night"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#houseBox",
+   "thumb": "assets/thumbs/room-house-door-night.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "kamra-corridor",
+   "type": "set",
+   "tags": [
+    "corridor",
+    "hotel",
+    "doors",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-corridor/index.mjs",
+   "thumb": "assets/sets/kamra-corridor/thumb.jpg",
+   "variants": [],
+   "notes": "hotel corridor with doors (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#corridor, preview."
+  },
+  {
+   "name": "kamra-door-13",
+   "type": "set",
+   "tags": [
+    "door",
+    "hotel",
+    "13",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-door-13/index.mjs",
+   "thumb": "assets/sets/kamra-door-13/thumb.jpg",
+   "variants": [],
+   "notes": "door number 13 close (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#doorFront, preview."
+  },
+  {
+   "name": "kamra-hotel-street",
+   "type": "set",
+   "tags": [
+    "hotel",
+    "street",
+    "rain",
+    "facade",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-hotel-street/index.mjs",
+   "thumb": "assets/sets/kamra-hotel-street/thumb.jpg",
+   "variants": [],
+   "notes": "hotel street and facade in rain (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#streetSet, preview."
+  },
+  {
+   "name": "kamra-room-13",
+   "type": "set",
+   "tags": [
+    "room",
+    "hotel",
+    "bed",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-room-13/index.mjs",
+   "thumb": "assets/sets/kamra-room-13/thumb.jpg",
+   "variants": [],
+   "notes": "room 13 interior with bed (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#room, preview."
+  },
+  {
+   "name": "kamra-uncle-room",
+   "type": "set",
+   "tags": [
+    "room",
+    "uncle",
+    "phone",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-uncle-room/index.mjs",
+   "thumb": "assets/sets/kamra-uncle-room/thumb.jpg",
+   "variants": [],
+   "notes": "owner uncle's room (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#uncleRoom, preview."
+  },
+  {
+   "name": "kamra-under-bed",
+   "type": "set",
+   "tags": [
+    "under bed",
+    "low angle",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "kamra-13",
+   "path": "assets/sets/kamra-under-bed/index.mjs",
+   "thumb": "assets/sets/kamra-under-bed/thumb.jpg",
+   "variants": [],
+   "notes": "low angle under the bed (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#underBed, preview."
+  },
+  {
+   "name": "night-sky-moon-treeline",
+   "type": "set",
+   "tags": [
+    "sky",
+    "moon",
+    "night",
+    "treeline",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/night-sky-moon-treeline/index.mjs",
+   "thumb": "assets/sets/night-sky-moon-treeline/thumb.jpg",
+   "variants": [],
+   "notes": "night sky with moon, cloud band and tree line. Module: META, draw = assets/kits/remake-toon/env2d.mjs#sky, preview."
+  },
+  {
+   "name": "originals-amber-room",
+   "type": "set",
+   "tags": [
+    "room",
+    "interior",
+    "amber",
+    "wall",
+    "floor",
+    "originals look"
+   ],
+   "from": "choti/naai/nanaji",
+   "path": "assets/sets/originals-amber-room/index.mjs",
+   "thumb": "assets/sets/originals-amber-room/thumb.jpg",
+   "variants": [],
+   "notes": "warm amber wall with band and tiled floor (lamp-lit room). Module: META, draw = assets/kit/sets.mjs#amberWall, preview."
+  },
+  {
+   "name": "originals-night-rooftops-road",
+   "type": "set",
+   "tags": [
+    "night",
+    "rooftops",
+    "road",
+    "village",
+    "town",
+    "originals look"
+   ],
+   "from": "naai/kuan/nanaji",
+   "path": "assets/sets/originals-night-rooftops-road/index.mjs",
+   "thumb": "assets/sets/originals-night-rooftops-road/thumb.jpg",
+   "variants": [],
+   "notes": "originals-look night skyline, rooftops, wet road, pole. Module: META, draw = assets/kit/sets.mjs#rooftops, preview."
+  },
+  {
+   "name": "pair-pillow-top",
+   "type": "set",
+   "tags": [
+    "pillow",
+    "top down",
+    "charpai",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/sets/pair-pillow-top/index.mjs",
+   "thumb": "assets/sets/pair-pillow-top/thumb.jpg",
+   "variants": [],
+   "notes": "top-down charpai pillow plane (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#pillowPlane, preview."
+  },
+  {
+   "name": "pair-rooftop-charpai",
+   "type": "set",
+   "tags": [
+    "rooftop",
+    "charpai",
+    "net",
+    "night",
+    "village",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/sets/pair-rooftop-charpai/index.mjs",
+   "thumb": "assets/sets/pair-rooftop-charpai/thumb.jpg",
+   "variants": [],
+   "notes": "rooftop with charpai and mosquito net (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#rooftop, preview."
+  },
+  {
+   "name": "pair-under-cot",
+   "type": "set",
+   "tags": [
+    "under cot",
+    "eyes",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/sets/pair-under-cot/index.mjs",
+   "thumb": "assets/sets/pair-under-cot/thumb.jpg",
+   "variants": [],
+   "notes": "under the cot, eyes (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#underCot, preview."
+  },
+  {
+   "name": "parchhai-day-gali",
+   "type": "set",
+   "tags": [
+    "day",
+    "gali",
+    "street",
+    "haveli",
+    "town",
+    "laundry",
+    "sunny"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/sets/parchhai-day-gali/index.mjs",
+   "thumb": "assets/sets/parchhai-day-gali/thumb.jpg",
+   "variants": [],
+   "notes": "sunny small-town gali: haveli row, ground, laundry line. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#haveliRow, preview."
+  },
+  {
+   "name": "railway-lane-phatak",
+   "type": "set",
+   "tags": [
+    "railway",
+    "phatak",
+    "lane",
+    "train",
+    "night sky",
+    "skyline",
+    "treeline"
+   ],
+   "from": "DgKldzYM1UA",
+   "path": "assets/scene/remaster-railway-dulhan/lib.mjs + scene.mjs",
+   "thumb": "assets/thumbs/set-railway-lane-phatak.jpg",
+   "variants": [],
+   "notes": "night lane to a railway crossing, 3D camera, sky/moon/clouds/skyline/treeline, train and wagons Thumb: frame from the finished reel."
+  },
+  {
+   "name": "railway-night-skyline",
+   "type": "set",
+   "tags": [
+    "railway",
+    "tracks",
+    "skyline",
+    "night",
+    "city"
+   ],
+   "from": "remaster-railway-dulhan",
+   "path": "assets/sets/railway-night-skyline/index.mjs",
+   "thumb": "assets/sets/railway-night-skyline/thumb.jpg",
+   "variants": [],
+   "notes": "railway line at night under a city skyline. Module: META, draw = assets/scene/remaster-railway-dulhan/lib.mjs#skyline, preview."
+  },
+  {
+   "name": "rooftop-night",
+   "type": "set",
+   "tags": [
+    "rooftop",
+    "cots",
+    "summer night",
+    "moon",
+    "village"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (roof_wide)",
+   "thumb": "assets/thumbs/room-rooftop-night.jpg",
+   "variants": [
+    "moonlit"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "saas-house",
+   "type": "set",
+   "tags": [
+    "old house",
+    "courtyard",
+    "kitchen",
+    "lantern",
+    "moon"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/kits/originals/sets.mjs + assets/scenes/choti.shots.mjs",
+   "thumb": "assets/thumbs/choti-60.jpg",
+   "variants": [
+    "day",
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "shamshan-ground",
+   "type": "set",
+   "tags": [
+    "shamshan",
+    "pyre",
+    "cremation",
+    "fire",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/shamshan-ground/index.mjs",
+   "thumb": "assets/sets/shamshan-ground/thumb.jpg",
+   "variants": [],
+   "notes": "cremation ground with pyres (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#shamshan, preview."
+  },
+  {
+   "name": "shamshan-home-room",
+   "type": "set",
+   "tags": [
+    "room",
+    "sofa",
+    "home",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/shamshan-home-room/index.mjs",
+   "thumb": "assets/sets/shamshan-home-room/thumb.jpg",
+   "variants": [],
+   "notes": "home room with sofa (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#room, preview."
+  },
+  {
+   "name": "shamshan-house-front",
+   "type": "set",
+   "tags": [
+    "house",
+    "door",
+    "night",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/shamshan-house-front/index.mjs",
+   "thumb": "assets/sets/shamshan-house-front/thumb.jpg",
+   "variants": [],
+   "notes": "house front door at night (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#houseFront, preview."
+  },
+  {
+   "name": "shamshan-pyre-night",
+   "type": "set",
+   "tags": [
+    "cremation ground",
+    "pyre",
+    "fire",
+    "night",
+    "mourners"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#pyre,flames,smoke,sparks",
+   "thumb": "assets/thumbs/room-shamshan-pyre-night.jpg",
+   "variants": [
+    "burning",
+    "dying",
+    "ash"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "shamshan-village-road",
+   "type": "set",
+   "tags": [
+    "road",
+    "village",
+    "night",
+    "lamp",
+    "remake look",
+    "multiplane"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/shamshan-village-road/index.mjs",
+   "thumb": "assets/sets/shamshan-village-road/thumb.jpg",
+   "variants": [],
+   "notes": "empty village road home (remake multiplane set; draw returns items for renderStage). Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#road, preview."
+  },
+  {
+   "name": "street-night",
+   "type": "set",
+   "tags": [
+    "street",
+    "lane",
+    "houses",
+    "streetlights",
+    "night",
+    "empty road"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#houseBox,streetLight,sky",
+   "thumb": "assets/thumbs/room-street-night.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "temple-silhouette",
+   "type": "set",
+   "tags": [
+    "temple",
+    "mandir",
+    "silhouette",
+    "night"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/sets/temple-silhouette/index.mjs",
+   "thumb": "assets/sets/temple-silhouette/thumb.jpg",
+   "variants": [],
+   "notes": "temple shikhara silhouette on the skyline. Module: META, draw = assets/kits/remake-toon/env2d.mjs#temple, preview."
+  },
+  {
+   "name": "almirah-steel",
+   "type": "prop",
+   "tags": [
+    "almirah",
+    "cupboard",
+    "steel",
+    "furniture",
+    "originals look"
    ],
    "from": "originals",
-   "path": "films/originals/<reel>/sound.py (project folder)",
-   "thumb": "",
+   "path": "assets/props/almirah-steel/index.mjs",
+   "thumb": "assets/props/almirah-steel/thumb.jpg",
    "variants": [],
-   "notes": "our own generated beds; voice 8-11 LU above; drop-then-hit; never creator audio"
+   "notes": "steel almirah, door can open. Module: META, draw = assets/kits/originals-kit2/props.mjs#almirah, preview."
+  },
+  {
+   "name": "almirah-tall",
+   "type": "prop",
+   "tags": [
+    "almirah",
+    "cupboard",
+    "bedroom",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/almirah-tall/index.mjs",
+   "thumb": "assets/props/almirah-tall/thumb.jpg",
+   "variants": [],
+   "notes": "tall almirah (bore v2c). Module: META, draw = assets/scene/bore-reel-v2-2-kit/b22kit/shots.mjs#almirah, preview."
+  },
+  {
+   "name": "armchair",
+   "type": "prop",
+   "tags": [
+    "chair",
+    "armchair",
+    "furniture",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/armchair/index.mjs",
+   "thumb": "assets/props/armchair/thumb.jpg",
+   "variants": [],
+   "notes": "armchair. Module: META, draw = assets/kits/originals-kit2/props.mjs#armchair, preview."
+  },
+  {
+   "name": "battery-warning",
+   "type": "prop",
+   "tags": [
+    "battery",
+    "warning",
+    "dashboard",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/props/battery-warning/index.mjs",
+   "thumb": "assets/props/battery-warning/thumb.jpg",
+   "variants": [],
+   "notes": "battery icon low and flashing. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#battery, preview."
+  },
+  {
+   "name": "braid-choti",
+   "type": "prop",
+   "tags": [
+    "braid",
+    "choti",
+    "hair",
+    "red thread",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/braid-choti/index.mjs",
+   "thumb": "assets/props/braid-choti/thumb.jpg",
+   "variants": [],
+   "notes": "long braid with red tie, cut variant. Module: META, draw = assets/kits/originals-kit2/props.mjs#braid, preview."
+  },
+  {
+   "name": "car-rear-taillights",
+   "type": "prop",
+   "tags": [
+    "car",
+    "taillight",
+    "road",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/props/car-rear-taillights/index.mjs",
+   "thumb": "assets/props/car-rear-taillights/thumb.jpg",
+   "variants": [],
+   "notes": "car seen from behind, tail lights. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#carRear, preview."
+  },
+  {
+   "name": "chair-wooden",
+   "type": "prop",
+   "tags": [
+    "chair",
+    "furniture",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/chair-wooden/index.mjs",
+   "thumb": "assets/props/chair-wooden/thumb.jpg",
+   "variants": [],
+   "notes": "wooden chair. Module: META, draw = assets/kits/originals-kit2/props.mjs#chair, preview."
+  },
+  {
+   "name": "chalk-shadow-print",
+   "type": "prop",
+   "tags": [
+    "chalk",
+    "print",
+    "shadow",
+    "footprint",
+    "parchhai"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/props/chalk-shadow-print/index.mjs",
+   "thumb": "assets/props/chalk-shadow-print/thumb.jpg",
+   "variants": [],
+   "notes": "faint chalk-like shadow prints. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#chalkPrint, preview."
+  },
+  {
+   "name": "chappal-pair",
+   "type": "prop",
+   "tags": [
+    "chappal",
+    "slipper",
+    "footwear",
+    "pair-neeche",
+    "remake look"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/props/chappal-pair/index.mjs",
+   "thumb": "assets/props/chappal-pair/thumb.jpg",
+   "variants": [],
+   "notes": "pair of chappals. Module: META, draw = assets/scenes/pair-neeche.v4.scene.mjs#chappal, preview."
+  },
+  {
+   "name": "clock-face-313",
+   "type": "prop",
+   "tags": [
+    "clock",
+    "time",
+    "3:13",
+    "kamra",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/props/clock-face-313/index.mjs",
+   "thumb": "assets/props/clock-face-313/thumb.jpg",
+   "variants": [],
+   "notes": "digital clock face reading 3:13. Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#clockFace, preview."
+  },
+  {
+   "name": "comb",
+   "type": "prop",
+   "tags": [
+    "comb",
+    "hair",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/comb/index.mjs",
+   "thumb": "assets/props/comb/thumb.jpg",
+   "variants": [],
+   "notes": "wooden comb. Module: META, draw = assets/kits/originals-kit2/props.mjs#comb, preview."
+  },
+  {
+   "name": "curtain-window-moon",
+   "type": "prop",
+   "tags": [
+    "window",
+    "curtain",
+    "moon",
+    "bedroom",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/curtain-window-moon/index.mjs",
+   "thumb": "assets/props/curtain-window-moon/thumb.jpg",
+   "variants": [],
+   "notes": "curtained window with moon gap. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#curtainWindow, preview."
+  },
+  {
+   "name": "dadi-cassette-recorder",
+   "type": "prop",
+   "tags": [
+    "radio",
+    "cassette",
+    "tape recorder",
+    "dadi",
+    "shelf",
+    "hanuman chalisa",
+    "prop",
+    "static"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/dadi-cassette-recorder/radio.mjs",
+   "thumb": "assets/props/dadi-cassette-recorder/radio_thumb.png",
+   "variants": [],
+   "notes": "cassetteRecorder(x,{t,state:'off'|'static'|'play',level,dial}) and radioShelf(x,o). Reels turn and the amber dial glows when playing; LED and dial flicker on static. Sound: sfx_horror.tape_click, radio_static, tape_play(voice)."
+  },
+  {
+   "name": "dead-tree",
+   "type": "prop",
+   "tags": [
+    "tree",
+    "dead",
+    "bare",
+    "village",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/dead-tree/index.mjs",
+   "thumb": "assets/props/dead-tree/thumb.jpg",
+   "variants": [],
+   "notes": "bare dead tree. Module: META, draw = assets/kits/originals-kit2/props.mjs#deadTree, preview."
+  },
+  {
+   "name": "diya",
+   "type": "prop",
+   "tags": [
+    "diya",
+    "lamp",
+    "flame",
+    "puja",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/diya/index.mjs",
+   "thumb": "assets/props/diya/thumb.jpg",
+   "variants": [],
+   "notes": "clay diya with flame. Module: META, draw = assets/kit/sets.mjs#diya, preview."
+  },
+  {
+   "name": "doctor-coat",
+   "type": "prop",
+   "tags": [
+    "coat",
+    "doctor",
+    "white",
+    "parchhai"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/props/doctor-coat/index.mjs",
+   "thumb": "assets/props/doctor-coat/thumb.jpg",
+   "variants": [],
+   "notes": "doctor's white coat. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#coat, preview."
+  },
+  {
+   "name": "doorway-day",
+   "type": "prop",
+   "tags": [
+    "door",
+    "doorway",
+    "clinic",
+    "shop",
+    "parchhai"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/props/doorway-day/index.mjs",
+   "thumb": "assets/props/doorway-day/thumb.jpg",
+   "variants": [],
+   "notes": "shop/clinic doorway. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#doorway, preview."
+  },
+  {
+   "name": "fairy-lights",
+   "type": "prop",
+   "tags": [
+    "fairy lights",
+    "string lights",
+    "bedroom",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/fairy-lights/index.mjs",
+   "thumb": "assets/props/fairy-lights/thumb.jpg",
+   "variants": [],
+   "notes": "string of fairy lights, some dead. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#fairyLights, preview."
+  },
+  {
+   "name": "footprint",
+   "type": "prop",
+   "tags": [
+    "footprint",
+    "feet",
+    "ash",
+    "chudail",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/props/footprint/index.mjs",
+   "thumb": "assets/props/footprint/thumb.jpg",
+   "variants": [],
+   "notes": "flat footprints (backward-feet use). Module: META, draw = assets/kits/remake-toon/env2d.mjs#footprintFlat, preview."
+  },
+  {
+   "name": "framed-picture",
+   "type": "prop",
+   "tags": [
+    "frame",
+    "picture",
+    "wall",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/framed-picture/index.mjs",
+   "thumb": "assets/props/framed-picture/thumb.jpg",
+   "variants": [],
+   "notes": "framed picture. Module: META, draw = assets/kit/sets.mjs#framedPicture, preview."
+  },
+  {
+   "name": "funeral-pyre",
+   "type": "prop",
+   "tags": [
+    "pyre",
+    "chita",
+    "cremation",
+    "fire",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/props/funeral-pyre/index.mjs",
+   "thumb": "assets/props/funeral-pyre/thumb.jpg",
+   "variants": [],
+   "notes": "funeral pyre with shroud. Module: META, draw = assets/kits/remake-toon/env2d.mjs#pyre, preview."
+  },
+  {
+   "name": "ghost-girl-portrait",
+   "type": "prop",
+   "tags": [
+    "portrait",
+    "photo",
+    "ghost girl",
+    "kamra",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/props/ghost-girl-portrait/index.mjs",
+   "thumb": "assets/props/ghost-girl-portrait/thumb.jpg",
+   "variants": [],
+   "notes": "framed portrait of room 13's girl. Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#girlPortrait, preview."
+  },
+  {
+   "name": "hanging-bulb",
+   "type": "prop",
+   "tags": [
+    "bulb",
+    "light",
+    "lamp",
+    "warm",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/hanging-bulb/index.mjs",
+   "thumb": "assets/props/hanging-bulb/thumb.jpg",
+   "variants": [],
+   "notes": "bare hanging bulb, sways and flickers. Module: META, draw = assets/kit/sets.mjs#hangingBulb, preview."
+  },
+  {
+   "name": "held-phone",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "hand",
+    "mobile",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/held-phone/index.mjs",
+   "thumb": "assets/props/held-phone/thumb.jpg",
+   "variants": [],
+   "notes": "phone held in a hand. Module: META, draw = assets/kits/originals-kit2/props.mjs#heldPhone, preview."
+  },
+  {
+   "name": "house-street-light",
+   "type": "prop",
+   "tags": [
+    "street light",
+    "lamp",
+    "pole",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/props/house-street-light/index.mjs",
+   "thumb": "assets/props/house-street-light/thumb.jpg",
+   "variants": [],
+   "notes": "street light post. Module: META, draw = assets/kits/remake-toon/env2d.mjs#streetLight, preview."
+  },
+  {
+   "name": "lantern-originals",
+   "type": "prop",
+   "tags": [
+    "lantern",
+    "lamp",
+    "warm",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/lantern-originals/index.mjs",
+   "thumb": "assets/props/lantern-originals/thumb.jpg",
+   "variants": [],
+   "notes": "lit lantern. Module: META, draw = assets/kit/sets.mjs#lantern, preview."
+  },
+  {
+   "name": "lantern-remake",
+   "type": "prop",
+   "tags": [
+    "lantern",
+    "lamp",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/props/lantern-remake/index.mjs",
+   "thumb": "assets/props/lantern-remake/thumb.jpg",
+   "variants": [],
+   "notes": "remake-look lantern. Module: META, draw = assets/kits/remake-toon/env2d.mjs#lantern, preview."
+  },
+  {
+   "name": "marigold-garland",
+   "type": "prop",
+   "tags": [
+    "garland",
+    "marigold",
+    "genda",
+    "puja",
+    "wedding",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/marigold-garland/index.mjs",
+   "thumb": "assets/props/marigold-garland/thumb.jpg",
+   "variants": [],
+   "notes": "marigold garland on a curve. Module: META, draw = assets/kit/sets.mjs#marigoldGarland, preview."
+  },
+  {
+   "name": "medicine-blister",
+   "type": "prop",
+   "tags": [
+    "medicine",
+    "tablets",
+    "blister",
+    "pills",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/medicine-blister/index.mjs",
+   "thumb": "assets/props/medicine-blister/thumb.jpg",
+   "variants": [],
+   "notes": "medicine blister strip, some popped. Module: META, draw = assets/kits/originals-kit2/props.mjs#blister, preview."
+  },
+  {
+   "name": "phone-call-screen",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "call",
+    "screen",
+    "kamra",
+    "remake look"
+   ],
+   "from": "kamra-13",
+   "path": "assets/props/phone-call-screen/index.mjs",
+   "thumb": "assets/props/phone-call-screen/thumb.jpg",
+   "variants": [],
+   "notes": "phone call screen (makaan maalik). Module: META, draw = assets/scenes/kamra-13.v4.scene.mjs#phone, preview."
+  },
+  {
+   "name": "phone-chat",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "mobile",
+    "chat",
+    "screen",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/phone-chat/index.mjs",
+   "thumb": "assets/props/phone-chat/thumb.jpg",
+   "variants": [],
+   "notes": "phone with chat screen. Module: META, draw = assets/kits/originals-kit2/props.mjs#phone, preview."
+  },
+  {
+   "name": "phone-reel-screen",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "reel",
+    "screen",
+    "ui",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/phone-reel-screen/index.mjs",
+   "thumb": "assets/props/phone-reel-screen/thumb.jpg",
+   "variants": [],
+   "notes": "phone showing a reel with UI. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#phoneFront, preview."
+  },
+  {
+   "name": "photo-bride",
+   "type": "prop",
+   "tags": [
+    "photo",
+    "bride",
+    "frame",
+    "garland",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/photo-bride/index.mjs",
+   "thumb": "assets/props/photo-bride/thumb.jpg",
+   "variants": [],
+   "notes": "framed bride photo, scratched variant. Module: META, draw = assets/kits/originals-kit2/props.mjs#photoBride, preview."
+  },
+  {
+   "name": "photo-nanaji",
+   "type": "prop",
+   "tags": [
+    "photo",
+    "frame",
+    "nanaji",
+    "garland",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/photo-nanaji/index.mjs",
+   "thumb": "assets/props/photo-nanaji/thumb.jpg",
+   "variants": [],
+   "notes": "framed photo of Nanaji. Module: META, draw = assets/kits/originals-kit2/props.mjs#photoNanaji, preview."
+  },
+  {
+   "name": "pillow",
+   "type": "prop",
+   "tags": [
+    "pillow",
+    "bed",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/pillow/index.mjs",
+   "thumb": "assets/props/pillow/thumb.jpg",
+   "variants": [],
+   "notes": "pillow. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#pillow, preview."
+  },
+  {
+   "name": "radio-panel-fm",
+   "type": "prop",
+   "tags": [
+    "radio",
+    "fm",
+    "display",
+    "car",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/props/radio-panel-fm/index.mjs",
+   "thumb": "assets/props/radio-panel-fm/thumb.jpg",
+   "variants": [],
+   "notes": "car radio display (00.0). Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#radioPanel, preview."
+  },
+  {
+   "name": "rear-view-mirror",
+   "type": "prop",
+   "tags": [
+    "mirror",
+    "rear view",
+    "eyes",
+    "car",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/props/rear-view-mirror/index.mjs",
+   "thumb": "assets/props/rear-view-mirror/thumb.jpg",
+   "variants": [],
+   "notes": "rear-view mirror, eyes in the back seat. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#mirror, preview."
+  },
+  {
+   "name": "sofa-remake",
+   "type": "prop",
+   "tags": [
+    "sofa",
+    "furniture",
+    "remake look"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/props/sofa-remake/index.mjs",
+   "thumb": "assets/props/sofa-remake/thumb.jpg",
+   "variants": [],
+   "notes": "remake-look sofa. Module: META, draw = assets/kits/remake-toon/env2d.mjs#sofa, preview."
+  },
+  {
+   "name": "stairs",
+   "type": "prop",
+   "tags": [
+    "stairs",
+    "steps",
+    "house",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/stairs/index.mjs",
+   "thumb": "assets/props/stairs/thumb.jpg",
+   "variants": [],
+   "notes": "staircase. Module: META, draw = assets/kits/originals-kit2/props.mjs#stairs, preview."
+  },
+  {
+   "name": "steering-wheel",
+   "type": "prop",
+   "tags": [
+    "steering",
+    "wheel",
+    "dashboard",
+    "car",
+    "dhund"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/props/steering-wheel/index.mjs",
+   "thumb": "assets/props/steering-wheel/thumb.jpg",
+   "variants": [],
+   "notes": "dashboard and steering wheel. Module: META, draw = assets/scene/dhund-fm-v3-kit/shots.mjs#wheel, preview."
+  },
+  {
+   "name": "thali",
+   "type": "prop",
+   "tags": [
+    "thali",
+    "food",
+    "plate",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/thali/index.mjs",
+   "thumb": "assets/props/thali/thumb.jpg",
+   "variants": [],
+   "notes": "steel thali with food. Module: META, draw = assets/kits/originals-kit2/props.mjs#thali, preview."
+  },
+  {
+   "name": "trunk-box",
+   "type": "prop",
+   "tags": [
+    "trunk",
+    "box",
+    "storage",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/trunk-box/index.mjs",
+   "thumb": "assets/props/trunk-box/thumb.jpg",
+   "variants": [],
+   "notes": "old tin trunk, lid opens. Module: META, draw = assets/kits/originals-kit2/props.mjs#trunk, preview."
+  },
+  {
+   "name": "wall-clock",
+   "type": "prop",
+   "tags": [
+    "clock",
+    "time",
+    "wall",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/wall-clock/index.mjs",
+   "thumb": "assets/props/wall-clock/thumb.jpg",
+   "variants": [],
+   "notes": "wall clock, any time. Module: META, draw = assets/kit/sets.mjs#wallClock, preview."
+  },
+  {
+   "name": "wall-poster",
+   "type": "prop",
+   "tags": [
+    "poster",
+    "wall",
+    "bedroom",
+    "bore"
+   ],
+   "from": "bore-reel",
+   "path": "assets/props/wall-poster/index.mjs",
+   "thumb": "assets/props/wall-poster/thumb.jpg",
+   "variants": [],
+   "notes": "wall poster. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#poster, preview."
+  },
+  {
+   "name": "well-ring",
+   "type": "prop",
+   "tags": [
+    "well",
+    "kuan",
+    "top down",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/well-ring/index.mjs",
+   "thumb": "assets/props/well-ring/thumb.jpg",
+   "variants": [],
+   "notes": "well seen from above. Module: META, draw = assets/kits/originals-kit2/props.mjs#wellRing, preview."
+  },
+  {
+   "name": "well-side",
+   "type": "prop",
+   "tags": [
+    "well",
+    "kuan",
+    "village",
+    "originals look"
+   ],
+   "from": "originals",
+   "path": "assets/props/well-side/index.mjs",
+   "thumb": "assets/props/well-side/thumb.jpg",
+   "variants": [],
+   "notes": "well from the side. Module: META, draw = assets/kits/originals-kit2/props.mjs#wellSide, preview."
+  },
+  {
+   "name": "ash-fall",
+   "type": "fx",
+   "tags": [
+    "ash",
+    "raakh",
+    "particles",
+    "shamshan"
+   ],
+   "from": "shamshan-raakh.v4.scene",
+   "path": "assets/fx/ash-fall/index.mjs",
+   "thumb": "assets/fx/ash-fall/thumb.jpg",
+   "variants": [],
+   "notes": "falling ash. Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#ashFX, preview."
+  },
+  {
+   "name": "autolight",
+   "type": "fx",
+   "tags": [
+    "lights-off",
+    "relight",
+    "finished scenes",
+    "remakes"
+   ],
+   "from": "all reels",
+   "path": "lib/autolight.mjs",
+   "thumb": "assets/thumbs/fx-autolight.jpg",
+   "variants": [],
+   "notes": "VideoClock scenes: autoLight after stage, before vignette; NIGHT/WARM presets; per-shot table"
+  },
+  {
+   "name": "bokeh-motes-remake",
+   "type": "fx",
+   "tags": [
+    "bokeh",
+    "motes",
+    "vignette",
+    "grain",
+    "remake look"
+   ],
+   "from": "toon",
+   "path": "assets/fx/bokeh-motes-remake/index.mjs",
+   "thumb": "assets/fx/bokeh-motes-remake/thumb.jpg",
+   "variants": [],
+   "notes": "bokeh, motes, vignette, grain (remake look). Module: META, draw = assets/kits/remake-toon/toon.mjs#bokeh, preview."
+  },
+  {
+   "name": "breath-puff",
+   "type": "fx",
+   "tags": [
+    "breath",
+    "vapour",
+    "cold",
+    "winter"
+   ],
+   "from": "shots",
+   "path": "assets/fx/breath-puff/index.mjs",
+   "thumb": "assets/fx/breath-puff/thumb.jpg",
+   "variants": [],
+   "notes": "cold breath puff. Module: META, draw = assets/scene/bore-reel-night-bedroom/shots.mjs#breathPuff, preview."
+  },
+  {
+   "name": "caption-originals-style",
+   "type": "fx",
+   "tags": [
+    "caption",
+    "subtitle",
+    "hindi",
+    "yellow keyword"
+   ],
+   "from": "core",
+   "path": "assets/fx/caption-originals-style/index.mjs",
+   "thumb": "assets/fx/caption-originals-style/thumb.jpg",
+   "variants": [],
+   "notes": "Devanagari caption, white with yellow keyword. Module: META, draw = assets/kit/core.mjs#drawCaption, preview."
+  },
+  {
+   "name": "caption-remake-style",
+   "type": "fx",
+   "tags": [
+    "caption",
+    "subtitle",
+    "remake look"
+   ],
+   "from": "toon",
+   "path": "assets/fx/caption-remake-style/index.mjs",
+   "thumb": "assets/fx/caption-remake-style/thumb.jpg",
+   "variants": [],
+   "notes": "remake caption style. Module: META, draw = assets/kits/remake-toon/toon.mjs#drawCaption, preview."
+  },
+  {
+   "name": "cast-shadow-lag",
+   "type": "fx",
+   "tags": [
+    "shadow",
+    "cast shadow",
+    "sun",
+    "day",
+    "parchhai"
+   ],
+   "from": "shots",
+   "path": "assets/fx/cast-shadow-lag/index.mjs",
+   "thumb": "assets/fx/cast-shadow-lag/thumb.jpg",
+   "variants": [],
+   "notes": "long sun-cast shadow that can lag behind. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#castShadow, preview."
+  },
+  {
+   "name": "chappal-ghost-hand",
+   "type": "fx",
+   "tags": [
+    "ghost hand",
+    "under the cot",
+    "chappal",
+    "skeletal"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (hand_rises, put_on)",
+   "thumb": "assets/thumbs/fx-ghost-hand.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "chroma-split",
+   "type": "fx",
+   "tags": [
+    "chroma",
+    "chromatic",
+    "glitch",
+    "hit"
+   ],
+   "from": "mp",
+   "path": "assets/fx/chroma-split/index.mjs",
+   "thumb": "assets/fx/chroma-split/thumb.jpg",
+   "variants": [],
+   "notes": "chromatic aberration on hits. Module: META, draw = assets/kits/remake-toon/mp.mjs#chroma, preview."
+  },
+  {
+   "name": "dust-motes",
+   "type": "fx",
+   "tags": [
+    "dust",
+    "motes",
+    "bokeh",
+    "particles"
+   ],
+   "from": "core",
+   "path": "assets/fx/dust-motes/index.mjs",
+   "thumb": "assets/fx/dust-motes/thumb.jpg",
+   "variants": [],
+   "notes": "dust motes / bokeh in light. Module: META, draw = assets/kit/core.mjs#dust, preview."
+  },
+  {
+   "name": "end-card",
+   "type": "fx",
+   "tags": [
+    "end card",
+    "outro"
+   ],
+   "from": "shamshan-raakh.v4.scene",
+   "path": "assets/fx/end-card/index.mjs",
+   "thumb": "assets/fx/end-card/thumb.jpg",
+   "variants": [],
+   "notes": "end card. Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#endCard, preview."
+  },
+  {
+   "name": "fire-glow-room",
+   "type": "fx",
+   "tags": [
+    "fire",
+    "glow",
+    "flicker",
+    "firelit"
+   ],
+   "from": "shamshan-raakh.v4.scene",
+   "path": "assets/fx/fire-glow-room/index.mjs",
+   "thumb": "assets/fx/fire-glow-room/thumb.jpg",
+   "variants": [],
+   "notes": "flickering firelight spill. Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#fireGlow, preview."
+  },
+  {
+   "name": "flames-smoke-sparks-fx",
+   "type": "fx",
+   "tags": [
+    "fire",
+    "flames",
+    "smoke",
+    "sparks",
+    "pyre"
+   ],
+   "from": "env2d",
+   "path": "assets/fx/flames-smoke-sparks-fx/index.mjs",
+   "thumb": "assets/fx/flames-smoke-sparks-fx/thumb.jpg",
+   "variants": [],
+   "notes": "flames, smoke and sparks. Module: META, draw = assets/kits/remake-toon/env2d.mjs#flames, preview."
+  },
+  {
+   "name": "fog-drift",
+   "type": "fx",
+   "tags": [
+    "fog",
+    "haze",
+    "mist",
+    "night"
+   ],
+   "from": "core",
+   "path": "assets/fx/fog-drift/index.mjs",
+   "thumb": "assets/fx/fog-drift/thumb.jpg",
+   "variants": [],
+   "notes": "drifting fog bands. Module: META, draw = assets/kit/core.mjs#fog, preview."
+  },
+  {
+   "name": "glow-vignette-grain",
+   "type": "fx",
+   "tags": [
+    "vignette",
+    "grain",
+    "glow",
+    "film look"
+   ],
+   "from": "core",
+   "path": "assets/fx/glow-vignette-grain/index.mjs",
+   "thumb": "assets/fx/glow-vignette-grain/thumb.jpg",
+   "variants": [],
+   "notes": "glow, heavy vignette and film grain. Module: META, draw = assets/kit/core.mjs#vignette, preview."
+  },
+  {
+   "name": "hanuman-ji-impact-frame",
+   "type": "fx",
+   "tags": [
+    "hanuman ji",
+    "impact frame",
+    "devotional",
+    "saffron gold",
+    "gada",
+    "light burst",
+    "shock ring",
+    "relief beat",
+    "code drawn"
+   ],
+   "from": "bore-reel v2.2",
+   "path": "assets/fx/hanuman-ji-impact-frame/hankit",
+   "thumb": "assets/fx/hanuman-ji-impact-frame/th_fx.png",
+   "variants": [],
+   "notes": "hanumanImpact(x,{t,k}) in hanuman.mjs: backlit silhouette (no face drawn), abhaya hand, gold gada, tail, mukut, 28 rays, shock ring, white-gold flash then exp decay; hold 0.5-0.8 s on the first chalisa hit. han_test.mjs renders 3 test frames."
+  },
+  {
+   "name": "light-shaft-originals",
+   "type": "fx",
+   "tags": [
+    "light shaft",
+    "god rays",
+    "window",
+    "haze"
+   ],
+   "from": "core",
+   "path": "assets/fx/light-shaft-originals/index.mjs",
+   "thumb": "assets/fx/light-shaft-originals/thumb.jpg",
+   "variants": [],
+   "notes": "light shaft through a window. Module: META, draw = assets/kit/core.mjs#lightShaft, preview."
+  },
+  {
+   "name": "light-shaft-remake",
+   "type": "fx",
+   "tags": [
+    "light shaft",
+    "volumetric",
+    "moonlight",
+    "remake look"
+   ],
+   "from": "mp",
+   "path": "assets/fx/light-shaft-remake/index.mjs",
+   "thumb": "assets/fx/light-shaft-remake/thumb.jpg",
+   "variants": [],
+   "notes": "volumetric shaft in multiplane space. Module: META, draw = assets/kits/remake-toon/mp.mjs#shaft, preview."
+  },
+  {
+   "name": "lights-off-light-table",
+   "type": "fx",
+   "tags": [
+    "lights-off",
+    "moonlight",
+    "lantern",
+    "ghost eyes keep",
+    "flicker"
+   ],
+   "from": "all reels",
+   "path": "lib/light.mjs",
+   "thumb": "assets/thumbs/fx-lights-off-light-table.jpg",
+   "variants": [],
+   "notes": "originals: spec.post = lightPost; per-shot light table; lamp()/keep()"
+  },
+  {
+   "name": "motion-blur-smear",
+   "type": "fx",
+   "tags": [
+    "whip",
+    "motion blur",
+    "smear",
+    "transition"
+   ],
+   "from": "shamshan-raakh.v4.scene",
+   "path": "assets/fx/motion-blur-smear/index.mjs",
+   "thumb": "assets/fx/motion-blur-smear/thumb.jpg",
+   "variants": [],
+   "notes": "whip-pan motion smear. Module: META, draw = assets/scenes/shamshan-raakh.v4.scene.mjs#motionBlurSmear, preview."
+  },
+  {
+   "name": "night-lift-grade",
+   "type": "fx",
+   "tags": [
+    "grade",
+    "night",
+    "lights-off",
+    "curves",
+    "luma",
+    "mux",
+    "copy audio"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/fx/night-lift-grade/grade.sh",
+   "thumb": "assets/thumbs/night-lift-grade.jpg",
+   "variants": [],
+   "notes": "lifts crushed renders to luma ~37-56 without a room-lit look; copies audio untouched"
+  },
+  {
+   "name": "rim-light",
+   "type": "fx",
+   "tags": [
+    "rim light",
+    "edge light",
+    "ghost edge"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/originals/core.mjs#rimLight",
+   "thumb": "assets/thumbs/fx-rim-light.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "sun-wash",
+   "type": "fx",
+   "tags": [
+    "sun",
+    "warm",
+    "grade",
+    "day"
+   ],
+   "from": "shots",
+   "path": "assets/fx/sun-wash/index.mjs",
+   "thumb": "assets/fx/sun-wash/thumb.jpg",
+   "variants": [],
+   "notes": "warm sun wash grade. Module: META, draw = assets/scene/parchhai-day-town/shots.mjs#sunWash, preview."
   },
   {
    "name": "layer-camera",
@@ -28,7 +2989,7 @@
    ],
    "from": "originals",
    "path": "assets/kits/originals/core.mjs#composeLayers",
-   "thumb": "",
+   "thumb": "assets/thumbs/camera-layer-camera.jpg",
    "variants": [],
    "notes": ""
   },
@@ -90,560 +3051,13 @@
    ],
    "from": "skill",
    "path": "scripts/cover.mjs",
-   "thumb": "",
+   "thumb": "assets/thumbs/caption-cover-designer.jpg",
    "variants": [],
    "notes": "designed cover with big hook, 1:1 check"
   },
   {
-   "name": "aashu",
-   "type": "character",
-   "tags": [
-    "girl",
-    "teen",
-    "aashu",
-    "pink checked dress",
-    "gingham",
-    "pink bow",
-    "phone",
-    "bed",
-    "scared",
-    "tears",
-    "eyes closed",
-    "terror",
-    "hand over mouth",
-    "sweat"
-   ],
-   "from": "bore-reel",
-   "path": "assets/characters/aashu/chars_aashu.mjs#aashuHead,aashuUpper,aashuLying,aashuBack",
-   "thumb": "assets/characters/aashu/turn.png",
-   "variants": [],
-   "notes": "Aashu: black bob with bangs, pink gingham dress with white collar, pink bow; front, back, lying on her stomach with phone, eyes-closed/tears/pressed lips options; drawn from scratch Dec 11: terror faces: terrorEyes(t,{lookX,lookY}) (wide, pinpoint darting pupils), aashuHead options sweat:[[x,y,s]], tremble, handMouth (her hand clamped over her mouth). Keep her cute only in setups."
-  },
-  {
-   "name": "boy",
-   "type": "character",
-   "tags": [
-    "child",
-    "boy",
-    "10 years",
-    "yellow shirt"
-   ],
-   "from": "pair-neeche",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.boy",
-   "thumb": "assets/thumbs/char-boy.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.boy, st); remake toon kit"
-  },
-  {
-   "name": "creature-grey-crawler",
-   "type": "character",
-   "tags": [
-    "creature",
-    "crawler",
-    "wrong-way joints",
-    "grey",
-    "tall",
-    "face down",
-    "one eye",
-    "night"
-   ],
-   "from": "bore-reel-v2.1",
-   "path": "assets/character/creature-grey-crawler/creature.mjs",
-   "thumb": "assets/character/creature-grey-crawler/th_creature.png",
-   "variants": [],
-   "notes": "creatureCrawl (side view, face hangs down, elbows/knees jut up), creatureStand (front-on ~1280 px tall, ragged shift, arms past knees), creatureFace. Needs ghoul.mjs (ghoulHead) beside it."
-  },
-  {
-   "name": "creature-hand-eyes",
-   "type": "character",
-   "tags": [
-    "creature",
-    "hand",
-    "long fingers",
-    "nails",
-    "eyes",
-    "under the bed",
-    "glints"
-   ],
-   "from": "bore-reel",
-   "path": "assets/scene/bore-reel-night-bedroom/shots.mjs#creatureHand,creatureEyes",
-   "thumb": "",
-   "variants": [],
-   "notes": "one creature shown in parts: grey-white hand with four too-long fingers and dark nails, rectangular screen-glint eyes"
-  },
-  {
-   "name": "cyclist-topi-muffler",
-   "type": "character",
-   "tags": [
-    "man",
-    "cyclist",
-    "topi",
-    "muffler",
-    "winter",
-    "night"
-   ],
-   "from": "DgKldzYM1UA",
-   "path": "assets/scene/remaster-railway-dulhan/chars.mjs#cyclistSide,cyclistFront",
-   "thumb": "",
-   "variants": [],
-   "notes": "man on a bicycle with a woollen topi and a mustard muffler tail; side and front rigs with pedalling IK"
-  },
-  {
-   "name": "dadi",
-   "type": "character",
-   "tags": [
-    "grandmother",
-    "old woman",
-    "saree",
-    "glasses",
-    "white bun"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.dadi",
-   "thumb": "assets/thumbs/char-dadi.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.dadi, st); remake toon kit"
-  },
-  {
-   "name": "dadi-pillow-topdown",
-   "type": "character",
-   "tags": [
-    "grandmother",
-    "lying",
-    "top-down",
-    "pillow",
-    "eyes closed"
-   ],
-   "from": "pair-neeche",
-   "path": "assets/scenes/pair-neeche.scene.mjs (dadi_speaks)",
-   "thumb": "assets/thumbs/char-dadi-pillow.jpg",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "dulhan-backward-feet",
-   "type": "character",
-   "tags": [
-    "dulhan",
-    "bride",
-    "churel",
-    "backward feet",
-    "payal",
-    "ghost"
-   ],
-   "from": "DgKldzYM1UA",
-   "path": "assets/scene/remaster-railway-dulhan/chars.mjs#dulhan,backwardFeet",
-   "thumb": "",
-   "variants": [],
-   "notes": "bride ghost in red with ghunghat; backward feet with payal"
-  },
-  {
-   "name": "ghost",
-   "type": "character",
-   "tags": [
-    "ghost",
-    "ash skin",
-    "eye sockets",
-    "red eyes",
-    "grin"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.ghost",
-   "thumb": "assets/thumbs/char-ghost-raghav.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.ghost, st); remake toon kit"
-  },
-  {
-   "name": "ghoul-under-bed",
-   "type": "character",
-   "tags": [
-    "creature",
-    "ghost",
-    "long hair",
-    "one eye",
-    "crawl",
-    "under the bed",
-    "kamra-style",
-    "night"
-   ],
-   "from": "bore-reel",
-   "path": "assets/character/ghoul-under-bed/ghoul.mjs",
-   "thumb": "assets/character/ghoul-under-bed/ghoul_thumb.png",
-   "variants": [],
-   "notes": "ghoulHead(x,{t,eye,mouth,part,look,glow,tilt,hairLen}) and ghoulCrawl(x,{t,reach,eye,mouth,glow}). Pale too-thin girl-shape, wet hair over the face, one big eye, wrong-way jointed arms. Keep it in the dark: light it with one lamp, show the eye and a hair rim. Pair with creatureHand."
-  },
-  {
-   "name": "maa",
-   "type": "character",
-   "tags": [
-    "mother",
-    "saree",
-    "sindoor",
-    "bindi"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.maa",
-   "thumb": "assets/thumbs/char-maa.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.maa, st); remake toon kit"
-  },
-  {
-   "name": "mummy-ghost-grin",
-   "type": "character",
-   "tags": [
-    "mother",
-    "impostor",
-    "grin",
-    "phone light",
-    "long hair"
-   ],
-   "from": "woh-kaun-tha",
-   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
-   "thumb": "assets/thumbs/char-mummy-ghost-grin.jpg",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "narrator",
-   "type": "character",
-   "tags": [
-    "young man",
-    "kurta",
-    "curly hair",
-    "POV"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.narrator",
-   "thumb": "assets/thumbs/char-narrator.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.narrator, st); remake toon kit"
-  },
-  {
-   "name": "pandit",
-   "type": "character",
-   "tags": [
-    "priest",
-    "old man",
-    "tilak",
-    "beard",
-    "saffron"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.pandit",
-   "thumb": "assets/thumbs/char-pandit.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.pandit, st); remake toon kit"
-  },
-  {
-   "name": "raghav",
-   "type": "character",
-   "tags": [
-    "young man",
-    "friend",
-    "dead friend"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/toon.mjs#CAST.raghav",
-   "thumb": "assets/thumbs/char-ghost-raghav.jpg",
-   "variants": [
-    "neutral",
-    "smile",
-    "scared",
-    "talk",
-    "blink",
-    "walk",
-    "sweat"
-   ],
-   "notes": "drawToon(ctx, CAST.raghav, st); remake toon kit"
-  },
-  {
-   "name": "saas-meera",
-   "type": "character",
-   "tags": [
-    "mother-in-law",
-    "daughter-in-law",
-    "saree",
-    "dupatta",
-    "ghost"
-   ],
-   "from": "saas-ki-choti",
-   "path": "assets/kits/originals/chars.mjs + assets/scenes/choti.shots.mjs (saas(), meera())",
-   "thumb": "assets/thumbs/choti-40.jpg",
-   "variants": [
-    "angry",
-    "frown",
-    "talk",
-    "smile",
-    "ghost"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "autolight",
-   "type": "fx",
-   "tags": [
-    "lights-off",
-    "relight",
-    "finished scenes",
-    "remakes"
-   ],
-   "from": "all reels",
-   "path": "lib/autolight.mjs",
-   "thumb": "",
-   "variants": [],
-   "notes": "VideoClock scenes: autoLight after stage, before vignette; NIGHT/WARM presets; per-shot table"
-  },
-  {
-   "name": "bokeh-motes-dust",
-   "type": "fx",
-   "tags": [
-    "bokeh",
-    "dust",
-    "motes",
-    "particles"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/remake-toon/toon.mjs#bokeh,motes; assets/kits/originals/core.mjs#dust",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "chappal-ghost-hand",
-   "type": "fx",
-   "tags": [
-    "ghost hand",
-    "under the cot",
-    "chappal",
-    "skeletal"
-   ],
-   "from": "pair-neeche",
-   "path": "assets/scenes/pair-neeche.scene.mjs (hand_rises, put_on)",
-   "thumb": "assets/thumbs/fx-ghost-hand.jpg",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "flames-smoke-sparks",
-   "type": "fx",
-   "tags": [
-    "fire",
-    "smoke",
-    "sparks",
-    "embers"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/remake-toon/env2d.mjs#flames,smoke,sparks",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "fog-layers",
-   "type": "fx",
-   "tags": [
-    "fog",
-    "mist",
-    "ground fog"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/originals/core.mjs#fog",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "grain-vignette-chroma",
-   "type": "fx",
-   "tags": [
-    "grain",
-    "vignette",
-    "chromatic",
-    "hit flash"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/remake-toon/toon.mjs#grain,vignette; assets/kits/remake-toon/mp.mjs#chroma",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "hanuman-ji-impact-frame",
-   "type": "fx",
-   "tags": [
-    "hanuman ji",
-    "impact frame",
-    "devotional",
-    "saffron gold",
-    "gada",
-    "light burst",
-    "shock ring",
-    "relief beat",
-    "code drawn"
-   ],
-   "from": "bore-reel v2.2",
-   "path": "assets/fx/hanuman-ji-impact-frame/hankit",
-   "thumb": "assets/fx/hanuman-ji-impact-frame/th_fx.png",
-   "variants": [],
-   "notes": "hanumanImpact(x,{t,k}) in hanuman.mjs: backlit silhouette (no face drawn), abhaya hand, gold gada, tail, mukut, 28 rays, shock ring, white-gold flash then exp decay; hold 0.5-0.8 s on the first chalisa hit. han_test.mjs renders 3 test frames."
-  },
-  {
-   "name": "light-shafts",
-   "type": "fx",
-   "tags": [
-    "light shaft",
-    "god rays",
-    "window beam"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/remake-toon/mp.mjs#shaft; assets/kits/originals/core.mjs#lightShaft",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "lights-off-light-table",
-   "type": "fx",
-   "tags": [
-    "lights-off",
-    "moonlight",
-    "lantern",
-    "ghost eyes keep",
-    "flicker"
-   ],
-   "from": "all reels",
-   "path": "lib/light.mjs",
-   "thumb": "",
-   "variants": [],
-   "notes": "originals: spec.post = lightPost; per-shot light table; lamp()/keep()"
-  },
-  {
-   "name": "rim-light",
-   "type": "fx",
-   "tags": [
-    "rim light",
-    "edge light",
-    "ghost edge"
-   ],
-   "from": "all reels",
-   "path": "assets/kits/originals/core.mjs#rimLight",
-   "thumb": "",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "originals-kit",
-   "type": "kit",
-   "tags": [
-    "2d cartoon",
-    "originals",
-    "layers",
-    "light table"
-   ],
-   "from": "saas-ki-choti/naai/kuan/nanaji",
-   "path": "assets/kits/originals/",
-   "thumb": "assets/thumbs/choti-20.jpg",
-   "variants": [],
-   "notes": "core.mjs (layers, fog, dust, shafts, rim light, captions), chars.mjs (drawCharacter with face/eyes/mouth/brows options, hands, silhouette), sets.mjs (night sky, rooftops, road, amber wall, tile floor, bulb, lantern, clock, frames, diya, garland), film.mjs (makeFilm + spec.post), light.mjs (lights-off), render.mjs"
-  },
-  {
-   "name": "originals-kit2",
-   "type": "kit",
-   "tags": [
-    "kit",
-    "night.mjs",
-    "cast",
-    "props",
-    "sound",
-    "cover"
-   ],
-   "from": "akhbaar/bed6/choti/kuan/naai/nanaji",
-   "path": "assets/kits/originals-kit2/",
-   "thumb": "assets/kits/originals-kit2/previews/cast-preview.png",
-   "variants": [],
-   "notes": "second originals kit: night.mjs lights-off helpers, cast.mjs, props.mjs, per-reel shots (examples/) and sound beds (sound/), fish_lines.py"
-  },
-  {
-   "name": "remake-toon-kit",
-   "type": "kit",
-   "tags": [
-    "2d cartoon",
-    "Kispe house style",
-    "multiplane",
-    "fake 3d",
-    "VideoClock"
-   ],
-   "from": "shamshan/pair-neeche/kamra-13",
-   "path": "assets/kits/remake-toon/",
-   "thumb": "assets/thumbs/char-narrator.jpg",
-   "variants": [],
-   "notes": "toon.mjs (CAST, drawToon, captions, grain, vignette, bokeh, motes), mp.mjs (multiplane camera, renderStage, shaft, chroma), env2d.mjs (sky, moon, houses, street lights, pyre, flames, smoke, sparks, back wall, lantern, sofa, footprints); render with render_par.sh scene.mjs frames outdir 1080 1920 lanes"
-  },
-  {
-   "name": "scene-sources",
-   "type": "kit",
-   "tags": [
-    "shot code",
-    "scenes",
-    "reference"
-   ],
-   "from": "all reels",
-   "path": "assets/scenes/",
-   "thumb": "assets/CONTACT.png",
-   "variants": [],
-   "notes": "full shot code of every finished reel (remakes scene.mjs, originals shots.mjs); copy a shot function and its helpers. Data files derived from creator audio (lines, envelopes, hits) are not included."
-  },
-  {
    "name": "rule-card-slam",
-   "type": "kits",
+   "type": "card",
    "tags": [
     "rule",
     "title card",
@@ -663,7 +3077,7 @@
   },
   {
    "name": "rule-card-wood-tag",
-   "type": "kits",
+   "type": "card",
    "tags": [
     "rule card",
     "niyam",
@@ -680,254 +3094,863 @@
    "notes": "ruleCard(ctx,{t,n,title,text,keys,hold,until,y}): wooden board with red pin smash-zooms in on a hit (red edge pulse, 0.3 s shake, no white flash), then shrinks to a tag at the top. Replaces rule-card-slam for new reels (Love's board look from part 1+2). Text '|' = line break."
   },
   {
-   "name": "phone-family-chat",
-   "type": "prop",
+   "name": "bare-steps",
+   "type": "sfx",
    "tags": [
-    "phone",
-    "chat",
-    "whatsapp-like",
-    "family group",
-    "2 AM",
-    "lock screen"
-   ],
-   "from": "woh-kaun-tha",
-   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
-   "thumb": "assets/thumbs/prop-phone-chat.jpg",
-   "variants": [],
-   "notes": "chat UI with timed messages; lock screen clock"
-  },
-  {
-   "name": "phone-reel-ui-sticker",
-   "type": "prop",
-   "tags": [
-    "phone",
-    "instagram",
-    "reel frame",
-    "comment reply sticker",
-    "progress bar",
-    "battery",
-    "lock screen"
+    "footsteps",
+    "bare feet",
+    "floor"
    ],
    "from": "bore-reel",
-   "path": "assets/scene/bore-reel-night-bedroom/shots.mjs#screenUI,phoneFront,reelFrame,reelUI,sticker",
-   "thumb": "",
+   "path": "assets/sfx/bare-steps/bare-steps.wav",
+   "thumb": "assets/sfx/bare-steps/thumb.jpg",
    "variants": [],
-   "notes": "phone UI for in-reel shots (cool grainy frame, icons, progress bar), phone held to camera, comment-reply sticker with fictional handle"
+   "notes": "bare feet on the floor, 1.14 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#bare_steps. Never creator audio."
   },
   {
-   "name": "dadi-cassette-recorder",
-   "type": "props",
+   "name": "bed-creak-weight",
+   "type": "sfx",
    "tags": [
-    "radio",
+    "bed",
+    "creak",
+    "weight"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/bed-creak-weight/bed-creak-weight.wav",
+   "thumb": "assets/sfx/bed-creak-weight/thumb.jpg",
+   "variants": [],
+   "notes": "bed creak under weight, 2.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#bed_creak_weight. Never creator audio."
+  },
+  {
+   "name": "bgm-drone-bed",
+   "type": "sfx",
+   "tags": [
+    "bgm",
+    "bed",
+    "drone",
+    "heartbeat",
+    "music"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/bgm-drone-bed/bgm-drone-bed.wav",
+   "thumb": "assets/sfx/bgm-drone-bed/thumb.jpg",
+   "variants": [],
+   "notes": "creepy BGM bed with tension and heartbeat sections, 14.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#bgm. Never creator audio."
+  },
+  {
+   "name": "boom",
+   "type": "sfx",
+   "tags": [
+    "boom",
+    "hit",
+    "low",
+    "impact"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/boom/boom.wav",
+   "thumb": "assets/sfx/boom/thumb.jpg",
+   "variants": [],
+   "notes": "low boom hit, 3.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#boom. Never creator audio."
+  },
+  {
+   "name": "breath-in",
+   "type": "sfx",
+   "tags": [
+    "breath",
+    "gasp"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/breath-in/breath-in.wav",
+   "thumb": "assets/sfx/breath-in/thumb.jpg",
+   "variants": [],
+   "notes": "sharp breath in, 0.9 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#breath_in. Never creator audio."
+  },
+  {
+   "name": "brush",
+   "type": "sfx",
+   "tags": [
+    "brush",
+    "cloth",
+    "foley"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/brush/brush.wav",
+   "thumb": "assets/sfx/brush/thumb.jpg",
+   "variants": [],
+   "notes": "cloth/hair brush, 1.2 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#brush. Never creator audio."
+  },
+  {
+   "name": "cassette-speaker-chain",
+   "type": "sfx",
+   "tags": [
+    "speaker",
     "cassette",
-    "tape recorder",
-    "dadi",
-    "shelf",
-    "hanuman chalisa",
-    "prop",
-    "static"
+    "radio",
+    "lofi",
+    "chain"
    ],
-   "from": "bore-reel",
-   "path": "assets/props/dadi-cassette-recorder/radio.mjs",
-   "thumb": "assets/props/dadi-cassette-recorder/radio_thumb.png",
+   "from": "bore-reel v2c",
+   "path": "assets/sfx/cassette-speaker-chain/cassette-speaker-chain.wav",
+   "thumb": "assets/sfx/cassette-speaker-chain/thumb.jpg",
    "variants": [],
-   "notes": "cassetteRecorder(x,{t,state:'off'|'static'|'play',level,dial}) and radioShelf(x,o). Reels turn and the amber dial glows when playing; LED and dial flicker on static. Sound: sfx_horror.tape_click, radio_static, tape_play(voice)."
+   "notes": "small cassette speaker: band, bump, drive, tiny room (on a test tone), 3.0 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#speaker. Never creator audio."
   },
   {
-   "name": "bedroom-moon-window",
-   "type": "room",
+   "name": "clink",
+   "type": "sfx",
    "tags": [
-    "bedroom",
-    "window",
-    "moon",
-    "clock",
-    "night"
+    "clink",
+    "steel",
+    "thali"
    ],
-   "from": "woh-kaun-tha",
-   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
-   "thumb": "assets/thumbs/room-bedroom-moon-window.jpg",
-   "variants": [
-    "lights-off"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "cot-pillow-topdown",
-   "type": "room",
-   "tags": [
-    "cot",
-    "pillow",
-    "top-down",
-    "bed"
-   ],
-   "from": "pair-neeche",
-   "path": "assets/scenes/pair-neeche.scene.mjs (boyTop)",
-   "thumb": "assets/thumbs/room-cot-pillow-topdown.jpg",
+   "from": "originals",
+   "path": "assets/sfx/clink/clink.wav",
+   "thumb": "assets/sfx/clink/thumb.jpg",
    "variants": [],
-   "notes": ""
+   "notes": "steel clink, 1.7 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#clink. Never creator audio."
   },
   {
-   "name": "door-light-under",
-   "type": "room",
+   "name": "comb-stroke",
+   "type": "sfx",
    "tags": [
-    "door",
-    "light under door",
-    "knock",
-    "night corridor"
-   ],
-   "from": "woh-kaun-tha",
-   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
-   "thumb": "assets/thumbs/room-door-under-light.jpg",
-   "variants": [
-    "lights-off"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "home-interior",
-   "type": "room",
-   "tags": [
-    "living room",
-    "sofa",
-    "photo frame with garland",
-    "amber",
-    "lamp"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/env2d.mjs#backWall,photoFrame,sofa,lantern",
-   "thumb": "assets/thumbs/room-home-interior.jpg",
-   "variants": [
-    "amber day",
-    "lights-off one lamp"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "hotel-corridor-rooms",
-   "type": "room",
-   "tags": [
-    "hotel",
-    "corridor",
-    "room 13",
-    "night"
-   ],
-   "from": "kamra-13",
-   "path": "assets/scenes/kamra-13.scene.mjs",
-   "thumb": "assets/thumbs/k13-30.jpg",
-   "variants": [
-    "amber",
-    "blue night"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "house-door-night",
-   "type": "room",
-   "tags": [
-    "house front",
-    "open door",
-    "warm doorway",
-    "night"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/env2d.mjs#houseBox",
-   "thumb": "assets/thumbs/room-house-door-night.jpg",
-   "variants": [],
-   "notes": ""
-  },
-  {
-   "name": "railway-lane-phatak",
-   "type": "room",
-   "tags": [
-    "railway",
-    "phatak",
-    "lane",
-    "train",
-    "night sky",
-    "skyline",
-    "treeline"
-   ],
-   "from": "DgKldzYM1UA",
-   "path": "assets/scene/remaster-railway-dulhan/lib.mjs + scene.mjs",
-   "thumb": "",
-   "variants": [],
-   "notes": "night lane to a railway crossing, 3D camera, sky/moon/clouds/skyline/treeline, train and wagons"
-  },
-  {
-   "name": "rooftop-night",
-   "type": "room",
-   "tags": [
-    "rooftop",
-    "cots",
-    "summer night",
-    "moon",
-    "village"
-   ],
-   "from": "pair-neeche",
-   "path": "assets/scenes/pair-neeche.scene.mjs (roof_wide)",
-   "thumb": "assets/thumbs/room-rooftop-night.jpg",
-   "variants": [
-    "moonlit"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "saas-house",
-   "type": "room",
-   "tags": [
-    "old house",
-    "courtyard",
-    "kitchen",
-    "lantern",
-    "moon"
+    "comb",
+    "hair",
+    "foley"
    ],
    "from": "saas-ki-choti",
-   "path": "assets/kits/originals/sets.mjs + assets/scenes/choti.shots.mjs",
-   "thumb": "assets/thumbs/choti-60.jpg",
-   "variants": [
+   "path": "assets/sfx/comb-stroke/comb-stroke.wav",
+   "thumb": "assets/sfx/comb-stroke/thumb.jpg",
+   "variants": [],
+   "notes": "comb through hair, 1.2 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#comb_stroke. Never creator audio."
+  },
+  {
+   "name": "creak",
+   "type": "sfx",
+   "tags": [
+    "creak",
+    "door",
+    "floor",
+    "wood"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/creak/creak.wav",
+   "thumb": "assets/sfx/creak/thumb.jpg",
+   "variants": [],
+   "notes": "door/floor creak, 2.8 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#creak. Never creator audio."
+  },
+  {
+   "name": "creature-breath",
+   "type": "sfx",
+   "tags": [
+    "creature",
+    "breath",
+    "wet"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/creature-breath/creature-breath.wav",
+   "thumb": "assets/sfx/creature-breath/thumb.jpg",
+   "variants": [],
+   "notes": "wet creature breath, 1.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#creature_breath. Never creator audio."
+  },
+  {
+   "name": "crickets",
+   "type": "sfx",
+   "tags": [
+    "crickets",
+    "night",
+    "ambience"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/crickets/crickets.wav",
+   "thumb": "assets/sfx/crickets/thumb.jpg",
+   "variants": [],
+   "notes": "night crickets, 6.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#crickets. Never creator audio."
+  },
+  {
+   "name": "croak-clicks",
+   "type": "sfx",
+   "tags": [
+    "creature",
+    "clicks",
+    "croak"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/croak-clicks/croak-clicks.wav",
+   "thumb": "assets/sfx/croak-clicks/thumb.jpg",
+   "variants": [],
+   "notes": "croaking clicks, 1.4 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#croak_clicks. Never creator audio."
+  },
+  {
+   "name": "ear-breath",
+   "type": "sfx",
+   "tags": [
+    "breath",
+    "ear",
+    "close"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/ear-breath/ear-breath.wav",
+   "thumb": "assets/sfx/ear-breath/thumb.jpg",
+   "variants": [],
+   "notes": "breath at the ear, 1.2 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#ear_breath. Never creator audio."
+  },
+  {
+   "name": "footsteps",
+   "type": "sfx",
+   "tags": [
+    "footsteps",
+    "steps",
+    "walk"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/footsteps/footsteps.wav",
+   "thumb": "assets/sfx/footsteps/thumb.jpg",
+   "variants": [],
+   "notes": "six footsteps, 1.82 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#footsteps. Never creator audio."
+  },
+  {
+   "name": "glitch-burst",
+   "type": "sfx",
+   "tags": [
+    "glitch",
+    "digital",
+    "phone"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/glitch-burst/glitch-burst.wav",
+   "thumb": "assets/sfx/glitch-burst/thumb.jpg",
+   "variants": [],
+   "notes": "digital glitch burst, 0.33 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#glitch_burst. Never creator audio."
+  },
+  {
+   "name": "indicator-tick",
+   "type": "sfx",
+   "tags": [
+    "indicator",
+    "blip",
+    "warning",
+    "car"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sfx/indicator-tick/indicator-tick.wav",
+   "thumb": "assets/sfx/indicator-tick/thumb.jpg",
+   "variants": [],
+   "notes": "indicator / battery warning blip, 1.96 s, our own synthesis. Code: assets/sound/dhund-night-car-bed/sound.py#tick_ind. Never creator audio."
+  },
+  {
+   "name": "joint-click",
+   "type": "sfx",
+   "tags": [
+    "creature",
+    "clicks",
+    "joints",
+    "wet"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/joint-click/joint-click.wav",
+   "thumb": "assets/sfx/joint-click/thumb.jpg",
+   "variants": [],
+   "notes": "wet creature joint clicks (pulse every ~0.7 s), 1.5 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#joint_click. Never creator audio."
+  },
+  {
+   "name": "knock",
+   "type": "sfx",
+   "tags": [
+    "knock",
+    "door",
+    "wood"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/knock/knock.wav",
+   "thumb": "assets/sfx/knock/thumb.jpg",
+   "variants": [],
+   "notes": "wooden door knock, 1.4 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#knock. Never creator audio."
+  },
+  {
+   "name": "metal-drop",
+   "type": "sfx",
+   "tags": [
+    "metal",
+    "drop",
+    "clang"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/metal-drop/metal-drop.wav",
+   "thumb": "assets/sfx/metal-drop/thumb.jpg",
+   "variants": [],
+   "notes": "metal object dropped, 3.2 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#metal_drop. Never creator audio."
+  },
+  {
+   "name": "nail-scratch",
+   "type": "sfx",
+   "tags": [
+    "scratch",
+    "nails",
+    "mattress"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/nail-scratch/nail-scratch.wav",
+   "thumb": "assets/sfx/nail-scratch/thumb.jpg",
+   "variants": [],
+   "notes": "nail scratch, 0.8 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#nail_scratch. Never creator audio."
+  },
+  {
+   "name": "phone-chirp",
+   "type": "sfx",
+   "tags": [
+    "phone",
+    "notification",
+    "chirp"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/phone-chirp/phone-chirp.wav",
+   "thumb": "assets/sfx/phone-chirp/thumb.jpg",
+   "variants": [],
+   "notes": "phone notification chirp, 0.12 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#chirp. Never creator audio."
+  },
+  {
+   "name": "pluck-note",
+   "type": "sfx",
+   "tags": [
+    "pluck",
+    "note",
+    "music"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/pluck-note/pluck-note.wav",
+   "thumb": "assets/sfx/pluck-note/thumb.jpg",
+   "variants": [],
+   "notes": "plucked string note, 4.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#pluck. Never creator audio."
+  },
+  {
+   "name": "radio-click-off",
+   "type": "sfx",
+   "tags": [
+    "click",
+    "radio",
+    "off"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sfx/radio-click-off/radio-click-off.wav",
+   "thumb": "assets/sfx/radio-click-off/thumb.jpg",
+   "variants": [],
+   "notes": "radio power click, 0.08 s, our own synthesis. Code: assets/sound/dhund-night-car-bed/sound.py#click. Never creator audio."
+  },
+  {
+   "name": "radio-crackle",
+   "type": "sfx",
+   "tags": [
+    "radio",
+    "crackle",
+    "static"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sfx/radio-crackle/radio-crackle.wav",
+   "thumb": "assets/sfx/radio-crackle/thumb.jpg",
+   "variants": [],
+   "notes": "radio crackle under a voice, 3.0 s, our own synthesis. Code: assets/sound/dhund-night-car-bed/sound.py#crackle. Never creator audio."
+  },
+  {
+   "name": "radio-static",
+   "type": "sfx",
+   "tags": [
+    "radio",
+    "static",
+    "tuning"
+   ],
+   "from": "bore-reel/dhund-fm",
+   "path": "assets/sfx/radio-static/radio-static.wav",
+   "thumb": "assets/sfx/radio-static/thumb.jpg",
+   "variants": [],
+   "notes": "radio static with tuning, 2.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#radio_static. Never creator audio."
+  },
+  {
+   "name": "reverb-chain",
+   "type": "sfx",
+   "tags": [
+    "reverb",
+    "room",
+    "chain"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/reverb-chain/reverb-chain.wav",
+   "thumb": "assets/sfx/reverb-chain/thumb.jpg",
+   "variants": [],
+   "notes": "room reverb (on a knock), 3.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#reverb. Never creator audio."
+  },
+  {
+   "name": "reversed-scream-riser",
+   "type": "sfx",
+   "tags": [
+    "riser",
+    "reverse",
+    "scream"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/reversed-scream-riser/reversed-scream-riser.wav",
+   "thumb": "assets/sfx/reversed-scream-riser/thumb.jpg",
+   "variants": [],
+   "notes": "reversed scream riser, 2.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#reversed_scream_riser. Never creator audio."
+  },
+  {
+   "name": "riser",
+   "type": "sfx",
+   "tags": [
+    "riser",
+    "tension",
+    "build"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/riser/riser.wav",
+   "thumb": "assets/sfx/riser/thumb.jpg",
+   "variants": [],
+   "notes": "tension riser, 1.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#riser. Never creator audio."
+  },
+  {
+   "name": "scrape",
+   "type": "sfx",
+   "tags": [
+    "scrape",
+    "foley"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/scrape/scrape.wav",
+   "thumb": "assets/sfx/scrape/thumb.jpg",
+   "variants": [],
+   "notes": "scrape, 0.45 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#scrape. Never creator audio."
+  },
+  {
+   "name": "sheet-drag",
+   "type": "sfx",
+   "tags": [
+    "sheet",
+    "drag",
+    "cloth"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/sheet-drag/sheet-drag.wav",
+   "thumb": "assets/sfx/sheet-drag/thumb.jpg",
+   "variants": [],
+   "notes": "bedsheet dragged, 1.4 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#sheet_drag. Never creator audio."
+  },
+  {
+   "name": "slam",
+   "type": "sfx",
+   "tags": [
+    "slam",
+    "hit",
+    "card",
+    "impact"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/slam/slam.wav",
+   "thumb": "assets/sfx/slam/thumb.jpg",
+   "variants": [],
+   "notes": "rule-card slam, 2.85 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#slam. Never creator audio."
+  },
+  {
+   "name": "snore",
+   "type": "sfx",
+   "tags": [
+    "snore",
+    "sleep"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/snore/snore.wav",
+   "thumb": "assets/sfx/snore/thumb.jpg",
+   "variants": [],
+   "notes": "snore, 2.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#snore. Never creator audio."
+  },
+  {
+   "name": "stinger",
+   "type": "sfx",
+   "tags": [
+    "stinger",
+    "hit",
+    "scare"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/stinger/stinger.wav",
+   "thumb": "assets/sfx/stinger/thumb.jpg",
+   "variants": [],
+   "notes": "horror stinger, 4.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#stinger. Never creator audio."
+  },
+  {
+   "name": "sub-hit",
+   "type": "sfx",
+   "tags": [
+    "sub",
+    "hit",
+    "impact",
+    "low"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/sub-hit/sub-hit.wav",
+   "thumb": "assets/sfx/sub-hit/thumb.jpg",
+   "variants": [],
+   "notes": "sub bass hit, 2.2 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#sub_hit. Never creator audio."
+  },
+  {
+   "name": "tape-click",
+   "type": "sfx",
+   "tags": [
+    "tape",
+    "cassette",
+    "click",
+    "button"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/tape-click/tape-click.wav",
+   "thumb": "assets/sfx/tape-click/thumb.jpg",
+   "variants": [],
+   "notes": "cassette button click, 0.6 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#tape_click. Never creator audio."
+  },
+  {
+   "name": "tape-play-chain",
+   "type": "sfx",
+   "tags": [
+    "tape",
+    "cassette",
+    "wow",
+    "flutter",
+    "hiss",
+    "chain"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/tape-play-chain/tape-play-chain.wav",
+   "thumb": "assets/sfx/tape-play-chain/thumb.jpg",
+   "variants": [],
+   "notes": "cassette playback chain: wow/flutter + hiss (on a test tone), 3.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx_horror.py#tape_play. Never creator audio."
+  },
+  {
+   "name": "tape-squeal",
+   "type": "sfx",
+   "tags": [
+    "tape",
+    "squeal",
+    "stuck",
+    "cassette"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/tape-squeal/tape-squeal.wav",
+   "thumb": "assets/sfx/tape-squeal/thumb.jpg",
+   "variants": [],
+   "notes": "stuck-tape squeal, 1.6 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#squeal. Never creator audio."
+  },
+  {
+   "name": "thud",
+   "type": "sfx",
+   "tags": [
+    "thud",
+    "fall",
+    "impact"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/thud/thud.wav",
+   "thumb": "assets/sfx/thud/thumb.jpg",
+   "variants": [],
+   "notes": "body thud, 0.3 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#thud. Never creator audio."
+  },
+  {
+   "name": "tick",
+   "type": "sfx",
+   "tags": [
+    "tick",
+    "clock"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/tick/tick.wav",
+   "thumb": "assets/sfx/tick/thumb.jpg",
+   "variants": [],
+   "notes": "clock tick, 0.06 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#tick. Never creator audio."
+  },
+  {
+   "name": "truck-pass",
+   "type": "sfx",
+   "tags": [
+    "truck",
+    "pass",
+    "road",
+    "highway"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sfx/truck-pass/truck-pass.wav",
+   "thumb": "assets/sfx/truck-pass/thumb.jpg",
+   "variants": [],
+   "notes": "truck passing by, 3.0 s, our own synthesis. Code: assets/sound/dhund-night-car-bed/sound.py#truck_pass. Never creator audio."
+  },
+  {
+   "name": "whisperize-chain",
+   "type": "sfx",
+   "tags": [
+    "whisper",
+    "voice fx",
+    "chain"
+   ],
+   "from": "originals",
+   "path": "assets/sfx/whisperize-chain/whisperize-chain.wav",
+   "thumb": "assets/sfx/whisperize-chain/thumb.jpg",
+   "variants": [],
+   "notes": "whisper treatment (shown on a test tone), 4.0 s, our own synthesis. Code: assets/sound/sfx-core/sfx.py#whisperize. Never creator audio."
+  },
+  {
+   "name": "whoosh",
+   "type": "sfx",
+   "tags": [
+    "whoosh",
+    "transition",
+    "card"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sfx/whoosh/whoosh.wav",
+   "thumb": "assets/sfx/whoosh/thumb.jpg",
+   "variants": [],
+   "notes": "soft whoosh for cards and cuts, 0.5 s, our own synthesis. Code: assets/sound/bore-v2c-sound/sound.py#whoosh. Never creator audio."
+  },
+  {
+   "name": "whoosh-low",
+   "type": "sfx",
+   "tags": [
+    "whoosh",
+    "transition",
+    "low"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/sfx/whoosh_low.wav",
+   "thumb": "assets/thumbs/sfx-whoosh-low.jpg",
+   "variants": [],
+   "notes": "made for Saas ki choti (Kalpa cut); ours"
+  },
+  {
+   "name": "whoosh-soft",
+   "type": "sfx",
+   "tags": [
+    "whoosh",
+    "soft",
+    "cut accent"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/sfx/whoosh_soft.wav",
+   "thumb": "assets/thumbs/sfx-whoosh-soft.jpg",
+   "variants": [],
+   "notes": "made for Saas ki choti; ours"
+  },
+  {
+   "name": "wiper",
+   "type": "sfx",
+   "tags": [
+    "wiper",
+    "car",
+    "rain"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sfx/wiper/wiper.wav",
+   "thumb": "assets/sfx/wiper/thumb.jpg",
+   "variants": [],
+   "notes": "windscreen wiper pass, 0.55 s, our own synthesis. Code: assets/sound/dhund-night-car-bed/sound.py#wiper. Never creator audio."
+  },
+  {
+   "name": "akhbaar-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "akhbaar"
+   ],
+   "from": "akhbaar",
+   "path": "assets/kits/originals-kit2/sound/akhbaar-sound.py",
+   "thumb": "assets/thumbs/sound-akhbaar-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of akhbaar: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "bed6-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "bed6"
+   ],
+   "from": "bed6",
+   "path": "assets/kits/originals-kit2/sound/bed6-sound.py",
+   "thumb": "assets/thumbs/sound-bed6-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of bed6: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "bore-night-room-bed",
+   "type": "sound",
+   "tags": [
+    "drone",
+    "fairy light buzz",
+    "nail scrape motif",
+    "phone speaker eq",
+    "battery blip",
+    "total silence",
+    "chalisa swell",
+    "dawn birds",
+    "final hit"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-night-bedroom/sound.py",
+   "thumb": "assets/thumbs/sound-bore-night-room-bed.jpg",
+   "variants": [],
+   "notes": "our own generated bed: phone-speaker vs room sound, escalating nail motif, drop-then-hit, 1.2 s silence, warm swell at relief"
+  },
+  {
+   "name": "bore-v2c-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "cassette",
+    "drop then hit",
+    "-17 LUFS",
+    "bore reel"
+   ],
+   "from": "bore-reel v2c",
+   "path": "assets/sound/bore-v2c-sound/sound.py",
+   "thumb": "assets/thumbs/sound-bore-v2c-sound-design.jpg",
+   "variants": [],
+   "notes": "Boring v2c sound: bed 12-18 dB under voice, 8 big hits, drops, cassette speaker chain, -17 LUFS. Chalisa input not included."
+  },
+  {
+   "name": "choti-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "choti"
+   ],
+   "from": "choti",
+   "path": "assets/kits/originals-kit2/sound/choti-sound.py",
+   "thumb": "assets/thumbs/sound-choti-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of choti: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "dhund-night-car-bed",
+   "type": "sound",
+   "tags": [
+    "night",
+    "drone",
+    "tyre hiss",
+    "wipers",
+    "radio crackle",
+    "radio click",
+    "battery blip",
+    "truck pass",
+    "drop then hit"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/sound/dhund-night-car-bed/sound.py",
+   "thumb": "assets/thumbs/sound-dhund-night-car-bed.jpg",
+   "variants": [],
+   "notes": "procedural, ours"
+  },
+  {
+   "name": "horror-hit-kit",
+   "type": "sound",
+   "tags": [
+    "sub hit",
+    "slam",
+    "reversed scream",
+    "riser",
+    "creature breath",
+    "clicks",
+    "nail scratch",
+    "sheet drag",
+    "bed creak",
+    "ear breath",
+    "glitch",
+    "tape",
+    "radio static"
+   ],
+   "from": "bore-reel",
+   "path": "assets/sound/horror-hit-kit/sfx_horror.py",
+   "thumb": "assets/thumbs/sound-horror-hit-kit.jpg",
+   "variants": [],
+   "notes": "Synthesized (no samples). Import next to tools/sfx.py. Measured, not heard."
+  },
+  {
+   "name": "kuan-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "kuan"
+   ],
+   "from": "kuan",
+   "path": "assets/kits/originals-kit2/sound/kuan-sound.py",
+   "thumb": "assets/thumbs/sound-kuan-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of kuan: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "naai-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "naai"
+   ],
+   "from": "naai",
+   "path": "assets/kits/originals-kit2/sound/naai-sound.py",
+   "thumb": "assets/thumbs/sound-naai-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of naai: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "nanaji-sound-design",
+   "type": "sound",
+   "tags": [
+    "bed",
+    "bgm",
+    "sound design",
+    "nanaji"
+   ],
+   "from": "nanaji",
+   "path": "assets/kits/originals-kit2/sound/nanaji-sound.py",
+   "thumb": "assets/thumbs/sound-nanaji-sound-design.jpg",
+   "variants": [],
+   "notes": "Full sound design of nanaji: bed, hits, drops, mix. Our own synthesis on sfx-core."
+  },
+  {
+   "name": "parchhai-day-folk-bed",
+   "type": "sound",
+   "tags": [
     "day",
-    "lights-off"
+    "harmonium drone",
+    "santoor",
+    "birds",
+    "chalk scrape motif",
+    "ward fan",
+    "soft low note"
    ],
-   "notes": ""
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/sound/parchhai-day-folk-bed/sound.py",
+   "thumb": "assets/thumbs/sound-parchhai-day-folk-bed.jpg",
+   "variants": [],
+   "notes": "procedural, ours"
   },
   {
-   "name": "shamshan-pyre-night",
-   "type": "room",
+   "name": "sfx-core",
+   "type": "sound",
    "tags": [
-    "cremation ground",
-    "pyre",
-    "fire",
-    "night",
-    "mourners"
+    "sfx",
+    "bgm",
+    "synth",
+    "kit"
    ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/env2d.mjs#pyre,flames,smoke,sparks",
-   "thumb": "assets/thumbs/room-shamshan-pyre-night.jpg",
-   "variants": [
-    "burning",
-    "dying",
-    "ash"
-   ],
-   "notes": ""
-  },
-  {
-   "name": "street-night",
-   "type": "room",
-   "tags": [
-    "street",
-    "lane",
-    "houses",
-    "streetlights",
-    "night",
-    "empty road"
-   ],
-   "from": "shamshan-raakh",
-   "path": "assets/kits/remake-toon/env2d.mjs#houseBox,streetLight,sky",
-   "thumb": "assets/thumbs/room-street-night.jpg",
-   "variants": [
-    "lights-off"
-   ],
-   "notes": ""
+   "from": "all originals",
+   "path": "assets/sound/sfx-core/",
+   "thumb": "assets/thumbs/sound-sfx-core.jpg",
+   "variants": [],
+   "notes": "sfx.py + sfx_horror.py: every synthesized SFX, BGM bed, ducking, reverb, whisper, tape. Samples in assets/sfx/."
   },
   {
    "name": "akhbaar-day-home",
@@ -1023,6 +4046,46 @@
    "notes": "v2.2 code (no audio): radio.mjs cassetteRecorder with tape-pack window (o.tape, o.spin, o.window, o.pack, state stopped); sound.py speaker() chain HP 280 / LP 4500 / +4 dB at 1.5 kHz / tanh drive 1.5 / wow 0.3% flutter 0.12% / hiss -34 dB / small room taps 7-29 ms, RT60 0.25 s, wet 0.12; full-range blend on the impact frame; tape slow-down + hard stop. Chalisa and voices are NOT included."
   },
   {
+   "name": "bore-reel-v2c-final",
+   "type": "scene",
+   "tags": [
+    "night",
+    "bedroom",
+    "aashu",
+    "creature",
+    "cassette",
+    "chalisa",
+    "rule cards",
+    "tape cliffhanger",
+    "posted"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-v2-2-kit/b22kit",
+   "thumb": "assets/thumbs/bore-reel-v2c.jpg",
+   "variants": [],
+   "notes": "Final posted Boring v2c (Dec 11): no Om sticker, बोरिंग on every bor line, night grade luma 46, tape cliffhanger ending; cassette-speaker chain + squeal/tape_click in sound.py; hinglish.py captions"
+  },
+  {
+   "name": "dhund-fm-v3-kit",
+   "type": "scene",
+   "tags": [
+    "night",
+    "fog",
+    "highway",
+    "car",
+    "radio",
+    "headlights",
+    "10 hits",
+    "mixed pace",
+    "tighten"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/scene/dhund-fm-v3-kit/",
+   "thumb": "assets/thumbs/dhund-fm-v3.jpg",
+   "variants": [],
+   "notes": "v3 Dec 11 (Fix all): night hook 'हेडलाइट कभी बंद मत करना', 10-hit map (hits.py/hits.json, Whisper override), mixed pace via tighten.py, no flash on last hit, lifted windowFrame/dashboard; needs ../kit/core,chars,sets (originals-kit2)"
+  },
+  {
    "name": "dhund-night-highway",
    "type": "scene",
    "tags": [
@@ -1047,6 +4110,43 @@
    "thumb": "assets/scene/dhund-night-highway/dh_final.png",
    "variants": [],
    "notes": "helpers: nightAir, highway, beams, roadPool, carRear, walker, radioPanel, battery, turban, dashboard, wheel, windshieldView, windowFrame, mirror; final encode lifts with curves 0/0 0.06/0.12 0.3/0.48 0.7/0.85 1/1 to luma ~41"
+  },
+  {
+   "name": "kamra-13-v4",
+   "type": "scene",
+   "tags": [
+    "remake",
+    "night",
+    "hotel",
+    "corridor",
+    "door 13",
+    "whisper re-timed",
+    "lights-off"
+   ],
+   "from": "kamra-13",
+   "path": "assets/scenes/kamra-13.v4.scene.mjs",
+   "thumb": "assets/thumbs/kamra-13-v4.jpg",
+   "variants": [],
+   "notes": "v4 posted Dec 11: shots re-timed to the creator voice via RINV map, NOCAP=1; needs remake-toon-kit libs (lib/toon,mp,env2d); lines/voice_env from the reel's project folder (not in library)"
+  },
+  {
+   "name": "pair-neeche-v4",
+   "type": "scene",
+   "tags": [
+    "remake",
+    "night",
+    "rooftop",
+    "cot",
+    "ghost hand",
+    "chappal",
+    "dadi",
+    "whisper re-timed"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.v4.scene.mjs",
+   "thumb": "assets/thumbs/pair-neeche-v4.jpg",
+   "variants": [],
+   "notes": "v4 Dec 11: 14/32 lines re-timed; needs remake-toon-kit libs; lines/voice_env in the reel project folder"
   },
   {
    "name": "parchhai-day-town",
@@ -1101,114 +4201,85 @@
    "notes": "remaster v5 visuals only: topi+muffler cyclist rig (side/front), dulhan with backward feet, groom head, wedding card, train front, wagon strip, lane + phatak sets, 3D camera lib. Creator audio NOT included"
   },
   {
-   "name": "whoosh-low",
-   "type": "sfx",
+   "name": "shamshan-raakh-v4",
+   "type": "scene",
    "tags": [
-    "whoosh",
-    "transition",
-    "low"
-   ],
-   "from": "saas-ki-choti",
-   "path": "assets/sfx/whoosh_low.wav",
-   "thumb": "",
-   "variants": [],
-   "notes": "made for Saas ki choti (Kalpa cut); ours"
-  },
-  {
-   "name": "whoosh-soft",
-   "type": "sfx",
-   "tags": [
-    "whoosh",
-    "soft",
-    "cut accent"
-   ],
-   "from": "saas-ki-choti",
-   "path": "assets/sfx/whoosh_soft.wav",
-   "thumb": "",
-   "variants": [],
-   "notes": "made for Saas ki choti; ours"
-  },
-  {
-   "name": "bore-night-room-bed",
-   "type": "sound",
-   "tags": [
-    "drone",
-    "fairy light buzz",
-    "nail scrape motif",
-    "phone speaker eq",
-    "battery blip",
-    "total silence",
-    "chalisa swell",
-    "dawn birds",
-    "final hit"
-   ],
-   "from": "bore-reel",
-   "path": "assets/scene/bore-reel-night-bedroom/sound.py",
-   "thumb": "",
-   "variants": [],
-   "notes": "our own generated bed: phone-speaker vs room sound, escalating nail motif, drop-then-hit, 1.2 s silence, warm swell at relief"
-  },
-  {
-   "name": "dhund-night-car-bed",
-   "type": "sound",
-   "tags": [
+    "remake",
     "night",
-    "drone",
-    "tyre hiss",
-    "wipers",
-    "radio crackle",
-    "radio click",
-    "battery blip",
-    "truck pass",
-    "drop then hit"
+    "shamshan",
+    "pyre",
+    "street",
+    "ash footprints",
+    "possessed",
+    "whisper re-timed"
    ],
-   "from": "dhund-fm",
-   "path": "assets/sound/dhund-night-car-bed/sound.py",
-   "thumb": "",
+   "from": "shamshan-raakh",
+   "path": "assets/scenes/shamshan-raakh.v4.scene.mjs",
+   "thumb": "assets/thumbs/shamshan-raakh-v4.jpg",
    "variants": [],
-   "notes": "procedural, ours"
+   "notes": "v4 Dec 11: 4/38 lines re-timed; needs remake-toon-kit libs"
   },
   {
-   "name": "horror-hit-kit",
-   "type": "sound",
+   "name": "originals-kit",
+   "type": "kit",
    "tags": [
-    "sub hit",
-    "slam",
-    "reversed scream",
-    "riser",
-    "creature breath",
-    "clicks",
-    "nail scratch",
-    "sheet drag",
-    "bed creak",
-    "ear breath",
-    "glitch",
-    "tape",
-    "radio static"
+    "2d cartoon",
+    "originals",
+    "layers",
+    "light table"
    ],
-   "from": "bore-reel",
-   "path": "assets/sound/horror-hit-kit/sfx_horror.py",
-   "thumb": "",
+   "from": "saas-ki-choti/naai/kuan/nanaji",
+   "path": "assets/kits/originals/",
+   "thumb": "assets/thumbs/choti-20.jpg",
    "variants": [],
-   "notes": "Synthesized (no samples). Import next to tools/sfx.py. Measured, not heard."
+   "notes": "core.mjs (layers, fog, dust, shafts, rim light, captions), chars.mjs (drawCharacter with face/eyes/mouth/brows options, hands, silhouette), sets.mjs (night sky, rooftops, road, amber wall, tile floor, bulb, lantern, clock, frames, diya, garland), film.mjs (makeFilm + spec.post), light.mjs (lights-off), render.mjs"
   },
   {
-   "name": "parchhai-day-folk-bed",
-   "type": "sound",
+   "name": "originals-kit2",
+   "type": "kit",
    "tags": [
-    "day",
-    "harmonium drone",
-    "santoor",
-    "birds",
-    "chalk scrape motif",
-    "ward fan",
-    "soft low note"
+    "kit",
+    "night.mjs",
+    "cast",
+    "props",
+    "sound",
+    "cover"
    ],
-   "from": "parchhai-ka-jhooth",
-   "path": "assets/sound/parchhai-day-folk-bed/sound.py",
-   "thumb": "",
+   "from": "akhbaar/bed6/choti/kuan/naai/nanaji",
+   "path": "assets/kits/originals-kit2/",
+   "thumb": "assets/kits/originals-kit2/previews/cast-preview.png",
    "variants": [],
-   "notes": "procedural, ours"
+   "notes": "second originals kit: night.mjs lights-off helpers, cast.mjs, props.mjs, per-reel shots (examples/) and sound beds (sound/), fish_lines.py"
+  },
+  {
+   "name": "remake-toon-kit",
+   "type": "kit",
+   "tags": [
+    "2d cartoon",
+    "Kispe house style",
+    "multiplane",
+    "fake 3d",
+    "VideoClock"
+   ],
+   "from": "shamshan/pair-neeche/kamra-13",
+   "path": "assets/kits/remake-toon/",
+   "thumb": "assets/thumbs/char-narrator.jpg",
+   "variants": [],
+   "notes": "toon.mjs (CAST, drawToon, captions, grain, vignette, bokeh, motes), mp.mjs (multiplane camera, renderStage, shaft, chroma), env2d.mjs (sky, moon, houses, street lights, pyre, flames, smoke, sparks, back wall, lantern, sofa, footprints); render with render_par.sh scene.mjs frames outdir 1080 1920 lanes"
+  },
+  {
+   "name": "scene-sources",
+   "type": "kit",
+   "tags": [
+    "shot code",
+    "scenes",
+    "reference"
+   ],
+   "from": "all reels",
+   "path": "assets/scenes/",
+   "thumb": "assets/CONTACT.png",
+   "variants": [],
+   "notes": "full shot code of every finished reel (remakes scene.mjs, originals shots.mjs); copy a shot function and its helpers. Data files derived from creator audio (lines, envelopes, hits) are not included."
   },
   {
    "name": "assemble-multi-voice",
@@ -1226,9 +4297,97 @@
    ],
    "from": "dhund-fm",
    "path": "assets/tool/assemble-multi-voice/assemble_multi.py",
-   "thumb": "",
+   "thumb": "assets/thumbs/tool-assemble-multi-voice.jpg",
    "variants": [],
    "notes": "build voice.wav + timeline.json from per-line WAVs of any provider; phrase-level silence alignment"
+  },
+  {
+   "name": "cover-no-spoiler",
+   "type": "tool",
+   "tags": [
+    "cover",
+    "thumbnail",
+    "no spoiler",
+    "hook",
+    "devanagari",
+    "yellow keyword"
+   ],
+   "from": "kamra-13",
+   "path": "assets/tool/cover-no-spoiler/cover2.mjs",
+   "thumb": "assets/thumbs/pair-neeche-v4.jpg",
+   "variants": [
+    "kamra-13-v4",
+    "pair-neeche-v4",
+    "shamshan-raakh-v4",
+    "bore-reel-v2c"
+   ],
+   "notes": "BIBLE rule 21; frame from first 20%, NOCAP render; example covers in covers/"
+  },
+  {
+   "name": "kalpa-stop-check",
+   "type": "tool",
+   "tags": [
+    "voice",
+    "kalpa",
+    "pronunciation",
+    "stop closure",
+    "bor",
+    "take picker"
+   ],
+   "from": "bore-reel",
+   "path": "assets/tool/kalpa-stop-check/",
+   "thumb": "assets/thumbs/tool-kalpa-stop-check.jpg",
+   "variants": [],
+   "notes": "picks takes where a word-final r isn't turned into a stop (Love heard bog for bor)"
+  },
+  {
+   "name": "master-true-peak",
+   "type": "tool",
+   "tags": [
+    "loudness",
+    "lufs",
+    "true peak",
+    "master"
+   ],
+   "from": "dhund-fm",
+   "path": "assets/tool/master-true-peak/master.py",
+   "thumb": "assets/thumbs/tool-master-true-peak.jpg",
+   "variants": [],
+   "notes": "4th arg = true peak target"
+  },
+  {
+   "name": "remake-caption-sync",
+   "type": "tool",
+   "tags": [
+    "sync",
+    "whisper",
+    "word timestamps",
+    "captions",
+    "re-time",
+    "remake",
+    "onset",
+    "piecewise map"
+   ],
+   "from": "kamra-13",
+   "path": "assets/tool/remake-caption-sync/",
+   "thumb": "assets/thumbs/tool-remake-caption-sync.jpg",
+   "variants": [],
+   "notes": "capsync -> refine -> patch_scene; see README"
+  },
+  {
+   "name": "bore-reel-v2c-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "bore-reel-v2c"
+   ],
+   "from": "bore-reel-v2c",
+   "path": "assets/scene/bore-reel-v2c-kit",
+   "thumb": "assets/scene/bore-reel-v2c-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-11: 1 source files. Functions: shots.mjs#almirah, shots.mjs#roomWall, shots.mjs#floor, shots.mjs#bedSide, shots.mjs#aashuSit, shots.mjs#stickerText"
   }
  ]
 }

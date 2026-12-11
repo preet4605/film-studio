@@ -1,6 +1,6 @@
 // The thing under the bed: a too-thin pale girl-shape, long wet hair over the face, one visible eye, jointed hands.
 // Drawn in the house cartoon style (dark outlines, flat fills) so it sits with Aashu, but always mostly in shadow.
-import { ellipse, poly, fillStroke, mulberry32, noise1 } from '../kit/core.mjs';
+import { ellipse, poly, fillStroke, mulberry32, noise1 } from '../../kit/core.mjs';
 
 const OUT = '#08070a', SKIN = '#a9b2b0', SKIN_D = '#6f7978', HAIR = '#050407';
 

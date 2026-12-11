@@ -1,16 +1,16 @@
 // "श्मशान से लौटते वक्त" v2 — the account's cartoon look (Kispe) on a multiplane fake-3D camera.
 // Locked to the creator's audio (used with permission, audio only). Deterministic.
 import fs from 'node:fs';
-const T = await import('/root/work/lib/toon.mjs');
-const M = await import('/root/work/lib/mp.mjs');
-const E = await import('/root/work/lib/env2d.mjs');
-const AL = await import('/root/work/lib/autolight.mjs');
+const T = await import('../kits/remake-toon/toon.mjs');
+const M = await import('../kits/remake-toon/mp.mjs');
+const E = await import('../kits/remake-toon/env2d.mjs');
+const AL = await import('../kits/remake-toon/autolight.mjs');
 const { clamp, lerp, ease, easeOut, hash, rgba, mix, CAST, glow } = T;
 const { G } = E;
 
 const DUR = 78.958;
-const LINES = JSON.parse(fs.readFileSync('/root/work/reel1/lines_kw.json', 'utf8'));
-const VENV = JSON.parse(fs.readFileSync('/root/work/reel1/voice_env.json', 'utf8'));
+const LINES = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/lines_kw.json' : '/root/work/reel1/lines_kw.json', 'utf8')); } catch { return []; } })();
+const VENV = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/voice_env.json' : '/root/work/reel1/voice_env.json', 'utf8')); } catch { return {}; } })();
 const voice = (t) => VENV[Math.min(VENV.length - 1, Math.max(0, Math.round(t * 30)))] || 0;
 const SPEAK = {
   pandit: [[15.3, 16.1], [16.7, 17.8]],

@@ -1,12 +1,12 @@
 // Boring reel v2.1 creature: grey, too long, face down when it crawls, elbows and knees bending the wrong way,
 // one dim glowing eye, wet hair. Cartoon house style (dark outline, flat fills, soft rim). Always one consistent design.
-import { ellipse, fillStroke, mulberry32, noise1, lerp } from '../kit/core.mjs';
+import { ellipse, fillStroke, mulberry32, noise1, lerp } from '../../kit/core.mjs';
 import { ghoulHead } from './ghoul.mjs';
 
 const OUT = '#07070a', SK = '#9a9f98', SK_D = '#6a6f6a', SK_DD = '#2c302e', HAIR = '#050407', RAG = '#a7aca8';
 
 // organic tapered limb a -> b (optionally curved through c): bony, skin flat grey, shaded on the far side, thin dark outline
-function taper(x, a, b, w0, w1, col, bend = 0) {
+export function taper(x, a, b, w0, w1, col, bend = 0) {
   const dx = b[0] - a[0], dy = b[1] - a[1], Lh = Math.hypot(dx, dy) || 1, nx = -dy / Lh, ny = dx / Lh;
   const m = [(a[0] + b[0]) / 2 + nx * bend, (a[1] + b[1]) / 2 + ny * bend], wm = (w0 + w1) / 2 * 0.82; // thinner mid-shaft = bony
   x.beginPath(); x.moveTo(a[0] + nx * w0 / 2, a[1] + ny * w0 / 2); x.quadraticCurveTo(m[0] + nx * wm / 2, m[1] + ny * wm / 2, b[0] + nx * w1 / 2, b[1] + ny * w1 / 2);
@@ -14,15 +14,15 @@ function taper(x, a, b, w0, w1, col, bend = 0) {
   const g = x.createLinearGradient(a[0] + nx * w0 / 2, a[1] + ny * w0 / 2, a[0] - nx * w0 / 2, a[1] - ny * w0 / 2); g.addColorStop(0, col); g.addColorStop(0.55, col); g.addColorStop(1, SK_DD);
   fillStroke(x, g, OUT, 4);
 }
-function limb(x, pts, w, col = SK) { for (let i = 0; i < pts.length - 1; i++) taper(x, pts[i], pts[i + 1], w, w * 0.85, col); }
+export function limb(x, pts, w, col = SK) { for (let i = 0; i < pts.length - 1; i++) taper(x, pts[i], pts[i + 1], w, w * 0.85, col); }
 // two-segment limb with a bony joint: a -> j -> b
-function arm2(x, a, j, b, w0, w1, col = SK) {
+export function arm2(x, a, j, b, w0, w1, col = SK) {
   taper(x, a, j, w0, w0 * 0.7, col, 6); taper(x, j, b, w0 * 0.72, w1 * 0.6, col, -6);
   ellipse(x, j[0], j[1], w0 * 0.42, w0 * 0.38); x.fillStyle = col; x.fill();
   x.strokeStyle = 'rgba(15,18,20,0.55)'; x.lineWidth = 2; for (const o of [-4, 0, 4]) { x.beginPath(); x.moveTo(j[0] - 7, j[1] + o); x.quadraticCurveTo(j[0], j[1] + o - 3, j[0] + 7, j[1] + o); x.stroke(); }
 }
 // long-fingered hand: wrist at p, fingers fanning along angle a
-function hand(x, p, a, s = 1, spread = 0.3, curl = 0) {
+export function hand(x, p, a, s = 1, spread = 0.3, curl = 0) {
   x.save(); x.translate(p[0], p[1]); x.rotate(a); x.scale(s, s);
   const tips = [];
   for (let k = 0; k < 5; k++) {
@@ -37,7 +37,7 @@ function hand(x, p, a, s = 1, spread = 0.3, curl = 0) {
   x.strokeStyle = 'rgba(20,24,26,0.3)'; x.lineWidth = 3; x.beginPath(); x.moveTo(8, 22); x.quadraticCurveTo(24, 8, 22, -20); x.stroke();
   x.restore();
 }
-function eyeGlow(x, ex, ey, r, a, red = 0) {
+export function eyeGlow(x, ex, ey, r, a, red = 0) {
   if (a <= 0.01) return;
   const c = red > 0 ? `${lerp(230, 255, red)},${lerp(235, 60, red)},${lerp(225, 50, red)}` : '230,235,225';
   const g = x.createRadialGradient(ex, ey, 1, ex, ey, r * 5); g.addColorStop(0, `rgba(${c},${0.55 * a})`); g.addColorStop(1, `rgba(${c},0)`);

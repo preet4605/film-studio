@@ -2,7 +2,7 @@
 // Smash-zooms in on the hit with a short red pulse and a 0.3 s shake (no white flash), holds, then shrinks to a small tag
 // at the top of the frame and stays there while that rule plays out. Card 3 is the biggest and holds longest.
 // Draw after the light pass (spec.post / shot.over). o: { t: seconds since the slam, n: 1|2|3, title, text, keys, hold, until, canvas, wave }
-import { W, H, clamp, smooth, noise1, chroma, rrect, ellipse, mulberry32, FONT } from '../kit/core.mjs';
+import { W, H, clamp, smooth, noise1, chroma, rrect, ellipse, mulberry32, FONT } from '../../kit/core.mjs';
 
 const easeOut = (p) => 1 - Math.pow(1 - p, 3);
 const easeIO = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);

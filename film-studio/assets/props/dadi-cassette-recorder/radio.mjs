@@ -1,7 +1,7 @@
 // Dadi's old cassette recorder (two-in-one radio + tape) on a wall shelf. House cartoon style.
 // o: { t, state: 'off' | 'static' | 'play', level (0..1 audio level for the speaker pulse), dial (0..1 amber dial glow) }
 // origin = centre of the recorder body; body ~420 x 250 at scale 1.
-import { ellipse, rrect, fillStroke, mulberry32, noise1 } from '../kit/core.mjs';
+import { ellipse, rrect, fillStroke, mulberry32, noise1 } from '../../kit/core.mjs';
 
 const OUT = '#08070a';
 

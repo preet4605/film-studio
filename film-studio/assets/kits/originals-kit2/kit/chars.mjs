@@ -3,20 +3,20 @@ import { ellipse, fillStroke, rrect, poly, radial, linear, mulberry32, noise1 } 
 
 // ---- life: idle breathing, head sway, eye darts, auto blinks, recoil on scare hits ----
 // film.mjs sets globalThis.__life = { t, hit }. A character opts down with c.life (0 = dead still).
-function seedOf(c) { const k = `${c.clothes}|${c.hair}|${c.skin}|${c.type}`; let h = 7; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h / 97; }
-function lifeOf(c) {
+export function seedOf(c) { const k = `${c.clothes}|${c.hair}|${c.skin}|${c.type}`; let h = 7; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h / 97; }
+export function lifeOf(c) {
   const L = globalThis.__life; const a = c.life ?? 1;
   if (!L || !a) return null;
   return { a, t: L.t, hit: L.hit || 0, s: seedOf(c) };
 }
-function autoBlink(t, s) { const every = 3.1 + (s % 1.7); const ph = (t + s * 1.37) % every; return ph < 0.13 ? Math.abs(ph - 0.065) / 0.065 : 1; }
+export function autoBlink(t, s) { const every = 3.1 + (s % 1.7); const ph = (t + s * 1.37) % every; return ph < 0.13 ? Math.abs(ph - 0.065) / 0.065 : 1; }
 
 const OUT = '#2a1810';
 const LW = 5;
 
 export const SKIN = { brown: '#c48a5a', light: '#d9a477', old: '#c99a72', pale: '#b9b3ad', dead: '#a9a39a' };
 
-function eye(ctx, x, y, e, side) {
+export function eye(ctx, x, y, e, side) {
   const rx = 30 * (e.size || 1), ry = 35 * (e.size || 1);
   const open = e.open ?? 1;
   if (e.mode === 'closed' || open < 0.08) {
@@ -51,7 +51,7 @@ function eye(ctx, x, y, e, side) {
   }
 }
 
-function brow(ctx, x, y, kind, side, color = OUT, thick = 7) {
+export function brow(ctx, x, y, kind, side, color = OUT, thick = 7) {
   ctx.beginPath();
   const s = side; // -1 left, 1 right
   if (kind === 'worried') { ctx.moveTo(x - 24 * s, y - 16); ctx.quadraticCurveTo(x, y - 14, x + 22 * s, y + 2); }
@@ -61,7 +61,7 @@ function brow(ctx, x, y, kind, side, color = OUT, thick = 7) {
   ctx.lineWidth = thick; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke();
 }
 
-function mouth(ctx, c) {
+export function mouth(ctx, c) {
   const k = c.mouth || 'neutral', open = c.mouthOpen ?? 0.5, y = 58, x = 2;
   ctx.save();
   if (k === 'smile') { ctx.beginPath(); ctx.moveTo(x - 26, y - 4); ctx.quadraticCurveTo(x, y + 16, x + 26, y - 4); fillStroke(ctx, null, OUT, LW); }
@@ -87,7 +87,7 @@ function mouth(ctx, c) {
   ctx.restore();
 }
 
-function hairBack(ctx, c) {
+export function hairBack(ctx, c) {
   const col = c.hairColor || '#1d120c';
   if (c.hair === 'braid' || c.hair === 'open_long') {
     ctx.beginPath(); ctx.moveTo(-100, -30); ctx.quadraticCurveTo(-130, 140, -110, 300); ctx.lineTo(110, 300); ctx.quadraticCurveTo(130, 140, 100, -30); ctx.closePath();
@@ -96,7 +96,7 @@ function hairBack(ctx, c) {
   if (c.hair === 'bun_white') { ellipse(ctx, 0, -108, 58, 44); fillStroke(ctx, c.hairColor || '#d9d6d0', OUT, LW); }
 }
 
-function hairFront(ctx, c) {
+export function hairFront(ctx, c) {
   const col = c.hairColor || '#1d120c';
   const hl = 'rgba(255,255,255,0.18)';
   if (c.hair === 'short') {

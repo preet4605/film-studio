@@ -25,7 +25,7 @@ def main():
     for k in ('type', 'name', 'from', 'path'): a.add_argument('--' + k, required=True)
     a.add_argument('--tags', default=''); a.add_argument('--thumb'); a.add_argument('--variants', default=''); a.add_argument('--notes', default='')
     a.add_argument('--copy', action='store_true', help='copy path (and thumb) into assets/<type>/<name>/')
-    sub.add_parser('sheet')
+    sub.add_parser('sheet').add_argument('--type')
     o = ap.parse_args(); d = load()
     if o.cmd in ('search', 'list'):
         rows = d['assets']
@@ -48,17 +48,30 @@ def main():
                     e[key] = os.path.relpath(tgt, ROOT)
         d['assets'] = [x for x in d['assets'] if not (x['name'] == o.name and x['type'] == o.type)] + [e]
         save(d); print('added', o.type, o.name, '->', len(d['assets']), 'assets')
-    elif o.cmd == 'sheet':
-        thumbs = [os.path.join(ROOT, r['thumb']) if not os.path.isabs(r['thumb']) else r['thumb'] for r in d['assets'] if r.get('thumb')]
-        thumbs = [t for t in thumbs if os.path.exists(t)]
-        if not thumbs: print('no thumbs'); return
-        out = os.path.join(ROOT, 'assets', 'CONTACT.png'); cols = 6
-        inputs = sum([['-i', t] for t in thumbs], [])
-        n = len(thumbs); rows = (n + cols - 1) // cols
-        fil = ''.join(f'[{i}:v]scale=180:320:force_original_aspect_ratio=decrease,pad=180:320:(ow-iw)/2:(oh-ih)/2[v{i}];' for i in range(n))
-        lay = '|'.join(f'{(i % cols) * 180}_{(i // cols) * 320}' for i in range(n))
-        fil += ''.join(f'[v{i}]' for i in range(n)) + f'xstack=inputs={n}:layout={lay}:fill=black' if n > 1 else '[v0]copy'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', fil, '-frames:v', '1', out], check=True)
-        print(out)
+    elif o.cmd == 'sheet':  # one labelled contact sheet per type in assets/sheets/<type>.jpg, plus assets/CONTACT.png (first tile of each type)
+        from PIL import Image, ImageDraw, ImageFont
+        try: f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
+        except Exception: f = ImageFont.load_default()
+        os.makedirs(os.path.join(ROOT, 'assets', 'sheets'), exist_ok=True); by = {}
+        for r in d['assets']: by.setdefault(r['type'], []).append(r)
+        cols, tw, th = 8, 180, 320
+        for typ, rows in by.items():
+            if o.type and typ != o.type: continue
+            im = Image.new('RGB', (cols * tw, ((len(rows) + cols - 1) // cols) * (th + 22) + 40), '#0b0e16'); g = ImageDraw.Draw(im)
+            g.text((10, 10), f'{typ}: {len(rows)}', font=f, fill='#ffc93c')
+            for i, r in enumerate(rows):
+                x, y = (i % cols) * tw, 40 + (i // cols) * (th + 22); t = os.path.join(ROOT, r.get('thumb') or '')
+                if r.get('thumb') and os.path.exists(t):
+                    tim = Image.open(t).convert('RGB'); tim.thumbnail((tw, th)); im.paste(tim, (x + (tw - tim.width) // 2, y))
+                else: g.rectangle([x + 4, y + 4, x + tw - 4, y + th - 4], outline='#ff4040'); g.text((x + 10, y + 150), 'NO THUMB', font=f, fill='#ff4040')
+                g.text((x + 4, y + th + 3), r['name'][:26], font=f, fill='white')
+            out = os.path.join(ROOT, 'assets', 'sheets', f'{typ}.jpg'); im.save(out, quality=82); print(out, len(rows))
+        firsts = [r for typ, rows in by.items() for r in rows[:6]]
+        im = Image.new('RGB', (cols * tw, ((len(firsts) + cols - 1) // cols) * (th + 22)), '#0b0e16'); g = ImageDraw.Draw(im)
+        for i, r in enumerate(firsts):
+            x, y = (i % cols) * tw, (i // cols) * (th + 22); t = os.path.join(ROOT, r.get('thumb') or '')
+            if os.path.exists(t): tim = Image.open(t).convert('RGB'); tim.thumbnail((tw, th)); im.paste(tim, (x, y))
+            g.text((x + 4, y + th + 3), f"{r['type']}: {r['name']}"[:28], font=f, fill='white')
+        im.save(os.path.join(ROOT, 'assets', 'CONTACT.png')); print('CONTACT.png overview', len(firsts))
 
 if __name__ == '__main__': main()

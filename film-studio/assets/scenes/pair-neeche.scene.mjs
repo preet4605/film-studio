@@ -1,15 +1,15 @@
 // "पैर नीचे मत करना" v2 — account cartoon look on a multiplane fake-3D camera, locked to the creator's audio (audio-only permission).
 import fs from 'node:fs';
-const T = await import('/root/work/lib/toon.mjs');
-const M = await import('/root/work/lib/mp.mjs');
-const E = await import('/root/work/lib/env2d.mjs');
-const AL = await import('/root/work/lib/autolight.mjs');
+const T = await import('../kits/remake-toon/toon.mjs');
+const M = await import('../kits/remake-toon/mp.mjs');
+const E = await import('../kits/remake-toon/env2d.mjs');
+const AL = await import('../kits/remake-toon/autolight.mjs');
 const { clamp, lerp, ease, easeOut, hash, rgba, mix, CAST, glow, INK } = T;
 const { G } = E;
 
 const DUR = 60.0;
-const LINES = JSON.parse(fs.readFileSync('/root/work/reel2/lines_kw.json', 'utf8'));
-const VENV = JSON.parse(fs.readFileSync('/root/work/reel2/voice_env.json', 'utf8'));
+const LINES = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/lines_kw.json' : '/root/work/reel2/lines_kw.json', 'utf8')); } catch { return []; } })();
+const VENV = (() => { try { return JSON.parse(fs.readFileSync(process.env.REEL_DIR ? process.env.REEL_DIR + '/voice_env.json' : '/root/work/reel2/voice_env.json', 'utf8')); } catch { return {}; } })();
 const voice = (t) => VENV[Math.min(VENV.length - 1, Math.max(0, Math.round(t * 30)))] || 0;
 const HITS = [0.23, 5.3, 10.9, 17.07, 26.73, 28.93, 32.0, 32.77, 34.87, 36.8, 38.23, 38.7, 41.13, 42.3, 44.67, 47.33, 50.9, 52.9, 53.4, 54.87, 56.17, 58.5, 59.23];
 const BIG = new Set([0.23, 26.73, 32.77, 38.23, 50.9, 58.5, 59.23]);

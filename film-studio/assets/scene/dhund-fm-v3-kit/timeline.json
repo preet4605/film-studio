@@ -1,0 +1,2464 @@
+{
+ "version": "1.0",
+ "slug": "dhund2",
+ "aspect": "9:16",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_s": 84.798,
+ "target_lufs": -14,
+ "true_peak_dbtp": -1.5,
+ "audio_file": "voice/voice.wav",
+ "scenes": [
+  {
+   "id": "hook",
+   "start_s": 0.0,
+   "end_s": 17.188,
+   "mood": "calm",
+   "ambient_motion": true,
+   "beats": [
+    {
+     "t_s": 0.0,
+     "dur_s": 2.865,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    },
+    {
+     "t_s": 2.865,
+     "dur_s": 2.864,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    },
+    {
+     "t_s": 5.729,
+     "dur_s": 2.865,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    },
+    {
+     "t_s": 8.594,
+     "dur_s": 2.865,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    },
+    {
+     "t_s": 11.459,
+     "dur_s": 2.864,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    },
+    {
+     "t_s": 14.323,
+     "dur_s": 2.865,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "start_s": 17.188,
+   "end_s": 46.91,
+   "mood": "tense",
+   "ambient_motion": true,
+   "beats": [
+    {
+     "t_s": 17.188,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 20.16,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 23.132,
+     "dur_s": 2.973,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 26.105,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 29.077,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 32.049,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 35.021,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 37.993,
+     "dur_s": 2.973,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 40.966,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 43.938,
+     "dur_s": 2.972,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "start_s": 46.91,
+   "end_s": 84.798,
+   "mood": "eerie",
+   "ambient_motion": true,
+   "beats": [
+    {
+     "t_s": 46.91,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 49.824,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 52.739,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 55.653,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 58.568,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 61.482,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 64.397,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 67.311,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 70.226,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 73.14,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 76.055,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 78.969,
+     "dur_s": 2.915,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    },
+    {
+     "t_s": 81.884,
+     "dur_s": 2.914,
+     "hold": false,
+     "flashes_per_sec": 0,
+     "animated_properties": [
+      "camera.drift",
+      "grain.seed",
+      "light.flicker"
+     ]
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "धुंध",
+   "start_s": 0.16,
+   "end_s": 0.457,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "वाली",
+   "start_s": 0.457,
+   "end_s": 0.753,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "रात",
+   "start_s": 0.753,
+   "end_s": 1.05,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "गाड़ी",
+   "start_s": 1.331,
+   "end_s": 1.563,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "की",
+   "start_s": 1.563,
+   "end_s": 1.679,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "हेडलाइट",
+   "start_s": 1.679,
+   "end_s": 2.26,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "कभी",
+   "start_s": 2.26,
+   "end_s": 2.492,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "बंद",
+   "start_s": 2.492,
+   "end_s": 2.724,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "मत",
+   "start_s": 2.724,
+   "end_s": 2.956,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "करना",
+   "start_s": 2.956,
+   "end_s": 3.304,
+   "speaker": "N",
+   "line_id": "n1"
+  },
+  {
+   "word": "क्योंकि",
+   "start_s": 3.612,
+   "end_s": 3.887,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 3.887,
+   "end_s": 4.07,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "में",
+   "start_s": 4.07,
+   "end_s": 4.162,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "जो",
+   "start_s": 4.162,
+   "end_s": 4.254,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "चलते",
+   "start_s": 4.254,
+   "end_s": 4.529,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "हैं",
+   "start_s": 4.529,
+   "end_s": 4.62,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "वो",
+   "start_s": 4.896,
+   "end_s": 5.024,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "सिर्फ़",
+   "start_s": 5.024,
+   "end_s": 5.407,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "अँधेरे",
+   "start_s": 5.407,
+   "end_s": 5.791,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "में",
+   "start_s": 5.791,
+   "end_s": 5.919,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "चलते",
+   "start_s": 5.919,
+   "end_s": 6.303,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "हैं",
+   "start_s": 6.303,
+   "end_s": 6.43,
+   "speaker": "N",
+   "line_id": "n2"
+  },
+  {
+   "word": "हाईवे",
+   "start_s": 6.705,
+   "end_s": 7.043,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "के",
+   "start_s": 7.043,
+   "end_s": 7.156,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "पेट्रोल",
+   "start_s": 7.156,
+   "end_s": 7.606,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "पंप",
+   "start_s": 7.606,
+   "end_s": 7.831,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "रात",
+   "start_s": 7.831,
+   "end_s": 8.056,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "भर",
+   "start_s": 8.056,
+   "end_s": 8.282,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "जगमगाते",
+   "start_s": 8.282,
+   "end_s": 8.844,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "हैं",
+   "start_s": 8.844,
+   "end_s": 8.957,
+   "speaker": "N",
+   "line_id": "n3"
+  },
+  {
+   "word": "और",
+   "start_s": 9.232,
+   "end_s": 9.41,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 9.41,
+   "end_s": 9.589,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "में",
+   "start_s": 9.589,
+   "end_s": 9.678,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "कोई",
+   "start_s": 9.678,
+   "end_s": 9.856,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "अकेले",
+   "start_s": 9.856,
+   "end_s": 10.124,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "गाड़ी",
+   "start_s": 10.124,
+   "end_s": 10.302,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "नहीं",
+   "start_s": 10.302,
+   "end_s": 10.481,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "चलाता",
+   "start_s": 10.481,
+   "end_s": 10.748,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "पीछे",
+   "start_s": 11.227,
+   "end_s": 11.421,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "की",
+   "start_s": 11.421,
+   "end_s": 11.518,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "सीट",
+   "start_s": 11.518,
+   "end_s": 11.712,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "पर",
+   "start_s": 11.712,
+   "end_s": 11.907,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "कोई",
+   "start_s": 12.107,
+   "end_s": 12.312,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "न",
+   "start_s": 12.312,
+   "end_s": 12.415,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "कोई",
+   "start_s": 12.415,
+   "end_s": 12.62,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "ज़रूर",
+   "start_s": 12.62,
+   "end_s": 12.929,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "बैठता",
+   "start_s": 12.929,
+   "end_s": 13.237,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "है",
+   "start_s": 13.237,
+   "end_s": 13.34,
+   "speaker": "N",
+   "line_id": "n4"
+  },
+  {
+   "word": "आज",
+   "start_s": 13.712,
+   "end_s": 13.904,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "रात",
+   "start_s": 13.904,
+   "end_s": 14.096,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "तुम",
+   "start_s": 14.096,
+   "end_s": 14.288,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "अकेले",
+   "start_s": 14.288,
+   "end_s": 14.576,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "हो",
+   "start_s": 14.576,
+   "end_s": 14.672,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "करनाल",
+   "start_s": 14.964,
+   "end_s": 15.305,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "बाईपास",
+   "start_s": 15.305,
+   "end_s": 15.646,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "पीछे",
+   "start_s": 15.921,
+   "end_s": 16.225,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "की",
+   "start_s": 16.225,
+   "end_s": 16.377,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "सीट",
+   "start_s": 16.377,
+   "end_s": 16.681,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "ख़ाली",
+   "start_s": 16.681,
+   "end_s": 16.985,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "है",
+   "start_s": 16.985,
+   "end_s": 17.138,
+   "speaker": "N",
+   "line_id": "n5"
+  },
+  {
+   "word": "रात",
+   "start_s": 17.543,
+   "end_s": 17.738,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "के",
+   "start_s": 17.738,
+   "end_s": 17.836,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "दो",
+   "start_s": 17.836,
+   "end_s": 17.933,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "बजकर",
+   "start_s": 17.933,
+   "end_s": 18.324,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "दस",
+   "start_s": 18.324,
+   "end_s": 18.519,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "मिनट",
+   "start_s": 18.519,
+   "end_s": 18.812,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "आप",
+   "start_s": 19.216,
+   "end_s": 19.368,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "सुन",
+   "start_s": 19.368,
+   "end_s": 19.52,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "रहे",
+   "start_s": 19.52,
+   "end_s": 19.672,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "हैं",
+   "start_s": 19.672,
+   "end_s": 19.749,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 19.749,
+   "end_s": 19.901,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "एफ़एम",
+   "start_s": 19.901,
+   "end_s": 20.205,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 20.621,
+   "end_s": 20.796,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "में",
+   "start_s": 20.796,
+   "end_s": 20.884,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "अकेले",
+   "start_s": 20.884,
+   "end_s": 21.148,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "हैं",
+   "start_s": 21.148,
+   "end_s": 21.236,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "हम",
+   "start_s": 21.527,
+   "end_s": 21.785,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "हैं",
+   "start_s": 21.785,
+   "end_s": 21.913,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "ना",
+   "start_s": 21.913,
+   "end_s": 22.042,
+   "speaker": "R",
+   "line_id": "r1"
+  },
+  {
+   "word": "पाजी",
+   "start_s": 22.382,
+   "end_s": 22.64,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "किलोमीटर",
+   "start_s": 23.008,
+   "end_s": 23.493,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "सैंतालीस",
+   "start_s": 23.493,
+   "end_s": 23.882,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "कोई",
+   "start_s": 24.125,
+   "end_s": 24.29,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "मेरे",
+   "start_s": 24.29,
+   "end_s": 24.454,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "ट्रक",
+   "start_s": 24.454,
+   "end_s": 24.7,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "के",
+   "start_s": 24.7,
+   "end_s": 24.783,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "साथ",
+   "start_s": 24.783,
+   "end_s": 24.947,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "साथ",
+   "start_s": 24.947,
+   "end_s": 25.111,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "दौड़",
+   "start_s": 25.111,
+   "end_s": 25.276,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "रहा",
+   "start_s": 25.276,
+   "end_s": 25.44,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "है",
+   "start_s": 25.44,
+   "end_s": 25.522,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "अस्सी",
+   "start_s": 25.912,
+   "end_s": 26.244,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "की",
+   "start_s": 26.244,
+   "end_s": 26.355,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "स्पीड",
+   "start_s": 26.355,
+   "end_s": 26.686,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "पे",
+   "start_s": 26.686,
+   "end_s": 26.797,
+   "speaker": "T",
+   "line_id": "t1"
+  },
+  {
+   "word": "शीशा",
+   "start_s": 27.072,
+   "end_s": 27.302,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "मत",
+   "start_s": 27.302,
+   "end_s": 27.532,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "खोलना",
+   "start_s": 27.532,
+   "end_s": 27.877,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "पाजी",
+   "start_s": 27.877,
+   "end_s": 28.108,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "हम",
+   "start_s": 28.528,
+   "end_s": 28.89,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "हैं",
+   "start_s": 28.89,
+   "end_s": 29.071,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "ना",
+   "start_s": 29.071,
+   "end_s": 29.252,
+   "speaker": "R",
+   "line_id": "r2"
+  },
+  {
+   "word": "भैया",
+   "start_s": 29.592,
+   "end_s": 29.968,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "मेरे",
+   "start_s": 30.095,
+   "end_s": 30.368,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "शीशे",
+   "start_s": 30.368,
+   "end_s": 30.641,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "पर",
+   "start_s": 30.641,
+   "end_s": 30.914,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "हथेलियों",
+   "start_s": 30.914,
+   "end_s": 31.459,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "के",
+   "start_s": 31.459,
+   "end_s": 31.596,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "निशान",
+   "start_s": 31.596,
+   "end_s": 32.005,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "हैं",
+   "start_s": 32.005,
+   "end_s": 32.142,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "अंदर",
+   "start_s": 32.549,
+   "end_s": 32.847,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "की",
+   "start_s": 32.847,
+   "end_s": 32.946,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "तरफ़",
+   "start_s": 32.946,
+   "end_s": 33.243,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "से",
+   "start_s": 33.243,
+   "end_s": 33.342,
+   "speaker": "W",
+   "line_id": "w1"
+  },
+  {
+   "word": "घबराइए",
+   "start_s": 33.617,
+   "end_s": 34.006,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "मत",
+   "start_s": 34.006,
+   "end_s": 34.161,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "दीदी",
+   "start_s": 34.161,
+   "end_s": 34.317,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "हम",
+   "start_s": 34.743,
+   "end_s": 35.11,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "हैं",
+   "start_s": 35.11,
+   "end_s": 35.293,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "ना",
+   "start_s": 35.293,
+   "end_s": 35.476,
+   "speaker": "R",
+   "line_id": "r3"
+  },
+  {
+   "word": "और",
+   "start_s": 36.056,
+   "end_s": 36.346,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "फिर",
+   "start_s": 36.346,
+   "end_s": 36.635,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "रेडियो",
+   "start_s": 37.023,
+   "end_s": 37.517,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "ने",
+   "start_s": 37.517,
+   "end_s": 37.682,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "तुम्हारा",
+   "start_s": 37.682,
+   "end_s": 38.342,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "नाम",
+   "start_s": 38.342,
+   "end_s": 38.672,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "लिया",
+   "start_s": 38.672,
+   "end_s": 39.002,
+   "speaker": "N",
+   "line_id": "n6"
+  },
+  {
+   "word": "किलोमीटर",
+   "start_s": 39.482,
+   "end_s": 40.018,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "सैंतालीस",
+   "start_s": 40.018,
+   "end_s": 40.446,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "वाले",
+   "start_s": 40.446,
+   "end_s": 40.661,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "भाई",
+   "start_s": 40.661,
+   "end_s": 40.875,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "साहब",
+   "start_s": 40.875,
+   "end_s": 41.197,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "आपकी",
+   "start_s": 41.717,
+   "end_s": 42.06,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "बैटरी",
+   "start_s": 42.06,
+   "end_s": 42.403,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "कम",
+   "start_s": 42.403,
+   "end_s": 42.631,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "है",
+   "start_s": 42.631,
+   "end_s": 42.746,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "हेडलाइट",
+   "start_s": 43.355,
+   "end_s": 43.801,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "बंद",
+   "start_s": 43.801,
+   "end_s": 43.98,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "कर",
+   "start_s": 43.98,
+   "end_s": 44.158,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "दीजिए",
+   "start_s": 44.158,
+   "end_s": 44.426,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "बस",
+   "start_s": 45.005,
+   "end_s": 45.245,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "दो",
+   "start_s": 45.245,
+   "end_s": 45.365,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "मिनट",
+   "start_s": 45.365,
+   "end_s": 45.725,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "हम",
+   "start_s": 46.1,
+   "end_s": 46.48,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "हैं",
+   "start_s": 46.48,
+   "end_s": 46.67,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "ना",
+   "start_s": 46.67,
+   "end_s": 46.86,
+   "speaker": "R",
+   "line_id": "r4"
+  },
+  {
+   "word": "तुमने",
+   "start_s": 47.64,
+   "end_s": 47.964,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "रेडियो",
+   "start_s": 47.964,
+   "end_s": 48.288,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "देखा",
+   "start_s": 48.288,
+   "end_s": 48.503,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "डिस्प्ले",
+   "start_s": 48.973,
+   "end_s": 49.42,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "पर",
+   "start_s": 49.42,
+   "end_s": 49.644,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "लिखा",
+   "start_s": 49.644,
+   "end_s": 49.867,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "था",
+   "start_s": 49.867,
+   "end_s": 49.979,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "ज़ीरो",
+   "start_s": 50.264,
+   "end_s": 50.634,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "ज़ीरो",
+   "start_s": 50.634,
+   "end_s": 51.004,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "पॉइंट",
+   "start_s": 51.004,
+   "end_s": 51.56,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "ज़ीरो",
+   "start_s": 51.56,
+   "end_s": 51.931,
+   "speaker": "N",
+   "line_id": "n7"
+  },
+  {
+   "word": "पाजी",
+   "start_s": 52.411,
+   "end_s": 52.767,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "लाइट",
+   "start_s": 53.108,
+   "end_s": 53.437,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "मत",
+   "start_s": 53.437,
+   "end_s": 53.657,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "बुझाना",
+   "start_s": 53.657,
+   "end_s": 53.986,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "ये",
+   "start_s": 54.497,
+   "end_s": 54.608,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "रेडियो",
+   "start_s": 54.608,
+   "end_s": 54.94,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "वाला",
+   "start_s": 54.94,
+   "end_s": 55.162,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "कभी",
+   "start_s": 55.162,
+   "end_s": 55.383,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "'मैं'",
+   "start_s": 55.383,
+   "end_s": 55.716,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "नहीं",
+   "start_s": 55.716,
+   "end_s": 55.937,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "कहता",
+   "start_s": 55.937,
+   "end_s": 56.27,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "'हम'",
+   "start_s": 56.775,
+   "end_s": 57.237,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "कहता",
+   "start_s": 57.237,
+   "end_s": 57.584,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "है",
+   "start_s": 57.584,
+   "end_s": 57.699,
+   "speaker": "T",
+   "line_id": "t2"
+  },
+  {
+   "word": "और",
+   "start_s": 58.479,
+   "end_s": 58.698,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "तभी",
+   "start_s": 58.698,
+   "end_s": 58.917,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "वो",
+   "start_s": 58.917,
+   "end_s": 59.026,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "आवाज़",
+   "start_s": 59.026,
+   "end_s": 59.354,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "स्पीकर",
+   "start_s": 59.354,
+   "end_s": 59.792,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "से",
+   "start_s": 59.792,
+   "end_s": 59.901,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "नहीं",
+   "start_s": 59.901,
+   "end_s": 60.12,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "आई",
+   "start_s": 60.12,
+   "end_s": 60.339,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "पीछे",
+   "start_s": 60.855,
+   "end_s": 61.118,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "की",
+   "start_s": 61.118,
+   "end_s": 61.249,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "ख़ाली",
+   "start_s": 61.249,
+   "end_s": 61.511,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "सीट",
+   "start_s": 61.511,
+   "end_s": 61.774,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "से",
+   "start_s": 61.774,
+   "end_s": 61.905,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "आई",
+   "start_s": 61.905,
+   "end_s": 62.167,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "बहुत",
+   "start_s": 62.495,
+   "end_s": 63.045,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "धीमी",
+   "start_s": 63.045,
+   "end_s": 63.411,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "आवाज़",
+   "start_s": 63.411,
+   "end_s": 63.961,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "में",
+   "start_s": 63.961,
+   "end_s": 64.144,
+   "speaker": "N",
+   "line_id": "n8"
+  },
+  {
+   "word": "लाइट",
+   "start_s": 64.524,
+   "end_s": 65.21,
+   "speaker": "R",
+   "line_id": "x1"
+  },
+  {
+   "word": "बंद",
+   "start_s": 65.21,
+   "end_s": 65.667,
+   "speaker": "R",
+   "line_id": "x1"
+  },
+  {
+   "word": "कर",
+   "start_s": 65.667,
+   "end_s": 66.123,
+   "speaker": "R",
+   "line_id": "x1"
+  },
+  {
+   "word": "दो",
+   "start_s": 66.123,
+   "end_s": 66.352,
+   "speaker": "R",
+   "line_id": "x1"
+  },
+  {
+   "word": "हेडलाइट",
+   "start_s": 67.032,
+   "end_s": 67.623,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "की",
+   "start_s": 67.623,
+   "end_s": 67.741,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "रोशनी",
+   "start_s": 67.741,
+   "end_s": 68.095,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "के",
+   "start_s": 68.095,
+   "end_s": 68.214,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "ठीक",
+   "start_s": 68.214,
+   "end_s": 68.45,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "बाहर",
+   "start_s": 68.45,
+   "end_s": 68.804,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 69.087,
+   "end_s": 69.495,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "में",
+   "start_s": 69.495,
+   "end_s": 69.698,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "बहुत",
+   "start_s": 69.928,
+   "end_s": 70.26,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "सारे",
+   "start_s": 70.26,
+   "end_s": 70.482,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "लोग",
+   "start_s": 70.482,
+   "end_s": 70.704,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "खड़े",
+   "start_s": 70.704,
+   "end_s": 70.926,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "हैं",
+   "start_s": 70.926,
+   "end_s": 71.037,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "सब",
+   "start_s": 71.651,
+   "end_s": 71.896,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "तुम्हारी",
+   "start_s": 71.896,
+   "end_s": 72.386,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "तरफ़",
+   "start_s": 72.386,
+   "end_s": 72.753,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "देख",
+   "start_s": 72.753,
+   "end_s": 72.998,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "रहे",
+   "start_s": 72.998,
+   "end_s": 73.243,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "हैं",
+   "start_s": 73.243,
+   "end_s": 73.365,
+   "speaker": "N",
+   "line_id": "n9"
+  },
+  {
+   "word": "बैटरी",
+   "start_s": 73.945,
+   "end_s": 74.521,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "में",
+   "start_s": 74.521,
+   "end_s": 74.713,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "दो",
+   "start_s": 74.713,
+   "end_s": 74.905,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "मिनट",
+   "start_s": 74.905,
+   "end_s": 75.481,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "बचे",
+   "start_s": 75.481,
+   "end_s": 75.865,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "हैं",
+   "start_s": 75.865,
+   "end_s": 76.057,
+   "speaker": "N",
+   "line_id": "n10"
+  },
+  {
+   "word": "इस",
+   "start_s": 76.937,
+   "end_s": 77.229,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "धुंध",
+   "start_s": 77.229,
+   "end_s": 77.52,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "में",
+   "start_s": 77.52,
+   "end_s": 77.665,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "अगर",
+   "start_s": 77.665,
+   "end_s": 78.102,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "रेडियो",
+   "start_s": 78.102,
+   "end_s": 78.539,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "कहे",
+   "start_s": 78.539,
+   "end_s": 78.831,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "'हम",
+   "start_s": 79.567,
+   "end_s": 79.801,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "हैं",
+   "start_s": 79.801,
+   "end_s": 79.879,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "ना'",
+   "start_s": 79.879,
+   "end_s": 80.035,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "तो",
+   "start_s": 81.232,
+   "end_s": 81.369,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "रेडियो",
+   "start_s": 81.369,
+   "end_s": 81.778,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "बंद",
+   "start_s": 81.778,
+   "end_s": 82.051,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "करना",
+   "start_s": 82.051,
+   "end_s": 82.46,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "लाइट",
+   "start_s": 83.547,
+   "end_s": 84.267,
+   "speaker": "N",
+   "line_id": "n11"
+  },
+  {
+   "word": "नहीं",
+   "start_s": 84.267,
+   "end_s": 84.748,
+   "speaker": "N",
+   "line_id": "n11"
+  }
+ ],
+ "captions": [
+  {
+   "start_s": 0.16,
+   "end_s": 1.321,
+   "text": "धुंध वाली रात,",
+   "line_id": "n1"
+  },
+  {
+   "start_s": 1.331,
+   "end_s": 3.602,
+   "text": "गाड़ी की हेडलाइट कभी बंद मत करना।",
+   "line_id": "n1"
+  },
+  {
+   "start_s": 3.612,
+   "end_s": 4.886,
+   "text": "क्योंकि धुंध में जो चलते हैं,",
+   "line_id": "n2"
+  },
+  {
+   "start_s": 4.896,
+   "end_s": 6.695,
+   "text": "वो सिर्फ़ अँधेरे में चलते हैं।",
+   "line_id": "n2"
+  },
+  {
+   "start_s": 6.705,
+   "end_s": 9.222,
+   "text": "हाईवे के पेट्रोल पंप\nरात भर जगमगाते हैं।",
+   "line_id": "n3"
+  },
+  {
+   "start_s": 9.232,
+   "end_s": 11.217,
+   "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता।",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 11.227,
+   "end_s": 12.097,
+   "text": "पीछे की सीट पर,",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 12.107,
+   "end_s": 13.702,
+   "text": "कोई न कोई ज़रूर बैठता है।",
+   "line_id": "n4"
+  },
+  {
+   "start_s": 13.712,
+   "end_s": 14.954,
+   "text": "आज रात तुम अकेले हो।",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 14.964,
+   "end_s": 15.911,
+   "text": "करनाल बाईपास।",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 15.921,
+   "end_s": 17.533,
+   "text": "पीछे की सीट ख़ाली है।",
+   "line_id": "n5"
+  },
+  {
+   "start_s": 17.543,
+   "end_s": 19.206,
+   "text": "रात के दो बजकर दस मिनट।",
+   "line_id": "r1"
+  },
+  {
+   "start_s": 19.216,
+   "end_s": 20.611,
+   "text": "आप सुन रहे हैं धुंध एफ़एम।",
+   "line_id": "r1"
+  },
+  {
+   "start_s": 20.621,
+   "end_s": 21.517,
+   "text": "धुंध में अकेले हैं?",
+   "line_id": "r1"
+  },
+  {
+   "start_s": 21.527,
+   "end_s": 22.372,
+   "text": "हम हैं ना।",
+   "line_id": "r1"
+  },
+  {
+   "start_s": 22.382,
+   "end_s": 22.998,
+   "text": "पाजी,",
+   "line_id": "t1"
+  },
+  {
+   "start_s": 23.008,
+   "end_s": 24.115,
+   "text": "किलोमीटर सैंतालीस।",
+   "line_id": "t1"
+  },
+  {
+   "start_s": 24.125,
+   "end_s": 25.902,
+   "text": "कोई मेरे ट्रक के साथ साथ दौड़ रहा है।",
+   "line_id": "t1"
+  },
+  {
+   "start_s": 25.912,
+   "end_s": 27.062,
+   "text": "अस्सी की स्पीड पे।",
+   "line_id": "t1"
+  },
+  {
+   "start_s": 27.072,
+   "end_s": 28.518,
+   "text": "शीशा मत खोलना पाजी।",
+   "line_id": "r2"
+  },
+  {
+   "start_s": 28.528,
+   "end_s": 29.582,
+   "text": "हम हैं ना।",
+   "line_id": "r2"
+  },
+  {
+   "start_s": 29.592,
+   "end_s": 30.085,
+   "text": "भैया,",
+   "line_id": "w1"
+  },
+  {
+   "start_s": 30.095,
+   "end_s": 32.539,
+   "text": "मेरे शीशे पर हथेलियों के निशान हैं...",
+   "line_id": "w1"
+  },
+  {
+   "start_s": 32.549,
+   "end_s": 33.607,
+   "text": "अंदर की तरफ़ से।",
+   "line_id": "w1"
+  },
+  {
+   "start_s": 33.617,
+   "end_s": 34.733,
+   "text": "घबराइए मत दीदी।",
+   "line_id": "r3"
+  },
+  {
+   "start_s": 34.743,
+   "end_s": 36.046,
+   "text": "हम हैं ना।",
+   "line_id": "r3"
+  },
+  {
+   "start_s": 36.056,
+   "end_s": 37.013,
+   "text": "और फिर,",
+   "line_id": "n6"
+  },
+  {
+   "start_s": 37.023,
+   "end_s": 39.472,
+   "text": "रेडियो ने तुम्हारा नाम लिया।",
+   "line_id": "n6"
+  },
+  {
+   "start_s": 39.482,
+   "end_s": 41.707,
+   "text": "किलोमीटर सैंतालीस वाले भाई साहब...",
+   "line_id": "r4"
+  },
+  {
+   "start_s": 41.717,
+   "end_s": 43.345,
+   "text": "आपकी बैटरी कम है।",
+   "line_id": "r4"
+  },
+  {
+   "start_s": 43.355,
+   "end_s": 44.995,
+   "text": "हेडलाइट बंद कर दीजिए।",
+   "line_id": "r4"
+  },
+  {
+   "start_s": 45.005,
+   "end_s": 46.09,
+   "text": "बस दो मिनट।",
+   "line_id": "r4"
+  },
+  {
+   "start_s": 46.1,
+   "end_s": 47.46,
+   "text": "हम हैं ना।",
+   "line_id": "r4"
+  },
+  {
+   "start_s": 47.64,
+   "end_s": 48.963,
+   "text": "तुमने रेडियो देखा।",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 48.973,
+   "end_s": 50.254,
+   "text": "डिस्प्ले पर लिखा था,",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 50.264,
+   "end_s": 52.401,
+   "text": "ज़ीरो ज़ीरो पॉइंट ज़ीरो।",
+   "line_id": "n7"
+  },
+  {
+   "start_s": 52.411,
+   "end_s": 53.098,
+   "text": "पाजी...",
+   "line_id": "t2"
+  },
+  {
+   "start_s": 53.108,
+   "end_s": 54.487,
+   "text": "लाइट मत बुझाना।",
+   "line_id": "t2"
+  },
+  {
+   "start_s": 54.497,
+   "end_s": 56.765,
+   "text": "ये रेडियो वाला कभी 'मैं' नहीं कहता।",
+   "line_id": "t2"
+  },
+  {
+   "start_s": 56.775,
+   "end_s": 58.299,
+   "text": "'हम' कहता है।",
+   "line_id": "t2"
+  },
+  {
+   "start_s": 58.479,
+   "end_s": 60.845,
+   "text": "और तभी वो आवाज़ स्पीकर से नहीं आई।",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 60.855,
+   "end_s": 62.485,
+   "text": "पीछे की ख़ाली सीट से आई,",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 62.495,
+   "end_s": 64.514,
+   "text": "बहुत धीमी आवाज़ में।",
+   "line_id": "n8"
+  },
+  {
+   "start_s": 64.524,
+   "end_s": 66.952,
+   "text": "लाइट बंद कर दो।",
+   "line_id": "x1"
+  },
+  {
+   "start_s": 67.032,
+   "end_s": 69.077,
+   "text": "हेडलाइट की रोशनी के ठीक बाहर,",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 69.087,
+   "end_s": 69.918,
+   "text": "धुंध में,",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 69.928,
+   "end_s": 71.637,
+   "text": "बहुत सारे लोग खड़े हैं।",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 71.651,
+   "end_s": 73.935,
+   "text": "सब तुम्हारी तरफ़ देख रहे हैं।",
+   "line_id": "n9"
+  },
+  {
+   "start_s": 73.945,
+   "end_s": 76.657,
+   "text": "बैटरी में दो मिनट बचे हैं।",
+   "line_id": "n10"
+  },
+  {
+   "start_s": 76.937,
+   "end_s": 79.431,
+   "text": "इस धुंध में अगर रेडियो कहे,",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 79.567,
+   "end_s": 80.635,
+   "text": "'हम हैं ना'...",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 81.232,
+   "end_s": 83.06,
+   "text": "तो रेडियो बंद करना।",
+   "line_id": "n11"
+  },
+  {
+   "start_s": 83.547,
+   "end_s": 84.788,
+   "text": "लाइट नहीं।",
+   "line_id": "n11"
+  }
+ ],
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "N",
+   "text": "धुंध वाली रात, गाड़ी की हेडलाइट कभी बंद मत करना।",
+   "start_s": 0.13,
+   "end_s": 3.354,
+   "scene_id": "hook"
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "text": "क्योंकि धुंध में जो चलते हैं, वो सिर्फ़ अँधेरे में चलते हैं।",
+   "start_s": 3.582,
+   "end_s": 6.48,
+   "scene_id": "hook"
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "text": "हाईवे के पेट्रोल पंप रात भर जगमगाते हैं।",
+   "start_s": 6.675,
+   "end_s": 9.007,
+   "scene_id": "hook"
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता। पीछे की सीट पर, कोई न कोई ज़रूर बैठता है।",
+   "start_s": 9.202,
+   "end_s": 13.39,
+   "scene_id": "hook"
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "text": "आज रात तुम अकेले हो। करनाल बाईपास। पीछे की सीट ख़ाली है।",
+   "start_s": 13.682,
+   "end_s": 17.188,
+   "scene_id": "hook"
+  },
+  {
+   "id": "r1",
+   "speaker": "R",
+   "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।",
+   "start_s": 17.513,
+   "end_s": 22.092,
+   "scene_id": "radio"
+  },
+  {
+   "id": "t1",
+   "speaker": "T",
+   "text": "पाजी, किलोमीटर सैंतालीस। कोई मेरे ट्रक के साथ-साथ दौड़ रहा है। अस्सी की स्पीड पे।",
+   "start_s": 22.352,
+   "end_s": 26.847,
+   "scene_id": "radio"
+  },
+  {
+   "id": "r2",
+   "speaker": "R",
+   "text": "शीशा मत खोलना पाजी। हम हैं ना।",
+   "start_s": 27.042,
+   "end_s": 29.302,
+   "scene_id": "radio"
+  },
+  {
+   "id": "w1",
+   "speaker": "W",
+   "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।",
+   "start_s": 29.562,
+   "end_s": 33.392,
+   "scene_id": "radio"
+  },
+  {
+   "id": "r3",
+   "speaker": "R",
+   "text": "घबराइए मत दीदी। हम हैं ना।",
+   "start_s": 33.587,
+   "end_s": 35.526,
+   "scene_id": "radio"
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "text": "और फिर, रेडियो ने तुम्हारा नाम लिया।",
+   "start_s": 36.026,
+   "end_s": 39.052,
+   "scene_id": "radio"
+  },
+  {
+   "id": "r4",
+   "speaker": "R",
+   "text": "किलोमीटर सैंतालीस वाले भाई साहब... आपकी बैटरी कम है। हेडलाइट बंद कर दीजिए। बस दो मिनट। हम हैं ना।",
+   "start_s": 39.452,
+   "end_s": 46.91,
+   "scene_id": "radio"
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "text": "तुमने रेडियो देखा। डिस्प्ले पर लिखा था, ज़ीरो ज़ीरो पॉइंट ज़ीरो।",
+   "start_s": 47.61,
+   "end_s": 51.981,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "t2",
+   "speaker": "T",
+   "text": "पाजी... लाइट मत बुझाना। ये रेडियो वाला कभी 'मैं' नहीं कहता। 'हम' कहता है।",
+   "start_s": 52.381,
+   "end_s": 57.749,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "text": "और तभी वो आवाज़ स्पीकर से नहीं आई। पीछे की ख़ाली सीट से आई, बहुत धीमी आवाज़ में।",
+   "start_s": 58.449,
+   "end_s": 64.194,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "x1",
+   "speaker": "R",
+   "text": "लाइट बंद कर दो।",
+   "start_s": 64.494,
+   "end_s": 66.402,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "text": "हेडलाइट की रोशनी के ठीक बाहर, धुंध में, बहुत सारे लोग खड़े हैं। सब तुम्हारी तरफ़ देख रहे हैं।",
+   "start_s": 67.002,
+   "end_s": 73.415,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "text": "बैटरी में दो मिनट बचे हैं।",
+   "start_s": 73.915,
+   "end_s": 76.107,
+   "scene_id": "reveal"
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "text": "इस धुंध में अगर रेडियो कहे, 'हम हैं ना'... तो रेडियो बंद करना। लाइट नहीं।",
+   "start_s": 76.907,
+   "end_s": 84.798,
+   "scene_id": "reveal"
+  }
+ ],
+ "knocks": [],
+ "cues": [],
+ "audio_cues": []
+}

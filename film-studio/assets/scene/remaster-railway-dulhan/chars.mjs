@@ -1,12 +1,12 @@
 // chars.mjs: cyclist (side/front/rear rigs), dulhan, groom in sehra, face close-ups, wedding card, train.
 import { createCanvas, clamp, lerp, hash, noise, rgba, glowAt, text, W0 } from './lib.mjs';
-const FS = '/root/film-studio/film-studio';
+const FS = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '');
 const { drawToon, CAST } = await import(FS + '/assets/kits/remake-toon/toon.mjs');
 
 const DARK = '#04070b';
 // his identity: a dark woollen topi with a pom-pom and a mustard muffler whose tail streams behind him
 export const MUFF = [176, 128, 40];
-function mufflerTail(ctx, nx, ny, dir, ph, w, len = 0.55, a = 1) {
+export function mufflerTail(ctx, nx, ny, dir, ph, w, len = 0.55, a = 1) {
   // y-up rig units; dir = -1 streams toward -x
   const pts = []; for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push([nx + dir * u * len, ny - 0.02 - u * 0.05 + Math.sin(ph * 1.7 - u * 5) * 0.035 * u]); }
   ctx.strokeStyle = rgba(MUFF, 0.85 * a); ctx.lineCap = 'round';
@@ -19,8 +19,8 @@ export function ik(h, f, a, b, dir) {
   const th = Math.atan2(dy, dx); const al = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
   return [h[0] + a * Math.cos(th + dir * al), h[1] + a * Math.sin(th + dir * al)];
 }
-function L(ctx, pts, w) { ctx.lineWidth = w; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke(); }
-function C(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+export function L(ctx, pts, w) { ctx.lineWidth = w; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke(); }
+export function C(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
 
 // ---------- cyclist, side view ----------
 export const RIG = { rw: 0.34, rear: [-0.52, 0.34], front: [0.53, 0.34], bb: [-0.04, 0.3], crank: 0.17, thigh: 0.46, shin: 0.46, uarm: 0.33, farm: 0.31 };

@@ -6,15 +6,15 @@ import { devText, hangingBulb } from '../kit/sets.mjs';
 const OUT = '#2a1810';
 const ease = easeInOut;
 const SHADOW = 'rgba(60,32,24,0.52)';
-function camOf(env, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) {
+export function camOf(env, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) {
   const p = ease(env.p);
   return { x: lerp(x0, x1, p), y: lerp(y0, y1, p), zoom: lerp(z0, z1, p), shakeX: env.shakeX * 0.5, shakeY: env.shakeY * 0.5 };
 }
 const txt = (x, s, px, py, size, col = '#2a1810') => devText(x, s, px, py, size, col, { stroke: 'rgba(0,0,0,0)', lw: 0 });
 
 // ---------------- new day assets ----------------
-function daySky(x, { top = '#7fbde8', bot = '#f6e6c0' } = {}) { x.fillStyle = linear(x, 0, -300, 0, 1300, [[0, top], [1, bot]]); x.fillRect(-400, -400, W + 800, H + 800); glow(x, 120, 260, 520, '255,240,190', 0.55); }
-function haveliRow(x, y, { seed = 3, cols = ['#e7c08a', '#d99a7a', '#f0d6a2', '#c9a27c'], h = 520 } = {}) {
+export function daySky(x, { top = '#7fbde8', bot = '#f6e6c0' } = {}) { x.fillStyle = linear(x, 0, -300, 0, 1300, [[0, top], [1, bot]]); x.fillRect(-400, -400, W + 800, H + 800); glow(x, 120, 260, 520, '255,240,190', 0.55); }
+export function haveliRow(x, y, { seed = 3, cols = ['#e7c08a', '#d99a7a', '#f0d6a2', '#c9a27c'], h = 520 } = {}) {
   const r = mulberry32(seed); let px = -300;
   while (px < W + 300) {
     const w = 220 + r() * 160, hh = h * (0.7 + r() * 0.5), col = cols[Math.floor(r() * cols.length)];
@@ -29,53 +29,53 @@ function haveliRow(x, y, { seed = 3, cols = ['#e7c08a', '#d99a7a', '#f0d6a2', '#
     px += w;
   }
 }
-function ground(x, y, { col = '#dcb985', far = '#e8cfa2' } = {}) { x.fillStyle = linear(x, 0, y, 0, H + 300, [[0, far], [1, col]]); x.fillRect(-400, y, W + 800, H + 600 - y); }
-function laundry(x, t, y = 260) {
+export function ground(x, y, { col = '#dcb985', far = '#e8cfa2' } = {}) { x.fillStyle = linear(x, 0, y, 0, H + 300, [[0, far], [1, col]]); x.fillRect(-400, y, W + 800, H + 600 - y); }
+export function laundry(x, t, y = 260) {
   x.strokeStyle = '#3a2a1a'; x.lineWidth = 4; x.beginPath(); x.moveTo(-300, y); x.quadraticCurveTo(540, y + 90, 1400, y - 20); x.stroke();
   const cols = ['#d84a4a', '#f2c84a', '#4a8ad8', '#ffffff', '#5ab070', '#e88ab0'];
   for (let i = 0; i < 9; i++) { const px = -120 + i * 150, py = y + 40 * Math.sin((i / 8) * Math.PI) + 8; const sw = Math.sin(t * 1.5 + i) * 0.05; x.save(); x.translate(px, py); x.rotate(sw); rrect(x, -50, 0, 100, 150 + (i % 3) * 30, 6); fillStroke(x, cols[i % cols.length], OUT, 4); x.restore(); }
 }
 // shadow of a standing figure on the ground; sun low on the left, shadows fall right
-function castShadow(x, footX, footY, s, { lag = 0, alpha = 1, k = -0.7, d = -0.42, seated = false } = {}) {
+export function castShadow(x, footX, footY, s, { lag = 0, alpha = 1, k = -0.7, d = -0.42, seated = false } = {}) {
   x.save(); x.globalAlpha = alpha; x.translate(footX + lag, footY); x.transform(1, 0, k, d, 0, 0);
   if (seated) { x.fillStyle = SHADOW; ellipse(x, 0, -720 * s, 80 * s, 95 * s); x.fill(); rrect(x, -110 * s, -620 * s, 220 * s, 380 * s, 60 * s); x.fill(); rrect(x, -100 * s, -280 * s, 360 * s, 120 * s, 40 * s); x.fill(); }
   else drawSilhouette(x, 0, -520 * s, s, { color: SHADOW, rim: 'rgba(0,0,0,0)' });
   x.restore();
 }
-function legs(x, cx, gy, s, { col = '#3a4a6a', shoe = '#2a1c14', skin = SKIN.brown, skirt = null, step = 0 } = {}) {
+export function legs(x, cx, gy, s, { col = '#3a4a6a', shoe = '#2a1c14', skin = SKIN.brown, skirt = null, step = 0 } = {}) {
   // legs from hip (gy-300s) to feet (gy)
   x.save(); x.translate(cx, gy); x.scale(s, s);
   for (const sd of [-1, 1]) { const st = sd * step * 30; rrect(x, sd * 50 - 32 + st, -300, 64, 290, 26); fillStroke(x, skirt ? skin : col, OUT, 5); ellipse(x, sd * 56 + st + sd * 10, -10, 50, 24); fillStroke(x, shoe, OUT, 5); }
   if (skirt) { poly(x, [[-140, -330], [140, -330], [170, -170], [-170, -170]]); fillStroke(x, skirt, OUT, 5); }
   x.restore();
 }
-function fig(x, c, cx, gy, s, o = {}) { // full figure standing at ground y
+export function fig(x, c, cx, gy, s, o = {}) { // full figure standing at ground y
   legs(x, cx, gy, s, o); drawCharacter(x, c, cx, gy - 1000 * s, s, o.opts || {});
 }
-function plaits(x, cx, cy, s, col = '#1d120c') {
+export function plaits(x, cx, cy, s, col = '#1d120c') {
   x.save(); x.translate(cx, cy); x.scale(s, s);
   for (const sd of [-1, 1]) { for (let i = 0; i < 6; i++) { ellipse(x, sd * (104 + i * 2), 40 + i * 36, 26 - i * 1.5, 22); fillStroke(x, col, OUT, 4); } rrect(x, sd * 116 - 14, 250, 28, 18, 6); fillStroke(x, '#e84a6a', OUT, 3); }
   x.restore();
 }
-const chhavi = (o = {}) => ({ hair: 'braid', skin: SKIN.light, clothes: '#9cc8e8', blush: true, eyes: { size: 1.08 }, mouth: 'neutral', ...o });
-const bhalla = (o = {}) => ({ hair: 'bald_white', skin: SKIN.old, clothes: '#f4f2ea', glasses: '#4a3020', mustache: 'thin', mouth: 'smile', eyes: { lids: 0.15 }, blush: false, ...o });
-const mummy = (o = {}) => ({ hair: 'braid', skin: SKIN.brown, type: 'saree', clothes: '#b8402a', pallu: '#e0703a', border: '#f0c040', sindoor: true, bindi: '#c0141a', mouth: 'neutral', ...o });
-function drawChhavi(x, c, cx, cy, s, opts) { plaits(x, cx, cy, s); drawCharacter(x, chhavi(c), cx, cy, s, opts); }
-function coat(x, cx, cy, s) { // doctor's coat lapels + stethoscope over drawCharacter body
+export const chhavi = (o = {}) => ({ hair: 'braid', skin: SKIN.light, clothes: '#9cc8e8', blush: true, eyes: { size: 1.08 }, mouth: 'neutral', ...o });
+export const bhalla = (o = {}) => ({ hair: 'bald_white', skin: SKIN.old, clothes: '#f4f2ea', glasses: '#4a3020', mustache: 'thin', mouth: 'smile', eyes: { lids: 0.15 }, blush: false, ...o });
+export const mummy = (o = {}) => ({ hair: 'braid', skin: SKIN.brown, type: 'saree', clothes: '#b8402a', pallu: '#e0703a', border: '#f0c040', sindoor: true, bindi: '#c0141a', mouth: 'neutral', ...o });
+export function drawChhavi(x, c, cx, cy, s, opts) { plaits(x, cx, cy, s); drawCharacter(x, chhavi(c), cx, cy, s, opts); }
+export function coat(x, cx, cy, s) { // doctor's coat lapels + stethoscope over drawCharacter body
   x.save(); x.translate(cx, cy); x.scale(s, s);
   for (const sd of [-1, 1]) { poly(x, [[sd * 20, 150], [sd * 120, 200], [sd * 70, 420]]); fillStroke(x, '#e6e4dc', OUT, 4); }
   x.strokeStyle = '#2a2a30'; x.lineWidth = 9; x.beginPath(); x.moveTo(-60, 160); x.quadraticCurveTo(-80, 330, 0, 360); x.quadraticCurveTo(80, 330, 60, 160); x.stroke();
   ellipse(x, 0, 370, 22, 22); fillStroke(x, '#b8bcc4', OUT, 4);
   x.restore();
 }
-function doorway(x, cx, gy, w, h, { col = '#6a3f22', inside = '#3a2418' } = {}) { rrect(x, cx - w / 2 - 30, gy - h - 30, w + 60, h + 30, 6); fillStroke(x, col, OUT, 6); x.fillStyle = inside; x.fillRect(cx - w / 2, gy - h, w, h); }
-function chalkPrint(x, px, py, s, a = 1) { // faint chalk-like footprint of a shadow
+export function doorway(x, cx, gy, w, h, { col = '#6a3f22', inside = '#3a2418' } = {}) { rrect(x, cx - w / 2 - 30, gy - h - 30, w + 60, h + 30, 6); fillStroke(x, col, OUT, 6); x.fillStyle = inside; x.fillRect(cx - w / 2, gy - h, w, h); }
+export function chalkPrint(x, px, py, s, a = 1) { // faint chalk-like footprint of a shadow
   x.save(); x.translate(px, py); x.scale(s, s); x.globalAlpha = a;
   x.fillStyle = 'rgba(90,70,80,0.30)'; ellipse(x, 0, 0, 60, 24); x.fill(); ellipse(x, 30, -14, 40, 16); x.fill();
   x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 3; x.setLineDash([8, 6]); ellipse(x, 0, 0, 64, 27); x.stroke(); x.setLineDash([]);
   x.restore();
 }
-function sunWash(x, a = 0.12) { x.save(); x.globalCompositeOperation = 'soft-light'; x.fillStyle = `rgba(255,200,120,${a})`; x.fillRect(-400, -400, W + 800, H + 800); x.restore(); }
+export function sunWash(x, a = 0.12) { x.save(); x.globalCompositeOperation = 'soft-light'; x.fillStyle = `rgba(255,200,120,${a})`; x.fillRect(-400, -400, W + 800, H + 800); x.restore(); }
 
 export default function spec(tl) {
   const L = Object.fromEntries(tl.lines.map((l) => [l.id, l]));

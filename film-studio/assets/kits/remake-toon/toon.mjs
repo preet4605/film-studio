@@ -16,7 +16,7 @@ export const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
 export const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const noise1 = (x) => { const i = Math.floor(x), f = x - i; const a = hash(i), b = hash(i + 1); const u = f * f * (3 - 2 * f); return a + (b - a) * u; };
 
-function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+export function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 export function mix(a, b, k) { const A = hexRgb(a), B = hexRgb(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(k)).toString(16).padStart(2, '0')).join(''); }
 export function rgba(h, a) { const [r, g, b] = hexRgb(h); return `rgba(${r},${g},${b},${a})`; }
 
@@ -34,21 +34,21 @@ export const CAST = {
 };
 
 // colour pipeline: optional tint (scene grade) and flat silhouette mode
-function makeC(st) {
+export function makeC(st) {
   if (st.flat) return () => st.flat.fill;
   const tc = st.tint?.color, tk = st.tint?.k ?? 0;
   return (hex) => (tk > 0 ? mix(hex, tc, tk) : hex);
 }
 
 // Two-pass compound shape: thick ink stroke pass then fill pass -> clean outer outline.
-function blob(ctx, paths, fill, line, lw) {
+export function blob(ctx, paths, fill, line, lw) {
   ctx.save();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   if (line) { ctx.strokeStyle = line; ctx.lineWidth = lw * 2; for (const p of paths) { ctx.beginPath(); p(ctx); ctx.stroke(); } }
   ctx.fillStyle = fill; for (const p of paths) { ctx.beginPath(); p(ctx); ctx.fill(); }
   ctx.restore();
 }
-function tube(ctx, pts, width, fill, line, lw) {
+export function tube(ctx, pts, width, fill, line, lw) {
   ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const path = () => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); if (pts.length === 3) ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); else for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); };
   if (line) { ctx.strokeStyle = line; ctx.lineWidth = width + lw * 2; path(); ctx.stroke(); }
@@ -58,7 +58,7 @@ function tube(ctx, pts, width, fill, line, lw) {
 const ell = (x, y, rx, ry, rot = 0) => (c) => c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2);
 
 // head outline: round, slightly fuller cheeks, soft chin (head radius ~100)
-function headPath(c, R = 1) {
+export function headPath(c, R = 1) {
   c.moveTo(0, -100 * R);
   c.bezierCurveTo(58 * R, -100 * R, 94 * R, -62 * R, 94 * R, -6 * R);
   c.bezierCurveTo(94 * R, 52 * R, 56 * R, 96 * R, 0, 98 * R);
@@ -185,7 +185,7 @@ export function drawToon(ctx, spec, st = {}) {
 }
 
 // ------------------------------------------------------------------ head --
-function drawHead(ctx, spec, st, C, line, lw) {
+export function drawHead(ctx, spec, st, C, line, lw) {
   const t = st.t ?? 0;
   const turn = st.turn ?? 0; // -1..1 fake 3/4 turn (features slide)
   const fx = turn * 26;
@@ -302,7 +302,7 @@ export function drawDrop(ctx, x, y, r, line = INK) {
   ctx.restore();
 }
 
-function drawFace(ctx, spec, st, C, line, lw, fx) {
+export function drawFace(ctx, spec, st, C, line, lw, fx) {
   const t = st.t ?? 0;
   const eyes = st.eyes ?? 'open';
   const [gx, gy] = st.gaze ?? [0, 0];
@@ -361,7 +361,7 @@ function drawFace(ctx, spec, st, C, line, lw, fx) {
 }
 const turn = (st) => st.turn ?? 0;
 
-function drawMouth(ctx, st, C, line, lw, fx, my) {
+export function drawMouth(ctx, st, C, line, lw, fx, my) {
   const m = st.mouth ?? 'smile';
   const talk = clamp(st.talk ?? 0);
   const mx = fx * 1.1;

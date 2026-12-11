@@ -2,7 +2,7 @@
 // Slams in with a scale punch, shake, flash and chromatic split, then holds over the horror shot. Card 3 hits hardest.
 // Draw it as an overlay after the light pass (shot.over / spec.post). Pair each slam with a heavy hit sound and a spec.hits entry.
 // o: { t: seconds since the slam, n: 1|2|3, title, text, keys: [words in yellow], y: centre line, dur: hold before fade (s), canvas }
-import { W, H, clamp, smooth, noise1, chroma, FONT } from '../kit/core.mjs';
+import { W, H, clamp, smooth, noise1, chroma, FONT } from '../../kit/core.mjs';
 
 const easeOut = (p) => 1 - Math.pow(1 - p, 3);
 

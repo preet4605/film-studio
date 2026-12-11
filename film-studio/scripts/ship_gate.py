@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""ship_gate.py: the one gate every reel passes before hosting or POSTING.md. Exit 1 on any FAIL, with the reason.
+
+  tools/ship_gate.sh films/<name>/ship.json [--push] [--skip-whisper]
+
+ship.json (all paths absolute or relative to the json):
+  {"slug": "bore-reel-v2c", "kind": "original"|"remake", "light": "night"|"day", "video": "out/reel.mp4",
+   "script": "script.txt", "timeline": "timeline.json", "posting": "POSTING.md",
+   "pace_band": [2.9, 3.6], "key_words": ["बोरिंग"], "variety": {"subgenre": "tech/app horror", "format": "storyteller", "ending": "instruction"},
+   "reel_gate": ["--night", "--max", "90", "--voice", "out/voice.wav", "--sfx", "out/sfx.wav", "--threat", "0-3.6", "--cover", "c.jpg", "--cover-t", "3.6", "--gates", "GATES.md"],
+   "cover": "out/cover.jpg", "cover_t": 3.6, "twist_t": 58.0, "cover_text_y": [560, 700], "cover_no_twist": "what the cover shows and why it gives nothing away",
+   "review": ["contact-sheet.png", "frames/"], "listen_log": "listen.md",
+   "src_dir": ".", "assets_used": ["aashu", "aashu-bedroom-night"],
+   "source_audio": "creator.m4a" (remake only), "creator_audio": ["voice/chalisa_love.wav"] (audio that is not ours: must never be in the library)}
+
+Checks (each prints PASS/FAIL/WARN with the measured reason):
+ 1 script   banned slop words; "इस <place> में" only on DAY; variety vs the last 3 shipped (references/variety.json); 2-4 voice cues
+ 2 voice    Whisper large-v3-turbo on the delivered audio vs the script, per line; key words heard; pace in band; remake audio byte-identical
+ 3 sync     every caption starts within 0.15 s of its heard first word; shot cuts land on the line map (caption/scene/beat edges)
+ 4 picture  reel_gate.py: luma band, threat windows seen, black cap, no frozen frame > 1 s, camera speed; plus depth-parallax share
+ 5 sound    reel_gate.py: -17 LUFS, -1.5 dBTP, bed under voice, hits, dead air; an earshot listen log newer than the video
+ 6 cover    frame from the first 20%; before the twist; text inside y 420-1500; a written no-twist note
+ 7 caption  1-8 words, exactly 3 hashtags (POSTING.md)
+ 8 review   contact sheet and per-line frames exist and are newer than the video
+ 9 library  every reel source file and own sound is in assets/INDEX.json with a thumb (auto-registers what is missing), assets_used exist;
+            then syncs the durable copy (and with --push commits and pushes the library)
+10 rights   no creator/remake audio and no keys in the library; POSTING.md complete
+"""
+import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time, unicodedata
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DURABLE = '/mnt/project-files/film-studio'
+R = []
+def res(group, ok, name, detail, warn=False):
+    R.append((group, 'PASS' if ok else ('WARN' if warn else 'FAIL'), name, detail))
+def sh(*a, **k): return subprocess.run(list(a), capture_output=True, text=True, **k)
+def md5(p):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+def norm(s):
+    s = unicodedata.normalize('NFC', s.lower()); s = re.sub(r'[़ँंः]', '', s); return s
+
+BANNED = ['अजीब सी आवाज', 'रहस्यमयी', 'खौफनाक', 'डरावना माहौल', 'सन्नाटा छा गया', 'रूह कांप गई', 'रूह काप गई', 'खून जम गया', 'दिल धक-धक', 'कुछ तो गड़बड़ थी',
+          'कुछ तो गडबड थी', 'तभी कुछ ऐसा हुआ', 'होश उड़ गए', 'होश उड गए', 'क्या आप जानते हैं', 'कहानी यहीं खत्म नहीं होती', 'एक अजीब एहसास', 'अधेरा ही अधेरा',
+          'कमेंट करो', 'ajeeb si awaaz', 'rahasyamayi', 'khaufnaak', 'daravna mahaul', 'sannata chha gaya', 'rooh kaanp gayi', 'khoon jam gaya',
+          'kuch toh gadbad thi', 'tabhi kuch aisa hua', 'kya aap jaante hain', 'kahani yahin khatam nahi hoti', 'comment karo', '—']
+CUES = ['धीमी आवाज', 'धीरे से', 'कापती आवाज', 'फुसफुसा', 'जोर से', 'चीख', 'रोते हुए', 'हसते हुए', 'धीमे', 'भारी आवाज', 'कांपती आवाज']
+
+def script_lines(path):
+    out = []
+    for ln in open(path, encoding='utf-8'):
+        ln = ln.strip()
+        if not ln or ln.startswith('#') or ln.startswith('['): continue
+        parts = [p.strip() for p in ln.split('|')]
+        out.append(parts[-1] if len(parts) >= 3 else ln)
+    return out
+
+def check_script(c, P):
+    lines = script_lines(P(c['script'])); text = norm(' '.join(lines))
+    hits = [b for b in BANNED if norm(b) in text]
+    n_achanak = text.count(norm('अचानक'))
+    res('1 script', not hits and n_achanak <= 1, 'anti-slop', ('banned: ' + ', '.join(hits) if hits else 'none of the BIBLE section 3 list') + f'; अचानक x{n_achanak} (max 1)')
+    first = norm(lines[0]) if lines else ''
+    is_place = bool(re.match(r'^इस \S+ (में|मे)', first))
+    res('1 script', not (is_place and c['light'] != 'day'), '"इस <place> में" only on DAY', f'first line: {lines[0][:50] if lines else ""} ({c["light"]})')
+    cue = sum(text.count(norm(k)) for k in CUES) + len(re.findall(r'\((?:low|slow|whisper|fast|tense|shaking)[^)]*\)', open(P(c['script']), encoding='utf-8').read(), re.I))
+    if c['kind'] == 'remake': res('1 script', True, 'voice cues', 'remake: creator audio, not scored')
+    else: res('1 script', 2 <= cue <= 6, 'voice cues 2-4', f'{cue} spoken or marked cues found (need 2-4; up to 6 tolerated when marks repeat)')
+    vf = os.path.join(ROOT, 'references', 'variety.json'); v = c.get('variety')
+    if c['kind'] == 'remake': res('1 script', True, 'variety', 'remake: story is the creator\'s'); return
+    if not v: res('1 script', False, 'variety vs last 3', 'ship.json has no "variety" {subgenre, format, ending}'); return
+    recent = [r for r in (json.load(open(vf)) if os.path.exists(vf) else []) if r.get('slug') != c['slug']][-3:]
+    clash = [f"{r['slug']}:{k}" for r in recent for k in ('subgenre', 'format', 'ending') if norm(str(r.get(k, ''))) == norm(str(v.get(k, '')))]
+    res('1 script', not clash, 'variety vs last 3', ('same as ' + ', '.join(clash) if clash else f'differs from {[r["slug"] for r in recent] or "nothing recorded yet"}') + ' (references/variety.json)')
+
+def extract_audio(video, out):
+    if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(video): return out
+    sh('ffmpeg', '-y', '-v', 'error', '-i', video, '-vn', '-ac', '1', '-ar', '16000', out); return out
+
+def heard_words(wav, cache, skip):
+    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(wav): return json.load(open(cache))
+    if skip: return None
+    os.environ.setdefault('HF_HUB_OFFLINE', '1')
+    import soundfile as sf, torch
+    from transformers import pipeline
+    p = pipeline('automatic-speech-recognition', model='openai/whisper-large-v3-turbo', dtype=torch.float32, device='cpu')
+    x, sr = sf.read(wav); x = x.astype('float32'); heard = []; W, O = 8.0, 1.0; t0 = 0.0; dur = len(x) / sr
+    while t0 < dur:
+        a, b = max(0, t0 - O), min(dur, t0 + W + O)
+        r = p({'raw': x[int(a * sr):int(b * sr)], 'sampling_rate': sr}, return_timestamps='word', generate_kwargs={'language': 'hi', 'task': 'transcribe'})
+        for ch in r['chunks']:
+            s, e = ch['timestamp']; s = a + (s or 0); e = a + (e if e is not None else (s - a) + 0.3)
+            if t0 <= s < t0 + W or (t0 + W >= dur and s >= t0): heard.append([ch['text'].strip(), round(s, 3), round(e, 3)])
+        t0 += W
+    json.dump(heard, open(cache, 'w'), ensure_ascii=False); return heard
+
+def wn(w): return norm(re.sub(r'[*।,.!?…"“”‘’\'\-—:;()]', '', w)).replace('ॉ', 'ा').strip()
+
+def align(script_words, heard):
+    import difflib
+    sn = [wn(w) for w in script_words]; hn = [wn(h[0]) for h in heard]
+    sm = difflib.SequenceMatcher(None, sn, hn, autojunk=False); m = {}
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == 'equal':
+            for k in range(i2 - i1): m[i1 + k] = (j1 + k, 1.0)
+        elif op == 'replace':
+            for k in range(min(i2 - i1, j2 - j1)):
+                r = difflib.SequenceMatcher(None, sn[i1 + k], hn[j1 + k]).ratio()
+                if r >= 0.5: m[i1 + k] = (j1 + k, r)
+    return m
+
+def energy_onset(wav):
+    import soundfile as sf, scipy.signal as ss
+    x, sr = sf.read(wav); b, a = ss.butter(4, [300 / (sr / 2), 3000 / (sr / 2)], 'band'); y = ss.filtfilt(b, a, x)
+    hop = int(sr * 0.01); e = np.sqrt(np.convolve(y ** 2, np.ones(hop * 3) / (hop * 3), 'same')[::hop]); return 20 * np.log10(e + 1e-9)
+
+def refine(ed, s0, s_end):
+    i0, i1 = int(max(0, s0 - 0.05) * 100), int((s0 + 1.2) * 100); seg = ed[i0:i1]
+    if len(seg) < 3: return s0
+    lo = np.percentile(seg, 10); hi = np.percentile(ed[i0:i1 + 100], 90); thr = lo + 0.5 * (hi - lo)
+    k = int(np.argmax(seg > thr)) if (seg > thr).any() else 0
+    return min((i0 + k) / 100, s_end - 0.2)
+
+def check_voice_sync(c, P, a, work):
+    video = P(c['video']); wav = extract_audio(video, os.path.join(work, 'gate_audio.wav'))
+    dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video).stdout)
+    if c['kind'] == 'remake' and c.get('source_audio'):
+        def adts(p): return hashlib.md5(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-c', 'copy', '-f', 'adts', '-'], capture_output=True).stdout).hexdigest()
+        s, d = adts(P(c['source_audio'])), adts(video)
+        res('2 voice', s == d, 'remake audio byte-identical', f'source {s[:12]} vs reel {d[:12]}')
+    tl = json.load(open(P(c['timeline']))) if c.get('timeline') else {}
+    caps = tl.get('captions') or [{'start_s': l['start_s'], 'end_s': l['end_s'], 'text_dev': l['text'], 'line_id': l['id']} for l in tl.get('lines', [])]
+    heard = heard_words(wav, os.path.join(work, 'gate_heard.json'), a.skip_whisper)
+    if heard is None:
+        res('2 voice', False, 'whisper transcript', 'skipped (--skip-whisper and no cached transcript): run without it'); res('3 sync', False, 'captions vs heard', 'needs the transcript'); return dur
+    # per line: words heard
+    lines = tl.get('lines', []); sw = [(li, w) for li, l in enumerate(lines) for w in l['text'].split() if wn(w)]
+    m = align([w for _, w in sw], heard); bad = []; keymiss = []
+    for li, l in enumerate(lines):
+        ks = [k for k, (lj, _) in enumerate(sw) if lj == li]; got = sum(1 for k in ks if k in m)
+        frac = got / max(1, len(ks))
+        if frac < 0.6: bad.append(f"{l['id']} {got}/{len(ks)}")
+        for k in ks:
+            w = wn(sw[k][1])
+            for kw in c.get('key_words', []):
+                if wn(kw) and wn(kw) in w and (k not in m or m[k][1] < 0.8):
+                    keymiss.append(f"{l['id']}: '{sw[k][1]}' heard '{heard[m[k][0]][0] if k in m else '-'}'")
+        mis = [f"{sw[k][1]}->{heard[m[k][0]][0]}" for k in ks if k in m and m[k][1] < 1.0 and len(wn(sw[k][1])) > 2]
+        if mis: R.append(('2 voice', 'NOTE', f"line {l['id']} near-miss words", ', '.join(mis[:6])))
+    res('2 voice', not bad, 'every line heard (Whisper turbo)', f'{len(lines) - len(bad)}/{len(lines)} lines >= 60% of words heard' + (f'; low: {", ".join(bad)}' if bad else ''))
+    if c.get('key_words'): res('2 voice', not keymiss, 'key words heard', '; '.join(keymiss) if keymiss else f'{c["key_words"]} heard every time')
+    if c['kind'] != 'remake' and lines:
+        nw = len(sw); lo, hi = c.get('pace_band', [2.9, 3.6]); inside = 0.0
+        for li in range(len(lines)):
+            hk = [m[k][0] for k, (lj, _) in enumerate(sw) if lj == li and k in m]
+            if hk: inside += heard[max(hk)][2] - heard[min(hk)][1]
+        span = (heard[-1][2] - heard[0][1]) if heard else dur
+        wps = nw / max(1, inside); res('2 voice', lo <= wps <= hi, 'pace inside lines', f'{wps:.2f} words/s inside lines ({inside:.1f} s of speech; {nw / max(1, span):.2f} over the whole span {span:.1f} s incl. pauses and silent beats; band {lo}-{hi}, originals 1.3x = 3.25)', warn=c.get('pace_warn_only', False))
+    # captions vs heard first word
+    ed = energy_onset(wav); cw = [(ci, w) for ci, cp in enumerate(caps) for w in (cp.get('text_dev') or cp.get('text', '')).split() if wn(w)]
+    m2 = align([w for _, w in cw], heard); drifts = []
+    for ci, cp in enumerate(caps):
+        ks = [k for k, (cj, _) in enumerate(cw) if cj == ci]; got = sorted(m2[k][0] for k in ks if k in m2)
+        if not got: continue
+        while len(got) > 1 and heard[got[1]][1] - min(heard[got[0]][2], heard[got[0]][1] + 0.6) > 0.8: got = got[1:]
+        first_k = min(k for k in ks if k in m2 and m2[k][0] == got[0]) if any(k in m2 and m2[k][0] == got[0] for k in ks) else ks[0]
+        hs = heard[got[0]][1] - 0.3 * ks.index(first_k)
+        hs = refine(ed, hs, heard[max(got)][2]); drifts.append((cp['start_s'] - hs, cp['start_s'], (cp.get('text') or '')[:30]))
+    over = [d for d in drifts if abs(d[0]) > 0.15]
+    med = float(np.median([abs(d[0]) for d in drifts])) if drifts else 0
+    res('3 sync', drifts and len(over) <= max(1, len(drifts) // 20), 'captions start on the heard word (<= 0.15 s)',
+        f'{len(drifts)} captions, median drift {med:.2f} s, {len(over)} over 0.15 s' + (': ' + '; '.join(f'{d[1]:.1f}s {d[0]:+.2f}' for d in sorted(over, key=lambda d: -abs(d[0]))[:6]) if over else ''))
+    # cuts on the line map
+    p = subprocess.run(['ffmpeg', '-v', 'info', '-i', video, '-vf', "select='gt(scene,0.32)',showinfo", '-f', 'null', '-'], capture_output=True, text=True)
+    cuts = [float(x) for x in re.findall(r'pts_time:([0-9.]+)', p.stderr)]
+    anchors = [x for cp in caps for x in (cp['start_s'], cp['end_s'])] + [s['start_s'] for s in tl.get('scenes', [])] + [b['t_s'] for s in tl.get('scenes', []) for b in s.get('beats', [])] + c.get('cut_anchors', [])
+    off = [t for t in cuts if not anchors or min(abs(t - x) for x in anchors) > 0.3]
+    res('3 sync', not cuts or len(off) <= 0.2 * len(cuts), 'cuts land on the line map', f'{len(cuts)} cuts, {len(off)} more than 0.3 s from a caption/scene/beat edge' + (': ' + ', '.join(f'{t:.1f}' for t in off[:8]) if off else ''), warn=True)
+    return dur
+
+def parallax(video):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'fps=5,scale=270:480,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
+    f = np.frombuffer(p.stdout, np.uint8).reshape(-1, 480, 270).astype(np.float32)
+    def shift(a, b):
+        A, B = np.fft.fft2(a - a.mean()), np.fft.fft2(b - b.mean()); r = A * np.conj(B); r /= np.abs(r) + 1e-6
+        cc = np.abs(np.fft.ifft2(r)); y, x = np.unravel_index(np.argmax(cc), cc.shape)
+        y = y - cc.shape[0] if y > cc.shape[0] // 2 else y; x = x - cc.shape[1] if x > cc.shape[1] // 2 else x; return np.array([x, y], float)
+    moving = depth = 0
+    for i in range(0, len(f) - 1):
+        a, b = f[i], f[i + 1]
+        if np.abs(a - b).mean() > 25: continue  # cut
+        top, bot = shift(a[40:200], b[40:200]), shift(a[300:460], b[300:460])
+        if np.abs(top).max() + np.abs(bot).max() == 0 and np.abs(a - b).mean() < 0.4: continue
+        moving += 1; depth += int(np.abs(top - bot).max() >= 1 or (np.abs(a[40:200] - b[40:200]).mean() > 1.3 * np.abs(a[300:460] - b[300:460]).mean() + 0.3) or (np.abs(a[300:460] - b[300:460]).mean() > 1.3 * np.abs(a[40:200] - b[40:200]).mean() + 0.3))
+    return depth, moving
+
+def check_reel_gate(c, P, dur):
+    args = [P(x) if isinstance(x, str) and ('/' in x or x.endswith(('.wav', '.jpg', '.md', '.mp4'))) and not x.startswith('-') else str(x) for x in c.get('reel_gate', [])]
+    if c['kind'] == 'remake' and '--remake' not in args: args.append('--remake')
+    p = sh(sys.executable, os.path.join(ROOT, 'scripts', 'reel_gate.py'), '--video', P(c['video']), *args, cwd=P('.'))
+    for ln in p.stdout.splitlines():
+        m = re.match(r'\s*(PASS|FAIL|WARN)\s+(.+?)\s{2,}(.*)', ln)
+        if not m: continue
+        st, name, det = m.groups(); g = '5 sound' if re.search(r'loud|peak|range|hit|bed|dead|stem', name) else ('6 cover' if 'cover' in name else ('8 review' if 'GATES' in name or 'manual' in name else '4 picture'))
+        R.append((g, st, name, det))
+    if not any(r[0] == '4 picture' for r in R): res('4 picture', False, 'reel_gate.py', (p.stdout + p.stderr)[-300:])
+    d, mv = parallax(P(c['video']))
+    res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'depth motion (top and bottom of frame move differently) in {d}/{mv} moving frame pairs = {100 * d / max(1, mv):.0f}% (need >= 40%)')
+    ll = c.get('listen_log'); ok = ll and os.path.exists(P(ll)) and os.path.getmtime(P(ll)) >= os.path.getmtime(P(c['video'])) - 60
+    res('5 sound', bool(ok), 'earshot listen pass logged', f'{ll} newer than the video' if ok else f'no listen log newer than the video ({ll or "none given"}): run the earshot listen pass and write what was heard')
+
+def check_cover(c, P, dur):
+    ct, tw = c.get('cover_t'), c.get('twist_t')
+    res('6 cover', ct is not None and ct <= 0.2 * dur, 'cover frame from the first 20%', f'{ct} s of {dur:.1f} s = {100 * (ct or 0) / dur:.0f}%')
+    res('6 cover', ct is not None and tw is not None and ct < tw, 'cover before the twist', f'cover {ct} s, twist {tw} s')
+    ys = c.get('cover_text_y', [])
+    if c.get('cover') and os.path.exists(P(c['cover'])):  # measure the caption block: bright white + key yellow rows
+        from PIL import Image
+        im = np.asarray(Image.open(P(c['cover'])).convert('RGB').resize((1080, 1920))).astype(int); r_, g_, b_ = im[..., 0], im[..., 1], im[..., 2]
+        m = ((r_ > 220) & (g_ > 170) & (b_ < 110)) | ((r_ > 240) & (g_ > 240) & (b_ > 240)); rows = np.where(m.sum(1) > 25)[0]
+        if len(rows): ys = [int(rows.min()), int(rows.max())]
+    res('6 cover', bool(ys) and min(ys) >= 410 and max(ys) <= 1510, 'cover text inside y 420-1500', f'text rows y {ys} (measured on the cover; 10 px tolerance)')
+    res('6 cover', bool(c.get('cover_no_twist', '').strip()) and os.path.exists(P(c.get('cover', '') or '/nonexistent')), 'no twist object (manual tick)', c.get('cover_no_twist', 'missing: write what the cover shows and why it gives nothing away'))
+
+def check_caption(c, P):
+    t = open(P(c['posting']), encoding='utf-8').read() if c.get('posting') and os.path.exists(P(c['posting'])) else ''
+    cap = re.search(r'^Caption:\s*(.+)$', t, re.M); tags = re.search(r'^Hashtags:\s*(.+)$', t, re.M)
+    words = [w for w in re.sub(r'[^\w\s\']', ' ', cap.group(1)).split()] if cap else []
+    res('7 caption', cap and 1 <= len(words) <= 8, 'caption 1-8 words', f'"{cap.group(1).strip() if cap else "none"}" = {len(words)} words')
+    n = len(re.findall(r'#\w+', tags.group(1))) if tags else 0
+    res('7 caption', n == 3, 'exactly 3 hashtags', tags.group(1).strip() if tags else 'no Hashtags: line')
+    return t
+
+def check_review(c, P):
+    v = os.path.getmtime(P(c['video'])); need = c.get('review', [])
+    bad = [r for r in need if not os.path.exists(P(r)) or os.path.getmtime(P(r)) < v - 60]
+    res('8 review', need and not bad, 'contact sheet + per-line frames looked at', f'{len(need) - len(bad)}/{len(need)} present and newer than the video' + (f'; stale or missing: {bad}' if bad else ''))
+
+def index(): return json.load(open(os.path.join(ROOT, 'assets', 'INDEX.json')))
+
+def mirror(src, dst, skip=('node_modules',)):
+    """Copy new or changed files src -> dst and delete files gone from src (no rsync in this container)."""
+    n_cp = n_rm = 0; keep = set()
+    for d, dirs, fs in os.walk(src):
+        dirs[:] = [x for x in dirs if x not in skip]
+        for f in fs:
+            s = os.path.join(d, f); rel = os.path.relpath(s, src); t = os.path.join(dst, rel); keep.add(rel)
+            if not os.path.exists(t) or os.path.getsize(t) != os.path.getsize(s) or os.path.getmtime(t) < os.path.getmtime(s) - 1:
+                os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy2(s, t); n_cp += 1
+    for d, dirs, fs in os.walk(dst):
+        dirs[:] = [x for x in dirs if x not in skip]
+        for f in fs:
+            t = os.path.join(d, f)
+            if os.path.relpath(t, dst) not in keep: os.remove(t); n_rm += 1
+    return n_cp, n_rm
+
+def check_library(c, P, a):
+    d = index(); names = {x['name']: x for x in d['assets']}
+    miss = [n for n in c.get('assets_used', []) if n not in names or not names[n].get('thumb') or not os.path.exists(os.path.join(ROOT, names[n]['thumb']))]
+    res('9 library', not miss, 'assets used are in the library with a thumb', f'{len(c.get("assets_used", []))} named' + (f'; missing: {miss}' if miss else ''))
+    src = P(c.get('src_dir', '.')); creator = {md5(P(x)) for x in c.get('creator_audio', []) if os.path.exists(P(x))}
+    have = {}
+    for f in glob.glob(os.path.join(ROOT, 'assets', '**', '*'), recursive=True):
+        if os.path.isfile(f) and f.endswith(('.mjs', '.py')): have.setdefault(md5(f), f)
+    files = [f for f in sorted(glob.glob(os.path.join(src, '*.mjs')) + glob.glob(os.path.join(src, '*.py'))) if os.path.getsize(f) < 2_000_000]
+    new = [f for f in files if md5(f) not in have]
+    kit = os.path.join(ROOT, 'assets', 'scene', f"{c['slug']}-kit")
+    if new:
+        os.makedirs(kit, exist_ok=True); fns = []
+        for f in new:
+            shutil.copy2(f, kit); fns += [f"{os.path.basename(f)}#{n}" for n in re.findall(r'^(?:export )?(?:async )?function (\w+)|^def (\w+)', open(f, encoding='utf-8', errors='ignore').read(), re.M) for n in n if n]
+        th = os.path.join(kit, 'thumb.jpg')
+        sh('ffmpeg', '-y', '-v', 'error', '-ss', str(c.get('cover_t', 1.0)), '-i', P(c['video']), '-frames:v', '1', '-vf', 'scale=360:640', th)
+        e = {'name': f"{c['slug']}-kit", 'type': 'scene', 'tags': ['reel kit', c['light'], c['kind'], c['slug']], 'from': c['slug'], 'path': os.path.relpath(kit, ROOT), 'thumb': os.path.relpath(th, ROOT),
+             'variants': [], 'notes': f'Auto-registered by ship_gate {time.strftime("%Y-%m-%d")}: {len(new)} source files. Functions: ' + ', '.join(fns[:80])}
+        d['assets'] = [x for x in d['assets'] if x['name'] != e['name']] + [e]; json.dump(d, open(os.path.join(ROOT, 'assets', 'INDEX.json'), 'w'), ensure_ascii=False, indent=1)
+    res('9 library', True, 'reel sources and own sound registered', f'{len(files)} source files; {len(files) - len(new)} already in the library' + (f'; auto-registered {len(new)} into {os.path.relpath(kit, ROOT)} ({", ".join(os.path.basename(f) for f in new[:8])})' if new else ''))
+    nothumb = [x['name'] for x in index()['assets'] if not x.get('thumb') or not os.path.exists(os.path.join(ROOT, x['thumb']))]
+    res('9 library', not nothumb, 'every library entry has a thumb', f'{len(index()["assets"])} entries' + (f'; no thumb: {nothumb[:10]}' if nothumb else ''))
+    # durable copy + push
+    if os.path.isdir(DURABLE):
+        try: n_cp, n_rm = mirror(os.path.join(ROOT, 'assets'), os.path.join(DURABLE, 'assets')); ok, msg = True, f'{DURABLE}/assets ({n_cp} copied, {n_rm} removed)'
+        except OSError as e: ok, msg = False, f'{DURABLE}/assets: {e}'
+        res('9 library', ok, 'durable copy synced', msg)
+    else: res('9 library', False, 'durable copy synced', f'{DURABLE} not mounted')
+    if a.push:
+        sh('git', '-C', ROOT, 'add', 'assets', 'scripts', 'tools', 'references')
+        cm = sh('git', '-C', ROOT, 'commit', '-m', f"library: ship_gate {c['slug']}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+        br = sh('git', '-C', ROOT, 'rev-parse', '--abbrev-ref', 'HEAD').stdout.strip(); pu = sh('git', '-C', ROOT, 'push', '-u', 'origin', br)
+        res('9 library', pu.returncode == 0, 'library pushed', f'{br}: ' + ((cm.stdout.splitlines() or ['nothing new'])[0][:80]) + ('' if pu.returncode == 0 else f' | push failed: {pu.stderr[-160:]}'))
+    return creator
+
+KEYPAT = re.compile(r'(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?key|secret|token)\s*[=:]\s*["\'][A-Za-z0-9_\-]{24,}["\'])', re.I)
+def check_rights(c, P, creator, posting):
+    lib = os.path.join(ROOT, 'assets'); bad_audio = []; keys = []
+    for f in glob.glob(os.path.join(lib, '**', '*'), recursive=True):
+        if not os.path.isfile(f) or 'node_modules' in f: continue
+        if f.endswith(('.wav', '.mp3', '.m4a', '.aac', '.flac', '.ogg', '.mp4')) and md5(f) in creator: bad_audio.append(os.path.relpath(f, ROOT))
+        if f.endswith(('.mjs', '.js', '.py', '.json', '.md', '.sh', '.txt')) and os.path.getsize(f) < 3_000_000 and KEYPAT.search(open(f, encoding='utf-8', errors='ignore').read()): keys.append(os.path.relpath(f, ROOT))
+    res('10 rights', not bad_audio, 'no creator/remake audio in the library', f'checked against {len(creator)} creator files' + (f'; FOUND: {bad_audio}' if bad_audio else ''))
+    res('10 rights', not keys, 'no keys in the library', 'pattern scan clean' if not keys else f'key-like strings in {keys[:5]} (not printed)')
+    need = {'reel URL': r'(?i)reel url:\s*https://', 'cover URL': r'(?i)cover url:\s*https://', 'caption': r'(?m)^Caption:', 'hashtags': r'(?m)^Hashtags:', 'is_ai_generated': r'is_ai_generated'}
+    miss = [k for k, p in need.items() if not re.search(p, posting)]
+    res('10 rights', not miss, 'POSTING.md complete', 'reel URL, cover URL, caption, hashtags, is_ai_generated' if not miss else f'missing: {miss}')
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('config'); ap.add_argument('--push', action='store_true'); ap.add_argument('--skip-whisper', action='store_true')
+    a = ap.parse_args(); c = json.load(open(a.config)); base = os.path.dirname(os.path.abspath(a.config))
+    P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
+    work = os.path.join(base, '.gate'); os.makedirs(work, exist_ok=True)
+    t0 = time.time()
+    check_script(c, P)
+    dur = check_voice_sync(c, P, a, work)
+    check_reel_gate(c, P, dur)
+    check_cover(c, P, dur)
+    posting = check_caption(c, P)
+    check_review(c, P)
+    creator = check_library(c, P, a)
+    check_rights(c, P, creator, posting)
+    R.sort(key=lambda r: int(r[0].split()[0]))
+    for g, st, n, dt in R: print(f'{st:4}  {g:10}  {n:44}  {dt}')
+    fails = [r for r in R if r[1] == 'FAIL']
+    out = {'config': os.path.abspath(a.config), 'video': P(c['video']), 'when': time.strftime('%Y-%m-%d %H:%M:%S'), 'seconds': round(time.time() - t0), 'results': R, 'pass': not fails}
+    json.dump(out, open(P(c['video']) + '.ship.json', 'w'), ensure_ascii=False, indent=1)
+    if not fails and c.get('variety'):  # the next script's variety check reads this
+        vf = os.path.join(ROOT, 'references', 'variety.json'); os.makedirs(os.path.dirname(vf), exist_ok=True)
+        rec = [r for r in (json.load(open(vf)) if os.path.exists(vf) else []) if r.get('slug') != c['slug']] + [dict(slug=c['slug'], **c['variety'])]
+        json.dump(rec, open(vf, 'w'), ensure_ascii=False, indent=1)
+    print(f"\nSHIP GATE: {'PASS' if not fails else 'FAIL'}  ({len(R) - len(fails)} ok, {len(fails)} FAIL)  {c['slug']}  -> {P(c['video'])}.ship.json")
+    if fails: print('Fix before hosting or POSTING.md:\n' + '\n'.join(f'  - [{g}] {n}: {dt}' for g, _, n, dt in fails))
+    sys.exit(1 if fails else 0)
+
+if __name__ == '__main__': main()

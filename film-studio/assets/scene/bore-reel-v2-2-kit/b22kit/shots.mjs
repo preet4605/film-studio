@@ -17,13 +17,13 @@ const MOON = '135,160,230';
 const cam = (env, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) => { const p = ease(env.p); return { x: lerp(x0, x1, p), y: lerp(y0, y1, p), zoom: lerp(z0, z1, p) * (1 + 0.04 * (env.hit || 0)), shakeX: env.shakeX, shakeY: env.shakeY }; };
 
 // ---------- the room, side-on (new set: almirah left, shelf with Dadi's recorder, window right, bed with the dark gap under it) ----------
-function almirah(x, ax = 40, ay = 300, aw = 330, ah = 880) {
+export function almirah(x, ax = 40, ay = 300, aw = 330, ah = 880) {
   rrect(x, ax, ay, aw, ah, 8); fillStroke(x, '#5a4a52', OUT, 6);
   rrect(x, ax + 14, ay + 14, aw / 2 - 20, ah - 60, 6); fillStroke(x, '#62525a', OUT, 4); rrect(x, ax + aw / 2 + 6, ay + 14, aw / 2 - 20, ah - 60, 6); fillStroke(x, '#62525a', OUT, 4);
   for (const hx of [ax + aw / 2 - 18, ax + aw / 2 + 18]) { rrect(x, hx - 5, ay + ah * 0.45, 10, 60, 4); x.fillStyle = '#b8a070'; x.fill(); }
   rrect(x, ax + 40, ay - 60, 120, 60, 6); fillStroke(x, '#4a3a2e', OUT, 4); // suitcase on top
 }
-function roomWall(x, t, o = {}) {
+export function roomWall(x, t, o = {}) {
   wall(x, { col: o.wallCol || '#626a8c' });
   curtainWindow(x, o.winX ?? 720, o.winY ?? 240, 300, 560, { gap: o.gap ?? 70, dawn: o.dawn || 0 });
   if (o.almirah !== false) almirah(x);
@@ -31,12 +31,12 @@ function roomWall(x, t, o = {}) {
   if (o.shelf !== false) { x.save(); x.translate(o.shelfX ?? 520, o.shelfY ?? 900); x.scale(0.72, 0.72); radioShelf(x, { t, state: o.tape || 'off', level: o.level || 0 }); x.restore(); }
   x.fillStyle = '#3e3448'; x.fillRect(-500, 1150, W + 1000, 40); // skirting
 }
-function floor(x, y = 1190, col = '#4a4258') {
+export function floor(x, y = 1190, col = '#4a4258') {
   poly(x, [[-600, y], [W + 600, y], [W + 900, H + 500], [-900, H + 500]]); x.fillStyle = col; x.fill();
   x.strokeStyle = 'rgba(0,0,0,0.28)'; x.lineWidth = 4; for (let i = -8; i < 16; i++) { x.beginPath(); x.moveTo(i * 120, y); x.lineTo(i * 260 - 700, H + 500); x.stroke(); }
 }
 // bed side-on: mattress top at y, the black gap underneath (where it lives), sheet edge hanging
-function bedSide(x, t, o = {}) {
+export function bedSide(x, t, o = {}) {
   const y = o.y ?? 1240, x0 = o.x0 ?? -200, x1 = o.x1 ?? 860, slide = o.slide || 0;
   x.fillStyle = '#05060a'; x.fillRect(x0 + 20, y + 90, x1 - x0 - 40, 230); // the gap
   for (const lx of [x0 + 40, x1 - 60]) { rrect(x, lx, y + 90, 40, 240, 4); fillStroke(x, '#3a2a22', OUT, 4); }
@@ -53,9 +53,9 @@ function bedSide(x, t, o = {}) {
 const dust = (x, t, y0 = 700, h = 700, a = 0.35) => { x.fillStyle = `rgba(200,212,255,${a})`; for (let i = 0; i < 20; i++) { const qx = (i * 97 + t * 10 * (1 + (i % 3))) % (W + 200) - 100, qy = y0 + ((i * 53 + t * 7) % h); x.beginPath(); x.arc(qx, qy, 1.5 + (i % 3), 0, 6.28); x.fill(); } };
 const moonBeam = (x, a = 0.55) => lamp(x, 760, 1350, 900, MOON, a, 'moon');
 // Aashu sitting up in bed (side-on room, small): head origin
-function aashuSit(x, px, py, s, o = {}) { x.save(); x.translate(px, py); x.scale(s, s); aashuUpper(x, { arms: o.arms || 'phone' }); aashuHead(x, { t: o.t, eyes: o.eyes, brows: o.brows, mouth: o.mouth, mouthOpen: o.mouthOpen, tremble: o.tremble, handMouth: o.handMouth, tears: o.tears, sweat: o.sweat, bowShake: o.bowShake, pressed: o.pressed }); x.restore(); }
+export function aashuSit(x, px, py, s, o = {}) { x.save(); x.translate(px, py); x.scale(s, s); aashuUpper(x, { arms: o.arms || 'phone' }); aashuHead(x, { t: o.t, eyes: o.eyes, brows: o.brows, mouth: o.mouth, mouthOpen: o.mouthOpen, tremble: o.tremble, handMouth: o.handMouth, tears: o.tears, sweat: o.sweat, bowShake: o.bowShake, pressed: o.pressed }); x.restore(); }
 
-function stickerText(ctx, a, text, sq = 1, liked = false) { // the comment-reply sticker; sq squashes it for the flip
+export function stickerText(ctx, a, text, sq = 1, liked = false) { // the comment-reply sticker; sq squashes it for the flip
   if (a <= 0.01) return;
   ctx.save(); ctx.globalAlpha = a; const x0 = 150, y0 = 300, w = 780, h = 190;
   ctx.translate(0, y0 + h / 2); ctx.scale(1, Math.max(0.02, sq)); ctx.translate(0, -(y0 + h / 2));

@@ -1,6 +1,6 @@
 // node stills.mjs out_dir scale t1 t2 ... (times in s)  -> PNGs
 import { writeFileSync, mkdirSync } from 'node:fs';
-const FS = '/root/film-studio/film-studio';
+const FS = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '');
 const { createCanvas } = await import(FS + '/engine/lib/canvas.mjs');
 const { registerBundledFonts } = await import(FS + '/engine/scripts/render_and_lint.mjs');
 registerBundledFonts();

@@ -1,7 +1,7 @@
 // Aashu (आशु): small pink checked dress, pink bow on her head, black bob. Drawn from scratch for "Boring reel".
 // Head centre at (0,0), same scale as kit drawHead (head ~190 px wide at scale 1).
-import { ellipse, rrect, poly, fillStroke, linear, radial, clamp, noise1 } from '../kit/core.mjs';
-import { drawHead, SKIN } from '../kit/chars.mjs';
+import { ellipse, rrect, poly, fillStroke, linear, radial, clamp, noise1 } from '../../kit/core.mjs';
+import { drawHead, SKIN } from '../../kit/chars.mjs';
 
 const OUT = '#2a1810';
 export const PINK = '#f3a0c2', PINK_D = '#d45f8e', COLLAR = '#fbf1ee', HAIR = '#16100c', BOW = '#ff7fb1', BOW_D = '#c9467d';

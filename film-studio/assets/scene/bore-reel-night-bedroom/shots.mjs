@@ -12,8 +12,8 @@ const cam = (env, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) => { const p = ease(en
 const PHONE_C = '205,222,255';
 
 // ---------------- set pieces (new library assets) ----------------
-function wall(x, { col = '#5a5f80' } = {}) { x.fillStyle = col; x.fillRect(-500, -500, W + 1000, H + 1000); }
-function fairyLights(x, pts, t, { on = 1, seed = 4, dead = 0.5, r = 9 } = {}) {
+export function wall(x, { col = '#5a5f80' } = {}) { x.fillStyle = col; x.fillRect(-500, -500, W + 1000, H + 1000); }
+export function fairyLights(x, pts, t, { on = 1, seed = 4, dead = 0.5, r = 9 } = {}) {
   // string of small bulbs; about half are dead, two stutter. Light: the bulbs themselves (warm)
   x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; x.quadraticCurveTo((ax + bx) / 2, Math.max(ay, by) + 60, bx, by); }
@@ -30,7 +30,7 @@ function fairyLights(x, pts, t, { on = 1, seed = 4, dead = 0.5, r = 9 } = {}) {
     keep(x, 'ellipse', px, py, r * 1.6, r * 1.6, '255,190,110'); lamp(x, px, py + 20, 90, '255,175,100', 0.35 * a);
   }
 }
-function curtainWindow(x, wx, wy, ww, wh, { gap = 60, moon = 1, dawn = 0, noSky = false } = {}) {
+export function curtainWindow(x, wx, wy, ww, wh, { gap = 60, moon = 1, dawn = 0, noSky = false } = {}) {
   // window with heavy curtains and one gap. Light: moon (cold blue) or dawn (grey-blue) through the gap
   const sky = dawn > 0 ? `rgb(${lerp(40, 150, dawn)},${lerp(52, 165, dawn)},${lerp(90, 190, dawn)})` : '#2a3a70';
   if (!noSky) { x.fillStyle = sky; x.fillRect(wx, wy, ww, wh); }
@@ -44,21 +44,21 @@ function curtainWindow(x, wx, wy, ww, wh, { gap = 60, moon = 1, dawn = 0, noSky 
   keep(x, 'rect', wx + ww / 2 - gap / 2, wy, gap, wh);
   lamp(x, wx + ww / 2, wy + wh * 0.5, wh * 1.1, dawn ? '175,190,220' : '130,155,225', (dawn ? 0.9 : 0.55) * (moon || 1), 'moon');
 }
-function poster(x, px, py, w, h, c1, c2) { rrect(x, px, py, w, h, 4); x.fillStyle = c1; x.fill(); x.fillStyle = c2; ellipse(x, px + w * 0.5, py + h * 0.42, w * 0.28, h * 0.22); x.fill(); x.fillRect(px + w * 0.15, py + h * 0.75, w * 0.7, 10); }
-function roomWall(x, t, o = {}) {
+export function poster(x, px, py, w, h, c1, c2) { rrect(x, px, py, w, h, 4); x.fillStyle = c1; x.fill(); x.fillStyle = c2; ellipse(x, px + w * 0.5, py + h * 0.42, w * 0.28, h * 0.22); x.fill(); x.fillRect(px + w * 0.15, py + h * 0.75, w * 0.7, 10); }
+export function roomWall(x, t, o = {}) {
   wall(x);
   curtainWindow(x, o.winX ?? 720, o.winY ?? 260, 300, 520, { gap: o.gap ?? 50, dawn: o.dawn || 0 });
   poster(x, 120, 300, 200, 270, '#4a5a7a', '#7a6a8a'); poster(x, 380, 380, 150, 200, '#6a4a5a', '#8a7a6a');
   fairyLights(x, [[40, 220], [360, 250], [700, 210], [1060, 240]], t, { on: o.fairy ?? 1, dead: 0.5 });
 }
-function bedBack(x, y = 1080) { // headboard + pillow + mattress top
+export function bedBack(x, y = 1080) { // headboard + pillow + mattress top
   rrect(x, -60, y - 380, W + 120, 420, 30); fillStroke(x, '#4a3a34', OUT, 6);
   rrect(x, -60, y - 30, W + 120, 900, 20); x.fillStyle = '#6b5a78'; x.fill();
   x.strokeStyle = 'rgba(0,0,0,0.25)'; x.lineWidth = 8; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(-60 + i * 230, y + 20); x.quadraticCurveTo(i * 230 + 60, y + 200, -40 + i * 250, y + 600); x.stroke(); }
 }
-function pillow(x, px, py, s = 1) { ellipse(x, px, py, 230 * s, 80 * s); fillStroke(x, '#7e7a96', OUT, 5); }
+export function pillow(x, px, py, s = 1) { ellipse(x, px, py, 230 * s, 80 * s); fillStroke(x, '#7e7a96', OUT, 5); }
 // phone screen content (drawn at origin, w x h)
-function screenUI(x, w, h, o = {}) {
+export function screenUI(x, w, h, o = {}) {
   x.save(); rrect(x, 0, 0, w, h, 14); x.clip();
   x.fillStyle = o.bg || '#0c0f18'; x.fillRect(0, 0, w, h);
   if (o.content) o.content(x, w, h);
@@ -71,7 +71,7 @@ function screenUI(x, w, h, o = {}) {
   if (o.battery != null) { x.font = `bold ${Math.round(w * 0.06)}px ${FONT}`; x.fillStyle = o.battery <= 4 ? '#ff5a4a' : '#ffd27a'; x.textAlign = 'right'; x.fillText(`${o.battery}%`, w * 0.94, h * 0.05); x.textAlign = 'left'; }
   x.restore();
 }
-function phoneFront(x, px, py, s, o = {}) { // phone held up facing camera
+export function phoneFront(x, px, py, s, o = {}) { // phone held up facing camera
   x.save(); x.translate(px, py); x.scale(s, s);
   rrect(x, -110, -200, 220, 400, 28); fillStroke(x, '#14161c', OUT, 6);
   x.save(); x.translate(-98, -186); screenUI(x, 196, 372, o); x.restore();
@@ -123,7 +123,7 @@ export function creatureHand(x, px, py, s, rot = 0, o = {}) {
     x.strokeStyle = 'rgba(10,8,6,0.9)'; x.beginPath(); x.moveTo(-2, 2); x.lineTo(1, -9); x.lineTo(-1, -15); x.stroke(); x.restore(); }
   x.restore();
 }
-function creatureEyes(x, px, py, s, open = 1, turn = 1) { // small wet glints: dark iris, one sharp highlight, a thin wet rim
+export function creatureEyes(x, px, py, s, open = 1, turn = 1) { // small wet glints: dark iris, one sharp highlight, a thin wet rim
   if (open <= 0.02) return;
   for (const sd of [-1, 1]) {
     const ex = px + sd * 34 * s * turn, r = 6.5 * s, hh = r * 0.62 * open;
@@ -135,21 +135,21 @@ function creatureEyes(x, px, py, s, open = 1, turn = 1) { // small wet glints: d
     glow(x, ex, py, 16 * s, '170,190,170', 0.2 * open);
   }
 }
-function breathPuff(x, px, py, t, period = 2.6, a = 0.35) {
+export function breathPuff(x, px, py, t, period = 2.6, a = 0.35) {
   const ph = (t % period) / period; if (ph > 0.7) return; const u = ph / 0.7;
   x.save(); x.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 4; i++) { const r = 30 + 90 * u + i * 16; x.fillStyle = radial(x, px + i * 10 * u, py - 60 * u - i * 18, r, [[0, `rgba(210,225,255,${a * (1 - u) * 0.5})`], [1, 'rgba(210,225,255,0)']]); x.fillRect(px - r * 2, py - 200, r * 4, 400); }
   x.restore();
 }
 // full-frame phone UI around an in-reel picture (drawn after the picture, before the light pass)
-function reelFrame(ctx, env, progress) {
+export function reelFrame(ctx, env, progress) {
   ctx.save();
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = 'rgba(40,90,140,0.16)'; ctx.globalCompositeOperation = 'screen'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
   for (let y = 0; y < H; y += 6) { ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(0, y, W, 2); }
   ctx.restore();
 }
-function reelUI(ctx, env, progress) { // drawn after the light pass so it stays readable
+export function reelUI(ctx, env, progress) { // drawn after the light pass so it stays readable
   ctx.save();
   ctx.lineWidth = 26; ctx.strokeStyle = '#05060a'; rrect(ctx, 13, 13, W - 26, H - 26, 60); ctx.stroke();
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(200,215,240,0.35)'; rrect(ctx, 30, 30, W - 60, H - 60, 48); ctx.stroke();
@@ -166,7 +166,7 @@ function reelUI(ctx, env, progress) { // drawn after the light pass so it stays 
   ctx.restore();
 }
 // Instagram-style comment-reply sticker (fictional handle)
-function sticker(ctx, a) {
+export function sticker(ctx, a) {
   if (a <= 0.01) return;
   ctx.save(); ctx.globalAlpha = a;
   const x0 = 150, y0 = 300, w = 780, h = 190;

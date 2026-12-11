@@ -1,7 +1,7 @@
 // Hanuman ji impact frame (v2.2): the moment the chalisa first plays. Devotional, not comic: a bold backlit silhouette (no drawn face),
 // standing tall, right hand raised in blessing (abhaya), gada resting on the left shoulder, tiered gold mukut, tail rising in an arc,
 // a gold halo, and a saffron-gold light burst with impact lines. Drawn in code, in the reel's 2D style.
-import { W, H, lerp, clamp, mulberry32, noise1 } from '../kit/core.mjs';
+import { W, H, lerp, clamp, mulberry32, noise1 } from '../../../kit/core.mjs';
 
 const GOLD = '#ffcf4a', GOLD_D = '#c98a10', BODY = '#6a1c04';
 
