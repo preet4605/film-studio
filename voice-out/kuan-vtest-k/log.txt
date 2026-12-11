@@ -1,0 +1,17 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_dev_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_dev_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_arjun_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_arjun_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_nikhil_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_nikhil_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_aman_h1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_aman_n3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_kiara_b1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_kiara_c1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_kiara_d1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_sana_b1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_sana_c1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/kt_sana_d1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/kuan-vtest-k/render_report.json
+
