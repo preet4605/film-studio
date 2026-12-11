@@ -24,6 +24,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -f "$SRC" ] && SRC=$(dirname "$SRC")
+SRC=$(cd "$SRC" && pwd); mkdir -p "$DEST"; DEST=$(cd "$DEST" && pwd)
 [ -f "$SRC/job.json" ] || { echo "no job.json in $SRC"; exit 2; }
 ID=$(python3 -c "import json,sys,os;j=json.load(open(sys.argv[1]+'/job.json'));print(str(j.get('id') or os.path.basename(os.path.abspath(sys.argv[1]))).strip().lower())" "$SRC")
 case "$ID" in *[!a-z0-9_-]*|'') echo "bad job id '$ID'"; exit 2;; esac
