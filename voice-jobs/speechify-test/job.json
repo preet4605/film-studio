@@ -1,0 +1,27 @@
+{
+  "id": "speechify-test",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "same-line_speechify_shlok",
+      "voice_id": "shlok",
+      "text": "दादा का एक ही नियम था। सुबह चार बजे कोई दरवाज़ा खटखटाए, तो उसकी दाढ़ी बनाओ, और बीच में कभी मत रुकना।"
+    },
+    {
+      "id": "same-line_speechify_kathan",
+      "voice_id": "kathan",
+      "text": "दादा का एक ही नियम था। सुबह चार बजे कोई दरवाज़ा खटखटाए, तो उसकी दाढ़ी बनाओ, और बीच में कभी मत रुकना।"
+    },
+    {
+      "id": "same-line_speechify_shlok_ssml-slow-low",
+      "voice_id": "shlok",
+      "ssml": "<speak><prosody rate=\"-15%\" pitch=\"-12%\">दादा का एक ही नियम था।<break time=\"900ms\"/>सुबह चार बजे कोई दरवाज़ा खटखटाए,<break time=\"500ms\"/>तो उसकी दाढ़ी बनाओ,<break time=\"700ms\"/>और बीच में<break time=\"400ms\"/>कभी मत रुकना।</prosody></speak>"
+    },
+    {
+      "id": "same-line_speechify_kathan_ssml-slow-low",
+      "voice_id": "kathan",
+      "ssml": "<speak><prosody rate=\"-15%\" pitch=\"-12%\">दादा का एक ही नियम था।<break time=\"900ms\"/>सुबह चार बजे कोई दरवाज़ा खटखटाए,<break time=\"500ms\"/>तो उसकी दाढ़ी बनाओ,<break time=\"700ms\"/>और बीच में<break time=\"400ms\"/>कभी मत रुकना।</prosody></speak>"
+    }
+  ],
+  "submitted_at": "2026-12-11T04:24:41Z"
+}
