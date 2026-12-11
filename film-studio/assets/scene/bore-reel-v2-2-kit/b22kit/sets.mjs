@@ -184,6 +184,6 @@ export function sticker(ctx, a) {
   ellipse(ctx, x0 + 60, y0 + 62, 30, 30); ctx.fillStyle = PINK; ctx.fill();
   ctx.save(); ctx.translate(x0 + 60, y0 + 78); ctx.scale(0.22, 0.22); bow(ctx, 0, -110, 1, 0.2); ctx.restore();
   ctx.font = `600 32px ${FONT}`; ctx.fillStyle = '#7a7a82'; ctx.fillText('Reply to aashu.raat_ko\'s comment', x0 + 110, y0 + 72);
-  ctx.font = `bold 50px ${FONT}, "Noto Color Emoji"`; ctx.fillStyle = '#111'; ctx.fillText('ye kya bore reel 😴', x0 + 50, y0 + 148);
+  ctx.font = `bold 50px ${FONT}, "Noto Color Emoji"`; ctx.fillStyle = '#111'; ctx.fillText('ye kya boring reel 😴', x0 + 50, y0 + 148);
   ctx.restore();
 }

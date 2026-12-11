@@ -53,8 +53,7 @@ export function cassetteRecorder(x, o = {}) {
   ellipse(x, 190, -96, 7, 7); x.fillStyle = on ? '#ff3a2a' : '#4a1410'; x.fill();
   if (on) { const lg = x.createRadialGradient(190, -96, 2, 190, -96, 30); lg.addColorStop(0, 'rgba(255,60,40,0.6)'); lg.addColorStop(1, 'rgba(255,60,40,0)'); x.fillStyle = lg; ellipse(x, 190, -96, 30, 30); x.fill(); }
   if (dial > 0) { const dg = x.createRadialGradient(100, 87, 10, 100, 87, 170); dg.addColorStop(0, `rgba(255,190,110,${0.28 * dial})`); dg.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = dg; ellipse(x, 100, 87, 170, 120); x.fill(); }
-  // Dadi's touches: an old Om sticker, a strip of tape on the corner
-  ellipse(x, -170, -70, 18, 18); fillStroke(x, '#e88a1a', OUT, 2.5); x.font = 'bold 20px "Noto Sans Devanagari", sans-serif'; x.fillStyle = '#7a1a10'; x.textAlign = 'center'; x.fillText('ॐ', -170, -63); x.textAlign = 'left';
+  // Dadi's touch: a strip of tape on the corner (no devotional mark anywhere on the recorder: the chalisa must stay a surprise)
   x.save(); x.translate(176, 104); x.rotate(-0.5); x.fillStyle = 'rgba(230,220,180,0.7)'; x.fillRect(-26, -9, 52, 18); x.restore();
   x.restore();
 }

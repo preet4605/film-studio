@@ -470,7 +470,7 @@ export default function spec(tl) {
       // pillow, playing low. The progress bar runs to the very end; on "लाइक" a heart pops; her old comment sticker flips to "poori dekhi ❤️".
       // Light: the phone (cold) on her face, the recorder's amber dial, moon gap behind
       start: 'n13', lead: 0.05, vig: 0.68,
-      over: (ctx, env) => { const t = env.t, f = clamp((t - FLIP) / 0.24), sq = Math.abs(Math.cos(f * Math.PI)); stickerText(ctx, smooth(env.lt / 0.25), f < 0.5 ? 'ye kya bore reel 😴' : 'poori dekhi ❤️', sq, f >= 0.5); },
+      over: (ctx, env) => { const t = env.t, f = clamp((t - FLIP) / 0.24), sq = Math.abs(Math.cos(f * Math.PI)); stickerText(ctx, smooth(env.lt / 0.25), f < 0.5 ? 'ye kya boring reel 😴' : 'poori dekhi ❤️', sq, f >= 0.5); },
       draw(ctx, env) {
         const t = env.t, prog = t < FULL ? lerp(0.55, 1, clamp((t - L.n13.start_s) / (FULL - L.n13.start_s))) : 1;
         const lk = t - LIKE, pop = lk < 0 ? 0 : lk < 0.12 ? lk / 0.12 * 1.35 : lerp(1.35, 1, clamp((lk - 0.12) / 0.15));
@@ -574,7 +574,7 @@ export default function spec(tl) {
     capY: 1600,
     fadeIn: 0.1,
     noCaptions: [[HAN, RET], [CUT, 999]],
-    keywords: { n1: ['aadha'], n2: ['do', 'sach'], n3: ['aadhi', '"bore."', 'poori'], n4: ['apna', 'kamra'], n5: ['seene', 'khurcha.'], n6: ['Pehla', 'roshni', 'skip'], n7: ['tez'], n8: ['chaadar', 'Doosra', 'chhod', 'skip'], n9: ['Aashu', 'awaaz'], m1: ['bore'], n10: ['bujh'], n11: ['aakhri,', 'teesra', 'bore', 'bhaagi.'], n12: ['atak'], n13: ['aakhir', 'like'], a2: ['poori'] },
+    keywords: { n1: ['aadha'], n2: ['do', 'sach'], n3: ['aadhi', '"boring."', 'poori'], n4: ['apna', 'kamra'], n5: ['seene', 'khurcha.'], n6: ['Pehla', 'roshni', 'skip'], n7: ['tez'], n8: ['chaadar', 'Doosra', 'chhod', 'skip'], n9: ['Aashu', 'awaaz'], m1: ['boring'], n10: ['bujh'], n11: ['aakhri,', 'teesra', 'boring', 'bhaagi.'], n12: ['atak'], n13: ['aakhir', 'like'], a2: ['poori'] },
     // 8 big hits only (shake ~8-10 px for 0.3 s; amt 0.55-0.65 x 16 px)
     hits: [
       { at: C1, amt: 0.5, len: 0.3 }, { at: SNAP, amt: 0.6, len: 0.35 }, { at: C2, amt: 0.5, len: 0.3 }, { at: DRAG, amt: 0.6, len: 0.35 },
