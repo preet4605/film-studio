@@ -516,6 +516,26 @@
    "notes": ""
   },
   {
+   "name": "hanuman-ji-impact-frame",
+   "type": "fx",
+   "tags": [
+    "hanuman ji",
+    "impact frame",
+    "devotional",
+    "saffron gold",
+    "gada",
+    "light burst",
+    "shock ring",
+    "relief beat",
+    "code drawn"
+   ],
+   "from": "bore-reel v2.2",
+   "path": "assets/fx/hanuman-ji-impact-frame/hankit",
+   "thumb": "assets/fx/hanuman-ji-impact-frame/th_fx.png",
+   "variants": [],
+   "notes": "hanumanImpact(x,{t,k}) in hanuman.mjs: backlit silhouette (no face drawn), abhaya hand, gold gada, tail, mukut, 28 rays, shock ring, white-gold flash then exp decay; hold 0.5-0.8 s on the first chalisa hit. han_test.mjs renders 3 test frames."
+  },
+  {
    "name": "light-shafts",
    "type": "fx",
    "tags": [
@@ -979,6 +999,28 @@
    "thumb": "assets/scene/bore-reel-v2-1-night-bedroom/th_scene.png",
    "variants": [],
    "notes": "Full v2.1 film code: 21 shots in a readable moonlit room (creature shots ~40 luma, <25% black), red lifts at 3 moments, sound.py (bed 15 dB under voice, 8 hits +6..+11, drops before cards, joint-click pulse, tape squeal/static, chalisa through tape_play). timeline.json is provisional. No voice or creator audio inside."
+  },
+  {
+   "name": "bore-reel-v2-2-kit",
+   "type": "scene",
+   "tags": [
+    "night bedroom",
+    "cassette recorder",
+    "tape runs out",
+    "cliffhanger ending",
+    "cassette speaker filter",
+    "small room",
+    "hinglish captions",
+    "rule cards title only",
+    "aashu",
+    "creature",
+    "like scene"
+   ],
+   "from": "bore-reel v2.2",
+   "path": "assets/scene/bore-reel-v2-2-kit/b22kit",
+   "thumb": "assets/scene/bore-reel-v2-2-kit/th_scene.png",
+   "variants": [],
+   "notes": "v2.2 code (no audio): radio.mjs cassetteRecorder with tape-pack window (o.tape, o.spin, o.window, o.pack, state stopped); sound.py speaker() chain HP 280 / LP 4500 / +4 dB at 1.5 kHz / tanh drive 1.5 / wow 0.3% flutter 0.12% / hiss -34 dB / small room taps 7-29 ms, RT60 0.25 s, wet 0.12; full-range blend on the impact frame; tape slow-down + hard stop. Chalisa and voices are NOT included."
   },
   {
    "name": "dhund-night-highway",
