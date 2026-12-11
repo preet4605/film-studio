@@ -1,0 +1,32 @@
+{
+  "id": "nanaji-v3-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "log.txt",
+    "nn_m1.wav",
+    "nn_m1_t1.wav",
+    "nn_m1_t2.wav",
+    "nn_m1_t3.wav",
+    "nn_o1.wav",
+    "nn_o1_t1.wav",
+    "nn_o1_t2.wav",
+    "nn_o1_t3.wav",
+    "nn_o2.wav",
+    "nn_o2_t1.wav",
+    "nn_o2_t2.wav",
+    "nn_o2_t3.wav",
+    "nn_o3.wav",
+    "nn_o3_t1.wav",
+    "nn_o3_t2.wav",
+    "nn_o3_t3.wav",
+    "render_report.json"
+  ],
+  "started": 1797025023.9688077,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797025043.0872715
+}

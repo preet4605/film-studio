@@ -1,0 +1,7 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/nn_o1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/nn_o2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/nn_m1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/nn_o3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nanaji-v3-k/render_report.json
+
