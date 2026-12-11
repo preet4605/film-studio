@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/choti-prime/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/choti-prime
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/s1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/s2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/s3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/x1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/x2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/choti-prime/render_report.json
+

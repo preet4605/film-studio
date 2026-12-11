@@ -1,0 +1,62 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime",
+  "counts": {
+    "total": 5,
+    "ok": 5,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "s1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime/s1.wav",
+      "attempts": 9,
+      "error": null
+    },
+    {
+      "id": "s2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime/s2.wav",
+      "attempts": 12,
+      "error": null
+    },
+    {
+      "id": "s3",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime/s3.wav",
+      "attempts": 9,
+      "error": null
+    },
+    {
+      "id": "x1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime/x1.wav",
+      "attempts": 9,
+      "error": null
+    },
+    {
+      "id": "x2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/choti-prime/x2.wav",
+      "attempts": 9,
+      "error": null
+    }
+  ]
+}

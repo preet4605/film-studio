@@ -1,0 +1,36 @@
+{
+  "id": "choti-prime",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "log.txt",
+    "render_report.json",
+    "s1.wav",
+    "s1_t1.wav",
+    "s1_t2.wav",
+    "s1_t3.wav",
+    "s2.wav",
+    "s2_t1.wav",
+    "s2_t2.wav",
+    "s2_t3.wav",
+    "s3.wav",
+    "s3_t1.wav",
+    "s3_t2.wav",
+    "s3_t3.wav",
+    "x1.wav",
+    "x1_t1.wav",
+    "x1_t2.wav",
+    "x1_t3.wav",
+    "x2.wav",
+    "x2_t1.wav",
+    "x2_t2.wav",
+    "x2_t3.wav"
+  ],
+  "started": 1796960918.3833864,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1796960980.22044
+}
