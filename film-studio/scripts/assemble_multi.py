@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """assemble_multi.py <project> <config.json>
-# config: {"tempo":1.3, "pause_scale":0.65 (originals standard pace, Dec 11 2026), "lines": {"<lid>": {"wav": path, "fx": "radio|phone|close|none", "gain_db": 0, "lufs": -18, "tempo": optional per-line override, "pause_scale": optional per-line override (mixed pace: setup 1.3/0.65, scares 1.0/1.0)}}, "tail_s": 0}
+# config: {"tempo":1.3, "pause_scale":0.65 (originals standard pace, Dec 11 2026), "lines": {"<lid>": {"wav": path, "fx": "radio|phone|close|none", "gain_db": 0, "lufs": -18, "tempo": optional per-line override, "pitch_st": optional pitch shift in semitones (formants move with it: +3 reads younger), "pause_scale": optional per-line override (mixed pace: setup 1.3/0.65, scares 1.0/1.0)}}, "tail_s": 0}
 Builds <project>/voice/voice.wav + timeline.json from script.txt using per-line WAVs from any provider.
 Word timings are spread over each trimmed line by grapheme weight (no provider gives word marks here)."""
 import json, sys, subprocess, re, importlib.util
@@ -42,7 +42,7 @@ for it in items:
     wav, dur, _ = v.prepare_line_audio(lid, lines_dir, src, words, is_whisper=False)
     target = lc.get("lufs", -18.0); g = target - lufs(wav) + lc.get("gain_db", 0)
     out = lines_dir / f"{lid}_final.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"{FX[lc.get('fx','none')]},atempo={lc.get('tempo', cfg.get('tempo', 1.0))},volume={g:.2f}dB,alimiter=limit=0.89",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"{FX[lc.get('fx','none')]},{'rubberband=pitch=%.5f,' % 2 ** (lc['pitch_st'] / 12) if lc.get('pitch_st') else ''}atempo={lc.get('tempo', cfg.get('tempo', 1.0))},volume={g:.2f}dB,alimiter=limit=0.89",
                     "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(out)], check=True)
     dur = v.ffprobe_duration(out)
     prepared[lid] = {"wav_path": out, "dur": dur, "words": align_words(it["text"], out, dur), "speaker": it["speaker_code"]}

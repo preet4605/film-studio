@@ -12,9 +12,11 @@ ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('script'
 ap.add_argument('--tempo', type=float, default=1.3); ap.add_argument('--pause', type=float, default=0.65)
 ap.add_argument('--slow', default='', help='per-line tempo for scare lines, e.g. n6=1.0,c1=1.0 (their pauses stay at 1.0)')
 ap.add_argument('--fx', default='', help='per-line fx, e.g. c1=close')
+ap.add_argument('--pitch', default='', help='per-line pitch shift in semitones, e.g. b1=3,d1=-1')
 a = ap.parse_args()
 slow = dict((k, float(v)) for k, v in (x.split('=') for x in a.slow.split(',') if x))
 fx = dict(x.split('=') for x in a.fx.split(',') if x)
+pitch = dict((k, float(v)) for k, v in (x.split('=') for x in a.pitch.split(',') if x))
 cfg = {'tempo': a.tempo, 'pause_scale': a.pause, 'tail_s': 0, 'lines': {}}; rows = []
 for ln in open(a.script, encoding='utf-8'):
     if '|' not in ln: continue
@@ -30,6 +32,7 @@ for ln in open(a.script, encoding='utf-8'):
         if best is None or score > best[0] + 1e-6: best = (score, t, miss)
     e = {'wav': best[1], 'fx': fx.get(lid, 'none'), 'lufs': -18}
     if lid in slow: e.update(tempo=slow[lid], pause_scale=1.0)
+    if lid in pitch: e['pitch_st'] = pitch[lid]
     cfg['lines'][lid] = e; rows.append((lid, os.path.basename(best[1]), best[0], best[2]))
 json.dump(cfg, open(a.cfg, 'w'), ensure_ascii=False, indent=1)
 for lid, f, s, miss in rows: print(f'{lid:4} {f:18} {s:.2f}  {", ".join(miss[:5])}')
