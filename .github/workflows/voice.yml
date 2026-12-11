@@ -1,0 +1,103 @@
+# Voice jobs: Kalpa / Fish Audio TTS with keys kept in repo secrets.
+# Start a job by pushing voice-jobs/<id>/job.json, or run "voice" by hand with a job id.
+# Output is committed back to the same branch under voice-out/<id>/ (WAVs, words.json, status.json, log.txt).
+name: voice
+
+on:
+  push:
+    paths:
+      - 'voice-jobs/**/job.json'
+      - 'voice-jobs/**/script.txt'
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Folder name under voice-jobs/ to run'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick jobs
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUT_JOB: ${{ github.event.inputs.job_id }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_JOB:-}" ]; then
+            ids="$INPUT_JOB"
+          else
+            if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+              files=$(git diff --name-only "$BEFORE" HEAD -- voice-jobs)
+            else
+              files=$(git show --name-only --pretty=format: HEAD -- voice-jobs)
+            fi
+            ids=$(printf '%s\n' "$files" | sed -n 's#^voice-jobs/\([^/]*\)/\(job\.json\|script\.txt\)$#\1#p' | sort -u | tr '\n' ' ')
+          fi
+          for id in $ids; do
+            case "$id" in *[!a-z0-9_-]*|'') echo "::error::bad job id '$id'"; exit 1;; esac
+            [ -f "voice-jobs/$id/job.json" ] || { echo "::error::voice-jobs/$id/job.json not found"; exit 1; }
+          done
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Jobs: ${ids:-none}"
+
+      - name: Install ffmpeg
+        if: steps.pick.outputs.ids != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+          ffmpeg -version | head -1
+
+      - name: Run voice jobs
+        id: run
+        if: steps.pick.outputs.ids != ''
+        env:
+          KALPA_API_KEY: ${{ secrets.KALPA_API_KEY }}
+          FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
+          IDS: ${{ steps.pick.outputs.ids }}
+        run: |
+          set -uo pipefail
+          fail=0
+          for id in $IDS; do
+            echo "::group::job $id"
+            python3 film-studio/scripts/voice_job.py "voice-jobs/$id" --out "voice-out/$id" || fail=1
+            echo "::endgroup::"
+            st=$(python3 -c "import json,sys;d=json.load(open('voice-out/$id/status.json'));print(d['status']+(': '+d['error'] if d.get('error') else ''))")
+            case "$st" in ok|dry_run) echo "job $id: $st";; *) echo "::error title=voice job $id::$st";; esac
+          done
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+
+      - name: Commit outputs
+        if: always() && steps.pick.outputs.ids != ''
+        env:
+          IDS: ${{ steps.pick.outputs.ids }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "voice-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for id in $IDS; do [ -d "voice-out/$id" ] && git add "voice-out/$id"; done
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -q -m "voice-out: $IDS"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::could not push voice-out"; exit 1
+
+      - name: Fail if a job failed
+        if: steps.run.outputs.fail == '1'
+        run: exit 1
