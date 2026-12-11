@@ -1,0 +1,200 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "nn_h1_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 404878
+    },
+    {
+      "id": "nn_h1_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 404878
+    },
+    {
+      "id": "nn_n1_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 53,
+      "bytes": 387534
+    },
+    {
+      "id": "nn_n1_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 53,
+      "bytes": 387534
+    },
+    {
+      "id": "nn_n2_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 82,
+      "bytes": 535758
+    },
+    {
+      "id": "nn_n2_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 82,
+      "bytes": 536718
+    },
+    {
+      "id": "nn_n3_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 535950
+    },
+    {
+      "id": "nn_n3_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 535950
+    },
+    {
+      "id": "nn_n4_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 55,
+      "bytes": 421262
+    },
+    {
+      "id": "nn_n4_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 55,
+      "bytes": 421262
+    },
+    {
+      "id": "nn_n5_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 105,
+      "bytes": 731598
+    },
+    {
+      "id": "nn_n5_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 105,
+      "bytes": 741198
+    },
+    {
+      "id": "nn_n6_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 406798
+    },
+    {
+      "id": "nn_n6_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 406798
+    },
+    {
+      "id": "nn_n7_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 306574
+    },
+    {
+      "id": "nn_n7_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 306574
+    },
+    {
+      "id": "nn_n8_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 77,
+      "bytes": 486798
+    },
+    {
+      "id": "nn_n8_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 77,
+      "bytes": 486798
+    },
+    {
+      "id": "nn_n9_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 102,
+      "bytes": 717198
+    },
+    {
+      "id": "nn_n9_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 102,
+      "bytes": 710478
+    },
+    {
+      "id": "nn_n10_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 460878
+    },
+    {
+      "id": "nn_n10_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 62,
+      "bytes": 460878
+    },
+    {
+      "id": "nn_n11_t1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 57,
+      "bytes": 419598
+    },
+    {
+      "id": "nn_n11_t2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 57,
+      "bytes": 419598
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
