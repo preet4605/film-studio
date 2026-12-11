@@ -1,0 +1,47 @@
+{
+  "id": "kuan-v3-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "kn_d1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "कुआँ नाम याद रख लेता है।"
+    },
+    {
+      "id": "kn_b1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "बंटी!"
+    },
+    {
+      "id": "kn_e1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "बंटी। बंटी। बंटी।"
+    },
+    {
+      "id": "kn_d2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "कुएँ।"
+    },
+    {
+      "id": "kn_c1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "मेरा नाम मुझे वापस दे दो।"
+    }
+  ],
+  "submitted_at": "2026-12-11T20:06:05Z"
+}
