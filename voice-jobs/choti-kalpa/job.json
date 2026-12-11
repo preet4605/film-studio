@@ -1,0 +1,333 @@
+{
+  "id": "choti-kalpa",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "h1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "इस घर की बहुओं के लिए,",
+        "एक ही नियम था।"
+      ],
+      "gaps_ms": [
+        900
+      ],
+      "takes": 3
+    },
+    {
+      "id": "s1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.1,
+      "rate": 0.9,
+      "beats": [
+        "रात को...",
+        "बाल खोलकर मत सोना।"
+      ],
+      "gaps_ms": [
+        800
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "मीरा तीसरी बहू थी।",
+        "पहली दो,",
+        "घरवाले कहते थे,",
+        "भाग गई थीं।"
+      ],
+      "gaps_ms": [
+        900,
+        500,
+        700
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n2",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "और हर रात,",
+        "सासू माँ दो थालियाँ,",
+        "ऊपर के बंद कमरे में ले जाती थीं।"
+      ],
+      "gaps_ms": [
+        600,
+        500
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n3",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "एक गर्म रात,",
+        "मीरा चोटी खोलकर सो गई।"
+      ],
+      "gaps_ms": [
+        600
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n4",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "आधी रात को,",
+        "कोई उसके बाल सँवारने लगा।",
+        "धीरे।",
+        "धीरे।"
+      ],
+      "gaps_ms": [
+        1000,
+        1100,
+        1100
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n5",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "उसे लगा राहुल है।",
+        "फिर,",
+        "राहुल के खर्राटे सुनाई दिए...",
+        "उसके सामने से।"
+      ],
+      "gaps_ms": [
+        1000,
+        700,
+        1300
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n6",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "और कान के पास,",
+        "किसी औरत ने कहा..."
+      ],
+      "gaps_ms": [
+        800
+      ],
+      "takes": 1
+    },
+    {
+      "id": "x1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.1,
+      "rate": 0.88,
+      "beats": [
+        "तेरे बाल तो...",
+        "मुझसे भी लंबे हैं।"
+      ],
+      "gaps_ms": [
+        700
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n7",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "सुबह,",
+        "तकिये पर उसकी चोटी पड़ी थी।",
+        "जड़ से कटी हुई।"
+      ],
+      "gaps_ms": [
+        600,
+        1200
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n8",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "सासू माँ ने चोटी उठाई,",
+        "और चुपचाप ऊपर ले गईं।"
+      ],
+      "gaps_ms": [
+        700
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n9",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "दोपहर को,",
+        "मीरा ने ऊपर का ताला तोड़ दिया।"
+      ],
+      "gaps_ms": [
+        600
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n11",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "अंदर दो औरतें बैठी थीं।",
+        "सिर मुँडे हुए।"
+      ],
+      "gaps_ms": [
+        1200
+      ],
+      "takes": 2
+    },
+    {
+      "id": "n12",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "एक ने मीरा की चोटी अपने सिर पर रखी थी,",
+        "और उसमें कंघी कर रही थी।"
+      ],
+      "gaps_ms": [
+        700
+      ],
+      "takes": 1
+    },
+    {
+      "id": "s2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.1,
+      "rate": 0.9,
+      "beats": [
+        "भागी नहीं थीं, बहू।",
+        "रात को...",
+        "ये ताला खोल लेती हैं।"
+      ],
+      "gaps_ms": [
+        1100,
+        900
+      ],
+      "takes": 3
+    },
+    {
+      "id": "s3",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.1,
+      "rate": 0.9,
+      "beats": [
+        "इसीलिए कहा था...",
+        "बाल खोलकर मत सोना।"
+      ],
+      "gaps_ms": [
+        1200
+      ],
+      "takes": 3
+    },
+    {
+      "id": "n14",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "उस रात मीरा दुपट्टा बाँधकर सोई।",
+        "आधी रात को,",
+        "किसी ने धीरे से...",
+        "दुपट्टा सरकाया..."
+      ],
+      "gaps_ms": [
+        1000,
+        700,
+        900
+      ],
+      "takes": 3
+    },
+    {
+      "id": "x2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.1,
+      "rate": 0.88,
+      "beats": [
+        "जड़ें तो...",
+        "अभी बाकी हैं।"
+      ],
+      "gaps_ms": [
+        900
+      ],
+      "takes": 3
+    },
+    {
+      "id": "h1_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "इस घर की बहुओं के लिए,",
+        "एक ही नियम था।"
+      ],
+      "gaps_ms": [
+        900
+      ],
+      "takes": 1
+    },
+    {
+      "id": "n5_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "rate": 0.92,
+      "beats": [
+        "उसे लगा राहुल है।",
+        "फिर,",
+        "राहुल के खर्राटे सुनाई दिए...",
+        "उसके सामने से।"
+      ],
+      "gaps_ms": [
+        1000,
+        700,
+        1300
+      ],
+      "takes": 1
+    }
+  ],
+  "submitted_at": "2026-12-11T03:12:29Z"
+}
