@@ -1,0 +1,67 @@
+{
+  "id": "sametest-spf",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "dhund_hook_spf_shlok",
+      "voice_id": "shlok",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_shlok",
+      "voice_id": "shlok",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_spf_kathan",
+      "voice_id": "kathan",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_kathan",
+      "voice_id": "kathan",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_spf_alok",
+      "voice_id": "alok",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_alok",
+      "voice_id": "alok",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_spf_aditya",
+      "voice_id": "aditya",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_aditya",
+      "voice_id": "aditya",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_spf_abhay",
+      "voice_id": "abhay",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_abhay",
+      "voice_id": "abhay",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dhund_hook_spf_aadi",
+      "voice_id": "aadi",
+      "text": "इस शहर में धुंध वाली रात, हेडलाइट कभी बंद नहीं करते।"
+    },
+    {
+      "id": "dhund_rj_spf_aadi",
+      "voice_id": "aadi",
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    }
+  ],
+  "submitted_at": "2026-12-11T05:31:41Z"
+}
