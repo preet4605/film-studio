@@ -1,0 +1,51 @@
+{
+  "id": "naai-vtest-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "nt_aman_h1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सुबह चार बजे नाई की दुकान पर कोई खटखटाए, तो दरवाज़ा खोल देना।"
+    },
+    {
+      "id": "nt_aman_n6",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "शीशे में कुर्सी खाली थी। बस झाग, हवा में एक चेहरे की शक्ल में टँगा था।"
+    },
+    {
+      "id": "nt_dev_h1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सुबह चार बजे नाई की दुकान पर कोई खटखटाए, तो दरवाज़ा खोल देना।"
+    },
+    {
+      "id": "nt_dev_n6",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "शीशे में कुर्सी खाली थी। बस झाग, हवा में एक चेहरे की शक्ल में टँगा था।"
+    },
+    {
+      "id": "nt_fish_h1",
+      "engine": "fish_free",
+      "fish_voice_id": "faa5fe03240642f28593f994a022712c",
+      "text": "सुबह चार बजे नाई की दुकान पर कोई खटखटाए, तो दरवाज़ा खोल देना।"
+    },
+    {
+      "id": "nt_fish_n6",
+      "engine": "fish_free",
+      "fish_voice_id": "faa5fe03240642f28593f994a022712c",
+      "text": "शीशे में कुर्सी खाली थी। बस झाग, हवा में एक चेहरे की शक्ल में टँगा था।"
+    }
+  ],
+  "submitted_at": "2026-12-11T18:26:28Z"
+}
