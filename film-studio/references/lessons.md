@@ -13,3 +13,8 @@
 11. **Name the tier honestly.** A 2D port follows the style's rules; it's not Lemo's renderer. Say so in the delivery.
 12. **Never gate the master bus to digital zero (`volume=0`) or freeze camera motion dead still mid-film.** A hard cut to `-91 dB` silence followed by full ambience snapping back sounds and looks like two separate clips stitched together. Use natural stinger reverb decay, a smooth `-10` to `-12 dB` bed dip over unbroken roomtone/hiss, continuous subtle camera drift, and a smooth final tail fade right up to the loop boundary.
 13. **Never run English-only `ig-human` `humanize.py` on Devanagari text.** It deletes `U+200C`/`U+200D` (ZWNJ/ZWJ) and corrupts Hindi conjuncts. Use `scripts/lint_script.py` (which preserves Indic joiners and catches raw digits in Hindi TTS lines before spending TTS credits).
+14. **Night must look lights-off.** A night reel lit like a room with the lights on was rejected as not scary. Every night shot names its source and goes through the lights-off check (`references/lights-off.md`).
+15. **Emotion goes in the spoken text.** Kalpa and Speechify ignore emotion tags; write the cue into the narration so it sounds natural ("धीमी आवाज़ में दादी ने बोला").
+16. **Don't slow a voice to sound scary.** Speechify takes slowed with SSML were rejected as too slow; use normal speed and let pauses and the drop-then-hit carry the dread.
+17. **napi-rs canvas can defer drawImage of a live canvas.** For stills, snapshot with getImageData/putImageData before drawing one canvas into another.
+18. **Reuse before you build.** Search the asset library first and add new pieces back (`references/asset-library.md`).

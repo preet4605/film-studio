@@ -4,7 +4,7 @@ Read this before writing the story/treatment and again before the shot breakdown
 
 ## 1. Story structures that work
 
-**Short / Instagram Reel (30-60 s)** - "Hook -> Escalate -> Twist"
+**Short / Instagram Reel (30-110 s; the story sets the length)** - "Hook -> Escalate -> Twist"
 1. **Hook (0-2 s, frame-1 visual + first spoken clause):** draft 3 distinct hook candidates first; open mid-scene with a wrong image, sound, or concrete stake — zero greeting or slow buildup.
 2. **Setup & Stake (2-10 s):** who, where, and what rule or danger locks the protagonist in.
 3. **First scare (10-25 s):** an eerie reveal or wrongness that makes the viewer lean in.

@@ -5,7 +5,17 @@ description: Make short films and 9:16 Reels entirely in code on this phone. It 
 
 # film-studio
 
-One workflow for every film: **brief → style → tier → treatment → voice → look check → picture → sound → render → master → QA → posting kit.**
+One workflow for every film: **brief → asset search → style → tier → treatment → voice → look check → picture → sound → render → master → strict self-review → posting kit.**
+
+**Standing rules (from the user, Dec 2026). They apply to every film and override older defaults in this skill:**
+1. **Reuse assets first.** Before drawing anything, search `$FS/assets/INDEX.json` and reuse what fits; build only what is missing; add every new asset back with tags (§1b, `references/asset-library.md`).
+2. **Night = lights off.** Every night/indoor-dark shot has a named light source, blue moonlight key, at most one motivated warm source, shadow pools, black corners, heavy vignette, crushed blacks, ~40–50 mean luma with contrast. A room-lit night frame fails review (§6b, `references/lights-off.md`).
+3. **Emotion lives in the spoken text.** Kalpa has no emotion control: write the delivery cue into the narration so it sounds natural read aloud ("धीमी आवाज़ में दादी ने बोला…"). Same for Speechify (style tags are ignored).
+4. **Sound: drop, then hit.** Before each key line or scare, the bed falls near silence for 0.5–0.8 s, then the line lands on a low hit. Contrast, not loudness (§8).
+5. **Strict self-review before anything is shown:** contact sheet every 2 s + frames at every beat, earshot measure/critique on the final file, fixes, then delivery. Say what was heard vs only measured (§9b).
+6. **Scripts:** every script different from the last ones, an engagement twist with a new mechanism each time, trending memes only with a dated source (§4b and the horror bible).
+7. **Fake 3D and cinematic in every shot** (parallax, occluders, camera moves, fog, light shafts, grain, shake on scares). Never a flat reel.
+8. **Remakes:** the creator's audio stays bit-exact and untouched, every visual is new, no creator frames. That audio never goes into the asset library.
 
 **Token budget (read `references/production-loop.md` before any film over ~30 s or with more than one builder):**
 reuse an existing pipeline/kit before writing code; review with one contact sheet per batch
@@ -26,7 +36,13 @@ bash $FS/scripts/doctor.sh        # PASS/FAIL per tool; "WEBGL BROKEN" is expect
 If `doctor.sh` prints **WEBGL OK** (a PC/Mac with a GPU), every Lemo style can render with Lemo's own engine. Follow `$LEMO_DIR/AGENTS.md` directly, and use this skill only for voice, Reel defaults and posting.
 
 ## 1. Brief (one message, then don't come back with more questions)
-Ask only what you can't decide: the topic facts, the language (default: the user's own), the length (Reels: 15–60 s), any material of their own (voice recording, logo, photos), and the style, if they haven't named one. Fill the rest with sensible defaults, then summarise the brief in 3 lines.
+Ask only what you can't decide: the topic facts, the language (default: the user's own), the length (Reels: let the story set it; this account's horror reels run 60–110 s, and a longer one is fine when every beat earns its time), any material of their own (voice recording, logo, photos), and the style, if they haven't named one. Fill the rest with sensible defaults, then summarise the brief in 3 lines.
+
+## 1b. Asset search (before treatment)
+```bash
+python3 $FS/scripts/assets.py search "<words: character, room, prop, mood, night/day>"   # reads $FS/assets/INDEX.json
+```
+Reuse every hit that fits (characters with their expression variants, rooms in day and lights-off versions, props, light/fog/FX layers, camera moves, SFX, our own BGM beds, caption styles). Build only what is missing, then add it back: `python3 $FS/scripts/assets.py add --type character --name <n> --tags "..." --from <reel> --path <file> [--thumb <png>]`. Rules and layout: `references/asset-library.md`. Never add a remake creator's audio or frames.
 
 ## 2. Style
 - **Horror Reels: fake 3D is the default.** Read `references/fake3d.md`: pick an environment from `$FS/lib/envs3d.mjs` that this account hasn't used in its last 3 films, and vary the seed, camera presets and palette. Every film must look different.
@@ -51,6 +67,14 @@ For short-form (Reels):
 - One engagement mechanic built into the film itself (a planted rewatch clue, a count-the-cues game, an A/B question, or a seamless loop ending).
 - For horror projects, read `references/horror-craft.md` before locking the beat sheet.
 
+### 4b. Script rules (horror)
+Read the writing bible first (`research/horror-writing-bible.md` in the project; channel copy `scripts/BIBLE.md`). In short:
+- No two scripts alike: rotate subgenre, format and ending; a folk myth at most 1 script in 3; not only local myths; take risky, crazy ideas when they score well. No generic or AI-slop stories.
+- Every original has an engagement twist like the "Teesra step" part 2: list the last 5 twist mechanisms in the notes and pick a new one (wrong protector, narrator is the thing, the viewer's own screen, time already passed, rule was a trap, proof object, helper is the entity, the count was the summoning, the safe place is the source…).
+- End on a line people want to argue about, not a "comment below" ask. No "Part 2" on end cards.
+- Trending memes only if one truly fits and a dated web source from the last 14 days shows it trending in India; write the source and date in the notes.
+- After every studied or finished reel, add its lessons (hook, structure, twist, pacing, what to steal or avoid) to the bible.
+
 ## 5. Voice (if spoken)
 Write `films/<name>/script.txt`:
 ```
@@ -68,7 +92,14 @@ node $FS/scripts/check_timeline.mjs --project films/<name> --need-audio [--knock
 ```
 - **Pre-TTS script hygiene (`lint_script.py`):** Run before `voice.py` (especially before spending Kalpa credits). Spell all numbers in Devanagari Hindi lines as spoken Hindi words (no raw `0-9`/`०-९` digits). Apply the Friend Test out loud: plain spoken phrasing, natural connectors (`क्योंकि`, `तो`), no cryptic 2–3 word AI trailer fragments or stiff textbook translations.
 - Too long? **Shorten the script.** Never push the narrator past about +10% or squeeze pauses: a rushed horror read was rejected in testing.
-- Voices come from Microsoft Edge TTS (online, unofficial client). Tell the user: for monetised work, recording the script themselves or using a licensed TTS is safer. With their own recording, place lines by ear and keep script.txt for captions.
+- **Voice engines, in order** (details `VOICE_DIRECTION.md`):
+  - **Narrator:** Fish Audio "Deep Horror" (`faa5fe03240642f28593f994a022712c`, s3-pro) through the Fish connector, run by the coordinator session (threads don't have that connector). Free plan ≈ 8,000 credits a cycle, 500 bytes a call.
+  - **Characters:** Kalpa (`kalpa-tts-1`) through GitHub Actions: write `voice-jobs/<job>/lines.json`, run `bash scripts/voice-remote.sh <jobdir> <dest> --timeout 900` (repo secret `KALPA_API_KEY`; mode `directed`).
+  - **Deep male alternative:** Speechify `simba-3.5`, `hi-IN` (voices shlok, kathan; abhay/aditya/alok older) through the same workflow, mode `speechify` (repo secret `SPEECHIFY_API_KEY`). **Normal speed only:** slowed SSML takes were rejected as too slow. SSML `prosody` and `break` work; style/emotion tags are ignored, so emotion goes in the text.
+  - **Fallback:** Edge `hi-IN-MadhurNeural` (rate −15%, pitch −8 Hz) when credits run out.
+  - Never print, log or commit an API key; the workflow reads keys from repo secrets only.
+- **Emotion cue in the text (Kalpa and Speechify):** put the delivery into the spoken line itself so it reads naturally, e.g. "धीमी आवाज़ में दादी ने बोला, …", "उसने काँपती आवाज़ में कहा…". Never English bracket tags on Hindi lines.
+- With the user's own recording, place lines by ear and keep script.txt for captions.
 - Captions come out ≤ 2 lines × 42 chars and ≤ 15 chars/s, with word timings for highlighting.
 
 ## 6. Look check (before the long render)
@@ -78,6 +109,12 @@ node $FS/scripts/frames_at.mjs --project films/<name> --size 1080x1920 --sheet 0
 ```
 Check against STYLE.md: palette, type, readable text (in the safe zone, never covered by pops or titles), and that every presence or detail the story needs is actually visible. In testing, a silhouette drawn black-on-black was invisible until it got a light behind it.
 For fake-3D films, also run `node $FS/scripts/look_check.mjs --video <draft.mp4> --slug <name> --env <env> --account <handle>`. 'too similar' means change the look before the long render. Record with `--record` after posting.
+
+## 6b. Lights-off check (every night shot)
+Night means the lights are off. Each night shot names its light source in the shot notes (moon through a window, one lantern, a phone screen, a pyre, a streetlight) and is lit only by it: blue moonlight key, at most one warm motivated source, one-side face light, shadow pools, black corners, vignette ≥ 0.86, crushed blacks (p5 luma ≈ 0–3), mean luma ~40–50 for interiors with contrast (dark wides may sit lower if the subject reads), a flicker just before scares, the ghost in darkness shown by its eyes or an edge light.
+- Originals kit: `lib/light.mjs` (`spec.post = lightPost`, per-shot light table, `lamp()` for sources, `keep()` for ghost eyes and doorways).
+- Finished VideoClock scenes (remakes): `lib/autolight.mjs` (`autoLight(ctx, W, H, L)` after the stage and before vignette/captions; it lights the frame from its own bright areas plus an optional key pool; per-shot table for ambient, filter and key).
+- Measure: render each beat and check mean luma per shot; a flat, evenly lit night frame fails review and is fixed before delivery. Recipe: `references/lights-off.md`.
 
 ## 7. Picture (2D engine)
 `scene.mjs` exports `VideoClock = { setTime(t), draw(ctx, width, height, timeline) }`; scale by `s = width/1080`. It must be deterministic: no Math.random/Date.now; use `mulberry32` from `$FS/engine/lib/widgets.mjs`. Reusable pieces (import relatively):
@@ -99,6 +136,8 @@ Run long renders in the background with a log. Android may kill them; rerunning 
 ## 8. Sound
 Listen with **earshot** before any sound decision or claim (pick tracks with `earshot rank`, find sections and beats with `earshot timeline --detail low`, SFX from its bank with `earshot sfx render`, verify the mix with `earshot timeline final.mp4 --cues cues.json` and `earshot sheet`). Recipe: `references/earshot-sound.md`. Music joins: equal-power `qsin` crossfades, checked with `python3 $FS/scripts/join_check.py`.
 
+**Drop, then hit (measured on the best-performing remake):** the bed falls to near silence for 0.5–0.8 s right before each key line, about 30 dB under the voice, and the line lands on a low hit. Knocks and impacts peak only 0–2 dB above a spoken word: contrast makes the jump, not loudness. Repeated knocks speed up and get heavier. Originals: creepy BGM at very low level that never fights the voice (voice 8–11 LU above the bed), SFX under the voice.
+
 No downloaded music by default (user-supplied tracks, e.g. Suno beds, are fine). Build `films/<name>/audio/mix.wav` with ffmpeg:
 - One-shots and beds: `bash $FS/scripts/sfx.sh list` (knock_a/b/c, distant_knock, drone, heartbeat, hiss, stinger, roomtone, fluorescent, af_tick, tape_clack, tape_stop, tape_tear).
 - Mix with `adelay` + `amix normalize=0`. Duck the beds under the voice (`sidechaincompress`).
@@ -118,6 +157,13 @@ Then verify the delivered MP4 itself, not the intermediates (`bash $FS/scripts/c
 
 For anything long, hand a read-only review to a reviewer if one is available. Report what was verified and what wasn't. Audio: say what earshot heard and measured, and that a human ear still decides.
 
+### 9b. Strict self-review (every film, every time, before it goes to the user)
+1. Contact sheet of the delivered MP4 every 2 s, plus frames at every beat: whole figures (no cut-off heads or feet unless meant), depth in every shot, captions readable and inside the safe zone, nothing black or empty unless it is a designed black, the last beat held.
+2. Lights-off check on every night shot (§6b): named source, mean luma, no room-lit frames.
+3. earshot on the final file: `earshot measure` (−14 LUFS, ≤ −1.5 dBTP) and `earshot critique --fast`; voice 8–11 LU above the bed, SFX under the voice, no distortion, pace not rushed (speed up or cut only where it drags). If earshot's listening models can't load here, say the audio was measured only, not heard.
+4. Sync: captions and key hits on their beats.
+5. Fix every failure and re-run the checks; only then deliver, with a short list of what was checked.
+
 ## 10. Deliver
 - Link the MP4 and a key-frame image.
 - Write `films/<name>/POSTING.md`: caption, single ask, 3 hashtags, a pinned comment (e.g. the answer to the film's game) and quick replies. Lint it with `python3 $FS/scripts/lint_script.py --caption films/<name>/POSTING.md` (use `--fix` to strip invisible junk/em-dashes safely; never run English-only `ig-human` `humanize.py` on Devanagari text because it strips `U+200C`/`U+200D` conjunct joiners). If `POSTING_WORKFLOW.md` exists in the project root, follow it for multi-account posting: one original film per account, never the same video or a lightly edited copy (Instagram detects those and gives the copies 0 reach); to share one film across profiles use a Collab post made in the IG app.
@@ -129,6 +175,8 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 - `references/horror-craft.md`: rotating scare types, horror camera grammar, look bible, and Hindi/Reel pacing rules
 - `references/phone-notes.md`: what works on this phone, the tiers and porting recipes
 - `references/lessons.md`: the mistakes already made once, don't repeat them
+- `references/lights-off.md`: the lights-off night look, both light tools, luma targets
+- `references/asset-library.md`: the reusable asset library, index format, search/add workflow
 - `references/production-loop.md`: token budget, builder brief, the 15-point failure checklist, the episode pipeline shape
 - `references/anime-action.md`: fight/aura/impact direction for character films (engine: `$FS/engine/anime/README.md`)
 - `references/earshot-sound.md`: pick, arrange, SFX and verify sound with earshot

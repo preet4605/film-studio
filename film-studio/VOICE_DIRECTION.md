@@ -1,4 +1,13 @@
-# Voice Direction (Kalpa TTS & Fish Audio Free)
+# Voice Direction (Kalpa, Speechify, Fish, Edge)
+
+## Which engine (current, Dec 2026)
+- **Horror narrator:** Fish Audio "Deep Horror" `faa5fe03240642f28593f994a022712c` (s3-pro) via the Fish connector, run by the coordinator session.
+- **Characters:** Kalpa via GitHub Actions (`scripts/voice-remote.sh`, mode `directed`, secret `KALPA_API_KEY`).
+- **Deep male alternative:** Speechify via GitHub Actions, mode `speechify` (secret `SPEECHIFY_API_KEY`). Spec lines: `{"id", "voice_id", "text" | "ssml", "model": "simba-3.5", "language": "hi-IN"}`. Hindi voices: shlok, kathan (staff picks, deep), abhay/aditya/alok (middle-aged), mihika (female). **Normal speed only** (the slowed SSML takes were rejected as too slow). SSML `prosody`/`break` work; emotion/style tags are ignored on simba-3.x. Free plan ≈ 1 request/s, 3 concurrent; the job sleeps 1.2 s between calls.
+- **Fallback:** Edge `hi-IN-MadhurNeural` rate −15%, pitch −8 Hz.
+- **Emotion rule (user):** neither Kalpa nor Speechify takes emotion controls, so the cue goes into the spoken text, written to sound natural in the story: "धीमी आवाज़ में दादी ने बोला, …". See "Hindi Emotion Priming" below for trimming a primer that should not be heard.
+- Keys live only in repo secrets. Never print, log, echo or commit them.
+
 
 Render scripted Hindi/Hinglish lines with beat pauses, multiple takes, tempo scaling, and ffmpeg emotion post-FX via `scripts/voice.py directed`.
 
@@ -98,7 +107,7 @@ Chain presets by listing them in `fx`, e.g. `["whisper", "radio"]`.
 
 - **Kiara** (`5e0c5704-590f-483b-b291-00a2415cb67e`): Female lead, dramatic/expressive dialogue
 - **Sana** (`902b3219-1f67-40f2-80b9-0c2a28600615`): Soft female narrator, intimate confessional, or `kid` preset base
-- **Aman** (`1eb6c010-34e0-477c-9d24-e915f853359e`): Steady first-person male narrator / POV protagonist
+- **Aman** (`1eb6c010-34e0-477c-9d24-e915f853359e`): Steady first-person male character (not the narrator: the horror narrator is Fish "Deep Horror")
 - **Arjun** (`18c26f49-9f9c-400c-bec9-7467f28e1db5`): Intense or authoritative male lead, `shout` / `radio` calls
 - **Nikhil** (`13604d2a-7a9e-4524-b3b7-32d6372f0e56`): Younger conversational friend / casual dialogue
 - **Dev** (`bc22cae9-0935-4420-bd31-1fd360fc5e71`): Deep/older male voice, antagonist, eerie warning
