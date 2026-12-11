@@ -1,0 +1,41 @@
+{
+  "id": "bore-full-spf2",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "bore_n12.wav",
+    "bore_n15.wav",
+    "bore_n16.wav",
+    "bore_n17.wav",
+    "bore_n18.wav",
+    "bore_n19.wav",
+    "bore_n21.wav",
+    "bore_n22.wav",
+    "bore_n23.wav",
+    "bore_n3.wav",
+    "bore_n5.wav",
+    "bore_n6.wav",
+    "log.txt",
+    "speechify_models.json",
+    "speechify_report.json",
+    "speechify_voices.json"
+  ],
+  "started": 1796974682.375597,
+  "mode": "speechify",
+  "dry_run": false,
+  "engines": [],
+  "speechify_secret_name": "SPEECHIFY_API_KEY",
+  "speechify_names_checked": [
+    "SPEECHIFY_API_KEY",
+    "SPEECHIFY_KEY",
+    "SPEECHIFY_TOKEN",
+    "SPEECHIFY_API_TOKEN",
+    "SPEECHIFY",
+    "SPECHIFY_API_KEY",
+    "SPECHIFY_KEY",
+    "SPECHIFY",
+    "SPEECHIFY_AI_KEY",
+    "SPEECHIFY_API"
+  ],
+  "finished": 1796974704.77631
+}

@@ -1,0 +1,12 @@
+{"id": "bore_n3", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 35, "bytes": 192758}
+{"id": "bore_n5", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 47, "bytes": 290946}
+{"id": "bore_n6", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 61, "bytes": 354458}
+{"id": "bore_n12", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 41, "bytes": 279666}
+{"id": "bore_n15", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 40, "bytes": 249758}
+{"id": "bore_n16", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 48, "bytes": 330358}
+{"id": "bore_n17", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 38, "bytes": 287014}
+{"id": "bore_n18", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 63, "bytes": 385686}
+{"id": "bore_n19", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 43, "bytes": 336930}
+{"id": "bore_n21", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 46, "bytes": 306662}
+{"id": "bore_n22", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 68, "bytes": 420210}
+{"id": "bore_n23", "voice_id": "kathan", "status": 200, "ssml": true, "billable": 59, "bytes": 405470}
