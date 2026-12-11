@@ -95,6 +95,28 @@
    "notes": "designed cover with big hook, 1:1 check"
   },
   {
+   "name": "aashu",
+   "type": "character",
+   "tags": [
+    "girl",
+    "teen",
+    "aashu",
+    "pink checked dress",
+    "gingham",
+    "pink bow",
+    "phone",
+    "bed",
+    "scared",
+    "tears",
+    "eyes closed"
+   ],
+   "from": "bore-reel",
+   "path": "assets/characters/aashu/chars_aashu.mjs#aashuHead,aashuUpper,aashuLying,aashuBack",
+   "thumb": "assets/characters/aashu/turn.png",
+   "variants": [],
+   "notes": "Aashu: black bob with bangs, pink gingham dress with white collar, pink bow; front, back, lying on her stomach with phone, eyes-closed/tears/pressed lips options; drawn from scratch"
+  },
+  {
    "name": "boy",
    "type": "character",
    "tags": [
@@ -116,6 +138,24 @@
     "sweat"
    ],
    "notes": "drawToon(ctx, CAST.boy, st); remake toon kit"
+  },
+  {
+   "name": "creature-hand-eyes",
+   "type": "character",
+   "tags": [
+    "creature",
+    "hand",
+    "long fingers",
+    "nails",
+    "eyes",
+    "under the bed",
+    "glints"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-night-bedroom/shots.mjs#creatureHand,creatureEyes",
+   "thumb": "",
+   "variants": [],
+   "notes": "one creature shown in parts: grey-white hand with four too-long fingers and dark nails, rectangular screen-glint eyes"
   },
   {
    "name": "cyclist-topi-muffler",
@@ -558,6 +598,24 @@
    "notes": "chat UI with timed messages; lock screen clock"
   },
   {
+   "name": "phone-reel-ui-sticker",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "instagram",
+    "reel frame",
+    "comment reply sticker",
+    "progress bar",
+    "battery",
+    "lock screen"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-night-bedroom/shots.mjs#screenUI,phoneFront,reelFrame,reelUI,sticker",
+   "thumb": "",
+   "variants": [],
+   "notes": "phone UI for in-reel shots (cool grainy frame, icons, progress bar), phone held to camera, comment-reply sticker with fictional handle"
+  },
+  {
    "name": "bedroom-moon-window",
    "type": "room",
    "tags": [
@@ -786,6 +844,25 @@
    "notes": "NIGHT reel: ICU bed 6, heart monitor, Sister Mercy; shots + own drone sound.py + script"
   },
   {
+   "name": "bore-reel-night-bedroom",
+   "type": "scene",
+   "tags": [
+    "night",
+    "bedroom",
+    "phone light",
+    "fairy lights",
+    "curtain window",
+    "under the bed",
+    "dawn",
+    "battery"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-night-bedroom/shots.mjs",
+   "thumb": "assets/scene/bore-reel-night-bedroom/sheet.png",
+   "variants": [],
+   "notes": "NIGHT bedroom lit by a phone: half-dead fairy lights, curtain window with moon/dawn, under-bed floor shot, lock screen and battery 9/4/1, cover-only shot (globalThis.BORE_COVER)"
+  },
+  {
    "name": "dhund-night-highway",
    "type": "scene",
    "tags": [
@@ -890,6 +967,26 @@
    "thumb": "",
    "variants": [],
    "notes": "made for Saas ki choti; ours"
+  },
+  {
+   "name": "bore-night-room-bed",
+   "type": "sound",
+   "tags": [
+    "drone",
+    "fairy light buzz",
+    "nail scrape motif",
+    "phone speaker eq",
+    "battery blip",
+    "total silence",
+    "chalisa swell",
+    "dawn birds",
+    "final hit"
+   ],
+   "from": "bore-reel",
+   "path": "assets/scene/bore-reel-night-bedroom/sound.py",
+   "thumb": "",
+   "variants": [],
+   "notes": "our own generated bed: phone-speaker vs room sound, escalating nail motif, drop-then-hit, 1.2 s silence, warm swell at relief"
   },
   {
    "name": "dhund-night-car-bed",

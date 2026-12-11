@@ -1,0 +1,10 @@
+import { createCanvas } from '@napi-rs/canvas';
+import fs from 'fs';
+import { aashuHead, aashuUpper, aashuLying, aashuBack } from '../chars_aashu.mjs';
+const c = createCanvas(2000, 900), x = c.getContext('2d');
+x.fillStyle = '#7a8094'; x.fillRect(0, 0, 2000, 900);
+x.save(); x.translate(250, 260); x.scale(0.8, 0.8); aashuUpper(x, { arms: 'down' }); aashuHead(x, { eyes: { lids: 0.4, lidColor: '#c99070' }, mouth: 'smile' }); x.restore();
+x.save(); x.translate(700, 330); x.scale(0.8, 0.8); aashuLying(x, { eyes: { lookY: 0.4 }, mouth: 'neutral' }); x.restore();
+x.save(); x.translate(1200, 300); x.scale(0.8, 0.8); aashuBack(x, {}); x.restore();
+x.save(); x.translate(1650, 300); x.scale(0.8, 0.8); aashuHead(x, { eyes: { mode: 'closed' }, pressed: true, tears: 1, brows: 'worried' }); x.restore();
+fs.writeFileSync('/root/work/bore/tests/turn.png', c.toBuffer('image/png'));
