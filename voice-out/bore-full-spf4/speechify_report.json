@@ -1,0 +1,192 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "bore_n1",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 43,
+      "bytes": 292166
+    },
+    {
+      "id": "bore_n2",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 30,
+      "bytes": 257230
+    },
+    {
+      "id": "bore_n3",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 29,
+      "bytes": 185974
+    },
+    {
+      "id": "bore_n4",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 38,
+      "bytes": 261538
+    },
+    {
+      "id": "bore_n5",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 47,
+      "bytes": 337886
+    },
+    {
+      "id": "bore_n6",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 61,
+      "bytes": 411598
+    },
+    {
+      "id": "bore_n7",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 33,
+      "bytes": 267522
+    },
+    {
+      "id": "bore_n8",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 37,
+      "bytes": 258230
+    },
+    {
+      "id": "bore_n9b",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 28,
+      "bytes": 202118
+    },
+    {
+      "id": "bore_n10",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 35,
+      "bytes": 260174
+    },
+    {
+      "id": "bore_n11",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 36,
+      "bytes": 258514
+    },
+    {
+      "id": "bore_n12",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 41,
+      "bytes": 309398
+    },
+    {
+      "id": "bore_n13",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 27,
+      "bytes": 222762
+    },
+    {
+      "id": "bore_n14",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 37,
+      "bytes": 258966
+    },
+    {
+      "id": "bore_n15",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": true,
+      "billable": 32,
+      "bytes": 259866
+    },
+    {
+      "id": "bore_n16",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 48,
+      "bytes": 391758
+    },
+    {
+      "id": "bore_n17",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 38,
+      "bytes": 338382
+    },
+    {
+      "id": "bore_n18",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 63,
+      "bytes": 457038
+    },
+    {
+      "id": "bore_n19",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 43,
+      "bytes": 399438
+    },
+    {
+      "id": "bore_n20",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 15,
+      "bytes": 128270
+    },
+    {
+      "id": "bore_n21",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 46,
+      "bytes": 354766
+    },
+    {
+      "id": "bore_n22",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 68,
+      "bytes": 485838
+    },
+    {
+      "id": "bore_n23",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 59,
+      "bytes": 472398
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
