@@ -118,6 +118,23 @@
    "notes": "drawToon(ctx, CAST.boy, st); remake toon kit"
   },
   {
+   "name": "cyclist-topi-muffler",
+   "type": "character",
+   "tags": [
+    "man",
+    "cyclist",
+    "topi",
+    "muffler",
+    "winter",
+    "night"
+   ],
+   "from": "DgKldzYM1UA",
+   "path": "assets/scene/remaster-railway-dulhan/chars.mjs#cyclistSide,cyclistFront",
+   "thumb": "",
+   "variants": [],
+   "notes": "man on a bicycle with a woollen topi and a mustard muffler tail; side and front rigs with pedalling IK"
+  },
+  {
    "name": "dadi",
    "type": "character",
    "tags": [
@@ -156,6 +173,23 @@
    "thumb": "assets/thumbs/char-dadi-pillow.jpg",
    "variants": [],
    "notes": ""
+  },
+  {
+   "name": "dulhan-backward-feet",
+   "type": "character",
+   "tags": [
+    "dulhan",
+    "bride",
+    "churel",
+    "backward feet",
+    "payal",
+    "ghost"
+   ],
+   "from": "DgKldzYM1UA",
+   "path": "assets/scene/remaster-railway-dulhan/chars.mjs#dulhan,backwardFeet",
+   "thumb": "",
+   "variants": [],
+   "notes": "bride ghost in red with ghunghat; backward feet with payal"
   },
   {
    "name": "ghost",
@@ -460,6 +494,23 @@
    "notes": "core.mjs (layers, fog, dust, shafts, rim light, captions), chars.mjs (drawCharacter with face/eyes/mouth/brows options, hands, silhouette), sets.mjs (night sky, rooftops, road, amber wall, tile floor, bulb, lantern, clock, frames, diya, garland), film.mjs (makeFilm + spec.post), light.mjs (lights-off), render.mjs"
   },
   {
+   "name": "originals-kit2",
+   "type": "kit",
+   "tags": [
+    "kit",
+    "night.mjs",
+    "cast",
+    "props",
+    "sound",
+    "cover"
+   ],
+   "from": "akhbaar/bed6/choti/kuan/naai/nanaji",
+   "path": "assets/kits/originals-kit2/",
+   "thumb": "assets/kits/originals-kit2/previews/cast-preview.png",
+   "variants": [],
+   "notes": "second originals kit: night.mjs lights-off helpers, cast.mjs, props.mjs, per-reel shots (examples/) and sound beds (sound/), fish_lines.py"
+  },
+  {
    "name": "remake-toon-kit",
    "type": "kit",
    "tags": [
@@ -609,6 +660,24 @@
    "notes": ""
   },
   {
+   "name": "railway-lane-phatak",
+   "type": "room",
+   "tags": [
+    "railway",
+    "phatak",
+    "lane",
+    "train",
+    "night sky",
+    "skyline",
+    "treeline"
+   ],
+   "from": "DgKldzYM1UA",
+   "path": "assets/scene/remaster-railway-dulhan/lib.mjs + scene.mjs",
+   "thumb": "",
+   "variants": [],
+   "notes": "night lane to a railway crossing, 3D camera, sky/moon/clouds/skyline/treeline, train and wagons"
+  },
+  {
    "name": "rooftop-night",
    "type": "room",
    "tags": [
@@ -685,6 +754,38 @@
    "notes": ""
   },
   {
+   "name": "akhbaar-day-home",
+   "type": "scene",
+   "tags": [
+    "day",
+    "dadaji",
+    "home",
+    "newspaper",
+    "warm"
+   ],
+   "from": "kal-ka-akhbaar",
+   "path": "assets/scene/akhbaar-day-home/shots.mjs",
+   "thumb": "assets/scene/akhbaar-day-home/sheet.png",
+   "variants": [],
+   "notes": "DAY reel: Dadaji reads tomorrow's paper; shots + own folk bed sound.py + script"
+  },
+  {
+   "name": "bed6-icu-night",
+   "type": "scene",
+   "tags": [
+    "night",
+    "hospital",
+    "icu",
+    "monitor",
+    "nurse"
+   ],
+   "from": "bed-number-6",
+   "path": "assets/scene/bed6-icu-night/shots.mjs",
+   "thumb": "assets/scene/bed6-icu-night/sheet.png",
+   "variants": [],
+   "notes": "NIGHT reel: ICU bed 6, heart monitor, Sister Mercy; shots + own drone sound.py + script"
+  },
+  {
    "name": "dhund-night-highway",
    "type": "scene",
    "tags": [
@@ -739,6 +840,28 @@
    "thumb": "assets/scene/parchhai-day-town/pa_final.png",
    "variants": [],
    "notes": "helpers: daySky, haveliRow, ground, laundry, castShadow(lag), legs, fig, plaits, chhavi/bhalla/mummy, coat, doorway, chalkPrint, sunWash, benchAt, seatedShadow"
+  },
+  {
+   "name": "remaster-railway-dulhan",
+   "type": "scene",
+   "tags": [
+    "remake",
+    "remaster",
+    "railway",
+    "phatak",
+    "lane",
+    "dulhan",
+    "cyclist",
+    "topi",
+    "muffler",
+    "train",
+    "backward feet"
+   ],
+   "from": "DgKldzYM1UA",
+   "path": "assets/scene/remaster-railway-dulhan/",
+   "thumb": "assets/scene/remaster-railway-dulhan/cover-preview.jpg",
+   "variants": [],
+   "notes": "remaster v5 visuals only: topi+muffler cyclist rig (side/front), dulhan with backward feet, groom head, wedding card, train front, wagon strip, lane + phatak sets, 3D camera lib. Creator audio NOT included"
   },
   {
    "name": "whoosh-low",
