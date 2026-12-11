@@ -106,14 +106,14 @@ export function aashuLying(x, o = {}) {
     x.restore();
   }
   // back of the dress rising behind the shoulders
-  x.beginPath(); x.ellipse(40, 40, 230, 120, -0.12, Math.PI, Math.PI * 2); x.closePath();
+  x.beginPath(); x.ellipse(30, 100, 165, 62, -0.08, Math.PI, Math.PI * 2); x.closePath();
   x.save(); x.clip(); gingham(x, -220, -100, 300, 60); x.fillStyle = 'rgba(30,0,20,0.35)'; x.fillRect(-220, -100, 520, 160); x.restore();
-  x.beginPath(); x.ellipse(40, 40, 230, 120, -0.12, Math.PI, Math.PI * 2); x.lineWidth = 5; x.strokeStyle = OUT; x.stroke();
+  x.beginPath(); x.ellipse(30, 100, 165, 62, -0.08, Math.PI, Math.PI * 2); x.lineWidth = 5; x.strokeStyle = OUT; x.stroke();
   // shoulders + puff sleeves, elbows on the mattress, forearms in to the phone
   for (const sd of [-1, 1]) {
     x.beginPath(); x.moveTo(sd * 120, 130); x.quadraticCurveTo(sd * 190, 200, sd * 160, 270); x.lineTo(sd * 70, 280);
     x.lineWidth = 48; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = OUT; x.stroke(); x.lineWidth = 38; x.strokeStyle = AASHU_SKIN; x.stroke();
-    ellipse(x, sd * 128, 120, 52, 46, sd * 0.4); x.save(); x.clip(); gingham(x, sd * 128 - 60, 70, sd * 128 + 60, 170); x.restore(); ellipse(x, sd * 128, 120, 52, 46, sd * 0.4); fillStroke(x, null, OUT, 5);
+    ellipse(x, sd * 122, 128, 38, 32, sd * 0.4); x.save(); x.clip(); gingham(x, sd * 122 - 50, 80, sd * 122 + 50, 170); x.restore(); ellipse(x, sd * 122, 128, 38, 32, sd * 0.4); fillStroke(x, null, OUT, 5);
   }
   x.beginPath(); x.moveTo(-110, 110); x.quadraticCurveTo(0, 70, 110, 110); x.lineTo(80, 150); x.lineTo(-80, 150); x.closePath();
   x.save(); x.clip(); gingham(x, -120, 60, 120, 160); x.restore();

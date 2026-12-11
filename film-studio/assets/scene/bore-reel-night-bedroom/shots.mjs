@@ -81,36 +81,58 @@ function phoneFront(x, px, py, s, o = {}) { // phone held up facing camera
 }
 // the creature: grey-white, screen-glare sheen, four too-long fingers with an extra knuckle, dark cracked nails
 export function creatureHand(x, px, py, s, rot = 0, o = {}) {
-  // one consistent design: long thin arm fading into the dark, a narrow palm, four too-long fingers with an extra knuckle, dark cracked nails
-  x.save(); x.translate(px, py); x.rotate(rot); x.scale(s, s);
-  const skin = '#c9ced6', line = '#0a0c10';
-  x.lineCap = 'round'; x.lineJoin = 'round';
-  const arm = () => { x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(-10, 160, 14, 280, 4, 460); };
-  const curl = o.curl ?? 0.2; const tips = []; const fingers = [];
+  // one consistent design: a long grey-pale human arm with skin, a narrow palm, four too-long fingers with one joint too many,
+  // dirty cracked nails. Always mostly in shadow: dark body, only a thin rim catches the light (o.light = direction to the light, radians)
+  const OX = 320, OY = 420, CW = 640, CH = 960;
+  const curl = o.curl ?? 0.2, la = o.light ?? -2.4, rimA = (o.rimA ?? 0.85) * 0.7;
+  const fingers = [];
   for (let i = 0; i < 4; i++) {
-    const L = [64, 58, 44].map((v) => v + (i === 1 || i === 2 ? 12 : 0)); let fx = -27 + i * 18, fy = 4, ang = -Math.PI / 2 + (-0.5 + i * 0.33) * 0.5; const pts = [[fx, fy]];
-    for (const l of L) { fx += Math.cos(ang) * l; fy += Math.sin(ang) * l; pts.push([fx, fy]); ang += curl; }
-    fingers.push(pts); tips.push([fx, fy, ang]);
+    const L = [46, 40, 36, 30].map((v) => v * (i === 1 || i === 2 ? 1.18 : 1)); let fx = -31 + i * 21, fy = 0, ang = -Math.PI / 2 + (-0.5 + i * 0.33) * 0.5; const pts = [[fx, fy]];
+    for (const l of L) { fx += Math.cos(ang) * l; fy += Math.sin(ang) * l; pts.push([fx, fy]); ang += curl + (i % 2 ? 0.05 : -0.03); }
+    fingers.push({ pts, ang });
   }
-  const palm = () => { x.beginPath(); x.ellipse(2, 24, 40, 44, 0, 0, Math.PI * 2); };
-  const fpath = (pts) => { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) x.lineTo(q[0], q[1]); };
-  // outlines first, then one skin pass on top so arm, palm and fingers read as one hand
-  arm(); x.lineWidth = 50; x.strokeStyle = line; x.stroke(); palm(); x.lineWidth = 10; x.stroke(); for (const pts of fingers) { fpath(pts); x.lineWidth = 25; x.stroke(); }
-  arm(); x.lineWidth = 41; x.strokeStyle = linear(x, 0, 30, 0, 460, [[0, skin], [0.55, '#5e646f'], [1, '#1c1f25']]); x.stroke();
-  palm(); x.fillStyle = skin; x.fill(); for (const pts of fingers) { fpath(pts); x.lineWidth = 16; x.strokeStyle = skin; x.stroke(); }
-  x.fillStyle = 'rgba(70,78,95,0.35)'; x.beginPath(); x.ellipse(14, 40, 22, 26, 0, 0, Math.PI * 2); x.fill(); // palm shadow
-  for (const [fx, fy, ang] of tips) { x.save(); x.translate(fx, fy); x.rotate(ang + Math.PI / 2);
-    poly(x, [[-8, 2], [8, 2], [4, -26], [0, -32], [-4, -26]]); x.fillStyle = '#241a18'; x.fill(); x.strokeStyle = 'rgba(200,190,170,0.45)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, -4); x.lineTo(-2, -20); x.stroke(); x.restore(); }
-  x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(160,190,255,0.10)'; x.fillRect(-14, 40, 6, 120);
+  const W = [31, 27, 24, 20];
+  const shape = (c) => { c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(0, 30); c.bezierCurveTo(-10, 160, 14, 280, 4, 470); c.lineWidth = 60; c.stroke(); c.beginPath(); c.moveTo(0, 40); c.lineTo(0, 110); c.lineWidth = 70; c.stroke();
+    c.beginPath(); c.moveTo(-42, -4); c.quadraticCurveTo(-48, 50, -30, 100); c.lineTo(30, 100); c.quadraticCurveTo(46, 50, 40, -6); c.quadraticCurveTo(0, -20, -42, -4); c.fill();
+    for (const { pts } of fingers) { for (let k = 0; k < pts.length - 1; k++) { c.beginPath(); c.moveTo(pts[k][0], pts[k][1]); c.lineTo(pts[k + 1][0], pts[k + 1][1]); c.lineWidth = W[k]; c.stroke(); }
+      for (let k = 1; k < pts.length - 1; k++) { c.beginPath(); c.arc(pts[k][0], pts[k][1], W[k] * 0.56, 0, 6.29); c.fill(); } } };
+  const mk = () => { const cv = createCanvas(CW, CH), c = cv.getContext('2d'); c.translate(OX, OY); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; return [cv, c]; };
+  const [M, mc] = mk(); shape(mc);
+  // body: grey-pale skin that falls into black along the arm and away from the light
+  const [B, bc] = mk(); bc.setTransform(1, 0, 0, 1, 0, 0); bc.drawImage(M, 0, 0); bc.globalCompositeOperation = 'source-in';
+  const g = bc.createLinearGradient(OX, OY - 200, OX, OY + 470); g.addColorStop(0, '#4a4b52'); g.addColorStop(0.3, '#2f3036'); g.addColorStop(0.6, '#141519'); g.addColorStop(1, '#060608');
+  bc.fillStyle = g; bc.fillRect(0, 0, CW, CH);
+  const dx = Math.cos(la), dy = Math.sin(la);
+  const sh = bc.createLinearGradient(OX + dx * 60, OY + dy * 60, OX - dx * 60, OY - dy * 60); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)');
+  bc.globalCompositeOperation = 'source-atop'; bc.fillStyle = sh; bc.fillRect(0, 0, CW, CH);
+  // skin detail: wrinkles over every joint, tendons on the back of the hand
+  bc.setTransform(1, 0, 0, 1, OX, OY); bc.strokeStyle = 'rgba(0,0,0,0.32)'; bc.lineWidth = 1.2;
+  for (const { pts } of fingers) for (let k = 1; k < pts.length - 1; k++) { const [jx, jy] = pts[k]; for (const o2 of [-4, 0, 4]) { bc.beginPath(); bc.moveTo(jx - 7, jy + o2); bc.quadraticCurveTo(jx, jy + o2 - 3, jx + 7, jy + o2); bc.stroke(); } }
+  bc.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 90; i++) { const r = mulberry32(i * 7 + 3), qx = (r() - 0.5) * 90, qy = -150 + r() * 330; bc.fillStyle = r() > 0.5 ? 'rgba(0,0,0,0.18)' : 'rgba(120,125,135,0.10)'; bc.beginPath(); bc.arc(qx, qy, 2 + r() * 5, 0, 6.29); bc.fill(); }
+  // rim: the edge of the shape that faces the light
+  const [R, rc] = mk(); rc.setTransform(1, 0, 0, 1, 0, 0); rc.drawImage(M, 0, 0); rc.globalCompositeOperation = 'destination-out'; rc.drawImage(M, -dx * 9, -dy * 9);
+  rc.globalCompositeOperation = 'source-in'; rc.fillStyle = 'rgba(185,195,220,1)'; rc.fillRect(0, 0, CW, CH);
+  rc.globalCompositeOperation = 'destination-in'; const fadeR = rc.createLinearGradient(OX, OY - 240, OX, OY + 300); fadeR.addColorStop(0, 'rgba(0,0,0,1)'); fadeR.addColorStop(0.6, 'rgba(0,0,0,0.5)'); fadeR.addColorStop(1, 'rgba(0,0,0,0)'); rc.fillStyle = fadeR; rc.fillRect(0, 0, CW, CH);
+  x.save(); x.translate(px, py); x.rotate(rot); x.scale(s, s);
+  x.drawImage(B, -OX, -OY); x.globalAlpha = rimA; x.drawImage(R, -OX, -OY); x.globalAlpha = 1;
+  // nails: long, dirty, cracked, ragged tips
+  for (const { pts, ang } of fingers) { const [fx, fy] = pts[pts.length - 1]; x.save(); x.translate(fx, fy); x.rotate(ang + Math.PI / 2);
+    poly(x, [[-6.5, 4], [6.5, 4], [5, -14], [3, -24], [1, -20], [-1, -27], [-4, -17]]); x.fillStyle = '#2a2219'; x.fill();
+    x.strokeStyle = 'rgba(120,105,70,0.55)'; x.lineWidth = 1.2; x.stroke();
+    x.strokeStyle = 'rgba(10,8,6,0.9)'; x.beginPath(); x.moveTo(-2, 2); x.lineTo(1, -9); x.lineTo(-1, -15); x.stroke(); x.restore(); }
   x.restore();
 }
-function creatureEyes(x, px, py, s, open = 1, turn = 1) { // two flat rectangular glints, like a screen reflection
+function creatureEyes(x, px, py, s, open = 1, turn = 1) { // small wet glints: dark iris, one sharp highlight, a thin wet rim
   if (open <= 0.02) return;
   for (const sd of [-1, 1]) {
-    const ex = px + sd * 46 * s * turn, w = 16 * s * turn * open, hh = 9 * s * open;
-    x.save(); x.fillStyle = '#e8f2ff'; x.fillRect(ex - w / 2, py - hh / 2, w, hh); x.restore();
-    keep(x, 'rect', ex - w / 2 - 2, py - hh / 2 - 2, w + 4, hh + 4);
-    glow(x, ex, py, 50 * s, '190,215,255', 0.35 * open);
+    const ex = px + sd * 34 * s * turn, r = 6.5 * s, hh = r * 0.62 * open;
+    x.save(); x.beginPath(); x.ellipse(ex, py, r * turn, hh, sd * 0.08, 0, Math.PI * 2); x.fillStyle = 'rgba(150,165,150,0.85)'; x.fill();
+    x.beginPath(); x.ellipse(ex, py, r * 0.42 * turn, hh * 0.9, 0, 0, Math.PI * 2); x.fillStyle = '#050505'; x.fill();
+    x.beginPath(); x.ellipse(ex - r * 0.3, py - hh * 0.35, r * 0.22, r * 0.16, 0, 0, Math.PI * 2); x.fillStyle = '#ffffff'; x.fill();
+    x.restore();
+    keep(x, 'ellipse', ex, py, r * 1.3, hh * 1.5);
+    glow(x, ex, py, 16 * s, '170,190,170', 0.2 * open);
   }
 }
 function breathPuff(x, px, py, t, period = 2.6, a = 0.35) {
@@ -168,6 +190,11 @@ export default function spec(tl) {
   const bedroom = (env, o = {}) => [
     { z: 4, draw: (x) => roomWall(x, env.t, { fairy: o.fairy ?? 1 }) },
     { z: 2.2, draw: (x) => { bedBack(x, 1150); pillow(x, 300, 1120, 1); } },
+    { z: 1.05, draw: (x) => { lamp(x, 900, 520, 560, '130,155,225', 0.32, 'moon'); } }, // window rim on her right side
+    ...(o.fg === false ? [] : [{ z: 0.7, blur: 9, draw: (x) => { // foreground occluders, out of focus: quilt mound bottom-left, bed post on the left
+      x.beginPath(); x.moveTo(-300, H + 300); x.lineTo(-300, 1760); x.quadraticCurveTo(120, 1660, 380, 1790); x.quadraticCurveTo(520, 1860, 640, H + 300); x.closePath(); x.fillStyle = '#3a2a3c'; x.fill();
+      x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 8; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(-200 + i * 160, 1800 + i * 10); x.quadraticCurveTo(-120 + i * 160, 1880, -60 + i * 170, H + 100); x.stroke(); }
+      rrect(x, -60, 900, 70, H, 14); x.fillStyle = '#120d10'; x.fill(); } }]),
   ];
   const lyingAashu = (env, o) => ({ z: 1.2, draw: (x) => {
     x.save(); x.translate(o.x ?? 540, o.y ?? 1000); x.scale(o.s ?? 1.6, o.s ?? 1.6);
@@ -356,23 +383,53 @@ export default function spec(tl) {
         ], cam(env, 1.0, 1.04), env.t);
       },
     },
-    { // S14 0:55 under the bed at floor level toward the hanging sheet edge; her own voice from here. Light: phone glow spilling over the mattress edge
+    { // S14 0:55 we are under the bed, at floor level, looking out: mattress slats and frame rail overhead, the sheet edge hanging,
+      // her hand dangling over the edge in the phone glow, black gap around us. Her own voice speaks from here. Light: phone glow over the edge
       start: 'n18', vig: 0.95,
       draw(ctx, env) {
-        composeLayers(ctx, [
-          { z: 3, draw: (x) => { x.fillStyle = '#2a2433'; x.fillRect(-400, -400, W + 800, H + 800); glow(x, 540, 560, 560, PHONE_C, 0.3); lamp(x, 540, 520, 900, PHONE_C, 0.75); } },
-          { z: 2.2, draw: (x) => { // the sheet edge hanging down from the mattress, seen from under the bed
-            x.beginPath(); x.moveTo(-400, -400); x.lineTo(W + 400, -400); x.lineTo(W + 400, 640); for (let i = 12; i >= 0; i--) x.lineTo(i * 110 - 200, 640 + Math.sin(i * 1.7 + env.t * 0.6) * 22); x.closePath(); x.fillStyle = '#7a6080'; x.fill();
-            x.strokeStyle = 'rgba(0,0,0,0.3)'; x.lineWidth = 6; for (let i = 0; i < 12; i++) { x.beginPath(); x.moveTo(i * 110 - 150, 200); x.lineTo(i * 110 - 140, 640); x.stroke(); } } },
-          { z: 1.6, draw: (x) => { x.fillStyle = '#05060a'; x.fillRect(-400, 640, W + 800, 600); poly(x, [[-400, 1240], [W + 400, 1240], [W + 600, H + 400], [-600, H + 400]]); x.fillStyle = '#2c2630'; x.fill(); x.strokeStyle = 'rgba(0,0,0,0.4)'; x.lineWidth = 4; for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(i * 90, 1240); x.lineTo(i * 200 - 500, H + 400); x.stroke(); } } },
-          { z: 1.5, draw: (x) => { // glow leaking under the sheet edge onto the floor, dust in it
-            const g = x.createLinearGradient(0, 640, 0, 900); g.addColorStop(0, 'rgba(150,165,230,0.35)'); g.addColorStop(1, 'rgba(150,165,230,0)'); x.fillStyle = g; x.fillRect(-200, 640, W + 400, 260);
-            lamp(x, 540, 1350, 700, PHONE_C, 0.55); lamp(x, 540, 700, 520, PHONE_C, 0.5);
-            x.fillStyle = 'rgba(200,210,255,0.5)'; for (let i = 0; i < 26; i++) { const px = (i * 97 + env.t * 14 * (1 + (i % 3))) % (W + 200) - 100, py = 680 + ((i * 53 + env.t * 9) % 520); x.beginPath(); x.arc(px, py, 2 + (i % 3), 0, 6.28); x.fill(); } } },
-          { z: 1.2, draw: (x) => { // her pink slipper by the bed, the only colour down here
-            x.save(); x.translate(250, 1420); x.rotate(-0.25); ellipse(x, 0, 0, 120, 46); x.fillStyle = '#b06a8a'; x.fill(); ellipse(x, -30, -8, 60, 26); x.fillStyle = '#7a3f5c'; x.fill(); bow(x, 40, -20, 0.5, 0.3); x.restore(); } },
-          { z: 0.9, blur: 6, draw: (x) => { x.fillStyle = '#020306'; x.fillRect(-400, -400, 380, H + 800); x.fillRect(W + 20, -400, 400, H + 800); x.fillRect(-400, -400, W + 800, 240); } },
-        ], cam(env, 1.0, 1.26, 0, 0, 40, 60), env.t);
+        const sw = Math.sin(env.t * 0.7);
+        const DY = 230, sh = (L2) => L2.map((l) => ({ ...l, draw: (x) => { x.save(); x.translate(0, DY); l.draw(x); x.restore(); } }));
+        composeLayers(ctx, sh([
+          { z: 3.2, draw: (x) => { // the room beyond the bed: far floor and wall, barely there
+            x.fillStyle = '#15131c'; x.fillRect(-400, -400, W + 800, H + 800); x.fillStyle = '#1d1a24'; x.fillRect(-400, 900, W + 800, 700);
+            lamp(x, 560, 760, 700, PHONE_C, 0.55); lamp(x, 900, 1000, 500, '130,155,225', 0.3, 'moon'); } },
+          { z: 2.4, draw: (x) => { // mattress underside, slats, frame rail
+            x.fillStyle = '#0e0c10'; x.fillRect(-400, -400, W + 800, 980);
+            for (let i = 0; i < 9; i++) { const y = -300 + i * 92; rrect(x, -400, y, W + 800, 58, 4); x.fillStyle = i % 2 ? '#2a211b' : '#31261f'; x.fill(); }
+            lamp(x, 420, 470, 520, PHONE_C, 0.35);
+            x.fillStyle = '#2b2119'; x.fillRect(-400, 520, W + 800, 64); x.fillStyle = 'rgba(205,222,255,0.35)'; x.fillRect(-400, 578, W + 800, 6); } },
+          { z: 2.1, draw: (x) => { // the sheet edge hanging from the rail, glow on its lower hem
+            x.beginPath(); x.moveTo(330, 584); x.lineTo(W + 400, 584); x.lineTo(W + 400, 820);
+            for (let i = 10; i >= 0; i--) x.lineTo(330 + i * 90, 800 + Math.sin(i * 1.9 + env.t * 0.5) * 18 + (i === 0 ? -60 : 0));
+            x.closePath(); x.fillStyle = '#4a3b52'; x.fill();
+            x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 5; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(370 + i * 95, 590); x.lineTo(380 + i * 95, 800); x.stroke(); }
+            lamp(x, 640, 760, 420, PHONE_C, 0.6); } },
+          { z: 2.6, draw: (x) => { // her arm hanging over the edge, beyond the rail, phone slipping from her fingers; its screen is the light
+            x.save(); x.translate(250, 440); x.rotate(0.05 * sw); x.scale(2.1, 2.1);
+            const arm = () => { x.beginPath(); x.moveTo(-26, 0); x.bezierCurveTo(-24, 60, -20, 110, -15, 160); x.lineTo(15, 160); x.bezierCurveTo(20, 110, 24, 60, 26, 0); x.closePath(); };
+            arm(); x.fillStyle = AASHU_SKIN; x.fill();
+            x.save(); arm(); x.clip(); // shade: dark near the rail, lit from the phone below, darker on the far side
+            let g = x.createLinearGradient(0, 0, 0, 165); g.addColorStop(0, 'rgba(8,6,12,0.85)'); g.addColorStop(0.55, 'rgba(8,6,12,0.35)'); g.addColorStop(1, 'rgba(8,6,12,0.05)'); x.fillStyle = g; x.fillRect(-40, -5, 80, 175);
+            g = x.createLinearGradient(-26, 0, 26, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.65, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); x.fillStyle = g; x.fillRect(-40, -5, 80, 175); x.restore();
+            arm(); x.strokeStyle = '#16121a'; x.lineWidth = 3.5; x.stroke();
+            // hand: relaxed, fingers curled loosely around the slipping phone
+            x.beginPath(); x.moveTo(-16, 156); x.quadraticCurveTo(-26, 186, -16, 206); x.lineTo(15, 208); x.quadraticCurveTo(26, 184, 16, 156); x.closePath(); fillStroke(x, AASHU_SKIN, '#16121a', 3);
+            x.save(); x.translate(4, 222); x.rotate(0.22); rrect(x, -15, -14, 30, 54, 5); x.fillStyle = '#0d0f16'; x.fill(); x.strokeStyle = '#2a2f3c'; x.lineWidth = 2; x.stroke();
+            rrect(x, -12, -11, 24, 48, 3); x.fillStyle = 'rgba(205,222,255,0.9)'; x.fill(); x.restore();
+            for (let k = 0; k < 4; k++) { x.save(); x.translate(-12 + k * 8.5, 204); x.rotate(0.25 - k * 0.1); rrect(x, -4, -3, 8, 22 - Math.abs(k - 1.5) * 3, 4); fillStroke(x, AASHU_SKIN, '#16121a', 2); x.restore(); }
+            x.save(); x.translate(-17, 190); x.rotate(0.5); rrect(x, -4, -3, 8, 18, 4); fillStroke(x, AASHU_SKIN, '#16121a', 2); x.restore();
+            x.restore();
+            lamp(x, 268, 920, 330, PHONE_C, 0.9); lamp(x, 280, 1160, 560, PHONE_C, 0.5); } },
+          { z: 1.5, draw: (x) => { // floor right in front of us + dust in the glow
+            poly(x, [[-400, 1180], [W + 400, 1180], [W + 700, H + 400], [-700, H + 400]]); x.fillStyle = '#1b1720'; x.fill();
+            x.strokeStyle = 'rgba(0,0,0,0.45)'; x.lineWidth = 4; for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(i * 90, 1180); x.lineTo(i * 200 - 500, H + 400); x.stroke(); }
+            x.save(); x.translate(285, 1290); x.scale(1, 0.32); const pg = x.createRadialGradient(0, 0, 10, 0, 0, 420); pg.addColorStop(0, 'rgba(190,210,255,0.4)'); pg.addColorStop(1, 'rgba(190,210,255,0)'); x.fillStyle = pg; x.beginPath(); x.arc(0, 0, 420, 0, 6.29); x.fill(); x.restore();
+            x.fillStyle = 'rgba(200,210,255,0.45)'; for (let i = 0; i < 22; i++) { const qx = (i * 97 + env.t * 12 * (1 + (i % 3))) % (W + 200) - 100, qy = 620 + ((i * 53 + env.t * 8) % 520); x.beginPath(); x.arc(qx, qy, 1.5 + (i % 3), 0, 6.28); x.fill(); } } },
+          { z: 0.7, blur: 10, draw: (x) => { // foreground: a bed leg on the right, her slipper on the left, both out of focus
+            rrect(x, W - 150, 400, 140, H, 10); x.fillStyle = '#0a0809'; x.fill();
+            x.save(); x.translate(160, 1640); x.rotate(-0.2); ellipse(x, 0, 0, 190, 70); x.fillStyle = '#6e3a55'; x.fill(); x.restore(); } },
+          { z: 0.6, draw: (x) => { x.fillStyle = '#020306'; x.fillRect(-400, -400, W + 800, 160); } },
+        ]), cam(env, 1.0, 1.16, 0, 20, 60, 20), env.t);
       },
     },
     { // S15 1:02 1% insert, then the sheet edge: a pale hand slides into the glow toward her bow. Light: dimmest phone glow
@@ -388,7 +445,10 @@ export default function spec(tl) {
           { z: 3, draw: (x) => { x.fillStyle = '#05060a'; x.fillRect(-400, -400, W + 800, H + 800); } },
           { z: 2, draw: (x) => { rrect(x, -400, 300, W + 800, 700, 30); x.fillStyle = '#6b5a78'; x.fill(); // mattress top with sheet
             x.beginPath(); x.moveTo(-400, 1000); for (let i = 0; i < 14; i++) x.lineTo(i * 110 - 300, 1000 + Math.sin(i * 1.3) * 18); x.lineTo(W + 400, 1000); x.lineTo(W + 400, 1500); x.lineTo(-400, 1500); x.closePath(); x.fillStyle = '#5a4866'; x.fill();
-            x.save(); x.translate(560, 420); x.scale(2.4, 2.4); x.beginPath(); x.ellipse(0, -10, 120, 90, 0, 0, Math.PI * 2); x.fillStyle = HAIR; x.fill(); bow(x, 30, -60, 1, 0.3); x.restore();
+            x.save(); x.translate(560, 420); x.scale(2.4, 2.4); x.beginPath(); x.ellipse(0, -10, 120, 90, 0, 0, Math.PI * 2); x.fillStyle = HAIR; x.fill();
+            x.save(); x.clip(); x.strokeStyle = 'rgba(120,130,170,0.1)'; x.lineWidth = 1.6; for (let i = -6; i <= 6; i += 1.5) { x.beginPath(); x.moveTo(i * 5, -95); x.quadraticCurveTo(i * 16 + 8, -20, i * 18 + 14, 80); x.stroke(); }
+            const hs = x.createRadialGradient(-20, 40, 5, -20, 40, 90); hs.addColorStop(0, 'rgba(170,190,240,0.28)'); hs.addColorStop(1, 'rgba(170,190,240,0)'); x.fillStyle = hs; x.fillRect(-130, -110, 260, 200); x.restore();
+            bow(x, 30, -60, 1, 0.3); x.restore();
             glow(x, 560, 560, 380, PHONE_C, 0.18); lamp(x, 600, 700, 900, PHONE_C, 0.6); } },
           { z: 1.5, draw: (x) => creatureHand(x, lerp(820, 690, reach), lerp(1650, 1080, reach), 1.15, lerp(-0.2, -0.45, reach), { curl: lerp(0.3, 0.15, reach) }) },
           { z: 1.45, draw: (x) => { x.fillStyle = '#05060a'; x.fillRect(-400, 1500, W + 800, 800); } },
@@ -452,7 +512,7 @@ export default function spec(tl) {
         composeLayers(ctx, [
           { z: 3, draw: (x) => { x.fillStyle = '#4a4c5e'; x.fillRect(-400, -400, W + 800, H + 800); lamp(x, 540, 1700, 1100, '175,190,220', 0.8, 'moon'); } },
           { z: 2, draw: (x) => { x.fillStyle = '#6b5a78'; x.fillRect(-400, -400, W + 800, 640); x.fillStyle = '#05060a'; x.fillRect(-400, 240, W + 800, 980); poly(x, [[-400, 1220], [W + 400, 1220], [W + 600, H + 400], [-600, H + 400]]); x.fillStyle = '#5a5262'; x.fill(); } },
-          { z: 1.6, draw: (x) => creatureEyes(x, 560, 760, 2.4, open, 1) },
+          { z: 1.6, draw: (x) => creatureEyes(x, 560, 760, 3.4, open, 1) },
         ], cam(env, 1.0, 1.06), env.t);
       },
     },
@@ -477,14 +537,17 @@ export default function spec(tl) {
   if (globalThis.BORE_COVER) { // cover only: scared Aashu lit by a 1% phone, the pale hand on the sheet edge reaching for her bow
     const batt1 = (x, w, h) => { x.strokeStyle = '#ff5a4a'; x.lineWidth = 8; rrect(x, w * 0.22, h * 0.36, w * 0.5, h * 0.16, 10); x.stroke(); x.fillStyle = '#ff5a4a'; x.fillRect(w * 0.72, h * 0.41, w * 0.06, h * 0.06); x.fillRect(w * 0.25, h * 0.38, w * 0.04, h * 0.12);
       x.font = `bold ${Math.round(w * 0.22)}px ${FONT}`; x.textAlign = 'center'; x.fillText('1%', w * 0.5, h * 0.7); };
-    const c = { start: 0, vig: 0.9, draw(ctx, env) {
-      composeLayers(ctx, [...bedroom(env),
-        { z: 1.0, draw: (x) => { x.save(); x.translate(540, 980); x.scale(2.35, 2.35); aashuUpper(x, { arms: 'none' }); aashuHead(x, { t: 1.2, eyes: { lookY: 0.1, lookX: 0.45, size: 1.12, open: 1 }, brows: 'worried', pressed: true, bowShake: 0.3, tears: 0.7 }); x.restore();
-          lamp(x, 540, 1300, 900, PHONE_C, 0.95); } },
-        { z: 0.9, draw: (x) => { phoneFront(x, 300, 1500, 0.95, { battery: 1, icons: false, light: 0.8, bg: '#1a2030', content: batt1 }); } },
-        { z: 0.8, draw: (x) => { creatureHand(x, 930, 1600, 1.3, -0.5, { curl: 0.25 }); } },
+    const c = { start: 0, vig: 0.97, draw(ctx, env) {
+      composeLayers(ctx, [...bedroom(env, { fg: false }),
+        { z: 1.0, draw: (x) => { x.save(); x.translate(540, 1000); x.scale(2.35, 2.35); aashuUpper(x, { arms: 'none' }); aashuHead(x, { t: 1.2, eyes: { lookY: 0.15, lookX: 0.5, size: 1.12, open: 1 }, brows: 'worried', pressed: true, bowShake: 0.3, tears: 0.7 }); x.restore();
+          lamp(x, 470, 1560, 820, PHONE_C, 1.0); } },
+        { z: 0.9, draw: (x) => { phoneFront(x, 380, 1560, 0.9, { battery: 1, icons: false, light: 0.9, bg: '#1a2030', content: batt1 }); } },
+        { z: 0.8, draw: (x) => { creatureHand(x, 880, 1790, 1.75, -0.5, { curl: 0.28, light: Math.PI + 0.35, rimA: 1 }); lamp(x, 760, 1500, 300, PHONE_C, 0.5); } },
+        { z: 0.75, draw: (x) => { // the sheet edge in front: hides the arm, only the fingers come over it
+          x.beginPath(); x.moveTo(-300, H + 300); x.lineTo(-300, 1700); for (let i = 0; i <= 10; i++) x.lineTo(-300 + i * 170, 1700 + Math.sin(i * 1.7) * 16 + (i > 6 ? 40 : 0)); x.lineTo(W + 300, H + 300); x.closePath();
+          x.fillStyle = '#3b2e44'; x.fill(); x.strokeStyle = 'rgba(205,222,255,0.25)'; x.lineWidth = 4; x.stroke(); } },
       ], { x: 0, y: 0, zoom: 1.0, shakeX: 0, shakeY: 0 }, env.t);
-    }, light: { filter: NIGHT, gain: 2.4, ambient: '#0d101c' } };
+    }, light: { filter: NIGHT, gain: 2.0, ambient: '#06070c' } };
     shots.splice(0, shots.length, c);
   }
   return {
