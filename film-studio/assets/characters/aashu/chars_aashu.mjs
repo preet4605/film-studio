@@ -1,6 +1,6 @@
 // Aashu (आशु): small pink checked dress, pink bow on her head, black bob. Drawn from scratch for "Boring reel".
 // Head centre at (0,0), same scale as kit drawHead (head ~190 px wide at scale 1).
-import { ellipse, rrect, poly, fillStroke, linear, radial, clamp } from '../kit/core.mjs';
+import { ellipse, rrect, poly, fillStroke, linear, radial, clamp, noise1 } from '../kit/core.mjs';
 import { drawHead, SKIN } from '../kit/chars.mjs';
 
 const OUT = '#2a1810';
@@ -48,19 +48,36 @@ function bangs(x) {
 }
 
 // o: { eyes, brows, mouth, mouthOpen, ld, rot, bowRot, bowShake, tears, pressed, blush }
+// terror eyes: wide, pinpoint pupils darting (use on scare beats only)
+export function terrorEyes(t, o = {}) {
+  return { size: o.size ?? 1.28, iris: o.iris ?? 8.5, open: o.open ?? 1, sclera: '#fffef8',
+    lookX: (o.lookX ?? 0) + noise1(t * 11, 41) * 0.55, lookY: (o.lookY ?? 0) + noise1(t * 9, 42) * 0.35 };
+}
+
 export function aashuHead(x, o = {}) {
   x.save(); x.rotate(o.rot || 0);
+  if (o.tremble) x.translate(noise1((o.t || 0) * 30, 7) * 2.2 * o.tremble, noise1((o.t || 0) * 27, 8) * 1.6 * o.tremble);
   hairBack(x);
   drawHead(x, {
     hair: 'none', skin: AASHU_SKIN, eyes: o.eyes || {}, brows: o.brows || 'neutral', mouth: o.pressed ? 'none' : (o.mouth || 'neutral'),
     mouthOpen: o.mouthOpen ?? 0.5, lightDir: o.ld ?? 1, life: 0, blush: o.blush ?? true, blushColor: 'rgba(240,110,140,0.42)',
-    browColor: '#22150e', browThick: 6,
+    browColor: '#22150e', browThick: 6, sweat: o.sweat,
   });
   if (o.pressed) { // lips pressed tight, little dimples
     x.beginPath(); x.moveTo(-16, 60); x.quadraticCurveTo(2, 56, 20, 60); x.lineWidth = 6; x.strokeStyle = OUT; x.lineCap = 'round'; x.stroke();
     for (const sd of [-1, 1]) { x.beginPath(); x.moveTo(sd * 22 + 2, 54); x.quadraticCurveTo(sd * 28 + 2, 60, sd * 22 + 2, 66); x.lineWidth = 3; x.stroke(); }
   }
   bangs(x);
+  if (o.handMouth) { // her own hand clamped over her mouth, fingers splayed on the cheek, trembling
+    const hm = o.handMouth, j = noise1((o.t || 0) * 26, 9) * 2;
+    x.save(); x.translate(8 + j, 70 + (1 - hm) * 120); x.rotate(-0.25);
+    rrect(x, -10, 30, 44, 140, 18); fillStroke(x, AASHU_SKIN, OUT, 4);
+    ellipse(x, 6, 6, 40, 30); fillStroke(x, AASHU_SKIN, OUT, 4);
+    for (let k = 0; k < 4; k++) { x.save(); x.translate(-24 + k * 15, -8); x.rotate(-0.35 + k * 0.12); rrect(x, -6.5, -36 + Math.abs(k - 1.5) * 4, 13, 40, 6.5); fillStroke(x, AASHU_SKIN, OUT, 3.5); x.restore(); }
+    x.save(); x.translate(36, 14); x.rotate(0.9); rrect(x, -6, -24, 12, 30, 6); fillStroke(x, AASHU_SKIN, OUT, 3.5); x.restore();
+    x.fillStyle = 'rgba(40,10,20,0.18)'; ellipse(x, 6, 16, 34, 16); x.fill();
+    x.restore();
+  }
   const sh = o.bowShake ? Math.sin((o.t || 0) * 38) * 0.06 * o.bowShake : 0;
   bow(x, 46, -118, 0.95, (o.bowRot ?? 0.28) + sh);
   if (o.tears) { // wet lower lids + one tear track

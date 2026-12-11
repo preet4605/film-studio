@@ -108,13 +108,16 @@
     "bed",
     "scared",
     "tears",
-    "eyes closed"
+    "eyes closed",
+    "terror",
+    "hand over mouth",
+    "sweat"
    ],
    "from": "bore-reel",
    "path": "assets/characters/aashu/chars_aashu.mjs#aashuHead,aashuUpper,aashuLying,aashuBack",
    "thumb": "assets/characters/aashu/turn.png",
    "variants": [],
-   "notes": "Aashu: black bob with bangs, pink gingham dress with white collar, pink bow; front, back, lying on her stomach with phone, eyes-closed/tears/pressed lips options; drawn from scratch"
+   "notes": "Aashu: black bob with bangs, pink gingham dress with white collar, pink bow; front, back, lying on her stomach with phone, eyes-closed/tears/pressed lips options; drawn from scratch Dec 11: terror faces: terrorEyes(t,{lookX,lookY}) (wide, pinpoint darting pupils), aashuHead options sweat:[[x,y,s]], tremble, handMouth (her hand clamped over her mouth). Keep her cute only in setups."
   },
   {
    "name": "boy",
