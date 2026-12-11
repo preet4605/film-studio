@@ -1,0 +1,119 @@
+{
+  "id": "kuan-vtest-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "kt_dev_h1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सूखे कुएँ में झाँककर, कभी अपना नाम मत लेना।"
+    },
+    {
+      "id": "kt_dev_n3",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पर तीसरी आवाज़ नीचे से नहीं आई थी। वो ऊपर चढ़ रही थी।"
+    },
+    {
+      "id": "kt_arjun_h1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सूखे कुएँ में झाँककर, कभी अपना नाम मत लेना।"
+    },
+    {
+      "id": "kt_arjun_n3",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पर तीसरी आवाज़ नीचे से नहीं आई थी। वो ऊपर चढ़ रही थी।"
+    },
+    {
+      "id": "kt_nikhil_h1",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सूखे कुएँ में झाँककर, कभी अपना नाम मत लेना।"
+    },
+    {
+      "id": "kt_nikhil_n3",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पर तीसरी आवाज़ नीचे से नहीं आई थी। वो ऊपर चढ़ रही थी।"
+    },
+    {
+      "id": "kt_aman_h1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सूखे कुएँ में झाँककर, कभी अपना नाम मत लेना।"
+    },
+    {
+      "id": "kt_aman_n3",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पर तीसरी आवाज़ नीचे से नहीं आई थी। वो ऊपर चढ़ रही थी।"
+    },
+    {
+      "id": "kt_kiara_b1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "बंटी!"
+    },
+    {
+      "id": "kt_kiara_c1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "मेरा नाम मुझे वापस दे दो।"
+    },
+    {
+      "id": "kt_kiara_d1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "कुआँ नाम याद रख लेता है।"
+    },
+    {
+      "id": "kt_sana_b1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "बंटी!"
+    },
+    {
+      "id": "kt_sana_c1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "मेरा नाम मुझे वापस दे दो।"
+    },
+    {
+      "id": "kt_sana_d1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "कुआँ नाम याद रख लेता है।"
+    }
+  ],
+  "submitted_at": "2026-12-11T19:45:24Z"
+}
