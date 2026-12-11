@@ -83,11 +83,11 @@ Same plan, renderer, gates and library; a pack = template plan + style module + 
 5. Non-horror packs, one 5 s test per style, Love picks which go further.
 6. Weekly numbers job.
 
-## 11. Renderer choice: canvas + ffmpeg, Remotion only as a later option
+## 10. Renderer choice: canvas + ffmpeg, Remotion only as a later option
 - No, the rewrite does not use Remotion. Every reel so far renders with our own Canvas 2D engine (@napi-rs/canvas) piped into ffmpeg, and that stays the renderer: it runs in this container, is deterministic frame by frame, and needs no browser.
 - `remotion/` in the repo is an unproven spike from Dec 6 (Remotion 4.0.548). It bundles our existing canvas scenes unchanged and its Studio gives a live preview, but `remotion render` needs headless Chrome, which crashes on the phone and is blocked in this cloud container. The cloud speed and picture-match test in `remotion/PLAN.md` never ran.
 - Later option, for live preview only: renders would run on GitHub Actions (`remotion/cloud/remotion.yml` exists). Cost: about 3-8 extra minutes per render for the job to start, install Chrome and upload; Actions minutes (free on public repos, 2,000/month on the free private plan, and film-studio is private); one more dependency to keep working. It would add a scrub-and-tweak preview, not a better picture. Worth testing only after step 1 of section 9, and only if Love wants a live preview.
 
-## 10. How we'll know it worked
+## 11. How we'll know it worked
 - First reel built from a plan: record wall time, tool calls, lines written for the reel and gate fails per stage, against Boring v2c (built by hand across v1 to v2c). I can't read token counts directly, so these are the stand-ins; if a token counter becomes available we log it too.
 - Targets: per-reel code written = 0 lines (plan only); ship gate passes on the first full run after stage gates; a fix to one shot re-renders one shot.
