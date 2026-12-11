@@ -1,0 +1,87 @@
+{
+  "id": "nanaji-vtest-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "nt_dev_h1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "नानाजी की तेरहवीं की रात, फ़ैमिली ग्रुप में उनका वॉइस नोट आया।"
+    },
+    {
+      "id": "nt_dev_n9",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तीसरी रात, तीन बजकर दस मिनट पर, ग्रुप में फिर वॉइस नोट आया। इस बार, मामा के नंबर से। काँपती आवाज़ में।"
+    },
+    {
+      "id": "nt_arjun_h1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "नानाजी की तेरहवीं की रात, फ़ैमिली ग्रुप में उनका वॉइस नोट आया।"
+    },
+    {
+      "id": "nt_arjun_n9",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तीसरी रात, तीन बजकर दस मिनट पर, ग्रुप में फिर वॉइस नोट आया। इस बार, मामा के नंबर से। काँपती आवाज़ में।"
+    },
+    {
+      "id": "nt_nikhil_o2",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मेरी दवाई की पत्ती... किसने बदली थी?"
+    },
+    {
+      "id": "nt_nikhil_m1",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मैंने बदली थी।"
+    },
+    {
+      "id": "nt_aman_o2",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मेरी दवाई की पत्ती... किसने बदली थी?"
+    },
+    {
+      "id": "nt_aman_m1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मैंने बदली थी।"
+    },
+    {
+      "id": "nt_arjun_o2",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मेरी दवाई की पत्ती... किसने बदली थी?"
+    },
+    {
+      "id": "nt_arjun_m1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पिंकी... मैंने बदली थी।"
+    }
+  ],
+  "submitted_at": "2026-12-11T21:16:35Z"
+}
