@@ -1,0 +1,14 @@
+{
+  "id": "tts-kalpa-test",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "kalpa_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 0.8,
+      "text": "रात के ठीक तीन बजकर तेरह मिनट पर... || 400ms || दरवाजे पर दस्तक हुई।"
+    }
+  ],
+  "submitted_at": "2026-12-11T02:48:21Z"
+}
