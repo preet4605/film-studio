@@ -1,0 +1,37 @@
+{
+  "id": "bore24-kal",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "b24_m1g.wav",
+    "b24_m1g_t1.wav",
+    "b24_m1g_t2.wav",
+    "b24_m1h.wav",
+    "b24_m1h_t1.wav",
+    "b24_m1h_t2.wav",
+    "b24_n11g.wav",
+    "b24_n11g_t1.wav",
+    "b24_n11g_t2.wav",
+    "b24_n11h.wav",
+    "b24_n11h_t1.wav",
+    "b24_n11h_t2.wav",
+    "b24_n3g.wav",
+    "b24_n3g_t1.wav",
+    "b24_n3g_t2.wav",
+    "b24_n3h.wav",
+    "b24_n3h_t1.wav",
+    "b24_n3h_t2.wav",
+    "b24_n3i.wav",
+    "b24_n3i_t1.wav",
+    "b24_n3i_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1796991901.18945,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1796991945.26413
+}

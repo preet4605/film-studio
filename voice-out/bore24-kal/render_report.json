@@ -1,0 +1,82 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal",
+  "counts": {
+    "total": 7,
+    "ok": 7,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "b24_n11g",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_n11g.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_n11h",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_n11h.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_n3g",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_n3g.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_n3h",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_n3h.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_n3i",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_n3i.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_m1g",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_m1g.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b24_m1h",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore24-kal/b24_m1h.wav",
+      "attempts": 2,
+      "error": null
+    }
+  ]
+}
