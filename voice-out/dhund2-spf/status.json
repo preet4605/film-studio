@@ -1,0 +1,34 @@
+{
+  "id": "dhund2-spf",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "dhund2_n1a.wav",
+    "dhund2_n1b.wav",
+    "dhund2_n3.wav",
+    "dhund2_n6.wav",
+    "dhund2_n9.wav",
+    "log.txt",
+    "speechify_models.json",
+    "speechify_report.json",
+    "speechify_voices.json"
+  ],
+  "started": 1796997535.9654682,
+  "mode": "speechify",
+  "dry_run": false,
+  "engines": [],
+  "speechify_secret_name": "SPEECHIFY_API_KEY",
+  "speechify_names_checked": [
+    "SPEECHIFY_API_KEY",
+    "SPEECHIFY_KEY",
+    "SPEECHIFY_TOKEN",
+    "SPEECHIFY_API_TOKEN",
+    "SPEECHIFY",
+    "SPECHIFY_API_KEY",
+    "SPECHIFY_KEY",
+    "SPECHIFY",
+    "SPEECHIFY_AI_KEY",
+    "SPEECHIFY_API"
+  ],
+  "finished": 1796997546.860364
+}
