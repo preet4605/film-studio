@@ -1,0 +1,72 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal",
+  "counts": {
+    "total": 6,
+    "ok": 6,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "b23_n11a",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11a.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b23_n11b",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11b.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b23_n11c",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11c.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b23_n11e",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11e.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b23_n3e",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n3e.wav",
+      "attempts": 2,
+      "error": null
+    },
+    {
+      "id": "b23_m1e",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_m1e.wav",
+      "attempts": 2,
+      "error": null
+    }
+  ]
+}

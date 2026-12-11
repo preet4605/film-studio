@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/bore23-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11a.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11b.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11c.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n11e.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_n3e.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/b23_m1e.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore23-kal/render_report.json
+
