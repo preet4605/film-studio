@@ -1,0 +1,104 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "dhund_hook_spf_shlok",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 377358
+    },
+    {
+      "id": "dhund_rj_spf_shlok",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 584718
+    },
+    {
+      "id": "dhund_hook_spf_kathan",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 380238
+    },
+    {
+      "id": "dhund_rj_spf_kathan",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 561678
+    },
+    {
+      "id": "dhund_hook_spf_alok",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 403918
+    },
+    {
+      "id": "dhund_rj_spf_alok",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 573198
+    },
+    {
+      "id": "dhund_hook_spf_aditya",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 388494
+    },
+    {
+      "id": "dhund_rj_spf_aditya",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 559758
+    },
+    {
+      "id": "dhund_hook_spf_abhay",
+      "voice_id": "abhay",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 355726
+    },
+    {
+      "id": "dhund_rj_spf_abhay",
+      "voice_id": "abhay",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 575118
+    },
+    {
+      "id": "dhund_hook_spf_aadi",
+      "voice_id": "aadi",
+      "status": 200,
+      "ssml": false,
+      "billable": 52,
+      "bytes": 372110
+    },
+    {
+      "id": "dhund_rj_spf_aadi",
+      "voice_id": "aadi",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 529038
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
