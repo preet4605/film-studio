@@ -1,0 +1,716 @@
+{
+ "version": 1,
+ "note": "Reusable assets from every reel. Search: python3 scripts/assets.py search \"<words>\". Never remake creator audio or frames.",
+ "assets": [
+  {
+   "name": "procedural-beds",
+   "type": "bed",
+   "tags": [
+    "creepy bgm",
+    "drone",
+    "low volume",
+    "under voice"
+   ],
+   "from": "originals",
+   "path": "films/originals/<reel>/sound.py (project folder)",
+   "thumb": "",
+   "variants": [],
+   "notes": "our own generated beds; voice 8-11 LU above; drop-then-hit; never creator audio"
+  },
+  {
+   "name": "layer-camera",
+   "type": "camera",
+   "tags": [
+    "parallax",
+    "layers",
+    "push",
+    "drift"
+   ],
+   "from": "originals",
+   "path": "assets/kits/originals/core.mjs#composeLayers",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "multiplane-camera",
+   "type": "camera",
+   "tags": [
+    "fake 3d",
+    "parallax",
+    "push in",
+    "dolly",
+    "handheld shake",
+    "whip"
+   ],
+   "from": "shamshan/pair-neeche/kamra-13",
+   "path": "assets/kits/remake-toon/mp.mjs#cam,lerpCam,renderStage",
+   "thumb": "assets/thumbs/room-street-night.jpg",
+   "variants": [],
+   "notes": "cam(x,y,z,roll,zoom); lerpCam for moves; shake from hit envelope (see scene.mjs VideoClock)"
+  },
+  {
+   "name": "caption-originals",
+   "type": "caption",
+   "tags": [
+    "Devanagari",
+    "white",
+    "yellow keywords",
+    "bottom third"
+   ],
+   "from": "originals",
+   "path": "assets/kits/originals/core.mjs#drawCaption",
+   "thumb": "assets/thumbs/choti-6.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "caption-remake",
+   "type": "caption",
+   "tags": [
+    "Devanagari",
+    "white",
+    "yellow keyword",
+    "pop"
+   ],
+   "from": "remakes",
+   "path": "assets/kits/remake-toon/toon.mjs#drawCaption",
+   "thumb": "assets/thumbs/char-narrator.jpg",
+   "variants": [],
+   "notes": "y 0.715, size 72, keyword #ffc93c, pop on word"
+  },
+  {
+   "name": "cover-designer",
+   "type": "caption",
+   "tags": [
+    "thumbnail",
+    "cover",
+    "hook text",
+    "profile grid"
+   ],
+   "from": "skill",
+   "path": "scripts/cover.mjs",
+   "thumb": "",
+   "variants": [],
+   "notes": "designed cover with big hook, 1:1 check"
+  },
+  {
+   "name": "boy",
+   "type": "character",
+   "tags": [
+    "child",
+    "boy",
+    "10 years",
+    "yellow shirt"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.boy",
+   "thumb": "assets/thumbs/char-boy.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.boy, st); remake toon kit"
+  },
+  {
+   "name": "dadi",
+   "type": "character",
+   "tags": [
+    "grandmother",
+    "old woman",
+    "saree",
+    "glasses",
+    "white bun"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.dadi",
+   "thumb": "assets/thumbs/char-dadi.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.dadi, st); remake toon kit"
+  },
+  {
+   "name": "dadi-pillow-topdown",
+   "type": "character",
+   "tags": [
+    "grandmother",
+    "lying",
+    "top-down",
+    "pillow",
+    "eyes closed"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (dadi_speaks)",
+   "thumb": "assets/thumbs/char-dadi-pillow.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "ghost",
+   "type": "character",
+   "tags": [
+    "ghost",
+    "ash skin",
+    "eye sockets",
+    "red eyes",
+    "grin"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.ghost",
+   "thumb": "assets/thumbs/char-ghost-raghav.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.ghost, st); remake toon kit"
+  },
+  {
+   "name": "maa",
+   "type": "character",
+   "tags": [
+    "mother",
+    "saree",
+    "sindoor",
+    "bindi"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.maa",
+   "thumb": "assets/thumbs/char-maa.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.maa, st); remake toon kit"
+  },
+  {
+   "name": "mummy-ghost-grin",
+   "type": "character",
+   "tags": [
+    "mother",
+    "impostor",
+    "grin",
+    "phone light",
+    "long hair"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/char-mummy-ghost-grin.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "narrator",
+   "type": "character",
+   "tags": [
+    "young man",
+    "kurta",
+    "curly hair",
+    "POV"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.narrator",
+   "thumb": "assets/thumbs/char-narrator.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.narrator, st); remake toon kit"
+  },
+  {
+   "name": "pandit",
+   "type": "character",
+   "tags": [
+    "priest",
+    "old man",
+    "tilak",
+    "beard",
+    "saffron"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.pandit",
+   "thumb": "assets/thumbs/char-pandit.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.pandit, st); remake toon kit"
+  },
+  {
+   "name": "raghav",
+   "type": "character",
+   "tags": [
+    "young man",
+    "friend",
+    "dead friend"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/toon.mjs#CAST.raghav",
+   "thumb": "assets/thumbs/char-ghost-raghav.jpg",
+   "variants": [
+    "neutral",
+    "smile",
+    "scared",
+    "talk",
+    "blink",
+    "walk",
+    "sweat"
+   ],
+   "notes": "drawToon(ctx, CAST.raghav, st); remake toon kit"
+  },
+  {
+   "name": "saas-meera",
+   "type": "character",
+   "tags": [
+    "mother-in-law",
+    "daughter-in-law",
+    "saree",
+    "dupatta",
+    "ghost"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/kits/originals/chars.mjs + assets/scenes/choti.shots.mjs (saas(), meera())",
+   "thumb": "assets/thumbs/choti-40.jpg",
+   "variants": [
+    "angry",
+    "frown",
+    "talk",
+    "smile",
+    "ghost"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "autolight",
+   "type": "fx",
+   "tags": [
+    "lights-off",
+    "relight",
+    "finished scenes",
+    "remakes"
+   ],
+   "from": "all reels",
+   "path": "lib/autolight.mjs",
+   "thumb": "",
+   "variants": [],
+   "notes": "VideoClock scenes: autoLight after stage, before vignette; NIGHT/WARM presets; per-shot table"
+  },
+  {
+   "name": "bokeh-motes-dust",
+   "type": "fx",
+   "tags": [
+    "bokeh",
+    "dust",
+    "motes",
+    "particles"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/remake-toon/toon.mjs#bokeh,motes; assets/kits/originals/core.mjs#dust",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "chappal-ghost-hand",
+   "type": "fx",
+   "tags": [
+    "ghost hand",
+    "under the cot",
+    "chappal",
+    "skeletal"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (hand_rises, put_on)",
+   "thumb": "assets/thumbs/fx-ghost-hand.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "flames-smoke-sparks",
+   "type": "fx",
+   "tags": [
+    "fire",
+    "smoke",
+    "sparks",
+    "embers"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/remake-toon/env2d.mjs#flames,smoke,sparks",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "fog-layers",
+   "type": "fx",
+   "tags": [
+    "fog",
+    "mist",
+    "ground fog"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/originals/core.mjs#fog",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "grain-vignette-chroma",
+   "type": "fx",
+   "tags": [
+    "grain",
+    "vignette",
+    "chromatic",
+    "hit flash"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/remake-toon/toon.mjs#grain,vignette; assets/kits/remake-toon/mp.mjs#chroma",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "light-shafts",
+   "type": "fx",
+   "tags": [
+    "light shaft",
+    "god rays",
+    "window beam"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/remake-toon/mp.mjs#shaft; assets/kits/originals/core.mjs#lightShaft",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "lights-off-light-table",
+   "type": "fx",
+   "tags": [
+    "lights-off",
+    "moonlight",
+    "lantern",
+    "ghost eyes keep",
+    "flicker"
+   ],
+   "from": "all reels",
+   "path": "lib/light.mjs",
+   "thumb": "",
+   "variants": [],
+   "notes": "originals: spec.post = lightPost; per-shot light table; lamp()/keep()"
+  },
+  {
+   "name": "rim-light",
+   "type": "fx",
+   "tags": [
+    "rim light",
+    "edge light",
+    "ghost edge"
+   ],
+   "from": "all reels",
+   "path": "assets/kits/originals/core.mjs#rimLight",
+   "thumb": "",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "originals-kit",
+   "type": "kit",
+   "tags": [
+    "2d cartoon",
+    "originals",
+    "layers",
+    "light table"
+   ],
+   "from": "saas-ki-choti/naai/kuan/nanaji",
+   "path": "assets/kits/originals/",
+   "thumb": "assets/thumbs/choti-20.jpg",
+   "variants": [],
+   "notes": "core.mjs (layers, fog, dust, shafts, rim light, captions), chars.mjs (drawCharacter with face/eyes/mouth/brows options, hands, silhouette), sets.mjs (night sky, rooftops, road, amber wall, tile floor, bulb, lantern, clock, frames, diya, garland), film.mjs (makeFilm + spec.post), light.mjs (lights-off), render.mjs"
+  },
+  {
+   "name": "remake-toon-kit",
+   "type": "kit",
+   "tags": [
+    "2d cartoon",
+    "Kispe house style",
+    "multiplane",
+    "fake 3d",
+    "VideoClock"
+   ],
+   "from": "shamshan/pair-neeche/kamra-13",
+   "path": "assets/kits/remake-toon/",
+   "thumb": "assets/thumbs/char-narrator.jpg",
+   "variants": [],
+   "notes": "toon.mjs (CAST, drawToon, captions, grain, vignette, bokeh, motes), mp.mjs (multiplane camera, renderStage, shaft, chroma), env2d.mjs (sky, moon, houses, street lights, pyre, flames, smoke, sparks, back wall, lantern, sofa, footprints); render with render_par.sh scene.mjs frames outdir 1080 1920 lanes"
+  },
+  {
+   "name": "scene-sources",
+   "type": "kit",
+   "tags": [
+    "shot code",
+    "scenes",
+    "reference"
+   ],
+   "from": "all reels",
+   "path": "assets/scenes/",
+   "thumb": "assets/CONTACT.png",
+   "variants": [],
+   "notes": "full shot code of every finished reel (remakes scene.mjs, originals shots.mjs); copy a shot function and its helpers. Data files derived from creator audio (lines, envelopes, hits) are not included."
+  },
+  {
+   "name": "phone-family-chat",
+   "type": "prop",
+   "tags": [
+    "phone",
+    "chat",
+    "whatsapp-like",
+    "family group",
+    "2 AM",
+    "lock screen"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/prop-phone-chat.jpg",
+   "variants": [],
+   "notes": "chat UI with timed messages; lock screen clock"
+  },
+  {
+   "name": "bedroom-moon-window",
+   "type": "room",
+   "tags": [
+    "bedroom",
+    "window",
+    "moon",
+    "clock",
+    "night"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/room-bedroom-moon-window.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "cot-pillow-topdown",
+   "type": "room",
+   "tags": [
+    "cot",
+    "pillow",
+    "top-down",
+    "bed"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (boyTop)",
+   "thumb": "assets/thumbs/room-cot-pillow-topdown.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "door-light-under",
+   "type": "room",
+   "tags": [
+    "door",
+    "light under door",
+    "knock",
+    "night corridor"
+   ],
+   "from": "woh-kaun-tha",
+   "path": "assets/scenes/woh-kaun-tha.shots.mjs",
+   "thumb": "assets/thumbs/room-door-under-light.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "home-interior",
+   "type": "room",
+   "tags": [
+    "living room",
+    "sofa",
+    "photo frame with garland",
+    "amber",
+    "lamp"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#backWall,photoFrame,sofa,lantern",
+   "thumb": "assets/thumbs/room-home-interior.jpg",
+   "variants": [
+    "amber day",
+    "lights-off one lamp"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "hotel-corridor-rooms",
+   "type": "room",
+   "tags": [
+    "hotel",
+    "corridor",
+    "room 13",
+    "night"
+   ],
+   "from": "kamra-13",
+   "path": "assets/scenes/kamra-13.scene.mjs",
+   "thumb": "assets/thumbs/k13-30.jpg",
+   "variants": [
+    "amber",
+    "blue night"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "house-door-night",
+   "type": "room",
+   "tags": [
+    "house front",
+    "open door",
+    "warm doorway",
+    "night"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#houseBox",
+   "thumb": "assets/thumbs/room-house-door-night.jpg",
+   "variants": [],
+   "notes": ""
+  },
+  {
+   "name": "rooftop-night",
+   "type": "room",
+   "tags": [
+    "rooftop",
+    "cots",
+    "summer night",
+    "moon",
+    "village"
+   ],
+   "from": "pair-neeche",
+   "path": "assets/scenes/pair-neeche.scene.mjs (roof_wide)",
+   "thumb": "assets/thumbs/room-rooftop-night.jpg",
+   "variants": [
+    "moonlit"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "saas-house",
+   "type": "room",
+   "tags": [
+    "old house",
+    "courtyard",
+    "kitchen",
+    "lantern",
+    "moon"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/kits/originals/sets.mjs + assets/scenes/choti.shots.mjs",
+   "thumb": "assets/thumbs/choti-60.jpg",
+   "variants": [
+    "day",
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "shamshan-pyre-night",
+   "type": "room",
+   "tags": [
+    "cremation ground",
+    "pyre",
+    "fire",
+    "night",
+    "mourners"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#pyre,flames,smoke,sparks",
+   "thumb": "assets/thumbs/room-shamshan-pyre-night.jpg",
+   "variants": [
+    "burning",
+    "dying",
+    "ash"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "street-night",
+   "type": "room",
+   "tags": [
+    "street",
+    "lane",
+    "houses",
+    "streetlights",
+    "night",
+    "empty road"
+   ],
+   "from": "shamshan-raakh",
+   "path": "assets/kits/remake-toon/env2d.mjs#houseBox,streetLight,sky",
+   "thumb": "assets/thumbs/room-street-night.jpg",
+   "variants": [
+    "lights-off"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "whoosh-low",
+   "type": "sfx",
+   "tags": [
+    "whoosh",
+    "transition",
+    "low"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/sfx/whoosh_low.wav",
+   "thumb": "",
+   "variants": [],
+   "notes": "made for Saas ki choti (Kalpa cut); ours"
+  },
+  {
+   "name": "whoosh-soft",
+   "type": "sfx",
+   "tags": [
+    "whoosh",
+    "soft",
+    "cut accent"
+   ],
+   "from": "saas-ki-choti",
+   "path": "assets/sfx/whoosh_soft.wav",
+   "thumb": "",
+   "variants": [],
+   "notes": "made for Saas ki choti; ours"
+  }
+ ]
+}
