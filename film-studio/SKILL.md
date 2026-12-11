@@ -93,12 +93,20 @@ python3 $FS/scripts/voice.py --project films/<name> --min 52 --max 62 \
 node $FS/scripts/check_timeline.mjs --project films/<name> --need-audio [--knocks 11]
 ```
 - **Pre-TTS script hygiene (`lint_script.py`):** Run before `voice.py` (especially before spending Kalpa credits). Spell all numbers in Devanagari Hindi lines as spoken Hindi words (no raw `0-9`/`०-९` digits). Apply the Friend Test out loud: plain spoken phrasing, natural connectors (`क्योंकि`, `तो`), no cryptic 2–3 word AI trailer fragments or stiff textbook translations.
-- Too long? **Shorten the script.** Never push the narrator past about +10% or squeeze pauses: a rushed horror read was rejected in testing.
+- **Pace for originals is 1.3x (Love, Dec 11 2026: "This are too slow make the speed of video 1.5x", then "1.3x would be good ig").** Build at that pace natively, never by speeding up a finished video: measured on the approved 1.3x Dhund FM and Parchhai: about 3.5 words/s inside lines and 3.25 words/s overall (was 2.7). Check the built timeline against those numbers and adjust tempo until it matches, line gaps × 0.65, and the picture and captions timed from the 1.3x voice timeline. Per engine:
+  - Speechify: wrap each line in `<speak><prosody rate="+30%">…</prosody></speak>` (combine with any existing rate: −12% becomes +14%).
+  - Fish (coordinator): `prosody.speed` 1.3 in the call.
+  - Kalpa: no speed control; give each line `"tempo": 1.3` (Kiara needed about 1.4 to reach 3.5 words/s) in the assembler config (`scripts/assemble_multi.py`, atempo keeps pitch) or `rate: 1.3` in a directed job.
+  - Edge fallback: rate +10% (the old −15% × 1.3).
+  - Assembler config for originals: `"tempo": 1.3, "pause_scale": 0.65`, then a whisper or slow ending line may keep its own lower tempo (about 1.1) so it still lands.
+  - Script length: plan with 3.25 words/s overall, so a 300-word script runs about 92 s with gaps, plus drops and the end hold.
+  - Remakes and remasters keep the creator's audio at 1.0x, untouched.
+- Too long even at 1.3x? **Shorten the script** rather than speeding past 1.3x.
 - **Voice engines, in order** (details `VOICE_DIRECTION.md`):
   - **Narrator:** Fish Audio "Deep Horror" (`faa5fe03240642f28593f994a022712c`, s3-pro) through the Fish connector, run by the coordinator session (threads don't have that connector). Free plan ≈ 8,000 credits a cycle, 500 bytes a call.
   - **Characters:** Kalpa (`kalpa-tts-1`) through GitHub Actions: write `voice-jobs/<job>/lines.json`, run `bash scripts/voice-remote.sh <jobdir> <dest> --timeout 900` (repo secret `KALPA_API_KEY`; mode `directed`).
-  - **Deep male alternative:** Speechify `simba-3.5`, `hi-IN` (voices shlok, kathan; abhay/aditya/alok older) through the same workflow, mode `speechify` (repo secret `SPEECHIFY_API_KEY`). **Normal speed only:** slowed SSML takes were rejected as too slow. SSML `prosody` and `break` work; style/emotion tags are ignored, so emotion goes in the text.
-  - **Fallback:** Edge `hi-IN-MadhurNeural` (rate −15%, pitch −8 Hz) when credits run out.
+  - **Deep male alternative:** Speechify `simba-3.5`, `hi-IN` (voices shlok, kathan; abhay/aditya/alok older) through the same workflow, mode `speechify` (repo secret `SPEECHIFY_API_KEY`). Never slowed (slowed SSML takes were rejected); originals run at 1.3x (see Pace). SSML `prosody` and `break` work; style/emotion tags are ignored, so emotion goes in the text.
+  - **Fallback:** Edge `hi-IN-MadhurNeural` (rate +10% for the 1.3x pace, pitch −8 Hz) when credits run out.
   - Never print, log or commit an API key; the workflow reads keys from repo secrets only.
 - **Emotion cue in the text (Kalpa and Speechify):** put the delivery into the spoken line itself so it reads naturally, e.g. "धीमी आवाज़ में दादी ने बोला, …", "उसने काँपती आवाज़ में कहा…". Never English bracket tags on Hindi lines.
 - With the user's own recording, place lines by ear and keep script.txt for captions.
@@ -162,7 +170,7 @@ For anything long, hand a read-only review to a reviewer if one is available. Re
 ### 9b. Strict self-review (every film, every time, before it goes to the user)
 1. Contact sheet of the delivered MP4 every 2 s, plus frames at every beat: whole figures (no cut-off heads or feet unless meant), depth in every shot, captions readable and inside the safe zone, nothing black or empty unless it is a designed black, the last beat held.
 2. Lights-off check on every night shot (§6b): named source, mean luma, no room-lit frames.
-3. earshot on the final file: `earshot measure` (−14 LUFS, ≤ −1.5 dBTP) and `earshot critique --fast`; voice 8–11 LU above the bed, SFX under the voice, no distortion, pace not rushed (speed up or cut only where it drags). If earshot's listening models can't load here, say the audio was measured only, not heard.
+3. earshot on the final file: `earshot measure` (−14 LUFS, ≤ −1.5 dBTP) and `earshot critique --fast`; voice 8–11 LU above the bed, SFX under the voice, no distortion, pace at the 1.3x standard for originals, with no line slurred or clipped. If earshot's listening models can't load here, say the audio was measured only, not heard.
 4. Sync: captions and key hits on their beats.
 5. Cover: `cover.jpg` exists, reads at grid size, key area inside the centre 1:1 (look at `cover_check.png`).
 6. Fix every failure and re-run the checks; only then deliver, with a short list of what was checked.

@@ -3,8 +3,9 @@
 ## Which engine (current, Dec 2026)
 - **Horror narrator:** Fish Audio "Deep Horror" `faa5fe03240642f28593f994a022712c` (s3-pro) via the Fish connector, run by the coordinator session.
 - **Characters:** Kalpa via GitHub Actions (`scripts/voice-remote.sh`, mode `directed`, secret `KALPA_API_KEY`).
-- **Deep male alternative:** Speechify via GitHub Actions, mode `speechify` (secret `SPEECHIFY_API_KEY`). Spec lines: `{"id", "voice_id", "text" | "ssml", "model": "simba-3.5", "language": "hi-IN"}`. Hindi voices: shlok, kathan (staff picks, deep), abhay/aditya/alok (middle-aged), mihika (female). **Normal speed only** (the slowed SSML takes were rejected as too slow). SSML `prosody`/`break` work; emotion/style tags are ignored on simba-3.x. Free plan ≈ 1 request/s, 3 concurrent; the job sleeps 1.2 s between calls.
-- **Fallback:** Edge `hi-IN-MadhurNeural` rate −15%, pitch −8 Hz.
+- **Deep male alternative:** Speechify via GitHub Actions, mode `speechify` (secret `SPEECHIFY_API_KEY`). Spec lines: `{"id", "voice_id", "text" | "ssml", "model": "simba-3.5", "language": "hi-IN"}`. Hindi voices: shlok, kathan (staff picks, deep), abhay/aditya/alok (middle-aged), mihika (female). Never slowed (the slowed SSML takes were rejected). Originals run at 1.3x: wrap lines in `prosody rate="+30%"`. SSML `prosody`/`break` work; emotion/style tags are ignored on simba-3.x. Free plan ≈ 1 request/s, 3 concurrent; the job sleeps 1.2 s between calls.
+- **Fallback:** Edge `hi-IN-MadhurNeural` rate +10% (1.3x pace), pitch −8 Hz.
+- **Pace (user, Dec 11 2026): originals at 1.3x, built natively.** Speechify prosody rate +30%; Fish `prosody.speed` 1.3; Kalpa per-line `tempo`/`rate` 1.3 (atempo, pitch kept); gaps × 0.65; captions and picture from the 1.3x timeline. Remakes keep the creator's audio at 1.0x.
 - **Emotion rule (user):** neither Kalpa nor Speechify takes emotion controls, so the cue goes into the spoken text, written to sound natural in the story: "धीमी आवाज़ में दादी ने बोला, …". See "Hindi Emotion Priming" below for trimming a primer that should not be heard.
 - Keys live only in repo secrets. Never print, log, echo or commit them.
 
