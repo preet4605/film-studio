@@ -1,0 +1,20 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/bore22-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n3a.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n11a.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_m1a.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n3b.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n11b.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_m1b.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n3c.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n11c.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_m1c.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n3d.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n11d.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_m1d.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_m1e.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n6.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n7.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/b22_n13.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore22-kal/render_report.json
+
