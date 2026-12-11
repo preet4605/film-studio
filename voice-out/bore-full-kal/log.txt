@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/bore_p1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/bore_b1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/bore_a1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/bore_a2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/bore_a3.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bore-full-kal/render_report.json
+

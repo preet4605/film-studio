@@ -1,0 +1,31 @@
+{
+  "id": "bore-full-kal",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "bore_a1.wav",
+    "bore_a1_t1.wav",
+    "bore_a1_t2.wav",
+    "bore_a2.wav",
+    "bore_a2_t1.wav",
+    "bore_a2_t2.wav",
+    "bore_a3.wav",
+    "bore_a3_t1.wav",
+    "bore_a3_t2.wav",
+    "bore_b1.wav",
+    "bore_b1_t1.wav",
+    "bore_b1_t2.wav",
+    "bore_p1.wav",
+    "bore_p1_t1.wav",
+    "bore_p1_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1796974435.2118526,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1796974452.6499932
+}
