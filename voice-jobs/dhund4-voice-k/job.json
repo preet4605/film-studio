@@ -1,0 +1,31 @@
+{
+  "id": "dhund4-voice-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "d4_t1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पाजी, किलोमीटर सैंतालीस। कोई मेरे ट्रक के साथ-साथ दौड़ रहा है। अस्सी की स्पीड पे।"
+    },
+    {
+      "id": "d4_w1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।"
+    },
+    {
+      "id": "d4_t2",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 3,
+      "text": "पाजी... लाइट मत बुझाना। ये रेडियो वाला कभी 'मैं' नहीं कहता। 'हम' कहता है।"
+    }
+  ],
+  "submitted_at": "2026-12-12T02:43:50Z"
+}
