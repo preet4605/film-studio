@@ -1,11 +1,5 @@
 [
  {
-  "slug": "kunde-ka-kuan-v3",
-  "subgenre": "folk supernatural (name theft)",
-  "format": "storyteller",
-  "ending": "instruction to the viewer"
- },
- {
   "slug": "parchhai-ka-jhooth",
   "subgenre": "magical realism",
   "format": "first-person",
@@ -34,5 +28,17 @@
   "subgenre": "folk supernatural (family rule)",
   "format": "storyteller",
   "ending": "loop"
+ },
+ {
+  "slug": "kunde-ka-kuan-v3",
+  "subgenre": "folk supernatural (name theft)",
+  "format": "storyteller",
+  "ending": "instruction to the viewer"
+ },
+ {
+  "slug": "nanaji-ka-voice-note-v3",
+  "subgenre": "tech/app horror (a dead man's voice notes)",
+  "format": "storyteller with chat screens",
+  "ending": "reveal by a timestamp"
  }
 ]

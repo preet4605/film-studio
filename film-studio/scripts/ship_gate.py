@@ -163,20 +163,21 @@ def check_voice_sync(c, P, a, work, stage='full'):
     m = align([w for _, w in sw], heard); bad = []; keymiss = []
     for li, l in enumerate(lines):
         ks = [k for k, (lj, _) in enumerate(sw) if lj == li]; got = sum(1 for k in ks if k in m)
-        frac = got / max(1, len(ks))
-        if frac < 0.6 and l.get('end_s', 0) - l.get('start_s', 0) > 0.2:  # Whisper drops short repeated shouts/echoes in the long pass: hear the line's own span alone
+        frac = got / max(1, len(ks)); alone = None
+        kmiss = any(wn(kw) and wn(kw) in wn(sw[k][1]) and (k not in m or m[k][1] < 0.8) for k in ks for kw in c.get('key_words', []))
+        if (frac < 0.6 or kmiss) and l.get('end_s', 0) - l.get('start_s', 0) > 0.2:  # Whisper drops short repeated shouts/echoes (and a key word at a line's edge) in the long pass: hear the line's own span alone
             import soundfile as _sf
             x, sr = _sf.read(wav); a0, b0 = max(0, l['start_s'] - 0.15), l['end_s'] + 0.25
             clip = os.path.join(work, f"gate_line_{l['id']}{'_v' if stage == 'voice' else ''}.wav"); _sf.write(clip, x[int(a0 * sr):int(b0 * sr)], sr)
             h2 = heard_words(clip, clip + '.json', a.skip_whisper) or []; m2 = align([sw[k][1] for k in ks], h2); got2 = len(m2)
-            if got2 / max(1, len(ks)) >= 0.6:
-                R.append(('2 voice', 'NOTE', f"line {l['id']} heard alone", f"{got}/{len(ks)} in the long pass, {got2}/{len(ks)} when its own span is heard alone: {' '.join(h[0] for h in h2)[:60]}")); got, frac = got2, got2 / max(1, len(ks))
+            if got2 / max(1, len(ks)) >= 0.6 and got2 >= got:
+                R.append(('2 voice', 'NOTE', f"line {l['id']} heard alone", f"{got}/{len(ks)} in the long pass, {got2}/{len(ks)} when its own span is heard alone: {' '.join(h[0] for h in h2)[:60]}")); got, frac = got2, got2 / max(1, len(ks)); alone = (m2, h2)
         if frac < 0.6: bad.append(f"{l['id']} {got}/{len(ks)}")
-        for k in ks:
-            w = wn(sw[k][1])
+        for j, k in enumerate(ks):
+            w = wn(sw[k][1]); mm, hh, kk = (alone[0], alone[1], j) if alone else (m, heard, k)  # a line heard alone is judged on that hearing
             for kw in c.get('key_words', []):
-                if wn(kw) and wn(kw) in w and (k not in m or m[k][1] < 0.8):
-                    keymiss.append(f"{l['id']}: '{sw[k][1]}' heard '{heard[m[k][0]][0] if k in m else '-'}'")
+                if wn(kw) and wn(kw) in w and (kk not in mm or mm[kk][1] < 0.8):
+                    keymiss.append(f"{l['id']}: '{sw[k][1]}' heard '{hh[mm[kk][0]][0] if kk in mm else '-'}'")
         mis = [f"{sw[k][1]}->{heard[m[k][0]][0]}" for k in ks if k in m and m[k][1] < 1.0 and len(wn(sw[k][1])) > 2]
         if mis: R.append(('2 voice', 'NOTE', f"line {l['id']} near-miss words", ', '.join(mis[:6])))
     res('2 voice', not bad, 'every line heard (Whisper turbo)', f'{len(lines) - len(bad)}/{len(lines)} lines >= 60% of words heard' + (f'; low: {", ".join(bad)}' if bad else ''))

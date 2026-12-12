@@ -25,13 +25,16 @@ def main():
     v, sr = sf.read(S['voice_file'], dtype='float64'); v = v.mean(1) if v.ndim > 1 else v
     if sr != SR: v = signal.resample_poly(v, SR, sr)
     voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
-    for vf in snd.get('voice_fx', []):  # the mimic: a dry line with an echo tail; {"whisper": true}: the line as a close whisper
+    for vf in snd.get('voice_fx', []):  # the mimic: a dry line with an echo tail; {"whisper": true}: the line as a close whisper; {"phone": true}: played through a phone speaker
         a, b = int((L[vf['line']]['start_s'] - 0.05) * SR), int((L[vf['line']]['end_s'] + 0.1) * SR)
         seg = voice[a:b].copy(); out = np.zeros(len(seg) + int(1.6 * SR))
         if vf.get('whisper'):  # a breathy close whisper made from the spoken take (sfx.whisperize), level kept at the take's own
             w = sfx.whisperize(seg)[:len(out)]; w *= np.sqrt(np.mean(seg ** 2) / (np.mean(w[:len(seg)] ** 2) + 1e-12)) * 10 ** (vf.get('whisper_db', 0) / 20); out[:len(w)] += w
             if 'dry_db' in vf: out[:len(seg)] += seg * 10 ** (vf['dry_db'] / 20)  # keep some of the spoken take so the words stay clear
         else: out[:len(seg)] += seg
+        if vf.get('phone'):  # a voice note through a phone speaker (sfx_extra.phone_speaker), level kept at the take's own
+            ph = sfx_extra.phone_speaker(out[:len(seg)].copy(), vf.get('drive', 2.2), lo=vf.get('lo', 330), hi=vf.get('hi', 3300), room=vf.get('room', 0.18)); ph = ph[:len(out)]
+            ph *= np.sqrt(np.mean(seg ** 2) / (np.mean(ph[:len(seg)] ** 2) + 1e-12)) * 10 ** (vf.get('phone_db', 0) / 20); out[:] = 0; out[:len(ph)] += ph
         for d, g in vf.get('echo', []): i = int(d * SR); out[i:i + len(seg)] += lp(seg, vf.get('echo_lp', 2500)) * g
         voice[a:b] = 0; place(voice, out, a / SR, 0)
 

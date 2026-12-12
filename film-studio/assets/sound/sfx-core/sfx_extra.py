@@ -91,3 +91,36 @@ def cassette_speaker(v, slow=None, **kw):
     pk = np.abs(v).max() + 1e-9; v = np.tanh(v / pk * S['drive']) * pk / S['drive']
     v = small_room(v, S['room_taps_ms'], S['room_rt60_s'], S['room_wet'])
     return v + hp(noise(n / SR), 3000) * 10 ** (S['hiss_db'] / 20) * np.sqrt(np.mean(v ** 2))
+
+
+# ---------- phone / chat sounds (from Nanaji ka voice note, code-made) ----------
+def ding(d=0.7):
+    """A chat notification: two sine partials, fast attack, ~0.15 s decay."""
+    t = T(d); e = np.exp(-t * 7)
+    return (np.sin(2 * np.pi * 1320 * t) * 0.6 + np.sin(2 * np.pi * 1980 * t) * 0.3) * e * np.minimum(1, t / 0.004)
+
+
+def blip(d=0.12):
+    """A play / record tap."""
+    t = T(d); return np.sin(2 * np.pi * 900 * t) * np.exp(-t * 40)
+
+
+def smash(seed=3):
+    """A phone smashed on stone: glass burst plus 18 tinkling pieces."""
+    n = noise(1.2, 'white'); t = T(1.2)
+    x = hp(n, 2500) * np.exp(-t * 6) * 0.8 + bp(noise(1.2, 'white'), 600, 2400) * np.exp(-t * 14)
+    r = np.random.default_rng(seed)
+    for k in range(18):
+        at = 0.05 + r.random() * 0.8; i = int(at * SR); f = 2500 + r.random() * 4000; tt = T(0.08)
+        x[i:i + len(tt)] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.25 * (1 - at)
+    return x
+
+
+def phone_speaker(seg, drive=2.2, hiss=0.004, lo=330, hi=3300, room=0.18):
+    """A voice note played through a phone speaker: band-pass lo-hi Hz (330-3300 = old call line; 280-4500 = a modern
+    phone playing a voice note, keeps the p/t/k bursts that Whisper and viewers need), soft drive, hiss, small room."""
+    x = bp(seg, lo, hi, order=4)
+    x = np.tanh(x * drive / (np.max(np.abs(x)) + 1e-9)) * np.max(np.abs(seg))
+    x = x + hiss * lp(noise(len(x) / SR + 0.01, 'white'), 5000)[:len(x)]
+    from sfx import reverb
+    return reverb(x, decay=0.9, mix=room)
