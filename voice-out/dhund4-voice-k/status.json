@@ -1,0 +1,28 @@
+{
+  "id": "dhund4-voice-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "d4_t1.wav",
+    "d4_t1_t1.wav",
+    "d4_t1_t2.wav",
+    "d4_t1_t3.wav",
+    "d4_t2.wav",
+    "d4_t2_t1.wav",
+    "d4_t2_t2.wav",
+    "d4_t2_t3.wav",
+    "d4_w1.wav",
+    "d4_w1_t1.wav",
+    "d4_w1_t2.wav",
+    "d4_w1_t3.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797043470.693267,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797043495.0447636
+}

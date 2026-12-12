@@ -1,0 +1,42 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/dhund4-voice-k",
+  "counts": {
+    "total": 3,
+    "ok": 3,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "d4_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/dhund4-voice-k/d4_t1.wav",
+      "attempts": 3,
+      "error": null
+    },
+    {
+      "id": "d4_w1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/dhund4-voice-k/d4_w1.wav",
+      "attempts": 3,
+      "error": null
+    },
+    {
+      "id": "d4_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/dhund4-voice-k/d4_t2.wav",
+      "attempts": 3,
+      "error": null
+    }
+  ]
+}
