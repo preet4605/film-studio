@@ -1,0 +1,16 @@
+{
+  "id": "bed6-vtest-k",
+  "status": "error",
+  "error": "missing repo secret(s): FISH_AUDIO_API_KEY. Add them in GitHub: repo Settings > Secrets and variables > Actions.",
+  "files": [
+    "log.txt"
+  ],
+  "started": 1797044252.1025758,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "fish_free",
+    "kalpa"
+  ],
+  "finished": 1797044252.1508687
+}
