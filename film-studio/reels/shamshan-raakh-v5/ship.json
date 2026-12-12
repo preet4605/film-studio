@@ -1,0 +1,41 @@
+{
+ "slug": "shamshan-raakh-v5",
+ "kind": "remake",
+ "light": "night",
+ "video": "/mnt/project-files/films/reel-DgaQArjNn8U/shamshan-raakh-v5.mp4",
+ "script": "script.txt",
+ "timeline": "timeline.json",
+ "posting": "/mnt/project-files/films/reel-DgaQArjNn8U/POSTING.md",
+ "key_words": [
+  "पीछे"
+ ],
+ "reel_gate": [
+  "--night",
+  "--max",
+  "90",
+  "--threat",
+  "26.1-36.4,65.2-74.6",
+  "--cover",
+  "/mnt/project-files/films/reel-DgaQArjNn8U/shamshan-raakh-v5-cover.jpg",
+  "--cover-t",
+  "1",
+  "--gates",
+  "/mnt/project-files/films/reel-DgaQArjNn8U/build/v5/GATES.md"
+ ],
+ "cover": "/mnt/project-files/films/reel-DgaQArjNn8U/shamshan-raakh-v5-cover.jpg",
+ "cover_t": 1,
+ "twist_t": 65.2,
+ "cover_no_twist": "The boy at Raghav's burning pyre 1 s in, with the opening rule as text. No shadows on the road, no red eyes, no Maa, no Raghav on the sofa.",
+ "review": [
+  "/mnt/project-files/films/reel-DgaQArjNn8U/build/v5/contact_sheet.png",
+  "/mnt/project-files/films/reel-DgaQArjNn8U/build/v5/line_sheet.png"
+ ],
+ "listen_log": "/mnt/project-files/films/reel-DgaQArjNn8U/build/v5/listen.md",
+ "src_dir": "/mnt/project-files/films/reel-DgaQArjNn8U/",
+ "assets_used": [],
+ "source_audio": "/mnt/project-files/films/reel-DgaQArjNn8U/source/audio.m4a",
+ "creator_audio": [
+  "/mnt/project-files/films/reel-DgaQArjNn8U/source/audio.m4a",
+  "/mnt/project-files/films/reel-DgaQArjNn8U/source/audio.wav"
+ ]
+}
