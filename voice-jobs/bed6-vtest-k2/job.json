@@ -1,0 +1,55 @@
+{
+  "id": "bed6-vtest-k2",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "bt_dev_n2",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सिस्टर मर्सी ने पहली रात कहा था, बेड छह की मशीन को हाथ मत लगाना।"
+    },
+    {
+      "id": "bt_dev_n9",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "क्लिक। लाइन सीधी हो गई... और उसी पल, तुम्हारे सीने में कुछ रुक गया।"
+    },
+    {
+      "id": "bt_arjun_n2",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सिस्टर मर्सी ने पहली रात कहा था, बेड छह की मशीन को हाथ मत लगाना।"
+    },
+    {
+      "id": "bt_arjun_n9",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "क्लिक। लाइन सीधी हो गई... और उसी पल, तुम्हारे सीने में कुछ रुक गया।"
+    },
+    {
+      "id": "bt_aman_n2",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "सिस्टर मर्सी ने पहली रात कहा था, बेड छह की मशीन को हाथ मत लगाना।"
+    },
+    {
+      "id": "bt_aman_n9",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "क्लिक। लाइन सीधी हो गई... और उसी पल, तुम्हारे सीने में कुछ रुक गया।"
+    }
+  ],
+  "submitted_at": "2026-12-12T02:59:52Z"
+}
