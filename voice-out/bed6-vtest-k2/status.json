@@ -1,0 +1,34 @@
+{
+  "id": "bed6-vtest-k2",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "bt_aman_n2.wav",
+    "bt_aman_n2_t1.wav",
+    "bt_aman_n2_t2.wav",
+    "bt_aman_n9.wav",
+    "bt_aman_n9_t1.wav",
+    "bt_aman_n9_t2.wav",
+    "bt_arjun_n2.wav",
+    "bt_arjun_n2_t1.wav",
+    "bt_arjun_n2_t2.wav",
+    "bt_arjun_n9.wav",
+    "bt_arjun_n9_t1.wav",
+    "bt_arjun_n9_t2.wav",
+    "bt_dev_n2.wav",
+    "bt_dev_n2_t1.wav",
+    "bt_dev_n2_t2.wav",
+    "bt_dev_n9.wav",
+    "bt_dev_n9_t1.wav",
+    "bt_dev_n9_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797044429.2364132,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797044459.0338354
+}

@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_dev_n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_dev_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_arjun_n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_arjun_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_aman_n2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/bt_aman_n9.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/bed6-vtest-k2/render_report.json
+
