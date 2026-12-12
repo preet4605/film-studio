@@ -1,0 +1,35 @@
+{
+  "id": "bed6-vtest-s",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "bt_aditya_n2.wav",
+    "bt_aditya_n9.wav",
+    "bt_kathan_n2.wav",
+    "bt_kathan_n9.wav",
+    "bt_shlok_n2.wav",
+    "bt_shlok_n9.wav",
+    "log.txt",
+    "speechify_models.json",
+    "speechify_report.json",
+    "speechify_voices.json"
+  ],
+  "started": 1797044191.0701947,
+  "mode": "speechify",
+  "dry_run": false,
+  "engines": [],
+  "speechify_secret_name": "SPEECHIFY_API_KEY",
+  "speechify_names_checked": [
+    "SPEECHIFY_API_KEY",
+    "SPEECHIFY_KEY",
+    "SPEECHIFY_TOKEN",
+    "SPEECHIFY_API_TOKEN",
+    "SPEECHIFY",
+    "SPECHIFY_API_KEY",
+    "SPECHIFY_KEY",
+    "SPECHIFY",
+    "SPEECHIFY_AI_KEY",
+    "SPEECHIFY_API"
+  ],
+  "finished": 1797044202.562067
+}

@@ -1,0 +1,6 @@
+{"id": "bt_aditya_n2", "voice_id": "aditya", "status": 200, "ssml": false, "billable": 64, "bytes": 439758}
+{"id": "bt_aditya_n9", "voice_id": "aditya", "status": 200, "ssml": false, "billable": 67, "bytes": 485838}
+{"id": "bt_kathan_n2", "voice_id": "kathan", "status": 200, "ssml": false, "billable": 64, "bytes": 452110}
+{"id": "bt_kathan_n9", "voice_id": "kathan", "status": 200, "ssml": false, "billable": 67, "bytes": 486798}
+{"id": "bt_shlok_n2", "voice_id": "shlok", "status": 200, "ssml": false, "billable": 64, "bytes": 470414}
+{"id": "bt_shlok_n9", "voice_id": "shlok", "status": 200, "ssml": false, "billable": 67, "bytes": 488718}
