@@ -206,7 +206,13 @@ def check_voice_sync(c, P, a, work, stage='full'):
         if not got: continue
         while len(got) > 1 and heard[got[1]][1] - min(heard[got[0]][2], heard[got[0]][1] + 0.6) > 0.8: got = got[1:]
         first_k = min(k for k in ks if k in m2 and m2[k][0] == got[0]) if any(k in m2 and m2[k][0] == got[0] for k in ks) else ks[0]
-        hs = heard[got[0]][1] - 0.3 * ks.index(first_k)
+        i0 = ks.index(first_k); hs = heard[got[0]][1] - 0.3 * i0
+        # the caption's first words were heard but spelled differently (नींद -> मींद): take the start of the unmatched heard
+        # words just before, when they run straight into the first matched one and no other caption claims them
+        if i0:
+            used = {v[0] for v in m2.values()}; j = got[0]
+            while j > 0 and got[0] - j < i0 and (j - 1) not in used and heard[j][1] - heard[j - 1][2] < 0.4: j -= 1
+            if j < got[0]: hs = heard[j][1]
         hs = refine(ed, hs, heard[max(got)][2]); drifts.append((cp['start_s'] - hs, cp['start_s'], (cp.get('text') or '')[:30]))
     over = [d for d in drifts if abs(d[0]) > 0.15]
     med = float(np.median([abs(d[0]) for d in drifts])) if drifts else 0
