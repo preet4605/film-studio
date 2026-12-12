@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_dev_n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_dev_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_aman_n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_aman_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_arjun_n4.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_arjun_n8.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_nikhil_r1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_arjun_r1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_aman_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_dev_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_sana_w1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/dt_kiara_w1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/dhund4-vtest-k/render_report.json
+
