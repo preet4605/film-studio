@@ -1,0 +1,136 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "d4_n1",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 48,
+      "bytes": 372110
+    },
+    {
+      "id": "d4_n2",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 60,
+      "bytes": 359566
+    },
+    {
+      "id": "d4_n3",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 40,
+      "bytes": 275726
+    },
+    {
+      "id": "d4_n4",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 525198
+    },
+    {
+      "id": "d4_n5",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 56,
+      "bytes": 422478
+    },
+    {
+      "id": "d4_r1",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 573198
+    },
+    {
+      "id": "d4_r2",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 30,
+      "bytes": 285198
+    },
+    {
+      "id": "d4_r3",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 241038
+    },
+    {
+      "id": "d4_n6",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 44,
+      "bytes": 309454
+    },
+    {
+      "id": "d4_r4",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 97,
+      "bytes": 717198
+    },
+    {
+      "id": "d4_n7",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 101,
+      "bytes": 666062
+    },
+    {
+      "id": "d4_n8",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 551374
+    },
+    {
+      "id": "d4_x1",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 15,
+      "bytes": 165198
+    },
+    {
+      "id": "d4_n9",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 93,
+      "bytes": 601486
+    },
+    {
+      "id": "d4_n10",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 211150
+    },
+    {
+      "id": "d4_n11",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 73,
+      "bytes": 485838
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
