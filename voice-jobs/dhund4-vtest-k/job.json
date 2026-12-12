@@ -1,0 +1,103 @@
+{
+  "id": "dhund4-vtest-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "dt_dev_n4",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता। पीछे की सीट पर, कोई न कोई ज़रूर बैठता है।"
+    },
+    {
+      "id": "dt_dev_n8",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और तभी वो आवाज़ स्पीकर से नहीं आई। पीछे की ख़ाली सीट से आई, बहुत धीमी आवाज़ में।"
+    },
+    {
+      "id": "dt_aman_n4",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता। पीछे की सीट पर, कोई न कोई ज़रूर बैठता है।"
+    },
+    {
+      "id": "dt_aman_n8",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और तभी वो आवाज़ स्पीकर से नहीं आई। पीछे की ख़ाली सीट से आई, बहुत धीमी आवाज़ में।"
+    },
+    {
+      "id": "dt_arjun_n4",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता। पीछे की सीट पर, कोई न कोई ज़रूर बैठता है।"
+    },
+    {
+      "id": "dt_arjun_n8",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और तभी वो आवाज़ स्पीकर से नहीं आई। पीछे की ख़ाली सीट से आई, बहुत धीमी आवाज़ में।"
+    },
+    {
+      "id": "dt_nikhil_r1",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dt_arjun_r1",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।"
+    },
+    {
+      "id": "dt_aman_t1",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पाजी, किलोमीटर सैंतालीस। कोई मेरे ट्रक के साथ-साथ दौड़ रहा है। अस्सी की स्पीड पे।"
+    },
+    {
+      "id": "dt_dev_t1",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "पाजी, किलोमीटर सैंतालीस। कोई मेरे ट्रक के साथ-साथ दौड़ रहा है। अस्सी की स्पीड पे।"
+    },
+    {
+      "id": "dt_sana_w1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।"
+    },
+    {
+      "id": "dt_kiara_w1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।"
+    }
+  ],
+  "submitted_at": "2026-12-12T02:26:37Z"
+}
