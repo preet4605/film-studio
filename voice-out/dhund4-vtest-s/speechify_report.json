@@ -1,0 +1,80 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "dt_aditya_n4",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 525198
+    },
+    {
+      "id": "dt_aditya_n8",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 551374
+    },
+    {
+      "id": "dt_kathan_n4",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 560718
+    },
+    {
+      "id": "dt_kathan_n8",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 551374
+    },
+    {
+      "id": "dt_shlok_n4",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 551374
+    },
+    {
+      "id": "dt_shlok_n8",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 80,
+      "bytes": 572238
+    },
+    {
+      "id": "dt_alok_r1",
+      "voice_id": "alok",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 573198
+    },
+    {
+      "id": "dt_aadi_r1",
+      "voice_id": "aadi",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 526158
+    },
+    {
+      "id": "dt_abhay_t1",
+      "voice_id": "abhay",
+      "status": 200,
+      "ssml": false,
+      "billable": 81,
+      "bytes": 557838
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
