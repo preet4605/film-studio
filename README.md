@@ -1,5 +1,7 @@
 # film-studio (Private Bundle)
 
+**New agent? Read [START_HERE.md](START_HERE.md) first.**
+
 Combined `film-studio` skill (2D video engine from `code-video-studio` + Kalpa Labs / Edge TTS Hindi voiceover, word-timed captions, mastering, and phone toolkit) alongside the full `lemo-opuscar` library required by the skill.
 
 ## Contents
