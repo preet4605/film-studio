@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Writes plan.json for Nanaji ka voice note v3 (rebuilt from a plan; Speechify Aditya narrator, Kalpa Aman for Nanaji's voice notes,
+"""Writes plan.json for Nanaji ka voice note v4 (v3 picture cleaned up; v3 is in git history) (rebuilt from a plan; Speechify Aditya narrator, Kalpa Aman for Nanaji's voice notes,
 Kalpa Arjun for Mama's note). Edit here, not in plan.json. usage: python3 make_plan.py"""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = '/mnt/project-files/films/originals/nanaji/v3'
+OUT = '/mnt/project-files/films/originals/nanaji/v4'  # v4 (Dec 14, Love): v3 picture cleaned up, same voice, sound, captions, cover
 SCRIPT = '/root/work/nanaji-plan/proj/script.txt'
 
 # id, speaker, scene, delivery, caption chunks (Devanagari)
@@ -84,6 +84,9 @@ GRADE['S14'] = {'amb': 0.72, 'pow': 0.85, 'gain': 4.8}
 OVR['S14'] = {'vig': 0.35, 'grade': ['#1c2848', 0.6, 'screen']}
 OVR.update({i: {'vig': 0.4, 'grade': ['#1c2848', 0.55, 'screen']} for i in ['S13', 'S23']})
 OVR['S26'] = {'vig': 0.6, 'grade': ['#2a3040', 0.12, 'screen']}
+# v4: the lighter grain no longer lifts the third-night window, so lift S21-S23 a touch to keep it in the 40-55 threat band
+GRADE.update({i: {'amb': 0.45, 'pow': 0.97, 'gain': 3.5} for i in ['S21', 'S22']})
+GRADE['S23'] = {'amb': 0.6, 'pow': 0.88, 'gain': 4.3}
 pshots = []
 for i, st, lead, li in shots:
     s = {'id': i, 'start': st, 'light': {**li, **GRADE.get(i, {})}}
@@ -93,7 +96,8 @@ for i, st, lead, li in shots:
 
 picture = {
     'shotpack': 'nanaji-voice-note', 'cap_y': 1270, 'fade_in': 0.1,
-    'params': {'scares': ['@JOIN', '@o2.start', '@SMASH', '@MAMA', '@CONF', '@DOC', '@LAST']},
+    'params': {'grain': 0.027, 'grain_fine': True, 'bg_blur_max': 4, 'dust': 0.5, 'sharp_phone': True, 'still_drift': True,  # v4: grain a third of v3's 0.08 and 1 px fine, background blur capped, dust halved, last-shot phone sharp
+               'scares': ['@JOIN', '@o2.start', '@SMASH', '@MAMA', '@CONF', '@DOC', '@LAST']},
     'keywords': {'h1': ['तेरहवीं', 'वॉइस'], 'n1': ['बंद', 'स्विच'], 'o1': ['पिंकी...'], 'n2': ['पिंकी'], 'n3': ['हटा'], 'n4': ['तीन', 'दस'],
                  'n5': ['गुज़रे', 'धीमी'], 'o2': ['दवाई', 'बदली'], 'n6': ['नानी'], 'n7': ['मामा'], 'n8': ['तोड़'], 'n9': ['मामा', 'काँपती'],
                  'm1': ['बदली'], 'n10': ['कुर्सी', 'खुली।'], 'n11': ['ढाई'], 'o3': ['पिंकी...']},
@@ -149,8 +153,8 @@ sound = {
 }
 
 plan = {
-    'slug': 'nanaji-ka-voice-note-v3', 'title': 'Nanaji ka voice note (v3, rebuilt from a plan)', 'kind': 'original', 'light': 'night', 'fps': 30,
-    'build_dir': '/root/work/nanaji-plan/build', 'out_dir': OUT,
+    'slug': 'nanaji-ka-voice-note-v4', 'title': 'Nanaji ka voice note (v4: less grain, no soft frame, readable phone, lighter dust)', 'kind': 'original', 'light': 'night', 'fps': 30,
+    'build_dir': '/root/work/nanaji-v4/build', 'out_dir': OUT,
     'voice': {'file': OUT + '/voice.wav',
               'note': 'Speechify Aditya narrator at natural speed, Kalpa Aman for Nanaji (voice notes through a phone speaker), Kalpa Arjun for Mama; takes picked by Whisper score'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,

@@ -10,7 +10,7 @@ export const META = {
 };
 
 export function shotpack(tl, T, P = {}) {
-  const S = spec(tl);
+  const S = spec(tl, P);
   const shots = {};
   S.shots.forEach((s, i) => {
     const d0 = s.draw, def = S.nightDefaults[i];

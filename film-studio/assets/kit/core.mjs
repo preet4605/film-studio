@@ -149,9 +149,21 @@ for (let k = 0; k < 6; k++) {
   for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
   x.putImageData(img, 0, 0); grainTiles.push(c);
 }
-export function grain(ctx, t, amt = 0.07) {
+// fine = full-resolution tiles (1 px grain) instead of the 360x640 tiles stretched 3x, which read as soft mush
+const fineTiles = [];
+function makeFine() {
+  for (let k = 0; k < 4; k++) {
+    const [c, x] = off(W, H); const img = x.createImageData(W, H); const r = mulberry32(1900 + k);
+    for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    x.putImageData(img, 0, 0); fineTiles.push(c);
+  }
+}
+export function grain(ctx, t, amt = 0.07, fine = false) {
+  if (amt <= 0) return;
+  if (fine && !fineTiles.length) makeFine();
+  const tiles = fine ? fineTiles : grainTiles;
   ctx.save(); ctx.globalAlpha = amt; ctx.globalCompositeOperation = 'overlay';
-  ctx.drawImage(grainTiles[Math.floor(t * 24) % grainTiles.length], 0, 0, W, H); ctx.restore();
+  ctx.drawImage(tiles[Math.floor(t * 24) % tiles.length], 0, 0, W, H); ctx.restore();
 }
 
 // colour grade wash

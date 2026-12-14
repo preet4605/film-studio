@@ -1,13 +1,18 @@
 // Shot pack: Nanaji ka voice note (dead man's voice notes in the family group). Shots in story order; the plan picks, times and lights them.
 // Needs v3 wording: n3 "मामा ने हँसते हुए कहा, ..." (word indices shifted by 2 from v2).
-import { W, H, FONT, composeLayers, cached, dust, fog, lightShaft, glow, wash, ellipse, rrect, poly, fillStroke, radial, linear, lerp, smooth, easeInOut, easeOut, clamp, noise1, talkAmt, mulberry32 } from '../../kit/core.mjs';
+import { W, H, FONT, composeLayers as composeAll, cached, dust as dustAll, fog, lightShaft, glow, wash, ellipse, rrect, poly, fillStroke, radial, linear, lerp, smooth, easeInOut, easeOut, clamp, noise1, talkAmt, mulberry32 } from '../../kit/core.mjs';
 import { autoNight } from '../../kit/night.mjs';
 import { drawCharacter, drawHead, drawHand, SKIN } from '../../kit/chars.mjs';
 import { nightSky, rooftops, amberWall, wallClock, framedPicture, devText, marigoldGarland, diya } from '../../kit/sets.mjs';
 
 const OUT = '#24150c';
 
-export default function spec(tl) {
+export default function spec(tl, P = {}) {
+  // v4 options (all off by default, so older plans render as before): bg_blur_max caps the blur of layers behind the subject
+  // plane (z > 1); dust scales dust-speck opacity; sharp_phone keeps the phone in the last shot in focus.
+  const composeLayers = (ctx, layers, cam, t) => composeAll(ctx, P.bg_blur_max == null ? layers
+    : layers.map((l) => (l.z > 1 && l.blur > P.bg_blur_max ? { ...l, blur: P.bg_blur_max } : l)), cam, t);
+  const dust = (ctx, t, o = {}) => dustAll(ctx, t, { ...o, alpha: (o.alpha ?? 0.5) * (P.dust ?? 1) });
   const say = (id, t) => talkAmt(tl, id, t);
   const word = (id, i) => tl.words.filter((w) => w.line_id === id)[i].start_s;
   const L = Object.fromEntries(tl.lines.map((l) => [l.id, l]));
@@ -317,7 +322,7 @@ export default function spec(tl) {
     { // N11 flashback still life: his bedside at 3:10, medicine strip, glass of water, his hand hanging off the bed
       start: 'n5', grade: ['#3050a0', 0.2], vig: 0.9,
       draw(ctx, env) {
-        const cam = camPush(env, 1.02, 1.2, -20, 20, 0, -30);
+        const cam = P.still_drift ? (() => { const q = 0.6 * env.p + 0.4 * easeInOut(env.p); return { x: lerp(-20, 20, q), y: lerp(0, -30, q), zoom: lerp(1.02, 1.2, q), shakeX: env.shakeX, shakeY: env.shakeY }; })() : camPush(env, 1.02, 1.2, -20, 20, 0, -30); // still_drift: part-linear push so the long still life never freezes before the cut
         composeLayers(ctx, [
           { z: 2.6, blur: 6, ...coldRoom },
           { z: 1.5, draw: (x) => { x.translate(-40, -120); x.scale(1.15, 1.15);
@@ -516,7 +521,7 @@ export default function spec(tl) {
         const look = smooth((env.t - (END + 0.2)) / 0.25);
         composeLayers(ctx, [
           { z: 2.2, blur: lerp(14, 0, rack), draw: (x) => { x.drawImage(morningRoom.canvas, morningRoom.ox, morningRoom.oy); x.fillStyle = 'rgba(20,24,40,0.45)'; x.fillRect(-300, -300, W + 600, H + 600); photoNanaji(x, 720, 560, 1.05, { look: -0.6 * look, lids: lerp(0.2, 0, look), smile: look < 0.5 }); } },
-          { z: 1, blur: lerp(0, 10, rack), draw: (x) => { x.save(); x.translate(470, 1330); x.rotate(0.2); heldPhone(x, 0, 0, 0.75, { rec: env.t, items: [note2(1), note3(1)] }, '#a89484'); x.restore(); glow(x, 470, 1300, 380, '255,90,80', 0.12 + 0.08 * Math.sin(env.t * 9)); } },
+          { z: 1, blur: P.sharp_phone ? 0 : lerp(0, 10, rack), draw: (x) => { x.save(); x.translate(470, 1330); x.rotate(0.2); heldPhone(x, 0, 0, 0.75, { rec: env.t, items: [note2(1), note3(1)] }, '#a89484'); x.restore(); glow(x, 470, 1300, 380, '255,90,80', 0.12 + 0.08 * Math.sin(env.t * 9)); } },
           { z: 0.55, blur: 10, draw: (x) => { x.fillStyle = '#1a1c24'; rrect(x, 820, 1500, 500, 700, 60); x.fill(); } },
         ], cam, env.t);
         dust(ctx, env.t, { n: 22, seed: 6, color: '220,230,255', alpha: 0.3 });

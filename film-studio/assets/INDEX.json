@@ -4499,21 +4499,6 @@
    "notes": "27 drawn shots from Nanaji ka voice note by id (S1..S27): tehrvi photo with garland and diya, the family group chat on a phone in hand (voice-note bubbles, read ticks, 'joined' system lines), the locked almirah, the switched-off phone, Pinky, Nanaji in his armchair with his phone, Mama angry with Nani behind, wall clock at 3:10, the medicine strip, the family facing Nani, Mama takes the phone out of the almirah and smashes it in the courtyard, Mama in the armchair at dawn, the death-time slip '2:30', the last voice note under Nanaji's photo. export shotpack(timeline, T, params {scares}); reads lines h1, n1-n11, o1-o3, m1 from the timeline; the plan (reels/nanaji-ka-voice-note/plan.json) gives order, timing and light."
   },
   {
-   "name": "nanaji-ka-voice-note-v3-kit",
-   "type": "scene",
-   "tags": [
-    "reel kit",
-    "night",
-    "original",
-    "nanaji-ka-voice-note-v3"
-   ],
-   "from": "nanaji-ka-voice-note-v3",
-   "path": "assets/scene/nanaji-ka-voice-note-v3-kit",
-   "thumb": "assets/scene/nanaji-ka-voice-note-v3-kit/thumb.jpg",
-   "variants": [],
-   "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: "
-  },
-  {
    "name": "parchhai-ka-jhooth-kit",
    "type": "scene",
    "tags": [
@@ -4557,6 +4542,21 @@
    "thumb": "assets/scene/dhund-fm-v4-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: "
+  },
+  {
+   "name": "nanaji-ka-voice-note-v3-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "nanaji-ka-voice-note-v3"
+   ],
+   "from": "nanaji-ka-voice-note-v3",
+   "path": "assets/scene/nanaji-ka-voice-note-v3-kit",
+   "thumb": "assets/scene/nanaji-ka-voice-note-v3-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-14: 1 source files. Functions: "
   }
  ]
 }

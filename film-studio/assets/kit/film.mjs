@@ -48,7 +48,7 @@ export function makeFilm(timeline, spec) {
     if (hit > 0.05 && canvas) chroma(ctx, canvas, 10 * hit);
     if (hit > 0.05) { ctx.save(); ctx.globalAlpha = 0.22 * hit; ctx.fillStyle = shot.flash || '#e8f0ff'; ctx.globalCompositeOperation = 'screen'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     vignette(ctx, shot.vig ?? 0.78);
-    grain(ctx, t, 0.08);
+    grain(ctx, t, spec.grain ?? 0.08, spec.grainFine);
     // captions
     const cap = timeline.captions.find((c) => t >= c.start_s - 0.05 && t < c.end_s + 0.12);
     if (cap && !process.env.NOCAP && !(spec.noCaptions || []).some(([a, b]) => t >= at(a) && t < at(b))) {

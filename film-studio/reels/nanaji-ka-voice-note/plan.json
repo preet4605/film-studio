@@ -1,13 +1,13 @@
 {
- "slug": "nanaji-ka-voice-note-v3",
- "title": "Nanaji ka voice note (v3, rebuilt from a plan)",
+ "slug": "nanaji-ka-voice-note-v4",
+ "title": "Nanaji ka voice note (v4: less grain, no soft frame, readable phone, lighter dust)",
  "kind": "original",
  "light": "night",
  "fps": 30,
- "build_dir": "/root/work/nanaji-plan/build",
- "out_dir": "/mnt/project-files/films/originals/nanaji/v3",
+ "build_dir": "/root/work/nanaji-v4/build",
+ "out_dir": "/mnt/project-files/films/originals/nanaji/v4",
  "voice": {
-  "file": "/mnt/project-files/films/originals/nanaji/v3/voice.wav",
+  "file": "/mnt/project-files/films/originals/nanaji/v4/voice.wav",
   "note": "Speechify Aditya narrator at natural speed, Kalpa Aman for Nanaji (voice notes through a phone speaker), Kalpa Arjun for Mama; takes picked by Whisper score"
  },
  "duration": "@END",
@@ -350,6 +350,12 @@
   "cap_y": 1270,
   "fade_in": 0.1,
   "params": {
+   "grain": 0.027,
+   "grain_fine": true,
+   "bg_blur_max": 4,
+   "dust": 0.5,
+   "sharp_phone": true,
+   "still_drift": true,
    "scares": [
     "@JOIN",
     "@o2.start",
@@ -766,9 +772,9 @@
     "start": "@n9.start",
     "light": {
      "source": "cold light with a red cast on the clock, third night",
-     "amb": 0.4,
-     "pow": 1.0,
-     "gain": 3.2
+     "amb": 0.45,
+     "pow": 0.97,
+     "gain": 3.5
     },
     "override": {
      "vig": 0.5,
@@ -784,9 +790,9 @@
     "start": "@n9.w13",
     "light": {
      "source": "phone glow in the dark: the note from Mama's number",
-     "amb": 0.4,
-     "pow": 1.0,
-     "gain": 3.2
+     "amb": 0.45,
+     "pow": 0.97,
+     "gain": 3.5
     },
     "lead": 0.1,
     "override": {
@@ -803,9 +809,9 @@
     "start": "@m1.start",
     "light": {
      "source": "phone light on Pinky's face, black room",
-     "amb": 0.55,
-     "pow": 0.9,
-     "gain": 4.0
+     "amb": 0.6,
+     "pow": 0.88,
+     "gain": 4.3
     },
     "lead": 0.3,
     "override": {
@@ -1303,7 +1309,7 @@
  },
  "ship": {
   "variety_slug": "nanaji-ka-voice-note-v3",
-  "posting": "/mnt/project-files/films/originals/nanaji/v3/POSTING.md",
+  "posting": "/mnt/project-files/films/originals/nanaji/v4/POSTING.md",
   "pace_band": [
    2.6,
    3.9

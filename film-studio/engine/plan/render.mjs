@@ -33,7 +33,7 @@ const shots = S.shots.map((p) => {
   s.light = pack.light(s, p.light);
   return s;
 });
-const spec = { post: pack.post, duration: S.duration, shots, capY: S.cap_y, fadeIn: S.fade_in, fadeOut: S.fade_out, noCaptions: S.no_captions, keywords: S.keywords, hits: S.hits };
+const spec = { post: pack.post, duration: S.duration, shots, capY: S.cap_y, fadeIn: S.fade_in, fadeOut: S.fade_out, noCaptions: S.no_captions, keywords: S.keywords, hits: S.hits, grain: (S.params || {}).grain, grainFine: (S.params || {}).grain_fine };
 const film = makeFilm(timeline, spec);
 const FPS = S.fps || 30;
 const snapshot = (x) => { const c = createCanvas(1080, 1920); c.getContext('2d').putImageData(x.getImageData(0, 0, 1080, 1920), 0, 0); return c; };
