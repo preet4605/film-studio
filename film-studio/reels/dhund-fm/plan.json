@@ -1,0 +1,1188 @@
+{
+ "slug": "dhund-fm-v4",
+ "title": "Dhund FM (v4, rebuilt from a plan)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/dhund4/build",
+ "out_dir": "/mnt/project-files/films/originals/dhund/v4",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/dhund/v4/voice.wav",
+  "note": "Speechify Aditya narrator and Alok RJ at natural speed; Kalpa Aman trucker and Kalpa Sana caller (best of 3 by Whisper); same-line test Dec 12"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "धुंध वाली रात, गाड़ी की हेडलाइट कभी बंद मत करना।",
+   "captions": [
+    {
+     "dev": "धुंध वाली रात,",
+     "roman": "धुंध वाली रात,"
+    },
+    {
+     "dev": "गाड़ी की हेडलाइट कभी बंद मत करना।",
+     "roman": "गाड़ी की हेडलाइट कभी बंद मत करना।"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "क्योंकि धुंध में जो चलते हैं, वो सिर्फ़ अँधेरे में चलते हैं।",
+   "captions": [
+    {
+     "dev": "क्योंकि धुंध में जो चलते हैं,",
+     "roman": "क्योंकि धुंध में जो चलते हैं,"
+    },
+    {
+     "dev": "वो सिर्फ़ अँधेरे में चलते हैं।",
+     "roman": "वो सिर्फ़ अँधेरे में चलते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "हाईवे के पेट्रोल पंप रात भर जगमगाते हैं।",
+   "captions": [
+    {
+     "dev": "हाईवे के पेट्रोल पंप",
+     "roman": "हाईवे के पेट्रोल पंप"
+    },
+    {
+     "dev": "रात भर जगमगाते हैं।",
+     "roman": "रात भर जगमगाते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "और धुंध में कोई अकेले गाड़ी नहीं चलाता। पीछे की सीट पर, कोई न कोई ज़रूर बैठता है।",
+   "captions": [
+    {
+     "dev": "और धुंध में कोई अकेले",
+     "roman": "और धुंध में कोई अकेले"
+    },
+    {
+     "dev": "गाड़ी नहीं चलाता।",
+     "roman": "गाड़ी नहीं चलाता।"
+    },
+    {
+     "dev": "पीछे की सीट पर,",
+     "roman": "पीछे की सीट पर,"
+    },
+    {
+     "dev": "कोई न कोई ज़रूर बैठता है।",
+     "roman": "कोई न कोई ज़रूर बैठता है।"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "आज रात तुम अकेले हो। करनाल बाईपास। पीछे की सीट ख़ाली है।",
+   "captions": [
+    {
+     "dev": "आज रात तुम अकेले हो।",
+     "roman": "आज रात तुम अकेले हो।"
+    },
+    {
+     "dev": "करनाल बाईपास।",
+     "roman": "करनाल बाईपास।"
+    },
+    {
+     "dev": "पीछे की सीट ख़ाली है।",
+     "roman": "पीछे की सीट ख़ाली है।"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "speaker": "R",
+   "scene": "radio",
+   "text": "रात के दो बजकर दस मिनट। आप सुन रहे हैं धुंध एफ़एम। धुंध में अकेले हैं? हम हैं ना।",
+   "captions": [
+    {
+     "dev": "रात के दो बजकर दस मिनट।",
+     "roman": "रात के दो बजकर दस मिनट।"
+    },
+    {
+     "dev": "आप सुन रहे हैं धुंध एफ़एम।",
+     "roman": "आप सुन रहे हैं धुंध एफ़एम।"
+    },
+    {
+     "dev": "धुंध में अकेले हैं?",
+     "roman": "धुंध में अकेले हैं?"
+    },
+    {
+     "dev": "हम हैं ना।",
+     "roman": "हम हैं ना।"
+    }
+   ],
+   "delivery": "cheerful, through the car radio"
+  },
+  {
+   "id": "t1",
+   "speaker": "T",
+   "scene": "radio",
+   "text": "पाजी, किलोमीटर सैंतालीस। कोई मेरे ट्रक के साथ-साथ दौड़ रहा है। अस्सी की स्पीड पे।",
+   "captions": [
+    {
+     "dev": "पाजी, किलोमीटर सैंतालीस।",
+     "roman": "पाजी, किलोमीटर सैंतालीस।"
+    },
+    {
+     "dev": "कोई मेरे ट्रक के साथ-साथ",
+     "roman": "कोई मेरे ट्रक के साथ-साथ"
+    },
+    {
+     "dev": "दौड़ रहा है।",
+     "roman": "दौड़ रहा है।"
+    },
+    {
+     "dev": "अस्सी की स्पीड पे।",
+     "roman": "अस्सी की स्पीड पे।"
+    }
+   ],
+   "delivery": "caller on the line"
+  },
+  {
+   "id": "r2",
+   "speaker": "R",
+   "scene": "radio",
+   "text": "शीशा मत खोलना पाजी। हम हैं ना।",
+   "captions": [
+    {
+     "dev": "शीशा मत खोलना पाजी।",
+     "roman": "शीशा मत खोलना पाजी।"
+    },
+    {
+     "dev": "हम हैं ना।",
+     "roman": "हम हैं ना।"
+    }
+   ],
+   "delivery": "through the car radio"
+  },
+  {
+   "id": "w1",
+   "speaker": "W",
+   "scene": "radio",
+   "text": "भैया, मेरे शीशे पर हथेलियों के निशान हैं... अंदर की तरफ़ से।",
+   "captions": [
+    {
+     "dev": "भैया, मेरे शीशे पर",
+     "roman": "भैया, मेरे शीशे पर"
+    },
+    {
+     "dev": "हथेलियों के निशान हैं...",
+     "roman": "हथेलियों के निशान हैं..."
+    },
+    {
+     "dev": "अंदर की तरफ़ से।",
+     "roman": "अंदर की तरफ़ से।"
+    }
+   ],
+   "delivery": "shaking, caller on the line"
+  },
+  {
+   "id": "r3",
+   "speaker": "R",
+   "scene": "radio",
+   "text": "घबराइए मत दीदी। हम हैं ना।",
+   "captions": [
+    {
+     "dev": "घबराइए मत दीदी।",
+     "roman": "घबराइए मत दीदी।"
+    },
+    {
+     "dev": "हम हैं ना।",
+     "roman": "हम हैं ना।"
+    }
+   ],
+   "delivery": "through the car radio"
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "scene": "radio",
+   "text": "और फिर, रेडियो ने धीरे से तुम्हारा नाम लिया।",
+   "captions": [
+    {
+     "dev": "और फिर, रेडियो ने धीरे से",
+     "roman": "और फिर, रेडियो ने धीरे से"
+    },
+    {
+     "dev": "तुम्हारा नाम लिया।",
+     "roman": "तुम्हारा नाम लिया।"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "speaker": "R",
+   "scene": "radio",
+   "text": "किलोमीटर सैंतालीस वाले भाई साहब... आपकी बैटरी कम है। हेडलाइट बंद कर दीजिए। बस दो मिनट। हम हैं ना।",
+   "captions": [
+    {
+     "dev": "किलोमीटर सैंतालीस वाले भाई साहब...",
+     "roman": "किलोमीटर सैंतालीस वाले भाई साहब..."
+    },
+    {
+     "dev": "आपकी बैटरी कम है।",
+     "roman": "आपकी बैटरी कम है।"
+    },
+    {
+     "dev": "हेडलाइट बंद कर दीजिए।",
+     "roman": "हेडलाइट बंद कर दीजिए।"
+    },
+    {
+     "dev": "बस दो मिनट।",
+     "roman": "बस दो मिनट।"
+    },
+    {
+     "dev": "हम हैं ना।",
+     "roman": "हम हैं ना।"
+    }
+   ],
+   "delivery": "soft, close, no crackle"
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "तुमने रेडियो देखा। डिस्प्ले पर लिखा था, ज़ीरो ज़ीरो पॉइंट ज़ीरो। फिर ट्रक वाला काँपती आवाज़ में बोला,",
+   "captions": [
+    {
+     "dev": "तुमने रेडियो देखा।",
+     "roman": "तुमने रेडियो देखा।"
+    },
+    {
+     "dev": "डिस्प्ले पर लिखा था,",
+     "roman": "डिस्प्ले पर लिखा था,"
+    },
+    {
+     "dev": "ज़ीरो ज़ीरो पॉइंट ज़ीरो।",
+     "roman": "ज़ीरो ज़ीरो पॉइंट ज़ीरो।"
+    },
+    {
+     "dev": "फिर ट्रक वाला",
+     "roman": "फिर ट्रक वाला"
+    },
+    {
+     "dev": "काँपती आवाज़ में बोला,",
+     "roman": "काँपती आवाज़ में बोला,"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "speaker": "T",
+   "scene": "reveal",
+   "text": "पाजी... लाइट मत बुझाना। ये रेडियो वाला कभी 'मैं' नहीं कहता। 'हम' कहता है।",
+   "captions": [
+    {
+     "dev": "पाजी... लाइट मत बुझाना।",
+     "roman": "पाजी... लाइट मत बुझाना।"
+    },
+    {
+     "dev": "ये रेडियो वाला कभी 'मैं' नहीं कहता।",
+     "roman": "ये रेडियो वाला कभी 'मैं' नहीं कहता।"
+    },
+    {
+     "dev": "'हम' कहता है।",
+     "roman": "'हम' कहता है।"
+    }
+   ],
+   "delivery": "static, very close"
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "और तभी वो आवाज़ स्पीकर से नहीं आई। पीछे की ख़ाली सीट से आई, बहुत धीमी आवाज़ में।",
+   "captions": [
+    {
+     "dev": "और तभी वो आवाज़",
+     "roman": "और तभी वो आवाज़"
+    },
+    {
+     "dev": "स्पीकर से नहीं आई।",
+     "roman": "स्पीकर से नहीं आई।"
+    },
+    {
+     "dev": "पीछे की ख़ाली सीट से आई,",
+     "roman": "पीछे की ख़ाली सीट से आई,"
+    },
+    {
+     "dev": "बहुत धीमी आवाज़ में।",
+     "roman": "बहुत धीमी आवाज़ में।"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "speaker": "R",
+   "scene": "reveal",
+   "text": "लाइट बंद कर दो।",
+   "captions": [
+    {
+     "dev": "लाइट बंद कर दो।",
+     "roman": "लाइट बंद कर दो।"
+    }
+   ],
+   "delivery": "whisper, right behind the listener"
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "हेडलाइट की रोशनी के ठीक बाहर, धुंध में, बहुत सारे लोग खड़े हैं। सब तुम्हारी तरफ़ देख रहे हैं।",
+   "captions": [
+    {
+     "dev": "हेडलाइट की रोशनी के ठीक बाहर,",
+     "roman": "हेडलाइट की रोशनी के ठीक बाहर,"
+    },
+    {
+     "dev": "धुंध में,",
+     "roman": "धुंध में,"
+    },
+    {
+     "dev": "बहुत सारे लोग खड़े हैं।",
+     "roman": "बहुत सारे लोग खड़े हैं।"
+    },
+    {
+     "dev": "सब तुम्हारी तरफ़ देख रहे हैं।",
+     "roman": "सब तुम्हारी तरफ़ देख रहे हैं।"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "बैटरी में दो मिनट बचे हैं।",
+   "captions": [
+    {
+     "dev": "बैटरी में दो मिनट बचे हैं।",
+     "roman": "बैटरी में दो मिनट बचे हैं।"
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "scene": "reveal",
+   "text": "इस धुंध में अगर रेडियो कहे, 'हम हैं ना'... तो रेडियो बंद करना। लाइट नहीं।",
+   "captions": [
+    {
+     "dev": "इस धुंध में अगर रेडियो कहे,",
+     "roman": "इस धुंध में अगर रेडियो कहे,"
+    },
+    {
+     "dev": "'हम हैं ना'...",
+     "roman": "'हम हैं ना'..."
+    },
+    {
+     "dev": "तो रेडियो बंद करना।",
+     "roman": "तो रेडियो बंद करना।"
+    },
+    {
+     "dev": "लाइट नहीं।",
+     "roman": "लाइट नहीं।"
+    }
+   ],
+   "delivery": "slow, straight to the viewer"
+  }
+ ],
+ "anchors": {
+  "DARK": "n2.w8",
+  "RACE": "t1.w9",
+  "INSIDE": "w1.w8",
+  "LIGHTOFF": "r4.w9",
+  "ZERO": "n7.w7-0.05",
+  "HUM": "t2.w11",
+  "SEAT": "n8.w8",
+  "WHISPER": "x1.start",
+  "CROWD": "n9.w10",
+  "KNOB": "n11.w11",
+  "CUT": "n11.end+1.3",
+  "END": "n11.end+2.5"
+ },
+ "picture": {
+  "shotpack": "dhund-fog-highway",
+  "cap_y": 1290,
+  "fade_in": 0.1,
+  "params": {},
+  "keywords": {
+   "n1": [
+    "हेडलाइट"
+   ],
+   "n2": [
+    "अँधेरे"
+   ],
+   "n3": [
+    "जगमगाते"
+   ],
+   "n4": [
+    "पीछे",
+    "सीट"
+   ],
+   "n5": [
+    "अकेले",
+    "ख़ाली"
+   ],
+   "r1": [
+    "धुंध",
+    "एफ़एम।"
+   ],
+   "t1": [
+    "सैंतालीस।"
+   ],
+   "r2": [
+    "शीशा"
+   ],
+   "w1": [
+    "हथेलियों",
+    "अंदर"
+   ],
+   "r3": [
+    "हम"
+   ],
+   "n6": [
+    "नाम"
+   ],
+   "r4": [
+    "हेडलाइट",
+    "बंद"
+   ],
+   "n7": [
+    "ज़ीरो",
+    "काँपती"
+   ],
+   "t2": [
+    "'हम'"
+   ],
+   "n8": [
+    "ख़ाली",
+    "धीमी"
+   ],
+   "x1": [
+    "लाइट"
+   ],
+   "n9": [
+    "लोग"
+   ],
+   "n10": [
+    "दो",
+    "मिनट"
+   ],
+   "n11": [
+    "रेडियो",
+    "लाइट"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@ZERO",
+    "amt": 0.6,
+    "len": 0.7
+   },
+   {
+    "at": "@SEAT",
+    "amt": 0.8,
+    "len": 0.8
+   },
+   {
+    "at": "@WHISPER",
+    "amt": 0.6,
+    "len": 0.7
+   },
+   {
+    "at": "@CROWD",
+    "amt": 0.8,
+    "len": 0.8
+   },
+   {
+    "at": "@CUT",
+    "amt": 1,
+    "len": 0.6
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "our headlights, cold white-blue cones full of fog; red taillights",
+     "gam": 1.3,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@n2.start",
+    "light": {
+     "source": "headlight pool on the road, a figure walking in the dark band beyond it",
+     "gam": 1.05,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@n3.start",
+    "light": {
+     "source": "petrol pump canopy tubes, cold white through fog",
+     "gam": 1.35,
+     "lift": 4
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@n4.start",
+    "light": {
+     "source": "their dashboard glow on the family car; our headlight spill",
+     "gam": 1.6,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@n5.start",
+    "light": {
+     "source": "our dashboard glow on hands; moon rim through the rear glass in the mirror",
+     "gam": 1.55,
+     "lift": 4
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@r1.start",
+    "light": {
+     "source": "the radio display, amber, the one warm source",
+     "gam": 1.65,
+     "lift": 4
+    },
+    "lead": 0.25
+   },
+   {
+    "id": "S7",
+    "start": "@t1.start",
+    "light": {
+     "source": "truck cab dashboard green; orange side-marker on the shape outside",
+     "gam": 2.1,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@r2.start",
+    "light": {
+     "source": "the radio display, amber",
+     "gam": 1.5,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@w1.start",
+    "light": {
+     "source": "phone-screen blue on her face; her headlights through the handprints",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@r3.start",
+    "light": {
+     "source": "the radio display, amber",
+     "gam": 1.5,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@n6.start",
+    "light": {
+     "source": "headlights on the milestone in fog",
+     "gam": 1.5,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@r4.start",
+    "light": {
+     "source": "battery icon flashing red on the dashboard",
+     "gam": 1.85,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@n7.start",
+    "light": {
+     "source": "the radio display reading 00.0, amber",
+     "gam": 1.75,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@t2.start",
+    "light": {
+     "source": "the radio display through static, amber",
+     "gam": 2.05,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@n8.start",
+    "light": {
+     "source": "rear-view mirror: black back seat, two dim amber points",
+     "gam": 1.65,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S16",
+    "start": "@x1.start",
+    "light": {
+     "source": "the dark cabin, amber display rim only",
+     "gam": 1.55,
+     "lift": 2
+    },
+    "lead": 0.25
+   },
+   {
+    "id": "S17",
+    "start": "@n9.start",
+    "light": {
+     "source": "our headlight cone; a ring of silhouettes lit only by the beam edge",
+     "gam": 1.45,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@n10.start",
+    "light": {
+     "source": "battery icon at 2%, red; the headlight flickers",
+     "gam": 1.5,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@n11.start",
+    "light": {
+     "source": "the radio display, amber; then only the headlights",
+     "gam": 1.65,
+     "lift": 2
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@n11.w13-0.05",
+    "light": {
+     "source": "the headlight beam held on the fog",
+     "gam": 1.6,
+     "lift": 0
+    },
+    "lead": 0.05
+   },
+   {
+    "id": "S21",
+    "start": "@CUT",
+    "light": {
+     "source": "black",
+     "gam": 1.12,
+     "lift": 4
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 53,
+  "voice_fx": [
+   {
+    "line": "r1",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "r2",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "r3",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "t1",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "w1",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "t2",
+    "phone": true,
+    "drive": 1.4,
+    "lo": 240,
+    "hi": 5200,
+    "room": 0.06
+   },
+   {
+    "line": "x1",
+    "whisper": true,
+    "whisper_db": -6,
+    "dry_db": 0
+   }
+  ],
+  "bed": {
+   "key": 55.0,
+   "seed": 29,
+   "rel": -17,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@t1.start",
+     "@r3.end"
+    ],
+    [
+     "@n7.start",
+     "@n11.end"
+    ]
+   ],
+   "heart": [
+    [
+     "@n8.start",
+     "@x1.end"
+    ],
+    [
+     "@n10.start",
+     "@KNOB"
+    ]
+   ],
+   "drops": [
+    [
+     "@INSIDE",
+     0.5
+    ],
+    [
+     "@ZERO",
+     0.7
+    ],
+    [
+     "@SEAT",
+     0.7
+    ],
+    [
+     "@WHISPER",
+     0.6
+    ],
+    [
+     "@CROWD",
+     0.5
+    ],
+    [
+     "@CUT",
+     0.8
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -32,
+   "gain": 0.16
+  },
+  "motifs": [
+   {
+    "fn": "wiper",
+    "from": "@n3.start",
+    "to": "@n9.start",
+    "every": 1.6,
+    "jitter": 0.05,
+    "keys": [
+     [
+      "@n3.start",
+      -28
+     ],
+     [
+      "@n9.start",
+      -28
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "road_hiss",
+    "rel": -30,
+    "args": [
+     130
+    ],
+    "note": "inside the car: tyres and engine, the whole reel"
+   },
+   {
+    "at": "@n2.start+0.2",
+    "fn": "truck_pass",
+    "rel": -28,
+    "args": [
+     3.2
+    ]
+   },
+   {
+    "at": "@t1.start-0.4",
+    "fn": "truck_pass",
+    "rel": -28,
+    "args": [
+     3.6
+    ]
+   },
+   {
+    "at": "@r1.start-0.35",
+    "fn": "knob_click",
+    "rel": -16,
+    "args": [],
+    "note": "radio tuned in"
+   },
+   {
+    "at": "@r1.start-0.15",
+    "fn": "radio_crackle",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@t1.start-0.15",
+    "fn": "radio_crackle",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@r2.start-0.15",
+    "fn": "radio_crackle",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@w1.start-0.15",
+    "fn": "radio_crackle",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@r3.start-0.15",
+    "fn": "radio_crackle",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@r4.start+0.40",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@r4.start+1.30",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@r4.start+2.20",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@r4.start+3.10",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@r4.start+4.00",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@r4.start+4.90",
+    "fn": "battery_tick",
+    "rel": -30,
+    "args": []
+   },
+   {
+    "at": "@n10.start+0.20",
+    "fn": "battery_tick",
+    "rel": -26,
+    "args": []
+   },
+   {
+    "at": "@n10.start+1.10",
+    "fn": "battery_tick",
+    "rel": -26,
+    "args": []
+   },
+   {
+    "at": "@n10.start+2.00",
+    "fn": "battery_tick",
+    "rel": -26,
+    "args": []
+   },
+   {
+    "at": "@n10.start+2.90",
+    "fn": "battery_tick",
+    "rel": -26,
+    "args": []
+   },
+   {
+    "at": "@t2.start-0.2",
+    "fn": "radio_static",
+    "rel": -22,
+    "args": [
+     1.2
+    ]
+   },
+   {
+    "at": "@WHISPER-0.6",
+    "fn": "ear_breath",
+    "rel": -14,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@KNOB-0.05",
+    "fn": "knob_click",
+    "rel": -10,
+    "args": [],
+    "note": "thumb on the knob: radio off"
+   }
+  ],
+  "hit_kinds": {
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.2,
+      46
+     ],
+     "offset": -0.03
+    }
+   ],
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      42
+     ],
+     "offset": -0.02
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.0
+     ],
+     "bus": "fx",
+     "rel_add": -10
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      38
+     ],
+     "offset": 0.02
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@DARK",
+    "rel": 2,
+    "kind": "soft"
+   },
+   {
+    "at": "@INSIDE",
+    "rel": 4,
+    "kind": "soft"
+   },
+   {
+    "at": "@LIGHTOFF",
+    "rel": 3,
+    "kind": "soft"
+   },
+   {
+    "at": "@ZERO",
+    "rel": 6,
+    "kind": "big"
+   },
+   {
+    "at": "@SEAT",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@WHISPER",
+    "rel": 2,
+    "kind": "soft"
+   },
+   {
+    "at": "@CROWD",
+    "rel": 8,
+    "kind": "big"
+   },
+   {
+    "at": "@CUT",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -15,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@n2.start-0.12",
+    "@n3.start-0.12",
+    "@n4.start-0.12",
+    "@n5.start-0.12",
+    "@r1.start-0.25",
+    "@t1.start-0.12",
+    "@r2.start-0.12",
+    "@w1.start-0.12",
+    "@r3.start-0.12",
+    "@n6.start-0.12",
+    "@r4.start-0.12",
+    "@n7.start-0.12",
+    "@t2.start-0.12",
+    "@n8.start-0.12",
+    "@x1.start-0.25",
+    "@n9.start-0.12",
+    "@n10.start-0.12",
+    "@n11.start-0.12",
+    "@n11.w13-0.05-0.05"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -17,
+  "tp": -1.7
+ },
+ "cover": {
+  "at": 2.0,
+  "y": 600,
+  "lines": [
+   "धुंध वाली रात",
+   "हेडलाइट *बंद* मत करना"
+  ]
+ },
+ "ship": {
+  "variety_slug": "dhund-fm-v4",
+  "posting": "/mnt/project-files/films/originals/dhund/v4/POSTING.md",
+  "pace_band": [
+   2.6,
+   3.9
+  ],
+  "key_words": [
+   "हेडलाइट",
+   "रेडियो"
+  ],
+  "variety": {
+   "subgenre": "urban survival (fog highway)",
+   "format": "night radio show + second person",
+   "ending": "protective instruction (radio off, lights on)"
+  },
+  "twist_t": "@ZERO",
+  "cover_no_twist": "The car from behind in fog with both headlight cones lit (the opening rule, frame at 2 s, the walkers taken out of the still). No figures, no radio display, no 00.0, no back seat or mirror, no ring of people.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "dhund-fog-highway",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 90,
+   "gates": "/mnt/project-files/films/originals/dhund/v4/GATES.md",
+   "threat": [
+    [
+     "@t1.start",
+     "@r2.start"
+    ],
+    [
+     "@w1.start",
+     "@r3.start"
+    ],
+    [
+     "@n8.start",
+     "@n10.start"
+    ]
+   ],
+   "holds": [
+    [
+     "@n11.w13",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

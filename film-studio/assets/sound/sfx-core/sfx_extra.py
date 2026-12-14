@@ -124,3 +124,76 @@ def phone_speaker(seg, drive=2.2, hiss=0.004, lo=330, hi=3300, room=0.18):
     x = x + hiss * lp(noise(len(x) / SR + 0.01, 'white'), 5000)[:len(x)]
     from sfx import reverb
     return reverb(x, decay=0.9, mix=room)
+
+
+# ---- night car on a fog highway (from the Dhund FM sound design, made plan-callable Dec 12) ----
+def wiper(d=0.55):
+    """One wiper pass: rubber blade over wet glass."""
+    t = T(d); return bp(noise(d, 'white'), 600, 2600) * np.sin(np.pi * t / d) ** 1.5 * 0.3 + lp(noise(d, 'brown'), 150) * np.sin(np.pi * t / d) * 0.2
+
+
+def road_hiss(d, engine_hz=34):
+    """Inside a car at speed: tyre roar and engine hum, with soft fades at both ends."""
+    t = T(d); x = lp(noise(d, 'brown'), 180) * 0.8 + bp(noise(d, 'pink'), 400, 1800) * 0.25
+    x = x + lp(np.sin(2 * np.pi * engine_hz * t) + 0.4 * np.sin(2 * np.pi * 2 * engine_hz * t + 1), 200) * 0.25
+    n = min(int(1.2 * SR), len(x) // 2); e = np.ones(len(x)); e[:n] = np.linspace(0, 1, n); e[-n:] = np.linspace(1, 0, n); return x * e
+
+
+def radio_crackle(d, dens=18, seed=23):
+    """FM crackle and hiss under a radio voice."""
+    r = np.random.default_rng(seed); x = np.zeros(int(d * SR)); idx = r.integers(0, max(1, len(x) - 50), int(d * dens))
+    for i in idx: x[i:i + 30] += r.uniform(-1, 1, len(x[i:i + 30])) * np.exp(-np.arange(len(x[i:i + 30])) / 6) * r.uniform(0.2, 1)
+    return hp(x, 1500) * 0.5 + bp(noise(d, 'white'), 2000, 6000) * 0.03
+
+
+def knob_click():
+    """A radio power knob or tuner click."""
+    t = T(0.08); return hp(noise(0.08, 'white'), 2000) * np.exp(-t * 120) * 0.8 + np.sin(2 * np.pi * 180 * t) * np.exp(-t * 60) * 0.5
+
+
+def battery_tick():
+    """Dashboard warning blip."""
+    t = T(0.09); return np.sin(2 * np.pi * 1300 * t) * np.minimum(1, np.minimum(t / 0.004, (0.09 - t) / 0.01)) * 0.22
+
+
+def truck_pass(d=3.0):
+    """A truck passing in the fog: low rumble swelling and fading."""
+    t = T(d); e = np.exp(-((t - d / 2) / (d / 4)) ** 2)
+    return lp(noise(d, 'brown'), 220) * e * 0.9 + lp(signal.sawtooth(2 * np.pi * 48 * t), 300) * e * 0.12
+
+
+# ---- ICU night (from the Bed number 6 sound design, made plan-callable Dec 12) ----
+def ecg_beep(f=980, d=0.11):
+    """One patient-monitor beep."""
+    t = T(d); return np.sin(2 * np.pi * f * t) * np.minimum(1, np.minimum(t / 0.004, (d - t) / 0.012)) * 0.3
+
+
+def flatline(d=3.0, f=980, fall_at=0.6, fall_db=-14):
+    """A monitor flatline tone: full for fall_at s, then held fall_db lower, fading out over the last 0.8 s."""
+    t = T(d); x = np.sin(2 * np.pi * f * t) * 0.3 * np.minimum(1, t / 0.01)
+    e = np.ones(len(t)); i6, i7 = int(fall_at * SR), int((fall_at + 0.4) * SR); k = 10 ** (fall_db / 20)
+    e[i6:i7] = np.linspace(1, k, max(0, min(i7, len(e)) - i6)); e[i7:] = k; n = min(len(e), int(0.8 * SR)); e[-n:] *= np.linspace(1, 0, n)
+    return x * e
+
+
+def switch_click():
+    """A hard machine switch."""
+    t = T(0.15); return hp(noise(0.15, 'white'), 1500) * np.exp(-t * 90) * 0.9 + np.sin(2 * np.pi * 180 * t) * np.exp(-t * 60) * 0.5
+
+
+def heart_thump(d=0.5):
+    """One low heartbeat thump (use two, 0.16 s apart, for lub-dub)."""
+    t = T(d); return lp(np.sin(2 * np.pi * 50 * t) * env_ad(len(t), 0.004, 0.09), 180) * 0.9
+
+
+def icu_tone(d):
+    """ICU room tone: low hum, mains, and a ventilator's slow hiss breaths, faded at both ends."""
+    t = T(d); vent = bp(noise(d, 'white'), 400, 2500) * np.clip(np.sin(2 * np.pi * t / 4.2), 0, 1) ** 2 * 0.25
+    x = lp(noise(d, 'brown'), 150) + 0.15 * lp(np.sin(2 * np.pi * 50 * t), 200) + vent
+    n = min(int(1.0 * SR), len(x) // 2); e = np.ones(len(x)); e[:n] = np.linspace(0, 1, n); e[-n:] = np.linspace(1, 0, n); return x * e
+
+
+def tube_buzz(d):
+    """A failing corridor tube light: mains buzz with flicker ticks."""
+    t = T(d); x = lp(noise(d, 'pink'), 600) * 0.5 + 0.35 * bp(signal.sawtooth(2 * np.pi * 100 * t), 100, 1200) * (0.7 + 0.3 * (np.sin(2 * np.pi * 7 * t) > 0.8))
+    n = min(int(0.4 * SR), len(x) // 2); e = np.ones(len(x)); e[:n] = np.linspace(0, 1, n); e[-n:] = np.linspace(1, 0, n); return x * e

@@ -133,12 +133,10 @@ def stem_offset(stem, mix):
     import soundfile as sf, scipy.signal as ss
     x, sr = sf.read(stem); y, _ = sf.read(mix); n = min(len(x), len(y)); x, y = x[:n], y[:n]
     b, a = ss.butter(4, [300 / (sr / 2), 3000 / (sr / 2)], 'band'); x, y = ss.filtfilt(b, a, x), ss.filtfilt(b, a, y)
-    L = sr; seg = slice(L, n - L); best = (0, -1e18)
-    for lag in range(-L, L + 1, sr // 100):
-        v = float(np.dot(x[seg], y[L + lag:n - L + lag])); best = max(best, (lag, v), key=lambda t: t[1])
-    for lag in range(best[0] - sr // 100, best[0] + sr // 100 + 1, max(1, sr // 1000)):
-        v = float(np.dot(x[seg], y[L + lag:n - L + lag])); best = max(best, (lag, v), key=lambda t: t[1])
-    return best[0] / sr
+    # Full FFT cross-correlation over +/- 1 s at every sample. (A 10 ms coarse grid on raw band-passed waveforms aliased on
+    # voices near 100 Hz f0, whose period is ~10 ms: Dhund FM v4 read -0.080 s for a true 2 ms limiter delay, Dec 12.)
+    L = sr; xs = x[L:n - L]; cc = ss.correlate(y, xs, mode='valid', method='fft')  # cc[k] = dot(xs, y[k:k+len(xs)]), lag = k - L
+    return (int(np.argmax(cc)) - L) / sr
 
 def check_voice_sync(c, P, a, work, stage='full'):
     vs = P(c['voice_stem']) if c.get('voice_stem') and c['kind'] != 'remake' else None

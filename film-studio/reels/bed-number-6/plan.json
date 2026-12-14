@@ -1,0 +1,1134 @@
+{
+ "slug": "bed-number-6-v2",
+ "title": "Bed number 6 (v2, rebuilt from a plan)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/bed6v/build",
+ "out_dir": "/mnt/project-files/films/originals/bed6/v2",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/bed6/v2/voice.wav",
+  "note": "see voice_cfg.json"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "तुम्हें बेड छह खाली दिखता है। फिर भी, उसका मॉनिटर बीप करता है।",
+   "captions": [
+    {
+     "dev": "तुम्हें बेड छह खाली दिखता है।",
+     "roman": "तुम्हें बेड छह खाली दिखता है।"
+    },
+    {
+     "dev": "फिर भी, उसका मॉनिटर बीप करता है।",
+     "roman": "फिर भी, उसका मॉनिटर बीप करता है।"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "कानपुर, आई सी यू, नाइट शिफ़्ट। बाहर बेंच पर तीमारदार सोते हैं।",
+   "captions": [
+    {
+     "dev": "कानपुर, आई सी यू, नाइट शिफ़्ट।",
+     "roman": "कानपुर, आई सी यू, नाइट शिफ़्ट।"
+    },
+    {
+     "dev": "बाहर बेंच पर तीमारदार सोते हैं।",
+     "roman": "बाहर बेंच पर तीमारदार सोते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "सिस्टर मर्सी ने पहली रात कहा था, बेड छह की मशीन को हाथ मत लगाना।",
+   "captions": [
+    {
+     "dev": "सिस्टर मर्सी ने पहली रात कहा था,",
+     "roman": "सिस्टर मर्सी ने पहली रात कहा था,"
+    },
+    {
+     "dev": "बेड छह की मशीन को हाथ मत लगाना।",
+     "roman": "बेड छह की मशीन को हाथ मत लगाना।"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "पहली रात तुम डरे, तो बेड छह की लाइन भी तेज़ हो गई।",
+   "captions": [
+    {
+     "dev": "पहली रात तुम डरे,",
+     "roman": "पहली रात तुम डरे,"
+    },
+    {
+     "dev": "तो बेड छह की लाइन भी तेज़ हो गई।",
+     "roman": "तो बेड छह की लाइन भी तेज़ हो गई।"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "सिस्टर मर्सी हँसते हुए बोलीं, उसे भी डर लगता है।",
+   "captions": [
+    {
+     "dev": "सिस्टर मर्सी हँसते हुए बोलीं,",
+     "roman": "सिस्टर मर्सी हँसते हुए बोलीं,"
+    },
+    {
+     "dev": "उसे भी डर लगता है।",
+     "roman": "उसे भी डर लगता है।"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "speaker": "N",
+   "scene": "hook",
+   "text": "तुम चाय पीते, लाइन धीमी। तुम भागते, लाइन तेज़।",
+   "captions": [
+    {
+     "dev": "तुम चाय पीते, लाइन धीमी।",
+     "roman": "तुम चाय पीते, लाइन धीमी।"
+    },
+    {
+     "dev": "तुम भागते, लाइन तेज़।",
+     "roman": "तुम भागते, लाइन तेज़।"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "speaker": "N",
+   "scene": "switch",
+   "text": "आज नए डॉक्टर ने फ़ाइल पढ़ी, और भारी आवाज़ में बोले,",
+   "captions": [
+    {
+     "dev": "आज नए डॉक्टर ने फ़ाइल पढ़ी,",
+     "roman": "आज नए डॉक्टर ने फ़ाइल पढ़ी,"
+    },
+    {
+     "dev": "और भारी आवाज़ में बोले,",
+     "roman": "और भारी आवाज़ में बोले,"
+    }
+   ],
+   "delivery": "heavy voice"
+  },
+  {
+   "id": "n7",
+   "speaker": "N",
+   "scene": "switch",
+   "text": "तीन साल हो गए। फ़ैमिली ने परमिशन दे दी है।",
+   "captions": [
+    {
+     "dev": "तीन साल हो गए।",
+     "roman": "तीन साल हो गए।"
+    },
+    {
+     "dev": "फ़ैमिली ने परमिशन दे दी है।",
+     "roman": "फ़ैमिली ने परमिशन दे दी है।"
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "speaker": "N",
+   "scene": "switch",
+   "text": "तुम चिल्लाए, मत करिए! किसी ने मुड़कर नहीं देखा।",
+   "captions": [
+    {
+     "dev": "तुम चिल्लाए, मत करिए!",
+     "roman": "तुम चिल्लाए, मत करिए!"
+    },
+    {
+     "dev": "किसी ने मुड़कर नहीं देखा।",
+     "roman": "किसी ने मुड़कर नहीं देखा।"
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "speaker": "N",
+   "scene": "flat",
+   "text": "क्लिक। लाइन सीधी हो गई... और उसी पल, तुम्हारे सीने में कुछ रुक गया।",
+   "captions": [
+    {
+     "dev": "क्लिक। लाइन सीधी हो गई...",
+     "roman": "क्लिक। लाइन सीधी हो गई..."
+    },
+    {
+     "dev": "और उसी पल,",
+     "roman": "और उसी पल,"
+    },
+    {
+     "dev": "तुम्हारे सीने में कुछ रुक गया।",
+     "roman": "तुम्हारे सीने में कुछ रुक गया।"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "speaker": "N",
+   "scene": "flat",
+   "text": "तुमने अपना कार्ड देखा। उस पर नर्स नहीं लिखा था। लिखा था... मरीज़, बेड छह।",
+   "captions": [
+    {
+     "dev": "तुमने अपना कार्ड देखा।",
+     "roman": "तुमने अपना कार्ड देखा।"
+    },
+    {
+     "dev": "उस पर नर्स नहीं लिखा था।",
+     "roman": "उस पर नर्स नहीं लिखा था।"
+    },
+    {
+     "dev": "लिखा था... मरीज़, बेड छह।",
+     "roman": "लिखा था... मरीज़, बेड छह।"
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "speaker": "N",
+   "scene": "flat",
+   "text": "और पहली बार, बेड छह पर कोई दिखा। मुँह में नली। तुम्हारा चेहरा।",
+   "captions": [
+    {
+     "dev": "और पहली बार,",
+     "roman": "और पहली बार,"
+    },
+    {
+     "dev": "बेड छह पर कोई दिखा।",
+     "roman": "बेड छह पर कोई दिखा।"
+    },
+    {
+     "dev": "मुँह में नली। तुम्हारा चेहरा।",
+     "roman": "मुँह में नली। तुम्हारा चेहरा।"
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "speaker": "N",
+   "scene": "loop",
+   "text": "सिस्टर मर्सी ने सीधे तुम्हें देखा। सिर्फ़ उन्होंने।",
+   "captions": [
+    {
+     "dev": "सिस्टर मर्सी ने सीधे तुम्हें देखा।",
+     "roman": "सिस्टर मर्सी ने सीधे तुम्हें देखा।"
+    },
+    {
+     "dev": "सिर्फ़ उन्होंने।",
+     "roman": "सिर्फ़ उन्होंने।"
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "speaker": "N",
+   "scene": "loop",
+   "text": "धीमी आवाज़ में बोलीं, चलो। तुम्हारी शिफ़्ट ख़त्म।",
+   "captions": [
+    {
+     "dev": "धीमी आवाज़ में बोलीं, चलो।",
+     "roman": "धीमी आवाज़ में बोलीं, चलो।"
+    },
+    {
+     "dev": "तुम्हारी शिफ़्ट ख़त्म।",
+     "roman": "तुम्हारी शिफ़्ट ख़त्म।"
+    }
+   ],
+   "delivery": "slow, low"
+  },
+  {
+   "id": "n14",
+   "speaker": "N",
+   "scene": "loop",
+   "text": "फिर वो बेड सात के नए मरीज़ के पास गईं, और ख़ाली कोने से बोलीं,",
+   "captions": [
+    {
+     "dev": "फिर वो बेड सात के नए मरीज़ के पास गईं,",
+     "roman": "फिर वो बेड सात के नए मरीज़ के पास गईं,"
+    },
+    {
+     "dev": "और ख़ाली कोने से बोलीं,",
+     "roman": "और ख़ाली कोने से बोलीं,"
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "speaker": "N",
+   "scene": "loop",
+   "text": "पहली रात है? डरो मत... वरना इसकी लाइन तेज़ हो जाती है।",
+   "captions": [
+    {
+     "dev": "पहली रात है?",
+     "roman": "पहली रात है?"
+    },
+    {
+     "dev": "डरो मत... वरना इसकी लाइन तेज़ हो जाती है।",
+     "roman": "डरो मत... वरना इसकी लाइन तेज़ हो जाती है।"
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "speaker": "N",
+   "scene": "loop",
+   "text": "तो सिस्टर मर्सी ख़ुद... किस बेड पर लेटी हैं?",
+   "captions": [
+    {
+     "dev": "तो सिस्टर मर्सी ख़ुद...",
+     "roman": "तो सिस्टर मर्सी ख़ुद..."
+    },
+    {
+     "dev": "किस बेड पर लेटी हैं?",
+     "roman": "किस बेड पर लेटी हैं?"
+    }
+   ],
+   "delivery": "slow, straight to the viewer"
+  }
+ ],
+ "anchors": {
+  "FEAR": "n3.w3",
+  "RUN": "n5.w5",
+  "CLICK": "n9.start",
+  "STOP": "n9.w12",
+  "CARD": "n10.w12",
+  "FACE": "n11.w11",
+  "MERCY": "n12.start",
+  "BED7": "n15.w3",
+  "LAST": "n16.w4",
+  "END": "n16.end+2.4"
+ },
+ "picture": {
+  "shotpack": "icu-bed-six",
+  "cap_y": 1300,
+  "fade_in": 0.1,
+  "params": {},
+  "keywords": {
+   "h1": [
+    "खाली",
+    "बीप"
+   ],
+   "n1": [
+    "तीमारदार"
+   ],
+   "n2": [
+    "हाथ",
+    "मत"
+   ],
+   "n3": [
+    "तेज़"
+   ],
+   "n4": [
+    "हँसते",
+    "डर"
+   ],
+   "n5": [
+    "धीमी।",
+    "तेज़।"
+   ],
+   "n6": [
+    "भारी"
+   ],
+   "n7": [
+    "परमिशन"
+   ],
+   "n8": [
+    "मत",
+    "करिए!"
+   ],
+   "n9": [
+    "क्लिक।",
+    "रुक"
+   ],
+   "n10": [
+    "मरीज़,"
+   ],
+   "n11": [
+    "तुम्हारा",
+    "चेहरा।"
+   ],
+   "n12": [
+    "तुम्हें"
+   ],
+   "n13": [
+    "धीमी",
+    "ख़त्म।"
+   ],
+   "n14": [
+    "ख़ाली"
+   ],
+   "n15": [
+    "तेज़"
+   ],
+   "n16": [
+    "किस",
+    "बेड"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@FEAR",
+    "amt": 0.4,
+    "len": 0.4
+   },
+   {
+    "at": "@CLICK",
+    "amt": 0.9,
+    "len": 0.6
+   },
+   {
+    "at": "@STOP",
+    "amt": 0.6,
+    "len": 0.5
+   },
+   {
+    "at": "@CARD",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@FACE",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@MERCY",
+    "amt": 0.5,
+    "len": 0.6
+   },
+   {
+    "at": "@LAST",
+    "amt": 0.4,
+    "len": 0.6
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "bed 6 monitor, cold cyan, on an empty bed",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@h1.w8",
+    "light": {
+     "source": "the monitor screen close, cyan trace",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S3",
+    "start": "@n1.start",
+    "light": {
+     "source": "corridor tube light, cold blue, flickering; relatives asleep on the bench",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@n2.start",
+    "light": {
+     "source": "Sister Mercy's desk lamp, the only warm source",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@n3.start",
+    "light": {
+     "source": "bed 6 monitor cyan on your frightened face",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@FEAR",
+    "light": {
+     "source": "the monitor close, the line racing",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.06
+   },
+   {
+    "id": "S7",
+    "start": "@n4.start",
+    "light": {
+     "source": "desk lamp warm on Sister Mercy laughing",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@n5.start",
+    "light": {
+     "source": "monitor cyan and the tea glass in lamp light",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@RUN",
+    "light": {
+     "source": "corridor tube light, cold blue, you running",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.06
+   },
+   {
+    "id": "S10",
+    "start": "@n6.start",
+    "light": {
+     "source": "monitor cyan side light on the new doctor with the file",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@n7.start",
+    "light": {
+     "source": "monitor cyan on the consent paper",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@n8.start",
+    "light": {
+     "source": "monitor cyan, you shouting, nobody turns",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@n9.start",
+    "light": {
+     "source": "the switch under monitor cyan",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.25
+   },
+   {
+    "id": "S14",
+    "start": "@n9.w5",
+    "light": {
+     "source": "flat green line, cyan wash on your chest",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.06
+   },
+   {
+    "id": "S15",
+    "start": "@n10.start",
+    "light": {
+     "source": "monitor cyan on your ID card",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S16",
+    "start": "@n11.start",
+    "light": {
+     "source": "monitor cyan on bed 6: a tube in the mouth, your face",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S17",
+    "start": "@n12.start",
+    "light": {
+     "source": "desk lamp warm, Sister Mercy looking straight at you",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.3
+   },
+   {
+    "id": "S18",
+    "start": "@n13.start",
+    "light": {
+     "source": "desk lamp warm, side light",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@n14.start",
+    "light": {
+     "source": "bed 7 monitor cyan, corridor blue, lamp spill",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@n15.start",
+    "light": {
+     "source": "bed 7 monitor cyan racing, lamp spill on the empty corner",
+     "gam": 1.0,
+     "lift": 0
+    }
+   },
+   {
+    "id": "S21",
+    "start": "@n16.start",
+    "light": {
+     "source": "two monitors cyan, a white sheet in between",
+     "gam": 1.0,
+     "lift": 0
+    },
+    "lead": 0.3
+   }
+  ]
+ },
+ "sound": {
+  "seed": 61,
+  "voice_fx": [],
+  "bed": {
+   "key": 55.0,
+   "seed": 31,
+   "rel": -17,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@n6.start",
+     "@n9.start"
+    ],
+    [
+     "@n14.start",
+     "@END"
+    ]
+   ],
+   "heart": [
+    [
+     "@n8.start",
+     "@CLICK-0.8"
+    ]
+   ],
+   "drops": [
+    [
+     "@CLICK",
+     0.8
+    ],
+    [
+     "@CARD",
+     0.6
+    ],
+    [
+     "@FACE",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.5
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -32,
+   "gain": 0.16
+  },
+  "motifs": [
+   {
+    "fn": "ecg_beep",
+    "from": 0.3,
+    "to": "@n1.start",
+    "every": 0.8108108108108109,
+    "jitter": 0.02,
+    "keys": [
+     [
+      0.3,
+      -14
+     ],
+     [
+      "@n1.start",
+      -14
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@n1.start",
+    "to": "@FEAR",
+    "every": 0.8108108108108109,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n1.start",
+      -25
+     ],
+     [
+      "@FEAR",
+      -25
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@FEAR",
+    "to": "@n4.start",
+    "every": 0.45454545454545453,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@FEAR",
+      -14
+     ],
+     [
+      "@n4.start",
+      -14
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@n4.start",
+    "to": "@n5.start",
+    "every": 0.7142857142857143,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n4.start",
+      -25
+     ],
+     [
+      "@n5.start",
+      -25
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@n5.start",
+    "to": "@RUN",
+    "every": 0.967741935483871,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n5.start",
+      -16
+     ],
+     [
+      "@RUN",
+      -16
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@RUN",
+    "to": "@n6.start",
+    "every": 0.42857142857142855,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@RUN",
+      -14
+     ],
+     [
+      "@n6.start",
+      -14
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@n6.start",
+    "to": "@n8.start",
+    "every": 0.6,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n6.start",
+      -16
+     ],
+     [
+      "@n8.start",
+      -16
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "from": "@n8.start",
+    "to": "@CLICK-0.8",
+    "every": 0.4,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n8.start",
+      -14
+     ],
+     [
+      "@CLICK-0.8",
+      -14
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "args": [
+     1180,
+     0.1
+    ],
+    "from": "@n14.start+0.3",
+    "to": "@BED7",
+    "every": 0.7692307692307693,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@n14.start",
+      -16
+     ],
+     [
+      "@BED7",
+      -16
+     ]
+    ]
+   },
+   {
+    "fn": "ecg_beep",
+    "args": [
+     1180,
+     0.1
+    ],
+    "from": "@BED7",
+    "to": "@END-0.8",
+    "every": 0.42857142857142855,
+    "jitter": 0.02,
+    "keys": [
+     [
+      "@BED7",
+      -16
+     ],
+     [
+      "@END",
+      -13
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "icu_tone",
+    "rel": -32,
+    "args": [
+     130
+    ],
+    "note": "ICU room tone with the ventilator, the whole reel"
+   },
+   {
+    "at": "@n1.start-0.1",
+    "fn": "tube_buzz",
+    "rel": -33,
+    "args": [
+     4.0
+    ],
+    "note": "corridor tube light"
+   },
+   {
+    "at": "@RUN+0.05",
+    "fn": "footsteps",
+    "rel": -16,
+    "args": [
+     8,
+     0.17
+    ],
+    "note": "running in the corridor"
+   },
+   {
+    "at": "@n6.start+0.2",
+    "fn": "creak",
+    "rel": -26,
+    "args": [
+     1.0,
+     140
+    ],
+    "note": "ward door"
+   },
+   {
+    "at": "@CLICK-0.03",
+    "fn": "switch_click",
+    "rel": -8,
+    "args": [],
+    "note": "the machine switched off"
+   },
+   {
+    "at": "@CLICK+0.25",
+    "fn": "flatline",
+    "rel": -1,
+    "args": [
+     4.0
+    ]
+   },
+   {
+    "at": "@n8.start+0.30",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+0.70",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+1.10",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+1.50",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+1.90",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+2.30",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+2.70",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n8.start+3.10",
+    "fn": "heart_thump",
+    "rel": -16,
+    "args": []
+   },
+   {
+    "at": "@n14.start+0.2",
+    "fn": "footsteps",
+    "rel": -24,
+    "args": [
+     5,
+     0.3
+    ],
+    "note": "bed 7 wheeled in"
+   }
+  ],
+  "hit_kinds": {
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.2,
+      46
+     ],
+     "offset": -0.03
+    }
+   ],
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      42
+     ],
+     "offset": -0.02
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.0
+     ],
+     "bus": "fx",
+     "rel_add": -10
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      38
+     ],
+     "offset": 0.02
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@FEAR",
+    "rel": 2,
+    "kind": "soft"
+   },
+   {
+    "at": "@STOP",
+    "rel": 5,
+    "kind": "soft"
+   },
+   {
+    "at": "@CARD",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@FACE",
+    "rel": 8,
+    "kind": "big"
+   },
+   {
+    "at": "@MERCY",
+    "rel": 4,
+    "kind": "soft"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -15,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@h1.w8-0.1",
+    "@n1.start-0.12",
+    "@n2.start-0.12",
+    "@n3.start-0.12",
+    "@FEAR-0.06",
+    "@n4.start-0.12",
+    "@n5.start-0.12",
+    "@RUN-0.06",
+    "@n6.start-0.12",
+    "@n7.start-0.12",
+    "@n8.start-0.12",
+    "@n9.start-0.25",
+    "@n9.w5-0.06",
+    "@n10.start-0.12",
+    "@n11.start-0.12",
+    "@n12.start-0.3",
+    "@n13.start-0.12",
+    "@n14.start-0.12",
+    "@n15.start-0.12",
+    "@n16.start-0.3"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -17,
+  "tp": -1.5
+ },
+ "cover": {
+  "at": 1.6,
+  "y": 560,
+  "lines": [
+   "बेड छह *ख़ाली* है",
+   "फिर भी मॉनिटर बीप करता है"
+  ]
+ },
+ "ship": {
+  "variety_slug": "bed-number-6-v2",
+  "posting": "/mnt/project-files/films/originals/bed6/v2/POSTING.md",
+  "pace_band": [
+   2.6,
+   3.9
+  ],
+  "key_words": [
+   "बेड",
+   "मर्सी"
+  ],
+  "variety": {
+   "subgenre": "hospital night shift (psychological)",
+   "format": "second person \"tum\"",
+   "ending": "loop + open question"
+  },
+  "twist_t": "@CARD",
+  "cover_no_twist": "The empty bed 6 with its monitor beeping (the hook, first 2 s). No ID card, no patient face, no switch, no Sister Mercy, no bed 7.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "icu-bed-six",
+   "sfx-core",
+   "originals-kit2",
+   "tool:assemble-multi-voice"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 90,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@n3.start",
+     "@n4.start"
+    ],
+    [
+     "@n8.start",
+     "@n12.start"
+    ],
+    [
+     "@n15.start",
+     "@END"
+    ]
+   ],
+   "holds": [
+    [
+     "@n16.end+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

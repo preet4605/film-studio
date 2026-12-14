@@ -4071,26 +4071,6 @@
    "notes": "Final posted Boring v2c (Dec 11): no Om sticker, बोरिंग on every bor line, night grade luma 46, tape cliffhanger ending; cassette-speaker chain + squeal/tape_click in sound.py; hinglish.py captions"
   },
   {
-   "name": "dhund-fm-v3-kit",
-   "type": "scene",
-   "tags": [
-    "night",
-    "fog",
-    "highway",
-    "car",
-    "radio",
-    "headlights",
-    "10 hits",
-    "mixed pace",
-    "tighten"
-   ],
-   "from": "dhund-fm",
-   "path": "assets/scene/dhund-fm-v3-kit/",
-   "thumb": "assets/thumbs/dhund-fm-v3.jpg",
-   "variants": [],
-   "notes": "v3 Dec 11 (Fix all): night hook 'हेडलाइट कभी बंद मत करना', 10-hit map (hits.py/hits.json, Whisper override), mixed pace via tighten.py, no flash on last hit, lifted windowFrame/dashboard; needs ../kit/core,chars,sets (originals-kit2)"
-  },
-  {
    "name": "dhund-night-highway",
    "type": "scene",
    "tags": [
@@ -4530,6 +4510,51 @@
    "from": "nanaji-ka-voice-note-v3",
    "path": "assets/scene/nanaji-ka-voice-note-v3-kit",
    "thumb": "assets/scene/nanaji-ka-voice-note-v3-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: "
+  },
+  {
+   "name": "parchhai-ka-jhooth-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "day",
+    "original",
+    "parchhai-ka-jhooth"
+   ],
+   "from": "parchhai-ka-jhooth",
+   "path": "assets/scene/parchhai-ka-jhooth-kit",
+   "thumb": "assets/scene/parchhai-ka-jhooth-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: shots.mjs#camOf, shots.mjs#daySky, shots.mjs#haveliRow, shots.mjs#ground, shots.mjs#laundry, shots.mjs#castShadow, shots.mjs#legs, shots.mjs#fig, shots.mjs#plaits, shots.mjs#drawChhavi, shots.mjs#coat, shots.mjs#doorway, shots.mjs#chalkPrint, shots.mjs#sunWash"
+  },
+  {
+   "name": "dhund-fm-v3-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "dhund-fm-v3"
+   ],
+   "from": "dhund-fm-v3",
+   "path": "assets/scene/dhund-fm-v3-kit",
+   "thumb": "assets/scene/dhund-fm-v3-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: shots.mjs#camOf, shots.mjs#nightAir, shots.mjs#highway, shots.mjs#beams, shots.mjs#roadPool, shots.mjs#carRear, shots.mjs#walker, shots.mjs#radioPanel, shots.mjs#battery, shots.mjs#turban, shots.mjs#dashboard, shots.mjs#wheel, shots.mjs#windshieldView, shots.mjs#cabin, shots.mjs#windowFrame, shots.mjs#mirror"
+  },
+  {
+   "name": "dhund-fm-v4-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "dhund-fm-v4"
+   ],
+   "from": "dhund-fm-v4",
+   "path": "assets/scene/dhund-fm-v4-kit",
+   "thumb": "assets/scene/dhund-fm-v4-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-12: 1 source files. Functions: "
   }
