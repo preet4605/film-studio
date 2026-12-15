@@ -97,4 +97,4 @@ Honest limit: this is one reel (n=1). Script and voice can't be separated with m
 - Mark 4-6 lines LOW/WHISPER, 8-12 dB under the narration.
 - Use the beat map above as one template, not the only one (variety rule 9 still applies: Shamshan's devices, the trusted person greeting the invisible and the footprint trail, should not be copied as-is).
 
-Drafts that apply this: `writing/drafts/2026-12-15-neend-mein-baat-v2.md`, `writing/drafts/2026-12-15-jinn-banaam-chudail-v2.md`. Proposed rule changes: `writing/PROPOSED-RULES-2026-12-15.md` (not applied; waiting for Love's yes).
+Drafts that apply this: `writing/drafts/2026-12-15-neend-mein-baat-v2.md`, `writing/drafts/2026-12-15-jinn-banaam-chudail-v2.md`. Proposed rule changes: `writing/PROPOSED-RULES-2026-12-15.md` (applied to BIBLE.md on Dec 15 after Love's "80 s, apply all rules").

@@ -1,5 +1,5 @@
-# Proposed changes to the script writer's rules (Dec 15 2026) | NOT APPLIED
-From `SHAMSHAN_AUDIT.md`. Nothing here is in BIBLE.md or the Horror script writer routine yet; each item waits for Love's yes. Numbers are from one reel (Shamshan, n=1) plus our own posted reels, so under BIBLE section 5 they can support a score of 9 at most.
+# Proposed changes to the script writer's rules (Dec 15 2026) | APPLIED Dec 15 (Love: "80 s, apply all rules")
+From `SHAMSHAN_AUDIT.md`. Applied to BIBLE.md on Dec 15: P1 = rule 20, P2-P4 = rules 22-24, P5 = hook bank + section 8, P6 = section 1 + section 5 note, plus a section 9 item 4 bullet. The routine prompt change is the coordinator's to make. Numbers are from one reel (Shamshan, n=1) plus our own posted reels, so under BIBLE section 5 they can support a score of 9 at most.
 
 ## P1. Planning pace: 2.65 words/s, not 3.25 (changes BIBLE rule 20's planning number)
 - Now: "Plan length with 3.25 words/s ... for 55-90 s NIGHT aim ~170-270 words."

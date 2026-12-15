@@ -1,4 +1,4 @@
-# जिन्न बनाम चुड़ैल v2 (Shamshan pace) | NIGHT | DRAFT, not approved
+# जिन्न बनाम चुड़ैल v2 (Shamshan pace) | NIGHT | DRAFT (Love chose this length Dec 15; not voiced or built)
 Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-12-14-jinn-banaam-chudail.md`) to match Shamshan raakh's measured pace and beat map (`writing/SHAMSHAN_AUDIT.md`). Not voiced, built or posted. Waiting on Love.
 
 **What changed from Dec 14:** RAKSHAK vs KHAUF card and the on-screen fight (286 words, ~1:58) → first-person story told in the past, Shamshan's shape (203 words, ~82 s). Gone: the VS card, the smoke meter, the jinn twisting her feet off the parapet. Kept: Dadi's Moradabad house, payal on the roof, backward feet, the jinn who throws you down the stairs, the bruise, the footprints on the parapet, agarbatti smoke as the jinn's body.
@@ -65,7 +65,7 @@ Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-
 
 ## Open for Love
 1. **VS card or Shamshan shape.** The Dec 14 version opened on the "तुम्हारा रक्षक / तुम्हारा सबसे बड़ा ख़ौफ़" card from your Stree vs Valak reference. This draft drops it to keep Shamshan's 3-fragment rule hook. A 2 s card before line 1 is possible but pushes the rule past 5 s.
-2. **Length.** ~82 s here vs ~1:58 on Dec 14 (your best night reels: 55-90 s).
+2. **Length: decided.** Love, Dec 15: "80 s". This ~80 s version is the one to build; the Dec 14 long version is kept only for reference.
 
 ## Weak spots
 - The parapet footprint trail is close to Shamshan's ash footprints as a device. Alternative proof: her payal found on the bottom stair in the morning.

@@ -1,4 +1,4 @@
-# नींद में बात v2 (Shamshan pace) | NIGHT | DRAFT, not approved
+# नींद में बात v2 (Shamshan pace) | NIGHT | DRAFT (Love chose this length Dec 15; not voiced or built)
 Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-12-14-neend-mein-baat.md`) to match Shamshan raakh's measured pace and beat map (`writing/SHAMSHAN_AUDIT.md`). Not voiced, built or posted. Waiting on Love.
 
 **What changed from Dec 14:** second-person rules reel (322 words, ~2:13) → first-person story told in the past, Shamshan's shape (199 words, ~81 s). The three rule cards and the maze explainer are gone. Kept: Chhotu talks in his sleep, Mummy taught "say haan", every "haan" brought it one step closer, it wants one more.
@@ -65,7 +65,7 @@ Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-
 
 ## Open for Love
 1. **Chhotu's voice: decided.** Love, Dec 15 5:04 PM IST: "Yeah shottu speeks". Lines 7-8 stay in Chhotu's own voice, sleepy, while something asks through him. This is an exception to BIBLE section 8 (no voice imitation) for this reel only. The thing's own lines (29, 38, 39) stay in its own processed voice, never Chhotu's.
-2. **Length.** This is ~81 s (Shamshan 79 s). The Dec 14 version is ~2:13 and keeps the three rule cards. Your best night reels ran 55-90 s.
+2. **Length: decided.** Love, Dec 15: "80 s". This ~80 s version is the one to build; the Dec 14 long version is kept only for reference.
 
 ## Weak spots
 - Line 23 is 11 words, the longest; it's exposition (why Mummy records). Cut to "वो रोज़ रात छोटू को रिकॉर्ड करती हैं।" if it drags.
