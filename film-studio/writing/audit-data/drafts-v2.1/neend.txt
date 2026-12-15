@@ -1,0 +1,45 @@
+B1|नींद में कोई बात करे...|0.3||Two beds in moonlight, a boy's lips moving in sleep
+B1|तो जवाब नहीं देते।|0.4||
+B1|मैंने दिया।|1.1|LOW|
+B2|मेरा छोटा भाई छोटू, बचपन से नींद में बोलता है।|0.5||Chhotu asleep, blanket to chin
+B2|नानी कहती थीं,|0.3||Warm flashback: Nani with her rosary, looking at the sleeping boy
+B2|“नींद में बोलने वाले से... कोई और बात कर रहा होता है।|0.4|Nani, LOW|
+B2|जवाब दिया, तो वो तुम्हें भी सुन लेगा।”|0.6|Nani, LOW|
+B3|पर मम्मी कहती थीं,|0.3||Warm flashback: Mummy at the bedside, finger to lips
+B3|“वो कुछ भी बोले, बस धीरे से 'हाँ' कह देना।|0.3|Mummy, warm|
+B3|सो जाएगा।”|0.5|Mummy, warm|
+B3|तो छह साल से, 'हाँ' मैं ही कहता था।|0.6||Montage: you, half-asleep, murmuring "haan" on many nights
+B4|उस रात छोटू ने नींद में, बहुत साफ़ कहा...|1.4|LOW|Close on his lips, side-lit by the moon
+B4|“भैया...|0.6|Chhotu's own voice (Kalpa boy, decided Dec 15), sleepy, LOW|
+B4|बस एक बार और 'हाँ' बोल दो।”|0.8|Chhotu's own voice, LOW|
+B5|पहली बार, मैं चुप रहा।|0.4||
+B5|वो नींद में उठकर बैठ गया।|0.4||He sits up in one slow move, eyes shut
+B5|आँखें बंद थीं।|0.5|LOW|
+B5|मैंने साँस रोकी...|0.6|LOW|Your held breath, face 40% of frame
+B5|उसकी साँस भी रुक गई।|0.5|LOW|
+B5|फिर उसका सिर, मेरी तरफ़ घूमा।|0.5||His head turns, owl-slow
+B5|मुझसे रहा नहीं गया।|0.6||
+B6|मैंने धीरे से कहा... 'हाँ'।|0.8|WHISPER|Your lips, barely moving
+B6|वो चुपचाप लेट गया।|0.5||He lies back down
+B6|पर सुबह, उसका बिस्तर...|0.4||Morning light
+B6|मेरे बिस्तर से सटा हुआ था।|1.1|LOW|Wide: his bed is now touching yours (the move is never shown)
+B7|मम्मी ने फ़ोन दिखाया।|0.4||Mummy holds out her phone, recorder app
+B7|डॉक्टर के लिए, वो रोज़ रात छोटू को रिकॉर्ड करती हैं।|0.5||
+B7|हँसकर बोलीं, “तुम दोनों रात भर बातें करते हो।”|0.6|Mummy, light|
+B7|मैंने रिकॉर्डिंग चलाई।|0.4||
+B7|छोटू की आवाज़...|0.4|LOW|
+B7|मेरी 'हाँ'...|0.6|LOW|
+B7|और एक तीसरी आवाज़, बिल्कुल पास से,|0.5|LOW|Waveform on screen, three voices
+B7|“बस एक कदम और।”|1.5|the thing's own voice, processed, LOW|
+B8|मैंने छह साल की सारी रिकॉर्डिंग खोलीं।|0.4||File list, dates from 2019
+B8|हर एक में, वही तीसरी आवाज़।|0.4||
+B8|और मेरी हर 'हाँ' के बाद... थोड़ी और पास।|0.6|LOW|
+B8|पहले वो गली से आती थी।|0.4||Map dot: GALI
+B8|फिर गेट से...|0.4||GATE
+B8|फिर सीढ़ी से...|0.4||SEEDHI
+B8|फिर दरवाज़े से...|0.6||DARWAZA
+B8|और कल रात...|0.6||
+B8|मेरे तकिए से।|1.1|LOW|Last dot on your pillow
+B9|अगली रात, किसी ने मेरे कान में फुसफुसाया,|0.6|LOW|Night: your eyes open; Chhotu asleep, facing you
+B9|“बस एक बार और 'हाँ' बोल दे...|0.6|WHISPER, the thing, processed|
+B9|फिर मैं तेरे अंदर आ जाऊँगा।”|0.0|WHISPER, the thing, processed|Black, caption only, cut on the loudest hit

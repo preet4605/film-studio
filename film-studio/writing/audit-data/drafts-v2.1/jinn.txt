@@ -1,0 +1,42 @@
+B1|रात को पायल बजे...|0.3||Dark stairwell, moonlight on the roof door
+B1|तो छत पर नहीं जाते।|0.4||
+B1|मैं गया।|1.1|LOW|
+B2|दादी के मुरादाबाद वाले घर में, मैं अकेला था।|0.4||Courtyard house, power cut, blue moon
+B2|बचपन में, छत की सीढ़ी से किसी ने मुझे नीचे फेंका था।|0.6||Warm flashback: a child on the stairs, a smoke shape behind him
+B3|रात तीन बजे, छत से आवाज़ आई।|0.5||Clock 3:00, the roof door
+B3|छन...|0.6|payal hit under the word|
+B3|छन...|0.7|payal hit under the word|
+B3|और आले में रखी अगरबत्ती, अपने आप जल उठी।|1.5|LOW|Agarbatti in the wall niche lights by itself
+B4|दादी ने जाते वक़्त कहा था,|0.4||Warm flashback: Dadi at the gate, finger raised
+B4|“रात को छत पर मत जाना।|0.3|Dadi|
+B4|और अगरबत्ती बुझने मत देना।”|0.5|Dadi, LOW|
+B5|पर मेरे पैर, अपने आप सीढ़ी चढ़ने लगे।|0.4||Bare feet on the stairs, step counter HUD
+B5|एक... दो... तीन...|0.4|LOW, counting|
+B5|पायल रुकी...|0.6|WHISPER|
+B5|मेरे पैर भी रुक गए।|0.5|LOW|
+B5|छत के दरवाज़े पर, एक औरत खड़ी थी।|0.4||Low angle: she stands at the roof door, back to you
+B5|पीठ मेरी तरफ़।|0.5|LOW|
+B5|पर पंजे भी... मेरी तरफ़।|0.5|LOW|Close: her toes point at you
+B5|उल्टे पैर।|0.7|LOW|
+B6|मैं आख़िरी सीढ़ी पर था,|0.3||
+B6|कि पीछे से धुएँ का एक हाथ आया,|0.3||A smoke arm forms behind you
+B6|और मुझे नीचे फेंक दिया।|0.8||Impact frame, camera shake
+B6|आँख खुली तो मैं आँगन में था।|0.4||You on the courtyard quilt
+B6|और अगरबत्ती बुझ चुकी थी।|1.1|LOW|The dead agarbatti, one thread of smoke
+B7|सुबह दादी लौटीं।|0.4||Morning: Dadi with her bag
+B7|मुझे देखकर मुस्कुराईं।|0.4||
+B7|“फिर फेंका उसने?”|0.6|Dadi, light, amused|
+B7|मैंने पूछा, “किसने, दादी?”|0.6||
+B7|दादी बोलीं,|0.6||
+B7|“जिसने बचपन में भी फेंका था...|0.4|Dadi|
+B7|तुझे छत वाली से बचाने के लिए।|0.5|Dadi, LOW|Dadi's face, kind
+B7|अगरबत्ती उसी के लिए जलती है।”|1.5|Dadi|Dadi lights a fresh stick in the niche
+B8|मेरी छाती पर नीला निशान था। चार उँगलियों का।|0.5||Mirror: blue bruise, four fingers
+B8|और छत की मुंडेर पर,|0.4||Pan up the stairs to the parapet
+B8|उल्टे पैरों के निशान थे।|0.6|LOW|
+B8|पर इस बार, पंजे...|0.6|LOW|
+B8|आँगन की तरफ़ मुड़े थे।|1.1|LOW|Twisted footprints point at the courtyard
+B9|शाम को आले से धुआँ उठा,|0.4||Evening: smoke from the niche forms two ember eyes
+B9|और भारी, धीमी आवाज़ में बोला,|0.6||
+B9|“आज पूरा पैकेट जलाना...|0.6|Jinn, deep, processed|
+B9|वो इस बार नीचे आएगी।”|0.0|Jinn, deep, processed, LOW|Cut to black on the loudest hit

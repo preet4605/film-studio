@@ -31,3 +31,5 @@ At 79 s: hook rule + rule + "मैंने ___" by 4.5 s → stake by 10 s →
 ## Not proposed
 - No change to the 55-90 s NIGHT length band: Shamshan (79 s) sits inside it.
 - No change to posting, voices, or the experiment/variety rules.
+
+**Added Dec 15 after Love's "No neccacary to make script smaller and rushed. Make sure it will still understandable":** P1 (length) and P2 (line size) both yield to clarity. ~80 s is a target, not a cap; a line a first-time viewer needs stays in, even if the reel runs 90-100 s. Written into BIBLE rules 20 and 22 and the section 9 pace bullet.
