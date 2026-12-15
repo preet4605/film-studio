@@ -1,0 +1,91 @@
+{
+  "id": "nj-vt-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "hook_kal_aman",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 0.9,
+      "text": "नींद में कोई बात करे... तो जवाब नहीं देते। मैंने दिया।"
+    },
+    {
+      "id": "aurat_kal_aman",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 0.9,
+      "text": "छत के दरवाज़े पर, एक औरत खड़ी थी। पीठ मेरी तरफ़। पर पंजे भी... मेरी तरफ़।"
+    },
+    {
+      "id": "hook_kal_dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "नींद में कोई बात करे... तो जवाब नहीं देते। मैंने दिया।"
+    },
+    {
+      "id": "aurat_kal_dev",
+      "engine": "kalpa",
+      "voice": "Dev",
+      "temperature": 0.9,
+      "text": "छत के दरवाज़े पर, एक औरत खड़ी थी। पीठ मेरी तरफ़। पर पंजे भी... मेरी तरफ़।"
+    },
+    {
+      "id": "hook_kal_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 0.9,
+      "text": "नींद में कोई बात करे... तो जवाब नहीं देते। मैंने दिया।"
+    },
+    {
+      "id": "aurat_kal_arjun",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 0.9,
+      "text": "छत के दरवाज़े पर, एक औरत खड़ी थी। पीठ मेरी तरफ़। पर पंजे भी... मेरी तरफ़।"
+    },
+    {
+      "id": "hook_kal_nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 0.9,
+      "text": "नींद में कोई बात करे... तो जवाब नहीं देते। मैंने दिया।"
+    },
+    {
+      "id": "aurat_kal_nikhil",
+      "engine": "kalpa",
+      "voice": "Nikhil",
+      "temperature": 0.9,
+      "text": "छत के दरवाज़े पर, एक औरत खड़ी थी। पीठ मेरी तरफ़। पर पंजे भी... मेरी तरफ़।"
+    },
+    {
+      "id": "kid_kal_sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.9,
+      "text": "भैया... बस एक बार और 'हाँ' बोल दो।"
+    },
+    {
+      "id": "fem_kal_sana",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.9,
+      "text": "वो कुछ भी बोले, बस धीरे से 'हाँ' कह देना। सो जाएगा।"
+    },
+    {
+      "id": "kid_kal_kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.9,
+      "text": "भैया... बस एक बार और 'हाँ' बोल दो।"
+    },
+    {
+      "id": "fem_kal_kiara",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.9,
+      "text": "वो कुछ भी बोले, बस धीरे से 'हाँ' कह देना। सो जाएगा।"
+    }
+  ],
+  "submitted_at": "2026-12-15T15:36:02Z"
+}
