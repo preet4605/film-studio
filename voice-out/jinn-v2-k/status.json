@@ -1,0 +1,22 @@
+{
+  "id": "jinn-v2-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "l11_t1.wav",
+    "l11_t2.wav",
+    "l11_t3.wav",
+    "l28_t1.wav",
+    "l28_t2.wav",
+    "l28_t3.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797350249.4650106,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797350255.605716
+}
