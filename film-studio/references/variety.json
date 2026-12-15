@@ -40,5 +40,17 @@
   "subgenre": "tech/app horror (a dead man's voice notes)",
   "format": "storyteller with chat screens",
   "ending": "reveal by a timestamp"
+ },
+ {
+  "slug": "neend-mein-baat-v1",
+  "subgenre": "psychological, sleep-talk entity",
+  "format": "first-person confession",
+  "ending": "the threat whispers to you"
+ },
+ {
+  "slug": "jinn-banaam-chudail-v1",
+  "subgenre": "folk (churel vs house jinn)",
+  "format": "first-person account with three voices (Dadi, the jinn)",
+  "ending": "protector twist + threat"
  }
 ]

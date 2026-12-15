@@ -62,6 +62,9 @@ Examples: `film-studio/reels/*/make_plan.py` and `plan.json`. Remake examples wi
 1. Contact sheet every 2 s plus a frame at every beat (`bash $FS/scripts/contact_sheet.sh`). Fix floating heads, black frames, unreadable captions, room-lit night shots.
 2. earshot on the final file: `earshot measure` and `earshot critique --fast`, plus a listen log. Fix speed, levels, distortion, sync.
 3. Re-render and repeat until everything is clean and in sync.
+   Surgical fixes (Love, Dec 15 2026: "Why not use surgical edit and surgical render ?"): re-render only the shots a fix touches (`node engine/plan/render.mjs <build> --only S9,S12` re-renders those shots and re-joins the rest), and for a sound-only fix rebuild with `--skip timeline,picture` so the new mix is muxed onto the existing picture. Re-render the whole reel only when a change touches every shot (a global grade), and say so in the status.
+   No blur or pixelation (Love, Dec 15 2026: "Make sure the videos you generating doesn't feel blurr, pixelated"): film-studio/SKILL.md standing rule 15. The ship gate's "sharp, not blocky, not banded" row must pass; fix a failing shot and re-render only it.
+   Love's standing rule (Dec 15 2026): "Always fix the reel so the things you encounter while checking issues each time". Every issue any check finds (frames, earshot including its minor items and tips, Whisper sync, luma, LUFS, ship gate, captions, cover) is fixed in the reel and re-checked until it passes, not only reported. Only a deliberate stop-down inside a designed drop may stay, and the listen log says which.
 4. Run the gate: `bash $FS/tools/ship_gate.sh <reel>/ship.json --push`. Any FAIL means it is not finished. Hand a reel over only with the gate's full table and its `SHIP GATE: PASS` line.
 
 ## 9. Posting

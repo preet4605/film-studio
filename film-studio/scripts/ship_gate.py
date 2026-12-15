@@ -66,9 +66,16 @@ def check_script(c, P):
     first = norm(lines[0]) if lines else ''
     is_place = bool(re.match(r'^इस \S+ (में|मे)', first))
     res('1 script', not (is_place and c['light'] != 'day'), '"इस <place> में" only on DAY', f'first line: {lines[0][:50] if lines else ""} ({c["light"]})')
-    cue = sum(text.count(k) for k in dict.fromkeys(norm(k) for k in CUES))  # spellings that normalise alike count once + len(re.findall(r'\((?:low|slow|whisper|fast|tense|shaking)[^)]*\)', open(P(c['script']), encoding='utf-8').read(), re.I))
+    # Delivery cues (BIBLE 7 + 24). Spoken cues are written into the narration ("धीमी आवाज़ में...", spellings that normalise
+    # alike count once): at most 4, or they read as a tic. Marked deliveries are (...) notes on a line: LOW (4-6 asked, up to 8
+    # with dialogue lines) and at most 2 WHISPER. Dec 16: the old row counted spoken only (the marks term had slipped into a
+    # comment), then marks and spoken together against 2-6, which a script that follows BIBLE 24 can never pass.
+    marks = re.findall(r'\(([^)]*)\)', open(P(c['script']), encoding='utf-8').read())
+    spoken = sum(text.count(k) for k in dict.fromkeys(norm(k) for k in CUES))
+    low = sum(1 for mk in marks if re.search(r'\b(low|slow)\b', mk, re.I)); wh = sum(1 for mk in marks if re.search(r'\bwhisper', mk, re.I))
     if c['kind'] == 'remake': res('1 script', True, 'voice cues', 'remake: creator audio, not scored')
-    else: res('1 script', 2 <= cue <= 6, 'voice cues 2-4', f'{cue} spoken or marked cues found (need 2-4; up to 6 tolerated when marks repeat)')
+    else: res('1 script', spoken <= 4 and low <= 8 and wh <= 2 and spoken + low + wh >= 2, 'voice cues (spoken <= 4, LOW <= 8, WHISPER <= 2)',
+              f'{spoken} spoken, {low} LOW, {wh} WHISPER marks')
     vf = os.path.join(ROOT, 'references', 'variety.json'); v = c.get('variety')
     if c['kind'] == 'remake': res('1 script', True, 'variety', 'remake: story is the creator\'s'); return
     if not v: res('1 script', False, 'variety vs last 3', 'ship.json has no "variety" {subgenre, format, ending}'); return
@@ -82,17 +89,27 @@ def extract_audio(video, out):
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(video): return out
     sh('ffmpeg', '-y', '-v', 'error', '-i', video, '-vn', '-ac', '1', '-ar', '16000', out); return out
 
+KEY_HEARD_AS = {}  # filled from ship.json "key_heard_as": {"छत": ["छट"]}
+def heard_as(kw, got):
+    """A key word Whisper spells another way even from a clean reference voice (Dec 16: Edge Madhur's correct छत is heard छट
+    too). Only spellings proven that way belong in ship.json "key_heard_as"; a real mispronunciation is re-voiced, never listed."""
+    return bool(got) and wn(got) in {wn(x) for x in KEY_HEARD_AS.get(kw, [])}
+
 def heard_words(wav, cache, skip):
     if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(wav): return json.load(open(cache))
     if skip: return None
     os.environ.setdefault('HF_HUB_OFFLINE', '1')
     import soundfile as sf, torch
     from transformers import pipeline
-    p = pipeline('automatic-speech-recognition', model='openai/whisper-large-v3-turbo', dtype=torch.float32, device='cpu')
+    global _ASR  # one Whisper per process: re-hearing single lines used to load a fresh model each time and ran the container out of memory
+    if globals().get('_ASR') is None: _ASR = pipeline('automatic-speech-recognition', model='openai/whisper-large-v3-turbo', dtype=torch.float32, device='cpu')
+    p = _ASR
     x, sr = sf.read(wav); x = x.astype('float32'); heard = []; W, O = 8.0, 1.0; t0 = 0.0; dur = len(x) / sr
     while t0 < dur:
         a, b = max(0, t0 - O), min(dur, t0 + W + O)
-        r = p({'raw': x[int(a * sr):int(b * sr)], 'sampling_rate': sr}, return_timestamps='word', generate_kwargs={'language': 'hi', 'task': 'transcribe'})
+        with torch.inference_mode():  # no autograd buffers; cap tokens so a looping window can't grow without bound
+            r = p({'raw': x[int(a * sr):int(b * sr)], 'sampling_rate': sr}, return_timestamps='word', generate_kwargs={'language': 'hi', 'task': 'transcribe', 'max_new_tokens': 200})
+        if os.environ.get('HEARD_DEBUG'): print(f'heard {a:.1f}-{b:.1f}: {len(r["chunks"])} words', flush=True)
         for ch in r['chunks']:
             s, e = ch['timestamp']; s = a + (s or 0); e = a + (e if e is not None else (s - a) + 0.3)
             if t0 <= s < t0 + W or (t0 + W >= dur and s >= t0): heard.append([ch['text'].strip(), round(s, 3), round(e, 3)])
@@ -162,7 +179,7 @@ def check_voice_sync(c, P, a, work, stage='full'):
     for li, l in enumerate(lines):
         ks = [k for k, (lj, _) in enumerate(sw) if lj == li]; got = sum(1 for k in ks if k in m)
         frac = got / max(1, len(ks)); alone = None
-        kmiss = any(wn(kw) and wn(kw) in wn(sw[k][1]) and (k not in m or m[k][1] < 0.8) for k in ks for kw in c.get('key_words', []))
+        kmiss = any(wn(kw) and wn(kw) in wn(sw[k][1]) and (k not in m or m[k][1] < 0.8) and not heard_as(kw, heard[m[k][0]][0] if k in m else '') for k in ks for kw in c.get('key_words', []))
         if (frac < 0.6 or kmiss) and l.get('end_s', 0) - l.get('start_s', 0) > 0.2:  # Whisper drops short repeated shouts/echoes (and a key word at a line's edge) in the long pass: hear the line's own span alone
             import soundfile as _sf
             x, sr = _sf.read(wav); a0, b0 = max(0, l['start_s'] - 0.15), l['end_s'] + 0.25
@@ -174,7 +191,7 @@ def check_voice_sync(c, P, a, work, stage='full'):
         for j, k in enumerate(ks):
             w = wn(sw[k][1]); mm, hh, kk = (alone[0], alone[1], j) if alone else (m, heard, k)  # a line heard alone is judged on that hearing
             for kw in c.get('key_words', []):
-                if wn(kw) and wn(kw) in w and (kk not in mm or mm[kk][1] < 0.8):
+                if wn(kw) and wn(kw) in w and (kk not in mm or mm[kk][1] < 0.8) and not heard_as(kw, hh[mm[kk][0]][0] if kk in mm else ''):
                     keymiss.append(f"{l['id']}: '{sw[k][1]}' heard '{hh[mm[kk][0]][0] if kk in mm else '-'}'")
         mis = [f"{sw[k][1]}->{heard[m[k][0]][0]}" for k in ks if k in m and m[k][1] < 1.0 and len(wn(sw[k][1])) > 2]
         if mis: R.append(('2 voice', 'NOTE', f"line {l['id']} near-miss words", ', '.join(mis[:6])))
@@ -255,10 +272,29 @@ def check_reel_gate(c, P, dur, stage='full'):
     if stage == 'sound': return
     d, mv = parallax(video)
     if stage == 'picture':
-        res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'{100 * d / max(1, mv):.0f}% of moving frame pairs (need >= 40%)'); per_shot(c, P, video); return
+        res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'{100 * d / max(1, mv):.0f}% of moving frame pairs (need >= 40%)'); per_shot(c, P, video)
+        check_sharp(c, P, video, os.path.join(os.path.dirname(P(c['timeline'])), '.gate')); return
     res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'depth motion (top and bottom of frame move differently) in {d}/{mv} moving frame pairs = {100 * d / max(1, mv):.0f}% (need >= 40%)')
     ll = c.get('listen_log'); ok = ll and os.path.exists(P(ll)) and os.path.getmtime(P(ll)) >= os.path.getmtime(P(c['video'])) - 60
     res('5 sound', bool(ok), 'earshot listen pass logged', f'{ll} newer than the video' if ok else f'no listen log newer than the video ({ll or "none given"}): run the earshot listen pass and write what was heard')
+
+SHARP_REF = '/mnt/project-files/films/reel-DgaQArjNn8U/shamshan-raakh-v5.mp4'  # posted, known-good picture (Dec 13)
+
+def check_sharp(c, P, video, work):
+    # Love, Dec 16: "Make sure the videos you generating doesn't feel blurr, pixelated". Per shot: Laplacian sharpness against the
+    # reference reel, 8x8 blockiness and dark-gradient banding (scripts/sharp_check.py). A failing shot: fix it and re-render only it.
+    os.makedirs(work, exist_ok=True); spec_p = os.path.join(os.path.dirname(P(c['timeline'])), 'spec.json'); ref = c.get('sharp_ref', SHARP_REF)
+    cmd = [sys.executable, os.path.join(ROOT, 'scripts', 'sharp_check.py'), video, '--json', os.path.join(work, 'sharp.json')]
+    if os.path.exists(spec_p): cmd += ['--spec', spec_p]
+    if ref and os.path.exists(P(ref)): cmd += ['--ref', P(ref)]
+    p = sh(*cmd); last = [l for l in p.stdout.splitlines() if l.startswith('SHARP CHECK')]
+    try: J = json.load(open(os.path.join(work, 'sharp.json')))
+    except Exception: return res('4 picture', False, 'sharp, not blocky, not banded', (p.stdout + p.stderr)[-300:])
+    S = J['shots']; lo = min(S, key=lambda r: r['sharp']); bk = max(S, key=lambda r: r['block']); bd = max(S, key=lambda r: r['band'])
+    det = (f"{len(S)} shots; softest {lo['shot']} {lo['sharp']:.0f} (ref median {J['ref_sharp']:.0f}); " if J.get('ref_sharp') else f"{len(S)} shots, no reference reel; softest {lo['shot']} {lo['sharp']:.0f}; ") + \
+          f"worst block {bk['shot']} {bk['block']:.2f} (max 1.25); worst band {bd['shot']} {bd['band']:.2f} (max 0.45)"
+    bad = [r['shot'] for r in S if r['fail']]
+    res('4 picture', bool(last) and 'PASS' in last[0], 'sharp, not blocky, not banded', det if not bad else det + f'; FAIL {bad}: fix and re-render only those shots')
 
 def picture_file(c, P):
     return P(c.get('picture') or os.path.join(os.path.dirname(P(c['timeline'])), 'picture.mp4'))
@@ -400,6 +436,7 @@ def main():
     ap.add_argument('--stage', default='full', choices=['script', 'voice', 'plan', 'picture', 'sound', 'full'],
                     help='gate one build step as soon as it exists (script, voice take, plan/spec, picture-only render, mixed sound); full = before hosting')
     a = ap.parse_args(); c = json.load(open(a.config)); base = os.path.dirname(os.path.abspath(a.config))
+    KEY_HEARD_AS.update(c.get('key_heard_as', {}))
     P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
     work = os.path.join(base, '.gate'); os.makedirs(work, exist_ok=True)
     t0 = time.time()
@@ -407,6 +444,7 @@ def main():
     check_script(c, P)
     dur = check_voice_sync(c, P, a, work)
     check_reel_gate(c, P, dur)
+    check_sharp(c, P, P(c['video']), work)
     check_cover(c, P, dur)
     posting = check_caption(c, P)
     check_review(c, P)

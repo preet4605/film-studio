@@ -57,17 +57,50 @@ def main():
     slug = plan['slug']; video = os.path.join(out_dir, f'{slug}.mp4'); pic_mp4 = os.path.join(build, 'picture.mp4')
     node = os.environ.get('NODE', 'node'); env = dict(os.environ, NODE_PATH=os.environ.get('NODE_PATH', '/root/work/node_modules'))
     if 'picture' not in skip: run('picture', [node, os.path.join(HERE, 'render.mjs'), build, '--workers', workers], env=env)
+    # Dec 16: night luma check right after the picture, before sound and the 7-minute gate (a grade that missed used to show up
+    # only at the very end). Same measure as reel_gate: median pixel of the frame. Prints each night shot's median (mid frame)
+    # and their overall median; the gate wants 40-55 overall and in each threat window. Day shots (light source naming
+    # day/morning/sun/daylight) and black cards are skipped. Lower a shot's lutGam (0.6-0.7) to lift it, raise it toward 0.92 to darken.
+    if 'picture' not in skip and plan.get('light') == 'night' and os.path.exists(pic_mp4):
+        import numpy as np
+        sh_ = pic['shots']; starts = [float(x['start']) for x in sh_] + [tl['duration_s']]; meds = []
+        for i, x in enumerate(sh_):
+            if re.search(r'\b(day|daylight|morning|sun|black)\b', str((x.get('light') or {}).get('source', '')).lower()): continue
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{(starts[i] + starts[i + 1]) / 2:.2f}', '-i', pic_mp4, '-frames:v', '1', '-vf', 'scale=270:480,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
+            if r.stdout: meds.append((x['id'], float(np.median(np.frombuffer(r.stdout, np.uint8)))))
+        if meds:
+            m = float(np.median([v for _, v in meds])); off = [f'{i} {v:.0f}' for i, v in meds if not 25 <= v <= 70]
+            print(f"night luma check: night shots median {m:.0f} (gate 40-55){' WARN' if not 40 <= m <= 55 else ''}; per shot: " + ', '.join(f'{i} {v:.0f}' for i, v in meds)
+                  + (f'; far off (outside 25-70): {", ".join(off)}' if off else ''), flush=True)
     if 'sound' not in skip:
         run('sound', [sys.executable, os.path.join(HERE, 'sound.py'), build])
         M = plan.get('master', {})
         run('master', [sys.executable, os.path.join(HERE, 'master.py'), os.path.join(build, 'mix_raw.wav'), os.path.join(build, 'mix_m.wav'), str(M.get('lufs', -17)), str(M.get('tp', -1.5))])
     fresh = os.path.exists(video) and all(os.path.getmtime(video) > os.path.getmtime(f) for f in (pic_mp4, os.path.join(build, 'mix_m.wav')) if os.path.exists(f))
     if os.path.exists(pic_mp4) and os.path.exists(os.path.join(build, 'mix_m.wav')) and not fresh:  # x264 output differs run to run: don't re-mux an unchanged film (the hosted copy must match)
-        # delivery: the per-shot files are crf 17 for re-cutting; film grain can push them past 8 Mbps (Boring 135 MB, Naai 97 MB),
-        # too big for GitHub hosting (100 MB cap) and slow for Instagram's fetch, so cap the final video at 8 Mbps when needed
+        # delivery: per-shot files are crf 17 (aq-mode 3) for re-cutting. GitHub hosting caps a file at 100 MB, so the video budget is
+        # 95 MB over the reel's length (about 7.3 Mbps for 100 s, 12 Mbps for 60 s, never above 14). Under budget: copy, no second
+        # generation loss. Over it: one High-profile x264 pass, crf 17, slow preset, aq-mode 3 (keeps bits in dark flat areas, where
+        # night reels block and band), capped at the budget. Love, Dec 16: "doesn't feel blurr, pixelated".
         mbps = os.path.getsize(pic_mp4) * 8 / 1e6 / max(1.0, tl['duration_s'])
-        vc = ['-c:v', 'copy'] if mbps <= 8.5 else ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p']
+        cap = min(14.0, 95 * 8 / max(1.0, tl['duration_s']) - 0.25)
+        vc = ['-c:v', 'copy'] if mbps <= cap else ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '17', '-x264-params', 'aq-mode=3',
+                                                    '-maxrate', f'{cap:.2f}M', '-bufsize', f'{2 * cap:.2f}M', '-pix_fmt', 'yuv420p']
         run('mux', ['ffmpeg', '-v', 'error', '-y', '-i', pic_mp4, '-i', os.path.join(build, 'mix_m.wav'), '-map', '0:v', '-map', '1:a', *vc, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', video])
+        # Dec 16: AAC adds 0.5-1.0 dB of true peak over the master (Jinn: master -1.9, mp4 -0.9 dBTP, earshot "major"). Measure the
+        # delivered file; if it is over -1.0 dBTP, master again lower by the overshoot and re-mux the audio onto the same video
+        def tp_of(f):
+            r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            m = re.findall(r'Peak:\s+(-?[0-9.]+|-inf) dBFS', r); return float(m[-1]) if m and m[-1] != '-inf' else -99.0
+        M = plan.get('master', {}); want = float(M.get('tp', -1.5))
+        for _ in range(2):
+            got = tp_of(video)
+            if got <= -1.05: break
+            want -= got + 1.2
+            run('master', [sys.executable, os.path.join(HERE, 'master.py'), os.path.join(build, 'mix_raw.wav'), os.path.join(build, 'mix_m.wav'), str(M.get('lufs', -17)), f'{want:.2f}'])
+            tmp = video + '.tp.mp4'
+            run('mux', ['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', os.path.join(build, 'mix_m.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', tmp])
+            os.replace(tmp, video)
 
     if 'cover' not in skip and plan.get('cover'):
         C = resolve(plan['cover'], A); frame = os.path.join(build, 'cover_frame.png'); cover = os.path.join(out_dir, f'{slug}-cover.jpg')
@@ -83,6 +116,10 @@ def main():
     # ---------- ship.json for tools/ship_gate.sh ----------
     if plan.get('ship'):
         sh = resolve(plan['ship'], A); rg = []
+        # Dec 16: the gate's loudness target follows this plan's own master (it used to default to -17 while the master
+        # aimed at -15.8, so every original failed loudness until someone edited ship.json by hand)
+        if 'lufs' not in sh['reel_gate'] and plan.get('master', {}).get('lufs') is not None:
+            sh['reel_gate']['lufs'] = round(plan['master']['lufs']); sh['reel_gate'].setdefault('lufs-tol', 1)
         for k, v in sh.pop('reel_gate').items():
             if v is True: rg.append(f'--{k}')
             elif isinstance(v, list) and v and isinstance(v[0], list): rg += [f'--{k}', ','.join(f'{a:.2f}-{b:.2f}' for a, b in v)]

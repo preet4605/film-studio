@@ -158,7 +158,9 @@ function makeFine() {
     x.putImageData(img, 0, 0); fineTiles.push(c);
   }
 }
-export function grain(ctx, t, amt = 0.07, fine = false) {
+// Dec 16 (Love: "doesn't feel blurr, pixelated"): fine 1-px grain at a light amount by default; the 3x-stretched coarse
+// tiles read as soft mush, and heavy grain turns into blocks after Instagram's encode
+export function grain(ctx, t, amt = 0.045, fine = true) {
   if (amt <= 0) return;
   if (fine && !fineTiles.length) makeFine();
   const tiles = fine ? fineTiles : grainTiles;

@@ -24,7 +24,7 @@ Any string that starts with `@` is a time, resolved from the voice as Whisper he
   - `hits[]` {at, amt, len} picture shake/flash; `no_captions[[a,b]]`; `keywords {line_id: [roman words in yellow]}`; `cap_y`; `fade_in`
 - `sound`: levels are dB against the voice's speech level (median RMS inside lines)
   - `voice_fx[]` {line, echo [[delay_s, gain]], echo_lp}
-  - `bed` {key, seed, rel, measure, tense[[a,b]], heart[[a,b]], drops[[at, len]], drop_db, thin_from, thin_keep, dips[{from,to,amt,fi,fo}]}
+  - `bed` {key, seed, rel, measure, tense[[a,b]], heart[[a,b]], drops[[at, len]], drop_db, thin_from, thin_to (optional end of the thin stretch), thin_keep, dips[{from,to,amt,fi,fo}]}
   - `room` {rel, gain, dips}
   - `motifs[]` {fn, from, to, every, jitter, floor, close_db, keys[[at, rel]]}
   - `events[]` {at, fn, args, rel, optional lp/hp/bp/gain/slice/reverse/fade_in, mix[layers], bus (fx|hits), note}

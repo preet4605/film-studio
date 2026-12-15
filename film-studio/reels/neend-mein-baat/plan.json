@@ -1,0 +1,1590 @@
+{
+ "slug": "neend-mein-baat-v1",
+ "title": "नींद में बात (v2.1 script, first build)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/neend/build",
+ "out_dir": "/mnt/project-files/films/originals/neend/v1",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/neend/v1/voice.wav",
+  "note": "Speechify Shlok narrator (tempo 1.18), Kalpa Kiara Nani (-2.5 st) / Mummy, Kalpa Sana Chhotu (+2 st), Speechify Aditya -3 st for the thing; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "नींद में कोई बात करे...",
+   "captions": [
+    {
+     "dev": "नींद में कोई बात करे...",
+     "roman": "नींद में कोई बात करे..."
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तो जवाब नहीं देते।",
+   "captions": [
+    {
+     "dev": "तो जवाब नहीं देते।",
+     "roman": "तो जवाब नहीं देते।"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मैंने दिया।",
+   "captions": [
+    {
+     "dev": "मैंने दिया।",
+     "roman": "मैंने दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "मेरा छोटा भाई छोटू, बचपन से नींद में बोलता है।",
+   "captions": [
+    {
+     "dev": "मेरा छोटा भाई छोटू,",
+     "roman": "मेरा छोटा भाई छोटू,"
+    },
+    {
+     "dev": "बचपन से नींद में बोलता है।",
+     "roman": "बचपन से नींद में बोलता है।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "नानी कहती थीं,",
+   "captions": [
+    {
+     "dev": "नानी कहती थीं,",
+     "roman": "नानी कहती थीं,"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "A",
+   "scene": "B2",
+   "text": "नींद में बोलने वाले से... कोई और बात कर रहा होता है।",
+   "captions": [
+    {
+     "dev": "नींद में बोलने वाले से...",
+     "roman": "नींद में बोलने वाले से..."
+    },
+    {
+     "dev": "कोई और बात कर",
+     "roman": "कोई और बात कर"
+    },
+    {
+     "dev": "रहा होता है।",
+     "roman": "रहा होता है।"
+    }
+   ],
+   "delivery": "Nani, low"
+  },
+  {
+   "id": "l07",
+   "speaker": "A",
+   "scene": "B2",
+   "text": "जवाब दिया, तो वो तुम्हें भी सुन लेगा।",
+   "captions": [
+    {
+     "dev": "जवाब दिया,",
+     "roman": "जवाब दिया,"
+    },
+    {
+     "dev": "तो वो तुम्हें भी सुन लेगा।",
+     "roman": "तो वो तुम्हें भी सुन लेगा।"
+    }
+   ],
+   "delivery": "Nani, low"
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "पर मम्मी कहती थीं,",
+   "captions": [
+    {
+     "dev": "पर मम्मी कहती थीं,",
+     "roman": "पर मम्मी कहती थीं,"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "speaker": "M",
+   "scene": "B3",
+   "text": "वो कुछ भी बोले, बस धीरे से हाँ कह देना।",
+   "captions": [
+    {
+     "dev": "वो कुछ भी बोले,",
+     "roman": "वो कुछ भी बोले,"
+    },
+    {
+     "dev": "बस धीरे से हाँ कह देना।",
+     "roman": "बस धीरे से हाँ कह देना।"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "speaker": "M",
+   "scene": "B3",
+   "text": "सो जाएगा।",
+   "captions": [
+    {
+     "dev": "सो जाएगा।",
+     "roman": "सो जाएगा।"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तो छह साल से, हाँ मैं ही कहता था।",
+   "captions": [
+    {
+     "dev": "तो छह साल से,",
+     "roman": "तो छह साल से,"
+    },
+    {
+     "dev": "हाँ मैं ही कहता था।",
+     "roman": "हाँ मैं ही कहता था।"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "उस रात छोटू ने नींद में, बहुत साफ़ कहा...",
+   "captions": [
+    {
+     "dev": "उस रात छोटू ने नींद में,",
+     "roman": "उस रात छोटू ने नींद में,"
+    },
+    {
+     "dev": "बहुत साफ़ कहा...",
+     "roman": "बहुत साफ़ कहा..."
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "C",
+   "scene": "B4",
+   "text": "भैया...",
+   "captions": [
+    {
+     "dev": "भैया...",
+     "roman": "भैया..."
+    }
+   ],
+   "delivery": "Chhotu, sleepy, low"
+  },
+  {
+   "id": "l14",
+   "speaker": "C",
+   "scene": "B4",
+   "text": "बस एक बार और हाँ बोल दो।",
+   "captions": [
+    {
+     "dev": "बस एक बार और",
+     "roman": "बस एक बार और"
+    },
+    {
+     "dev": "हाँ बोल दो।",
+     "roman": "हाँ बोल दो।"
+    }
+   ],
+   "delivery": "Chhotu, low"
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पहली बार, मैं चुप रहा।",
+   "captions": [
+    {
+     "dev": "पहली बार,",
+     "roman": "पहली बार,"
+    },
+    {
+     "dev": "मैं चुप रहा।",
+     "roman": "मैं चुप रहा।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "वो नींद में उठकर बैठ गया।",
+   "captions": [
+    {
+     "dev": "वो नींद में उठकर बैठ गया।",
+     "roman": "वो नींद में उठकर बैठ गया।"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "आँखें बंद थीं।",
+   "captions": [
+    {
+     "dev": "आँखें बंद थीं।",
+     "roman": "आँखें बंद थीं।"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "मैंने साँस रोकी...",
+   "captions": [
+    {
+     "dev": "मैंने साँस रोकी...",
+     "roman": "मैंने साँस रोकी..."
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "उसकी साँस भी रुक गई।",
+   "captions": [
+    {
+     "dev": "उसकी साँस भी रुक गई।",
+     "roman": "उसकी साँस भी रुक गई।"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "फिर उसका सिर, मेरी तरफ़ घूमा।",
+   "captions": [
+    {
+     "dev": "फिर उसका सिर,",
+     "roman": "फिर उसका सिर,"
+    },
+    {
+     "dev": "मेरी तरफ़ घूमा।",
+     "roman": "मेरी तरफ़ घूमा।"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "मुझसे रहा नहीं गया।",
+   "captions": [
+    {
+     "dev": "मुझसे रहा नहीं गया।",
+     "roman": "मुझसे रहा नहीं गया।"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "मैंने धीरे से कहा... हाँ।",
+   "captions": [
+    {
+     "dev": "मैंने धीरे से कहा...",
+     "roman": "मैंने धीरे से कहा..."
+    },
+    {
+     "dev": "हाँ।",
+     "roman": "हाँ।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "वो चुपचाप लेट गया।",
+   "captions": [
+    {
+     "dev": "वो चुपचाप लेट गया।",
+     "roman": "वो चुपचाप लेट गया।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "पर सुबह, उसका बिस्तर...",
+   "captions": [
+    {
+     "dev": "पर सुबह,",
+     "roman": "पर सुबह,"
+    },
+    {
+     "dev": "उसका बिस्तर...",
+     "roman": "उसका बिस्तर..."
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "मेरे बिस्तर से सटा हुआ था।",
+   "captions": [
+    {
+     "dev": "मेरे बिस्तर से सटा हुआ था।",
+     "roman": "मेरे बिस्तर से सटा हुआ था।"
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "मम्मी ने फ़ोन दिखाया।",
+   "captions": [
+    {
+     "dev": "मम्मी ने फ़ोन दिखाया।",
+     "roman": "मम्मी ने फ़ोन दिखाया।"
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "डॉक्टर के लिए, वो रोज़ रात छोटू को रिकॉर्ड करती हैं।",
+   "captions": [
+    {
+     "dev": "डॉक्टर के लिए,",
+     "roman": "डॉक्टर के लिए,"
+    },
+    {
+     "dev": "वो रोज़ रात छोटू",
+     "roman": "वो रोज़ रात छोटू"
+    },
+    {
+     "dev": "को रिकॉर्ड करती हैं।",
+     "roman": "को रिकॉर्ड करती हैं।"
+    }
+   ]
+  },
+  {
+   "id": "l28a",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "हँसकर बोलीं,",
+   "captions": [
+    {
+     "dev": "हँसकर बोलीं,",
+     "roman": "हँसकर बोलीं,"
+    }
+   ]
+  },
+  {
+   "id": "l28b",
+   "speaker": "M",
+   "scene": "B7",
+   "text": "तुम दोनों रात भर बातें करते हो।",
+   "captions": [
+    {
+     "dev": "तुम दोनों रात भर",
+     "roman": "तुम दोनों रात भर"
+    },
+    {
+     "dev": "बातें करते हो।",
+     "roman": "बातें करते हो।"
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "मैंने रिकॉर्डिंग चलाई।",
+   "captions": [
+    {
+     "dev": "मैंने रिकॉर्डिंग चलाई।",
+     "roman": "मैंने रिकॉर्डिंग चलाई।"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "छोटू की आवाज़...",
+   "captions": [
+    {
+     "dev": "छोटू की आवाज़...",
+     "roman": "छोटू की आवाज़..."
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "मेरी हाँ...",
+   "captions": [
+    {
+     "dev": "मेरी हाँ...",
+     "roman": "मेरी हाँ..."
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "और एक तीसरी आवाज़, बिल्कुल पास से,",
+   "captions": [
+    {
+     "dev": "और एक तीसरी आवाज़,",
+     "roman": "और एक तीसरी आवाज़,"
+    },
+    {
+     "dev": "बिल्कुल पास से,",
+     "roman": "बिल्कुल पास से,"
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "speaker": "T",
+   "scene": "B7",
+   "text": "बस एक कदम और।",
+   "captions": [
+    {
+     "dev": "बस एक कदम और।",
+     "roman": "बस एक कदम और।"
+    }
+   ],
+   "delivery": "the thing, through the phone, low"
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "मैंने छह साल की सारी रिकॉर्डिंग खोलीं।",
+   "captions": [
+    {
+     "dev": "मैंने छह साल की",
+     "roman": "मैंने छह साल की"
+    },
+    {
+     "dev": "सारी रिकॉर्डिंग खोलीं।",
+     "roman": "सारी रिकॉर्डिंग खोलीं।"
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "हर एक में, वही तीसरी आवाज़।",
+   "captions": [
+    {
+     "dev": "हर एक में,",
+     "roman": "हर एक में,"
+    },
+    {
+     "dev": "वही तीसरी आवाज़।",
+     "roman": "वही तीसरी आवाज़।"
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "और मेरी हर हाँ के बाद... थोड़ी और पास।",
+   "captions": [
+    {
+     "dev": "और मेरी हर हाँ के बाद...",
+     "roman": "और मेरी हर हाँ के बाद..."
+    },
+    {
+     "dev": "थोड़ी और पास।",
+     "roman": "थोड़ी और पास।"
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "पहले वो गली से आती थी।",
+   "captions": [
+    {
+     "dev": "पहले वो गली से आती थी।",
+     "roman": "पहले वो गली से आती थी।"
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "फिर गेट से...",
+   "captions": [
+    {
+     "dev": "फिर गेट से...",
+     "roman": "फिर गेट से..."
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "फिर सीढ़ी से...",
+   "captions": [
+    {
+     "dev": "फिर सीढ़ी से...",
+     "roman": "फिर सीढ़ी से..."
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "फिर दरवाज़े से...",
+   "captions": [
+    {
+     "dev": "फिर दरवाज़े से...",
+     "roman": "फिर दरवाज़े से..."
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "और कल रात...",
+   "captions": [
+    {
+     "dev": "और कल रात...",
+     "roman": "और कल रात..."
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "मेरे तकिए से।",
+   "captions": [
+    {
+     "dev": "मेरे तकिए से।",
+     "roman": "मेरे तकिए से।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l43",
+   "speaker": "N",
+   "scene": "B9",
+   "text": "अगली रात, किसी ने मेरे कान में फुसफुसाया,",
+   "captions": [
+    {
+     "dev": "अगली रात,",
+     "roman": "अगली रात,"
+    },
+    {
+     "dev": "किसी ने मेरे कान में फुसफुसाया,",
+     "roman": "किसी ने मेरे कान में फुसफुसाया,"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l44",
+   "speaker": "T",
+   "scene": "B9",
+   "text": "बस एक बार और हाँ बोल दे...",
+   "captions": [
+    {
+     "dev": "बस एक बार और",
+     "roman": "बस एक बार और"
+    },
+    {
+     "dev": "हाँ बोल दे...",
+     "roman": "हाँ बोल दे..."
+    }
+   ],
+   "delivery": "the thing, whisper, at your ear"
+  },
+  {
+   "id": "l45",
+   "speaker": "T",
+   "scene": "B9",
+   "text": "फिर मैं तेरे अंदर आ जाऊँगा।",
+   "captions": [
+    {
+     "dev": "फिर मैं तेरे अंदर आ जाऊँगा।",
+     "roman": "फिर मैं तेरे अंदर आ जाऊँगा।"
+    }
+   ],
+   "delivery": "the thing, whisper, at your ear"
+  }
+ ],
+ "anchors": {
+  "ANS": "l03.start",
+  "BHAIYA": "l13.start",
+  "TURN": "l20.w3",
+  "HAAN": "l22.w4",
+  "BED": "l25.w3",
+  "THIRD": "l33.start",
+  "PILLOW": "l42.start",
+  "EAR": "l44.start",
+  "LAST": "l45.end+0.35",
+  "END": "l45.end+3.4"
+ },
+ "picture": {
+  "shotpack": "neend-mein-baat",
+  "cap_y": 1330,
+  "fade_in": 0.1,
+  "params": {
+   "scares": [
+    "@ANS",
+    "@BHAIYA",
+    "@TURN",
+    "@THIRD",
+    "@PILLOW",
+    "@EAR",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l01": [
+    "नींद"
+   ],
+   "l02": [
+    "जवाब"
+   ],
+   "l03": [
+    "दिया।"
+   ],
+   "l06": [
+    "कोई",
+    "और"
+   ],
+   "l07": [
+    "सुन"
+   ],
+   "l09": [
+    "हाँ"
+   ],
+   "l11": [
+    "छह",
+    "साल"
+   ],
+   "l13": [
+    "भैया..."
+   ],
+   "l14": [
+    "हाँ"
+   ],
+   "l15": [
+    "चुप"
+   ],
+   "l17": [
+    "बंद"
+   ],
+   "l20": [
+    "मेरी"
+   ],
+   "l22": [
+    "हाँ।"
+   ],
+   "l25": [
+    "सटा"
+   ],
+   "l27": [
+    "रिकॉर्ड"
+   ],
+   "l32": [
+    "तीसरी"
+   ],
+   "l33": [
+    "कदम"
+   ],
+   "l36": [
+    "पास।"
+   ],
+   "l42": [
+    "तकिए"
+   ],
+   "l44": [
+    "हाँ"
+   ],
+   "l45": [
+    "अंदर"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@ANS",
+    "amt": 0.4,
+    "len": 0.4
+   },
+   {
+    "at": "@BHAIYA",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@TURN",
+    "amt": 0.7,
+    "len": 0.6
+   },
+   {
+    "at": "@BED",
+    "amt": 0.4,
+    "len": 0.5
+   },
+   {
+    "at": "@THIRD",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@PILLOW",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "blue moonlight through the barred window across two beds; Chhotu's lips catch the edge light",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l03.start",
+    "light": {
+     "source": "moonlight bars across Bhaiya's face on the pillow, eyes half open",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S3",
+    "start": "@l04.start",
+    "light": {
+     "source": "moonlight from the window on Chhotu asleep, side-lit",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l05.start",
+    "light": {
+     "source": "warm flashback: Nani's lantern from the left, sepia, black corners",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l08.start",
+    "light": {
+     "source": "warm flashback: one diya on Mummy's face, finger to her lips",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@l11.start",
+    "light": {
+     "source": "moonlight on Bhaiya mumbling haan; the wall calendar in the window light",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@l12.start",
+    "light": {
+     "source": "extreme close on Chhotu's lips, edge-lit by the moon",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@l13.start",
+    "light": {
+     "source": "moonlight on Chhotu's closed eyes as he speaks",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    },
+    "lead": 0.2
+   },
+   {
+    "id": "S9",
+    "start": "@l15.start",
+    "light": {
+     "source": "moonlight bars on Bhaiya's pressed lips",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@l16.start",
+    "light": {
+     "source": "wide: moon shaft from the window, Chhotu sits up in silhouette",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@l18.start",
+    "light": {
+     "source": "close: moonlight on Bhaiya holding his breath, black around",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l20.start",
+    "light": {
+     "source": "back-lit by the window: Chhotu's head turns toward camera, rim light only",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@l22.start",
+    "light": {
+     "source": "moonlight on Bhaiya's lips whispering haan",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@l23.start",
+    "light": {
+     "source": "wide: moon shaft, Chhotu lies back down",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@l24.start",
+    "light": {
+     "source": "grey dawn from the window, top-down on the two beds pushed together, scrape marks",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S16",
+    "start": "@l26.start",
+    "light": {
+     "source": "kitchen tube light off, grey morning from the door; Mummy holds out her phone",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S17",
+    "start": "@l29.start",
+    "light": {
+     "source": "the phone screen is the only light: the recorder lanes in the dark room",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.42,
+     "lutFloor": 2
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@l34.start",
+    "light": {
+     "source": "phone screen light only: the file list scrolls, red tails",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.42,
+     "lutFloor": 2
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@l37.start",
+    "light": {
+     "source": "phone screen light only: the floor-plan map, red dots coming closer",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.55,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@l43.start",
+    "light": {
+     "source": "moonlight bars on Bhaiya's open eyes; behind the pillow a black shape with a thin rim light",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S21",
+    "start": "@LAST",
+    "light": {
+     "source": "black",
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 71,
+  "voice_fx": [
+   {
+    "line": "l33",
+    "echo": [
+     [
+      0.12,
+      0.25
+     ],
+     [
+      0.24,
+      0.12
+     ]
+    ],
+    "echo_lp": 2600
+   },
+   {
+    "line": "l44",
+    "echo": [
+     [
+      0.09,
+      0.3
+     ],
+     [
+      0.18,
+      0.15
+     ]
+    ],
+    "echo_lp": 1800
+   },
+   {
+    "line": "l45",
+    "echo": [
+     [
+      0.09,
+      0.3
+     ],
+     [
+      0.18,
+      0.15
+     ],
+     [
+      0.27,
+      0.07
+     ]
+    ],
+    "echo_lp": 1800
+   }
+  ],
+  "bed": {
+   "key": 49.0,
+   "seed": 23,
+   "rel": -17,
+   "measure": [
+    5,
+    60
+   ],
+   "tense": [
+    [
+     "@l12.start",
+     "@l23.start"
+    ],
+    [
+     "@l29.start",
+     "@l43.start"
+    ],
+    [
+     "@l43.start",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l15.start",
+     "@HAAN"
+    ],
+    [
+     "@l37.start",
+     "@PILLOW"
+    ]
+   ],
+   "drops": [
+    [
+     "@ANS",
+     0.6
+    ],
+    [
+     "@BHAIYA",
+     0.7
+    ],
+    [
+     "@TURN",
+     0.6
+    ],
+    [
+     "@THIRD",
+     0.8
+    ],
+    [
+     "@PILLOW",
+     0.7
+    ],
+    [
+     "@EAR",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "motifs": [
+   {
+    "fn": "tick",
+    "from": "@l04.start",
+    "to": "@l12.start",
+    "every": 1.0,
+    "jitter": 0.0,
+    "floor": -34,
+    "close_db": -2,
+    "keys": [
+     [
+      "@l04.start",
+      -32
+     ],
+     [
+      "@l11.start",
+      -30
+     ]
+    ],
+    "note": "the bedroom wall clock"
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     12.0
+    ],
+    "note": "night outside the window"
+   },
+   {
+    "at": "@l15.start",
+    "fn": "crickets",
+    "rel": -30,
+    "args": [
+     6.0
+    ]
+   },
+   {
+    "at": "@l16.w2",
+    "fn": "sheet_drag",
+    "rel": -14,
+    "args": [
+     1.2
+    ],
+    "note": "Chhotu sits up in bed"
+   },
+   {
+    "at": "@l16.w3",
+    "fn": "bed_creak_weight",
+    "rel": -14,
+    "args": [
+     1.2
+    ]
+   },
+   {
+    "at": "@l18.start-0.1",
+    "fn": "breath_in",
+    "rel": -12,
+    "args": [
+     0.7
+    ],
+    "note": "he holds his breath"
+   },
+   {
+    "at": "@l19.w2",
+    "fn": "breath_in",
+    "rel": -14,
+    "args": [
+     0.5
+    ],
+    "note": "Chhotu's breath stops too"
+   },
+   {
+    "at": "@l23.w1",
+    "fn": "bed_creak_weight",
+    "rel": -16,
+    "args": [
+     1.2
+    ],
+    "note": "he lies back down"
+   },
+   {
+    "at": "@BED-0.4",
+    "fn": "sheet_drag",
+    "rel": -18,
+    "args": [
+     1.0
+    ],
+    "note": "the bed was dragged"
+   },
+   {
+    "at": "@l29.start",
+    "fn": "tape_click",
+    "rel": -14,
+    "args": [],
+    "note": "play"
+   },
+   {
+    "at": "@l37.start",
+    "fn": "footsteps",
+    "rel": -24,
+    "args": [
+     3,
+     0.45
+    ],
+    "note": "far away, in the lane"
+   },
+   {
+    "at": "@l38.start",
+    "fn": "creak",
+    "rel": -20,
+    "args": [
+     1.0
+    ],
+    "note": "the gate"
+   },
+   {
+    "at": "@l39.start",
+    "fn": "footsteps",
+    "rel": -18,
+    "args": [
+     2,
+     0.4
+    ],
+    "note": "on the stairs"
+   },
+   {
+    "at": "@l40.start",
+    "fn": "knock",
+    "rel": -16,
+    "args": [
+     0.4
+    ],
+    "note": "the bedroom door"
+   },
+   {
+    "at": "@PILLOW-0.5",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.4
+    ]
+   },
+   {
+    "at": "@EAR-0.9",
+    "fn": "ear_breath",
+    "rel": -8,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      3.0
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ],
+   "reveal_under": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    }
+   ],
+   "after": [
+    {
+     "fn": "stinger",
+     "args": [
+      2.2
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@ANS",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@BHAIYA",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@TURN",
+    "rel": 5,
+    "kind": "soft"
+   },
+   {
+    "at": "@THIRD",
+    "rel": -4,
+    "kind": "reveal_under"
+   },
+   {
+    "at": "@l33.end+0.05",
+    "rel": 2,
+    "kind": "after"
+   },
+   {
+    "at": "@PILLOW",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -14,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l03.start-0.1",
+    "@l04.start-0.12",
+    "@l05.start-0.12",
+    "@l08.start-0.12",
+    "@l11.start-0.12",
+    "@l12.start-0.12",
+    "@l13.start-0.2",
+    "@l15.start-0.12",
+    "@l16.start-0.12",
+    "@l18.start-0.12",
+    "@l20.start-0.12",
+    "@l22.start-0.12",
+    "@l23.start-0.12",
+    "@l24.start-0.12",
+    "@l26.start-0.12",
+    "@l29.start-0.12",
+    "@l34.start-0.12",
+    "@l37.start-0.12",
+    "@l43.start-0.12",
+    "@LAST-0.0",
+    93.93
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -1.5
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "नींद में *जवाब*",
+   "मत देना"
+  ]
+ },
+ "ship": {
+  "variety_slug": "neend-mein-baat-v1",
+  "posting": "/mnt/project-files/films/originals/neend/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "जवाब",
+   "हाँ",
+   "तीसरी"
+  ],
+  "variety": {
+   "subgenre": "psychological, sleep-talk entity",
+   "format": "first-person confession",
+   "ending": "the threat whispers to you"
+  },
+  "twist_t": "@THIRD",
+  "cover_no_twist": "Two beds in moonlight with Chhotu murmuring in his sleep and the rule text (the hook, first 2 s). No phone, no third voice lane, no map, no shape behind the pillow.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "neend-mein-baat",
+   "originals-kit",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 105,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l12.start",
+     "@l23.start"
+    ],
+    [
+     "@l32.start",
+     "@l36.end"
+    ],
+    [
+     "@l43.start",
+     "@l45.end"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

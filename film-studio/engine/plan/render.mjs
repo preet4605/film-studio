@@ -68,7 +68,11 @@ if (opt('--stills')) {
 const f0 = parseInt(opt('--f0', '-1')), f1 = parseInt(opt('--f1', '-1'));
 if (f0 >= 0) {
   const seg = opt('--seg');
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', `${FPS}`, '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+  // one generation only: each shot is encoded once, already inside the hosting budget (95 MB over the reel, <= 14 Mbps), so build.py's mux
+  // copies it. A second capped re-encode of crf-17 shots turned fine grain in dark flat walls into 8x8 blocks (Jinn S6: block 1.44 -> 1.98).
+  const cap = Math.min(14, 95 * 8 / Math.max(1, S.duration) - 0.25);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', `${FPS}`, '-i', '-', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '17', '-x264-params', 'aq-mode=3',
+    '-maxrate', `${cap.toFixed(2)}M`, '-bufsize', `${(2 * cap).toFixed(2)}M`, '-pix_fmt', 'yuv420p', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   const c = createCanvas(1080, 1920); const x = c.getContext('2d');
   for (let f = f0; f < f1; f++) {
     x.clearRect(0, 0, 1080, 1920); film.draw(x, f / FPS, c);

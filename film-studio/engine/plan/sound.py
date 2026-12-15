@@ -79,7 +79,7 @@ def main():
         i0, i1 = int((at - d) * SR), int(at * SR); bed_g[i0:i1] = 10 ** (B.get('drop_db', -30) / 20)
         n = int(0.04 * SR); bed_g[i0 - n:i0] = np.linspace(1, 10 ** (-1.5), n); bed_g[i1:i1 + n] = np.linspace(10 ** (-1.5), 1, n)
     if 'thin_from' in B:
-        ro = win(B['thin_from'], DUR, 0.25, 0.05); bed = bed * bed_g * (1 - ro) + hp(bed, 400) * bed_g * ro * B.get('thin_keep', 0.4)
+        ro = win(B['thin_from'], B.get('thin_to', DUR), 0.25, 0.4 if 'thin_to' in B else 0.05); bed = bed * bed_g * (1 - ro) + hp(bed, 400) * bed_g * ro * B.get('thin_keep', 0.85)
     else: bed = bed * bed_g
     for d in B.get('dips', []): bed *= 1 - d['amt'] * win(d['from'], d['to'], d.get('fi', 0.3), d.get('fo', 0.3))
 
@@ -97,7 +97,12 @@ def main():
                 c = layer(M); c = c if rel < M.get('close_db', -12) else lp(c, 9000) + lp(c, 400) * 0.6
                 put(fx, c, tk, rel)
             tk += M['every'] * (1 - M.get('jitter', 0.3) / 2 + M.get('jitter', 0.3) * rng.random())
-    for e in snd.get('events', []): put(hitbus if e.get('bus') == 'hits' else fx, build_event(e), e['at'], e['rel'])
+    if snd.get('stereo', True) is not False and not snd.get('stereo'): snd['stereo'] = {'bed': 3.6, 'room': 2.5}  # Dec 16: stereo is the default (mono read as 'narrow' in earshot); 'stereo': False keeps a mono mix
+    side = np.zeros(N)  # stereo (snd.stereo): mid/side, L = M + S, R = M - S, so the mono sum is exactly the mono mix (phone speakers)
+    for e in snd.get('events', []):
+        x = build_event(e); put(hitbus if e.get('bus') == 'hits' else fx, x, e['at'], e['rel'])
+        if snd.get('stereo') and e.get('bus') != 'hits':  # pan each fx event a little left or right, never the hits
+            put(side, x * e.get('pan', 0.45 * np.sin(e['at'] * 1.7 + 0.6)), e['at'], e['rel'])
     W = snd.get('whoosh')
     if W:
         for at in W['at']: put(fx, sfx_extra.whoosh(W.get('len', 0.45)), at - W.get('lead', 0.3), W.get('rel', -12))
@@ -129,7 +134,12 @@ def main():
         meta_mus.append({'file': os.path.basename(Mu['file']), 'rms_re_voice_db': round(seg_rms(mu, Mu['at'] + 0.1, Mu.get('measure_to', Mu['until'])) - VREF, 1)})
 
     sfx_bus = bed + amb + fx + hitbus + mus_all
-    write(os.path.join(build, 'sfx.wav'), sfx_bus); write(os.path.join(build, 'mix_raw.wav'), sfx_bus + voice)
+    write(os.path.join(build, 'sfx.wav'), sfx_bus)
+    if snd.get('stereo'):  # width from the bed's own top end, delayed 15 ms against the mid, a separate room noise, and the panned fx
+        st = snd['stereo']; d = int(0.015 * SR); bs = np.zeros(N); bs[d:] = hp(bed, 300)[:-d]
+        side = side + bs * st.get('bed', 0.6) + lp(noise(DUR, 'pink'), 900) * 10 ** ((VREF + R['rel'] + 15) / 20) * R.get('gain', 0.18) * st.get('room', 1.0)
+        M = sfx_bus + voice; sf.write(os.path.join(build, 'mix_raw.wav'), np.stack([M + side, M - side], 1), SR, subtype='FLOAT')
+    else: write(os.path.join(build, 'mix_raw.wav'), sfx_bus + voice)
     w = int(0.4 * SR)
     def m400(x, at):
         s = x[max(0, int(at * SR) - int(0.1 * SR)):int(at * SR) + int(0.5 * SR)]; return 10 * np.log10(np.convolve(s ** 2, np.ones(w) / w, mode='valid').max() + 1e-12)

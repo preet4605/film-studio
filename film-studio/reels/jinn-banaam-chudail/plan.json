@@ -1,0 +1,1564 @@
+{
+ "slug": "jinn-banaam-chudail-v1",
+ "title": "जिन्न बनाम चुड़ैल (v2.1 script, first build)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/jinn/build",
+ "out_dir": "/mnt/project-files/films/originals/jinn/v1",
+ "voice": {
+  "file": "/mnt/project-files/films/originals/jinn/v1/voice.wav",
+  "note": "Speechify Aditya narrator (tempo 1.18), Kalpa Kiara Dadi (-2.5 st), Speechify Shlok -6 st + echo for the jinn; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "रात को पायल बजे...",
+   "captions": [
+    {
+     "dev": "रात को पायल बजे...",
+     "roman": "रात को पायल बजे..."
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तो छत पर नहीं जाते।",
+   "captions": [
+    {
+     "dev": "तो छत पर नहीं जाते।",
+     "roman": "तो छत पर नहीं जाते।"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मैं गया।",
+   "captions": [
+    {
+     "dev": "मैं गया।",
+     "roman": "मैं गया।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "दादी के मुरादाबाद वाले घर में, मैं अकेला था।",
+   "captions": [
+    {
+     "dev": "दादी के मुरादाबाद वाले घर में,",
+     "roman": "दादी के मुरादाबाद वाले घर में,"
+    },
+    {
+     "dev": "मैं अकेला था।",
+     "roman": "मैं अकेला था।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "बचपन में, छत की सीढ़ी से किसी ने मुझे नीचे फेंका था।",
+   "captions": [
+    {
+     "dev": "बचपन में,",
+     "roman": "बचपन में,"
+    },
+    {
+     "dev": "छत की सीढ़ी से किसी",
+     "roman": "छत की सीढ़ी से किसी"
+    },
+    {
+     "dev": "ने मुझे नीचे फेंका था।",
+     "roman": "ने मुझे नीचे फेंका था।"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "रात तीन बजे, छत से आवाज़ आई।",
+   "captions": [
+    {
+     "dev": "रात तीन बजे,",
+     "roman": "रात तीन बजे,"
+    },
+    {
+     "dev": "छत से आवाज़ आई।",
+     "roman": "छत से आवाज़ आई।"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छन...",
+   "captions": [
+    {
+     "dev": "छन...",
+     "roman": "छन..."
+    }
+   ],
+   "delivery": "payal hit under the word"
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छन...",
+   "captions": [
+    {
+     "dev": "छन...",
+     "roman": "छन..."
+    }
+   ],
+   "delivery": "payal hit under the word"
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और आले में रखी अगरबत्ती, अपने आप जल उठी।",
+   "captions": [
+    {
+     "dev": "और आले में रखी अगरबत्ती,",
+     "roman": "और आले में रखी अगरबत्ती,"
+    },
+    {
+     "dev": "अपने आप जल उठी।",
+     "roman": "अपने आप जल उठी।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "दादी ने जाते वक़्त कहा था,",
+   "captions": [
+    {
+     "dev": "दादी ने जाते वक़्त कहा था,",
+     "roman": "दादी ने जाते वक़्त कहा था,"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "D",
+   "scene": "B4",
+   "text": "रात को छत पर नहीं जाना।",
+   "captions": [
+    {
+     "dev": "रात को छत पर नहीं जाना।",
+     "roman": "रात को छत पर नहीं जाना।"
+    }
+   ],
+   "delivery": "Dadi"
+  },
+  {
+   "id": "l12",
+   "speaker": "D",
+   "scene": "B4",
+   "text": "और अगरबत्ती बुझने मत देना।",
+   "captions": [
+    {
+     "dev": "और अगरबत्ती बुझने मत देना।",
+     "roman": "और अगरबत्ती बुझने मत देना।"
+    }
+   ],
+   "delivery": "Dadi, low"
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पर मेरे पैर, अपने आप सीढ़ी चढ़ने लगे।",
+   "captions": [
+    {
+     "dev": "पर मेरे पैर,",
+     "roman": "पर मेरे पैर,"
+    },
+    {
+     "dev": "अपने आप सीढ़ी चढ़ने लगे।",
+     "roman": "अपने आप सीढ़ी चढ़ने लगे।"
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "एक... दो... तीन...",
+   "captions": [
+    {
+     "dev": "एक...",
+     "roman": "एक..."
+    },
+    {
+     "dev": "दो...",
+     "roman": "दो..."
+    },
+    {
+     "dev": "तीन...",
+     "roman": "तीन..."
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पायल रुकी...",
+   "captions": [
+    {
+     "dev": "पायल रुकी...",
+     "roman": "पायल रुकी..."
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "मेरे पैर भी रुक गए।",
+   "captions": [
+    {
+     "dev": "मेरे पैर भी रुक गए।",
+     "roman": "मेरे पैर भी रुक गए।"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "छत के दरवाज़े पर, एक औरत खड़ी थी।",
+   "captions": [
+    {
+     "dev": "छत के दरवाज़े पर,",
+     "roman": "छत के दरवाज़े पर,"
+    },
+    {
+     "dev": "एक औरत खड़ी थी।",
+     "roman": "एक औरत खड़ी थी।"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पीठ मेरी तरफ़।",
+   "captions": [
+    {
+     "dev": "पीठ मेरी तरफ़।",
+     "roman": "पीठ मेरी तरफ़।"
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पर पंजे भी... मेरी तरफ़।",
+   "captions": [
+    {
+     "dev": "पर पंजे भी...",
+     "roman": "पर पंजे भी..."
+    },
+    {
+     "dev": "मेरी तरफ़।",
+     "roman": "मेरी तरफ़।"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "उल्टे पैर।",
+   "captions": [
+    {
+     "dev": "उल्टे पैर।",
+     "roman": "उल्टे पैर।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "मैं आख़िरी सीढ़ी पर था,",
+   "captions": [
+    {
+     "dev": "मैं आख़िरी सीढ़ी पर था,",
+     "roman": "मैं आख़िरी सीढ़ी पर था,"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "कि पीछे से धुएँ का एक हाथ आया,",
+   "captions": [
+    {
+     "dev": "कि पीछे से धुएँ",
+     "roman": "कि पीछे से धुएँ"
+    },
+    {
+     "dev": "का एक हाथ आया,",
+     "roman": "का एक हाथ आया,"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "और मुझे नीचे फेंक दिया।",
+   "captions": [
+    {
+     "dev": "और मुझे नीचे फेंक दिया।",
+     "roman": "और मुझे नीचे फेंक दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "आँख खुली तो मैं आँगन में था।",
+   "captions": [
+    {
+     "dev": "आँख खुली तो मैं",
+     "roman": "आँख खुली तो मैं"
+    },
+    {
+     "dev": "आँगन में था।",
+     "roman": "आँगन में था।"
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B6",
+   "text": "और अगरबत्ती बुझ चुकी थी।",
+   "captions": [
+    {
+     "dev": "और अगरबत्ती बुझ चुकी थी।",
+     "roman": "और अगरबत्ती बुझ चुकी थी।"
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "सुबह दादी लौटीं।",
+   "captions": [
+    {
+     "dev": "सुबह दादी लौटीं।",
+     "roman": "सुबह दादी लौटीं।"
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "मुझे देखकर मुस्कुराईं।",
+   "captions": [
+    {
+     "dev": "मुझे देखकर मुस्कुराईं।",
+     "roman": "मुझे देखकर मुस्कुराईं।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "D",
+   "scene": "B7",
+   "text": "फिर फेंका उसने?",
+   "captions": [
+    {
+     "dev": "फिर फेंका उसने?",
+     "roman": "फिर फेंका उसने?"
+    }
+   ],
+   "delivery": "Dadi, amused"
+  },
+  {
+   "id": "l29a",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "मैंने पूछा,",
+   "captions": [
+    {
+     "dev": "मैंने पूछा,",
+     "roman": "मैंने पूछा,"
+    }
+   ]
+  },
+  {
+   "id": "l29b",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "किसने, दादी?",
+   "captions": [
+    {
+     "dev": "किसने,",
+     "roman": "किसने,"
+    },
+    {
+     "dev": "दादी?",
+     "roman": "दादी?"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B7",
+   "text": "दादी बोलीं,",
+   "captions": [
+    {
+     "dev": "दादी बोलीं,",
+     "roman": "दादी बोलीं,"
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "speaker": "D",
+   "scene": "B7",
+   "text": "जिसने बचपन में भी फेंका था...",
+   "captions": [
+    {
+     "dev": "जिसने बचपन में भी फेंका था...",
+     "roman": "जिसने बचपन में भी फेंका था..."
+    }
+   ],
+   "delivery": "Dadi"
+  },
+  {
+   "id": "l32",
+   "speaker": "D",
+   "scene": "B7",
+   "text": "तुझे छत वाली से बचाने के लिए।",
+   "captions": [
+    {
+     "dev": "तुझे छत वाली से",
+     "roman": "तुझे छत वाली से"
+    },
+    {
+     "dev": "बचाने के लिए।",
+     "roman": "बचाने के लिए।"
+    }
+   ],
+   "delivery": "Dadi, low"
+  },
+  {
+   "id": "l33",
+   "speaker": "D",
+   "scene": "B7",
+   "text": "अगरबत्ती उसी के लिए जलती है।",
+   "captions": [
+    {
+     "dev": "अगरबत्ती उसी के लिए जलती है।",
+     "roman": "अगरबत्ती उसी के लिए जलती है।"
+    }
+   ],
+   "delivery": "Dadi"
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "मेरी छाती पर नीला निशान था। चार उँगलियों का।",
+   "captions": [
+    {
+     "dev": "मेरी छाती पर नीला निशान था।",
+     "roman": "मेरी छाती पर नीला निशान था।"
+    },
+    {
+     "dev": "चार उँगलियों का।",
+     "roman": "चार उँगलियों का।"
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "और छत की मुंडेर पर,",
+   "captions": [
+    {
+     "dev": "और छत की मुंडेर पर,",
+     "roman": "और छत की मुंडेर पर,"
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "उल्टे पैरों के निशान थे।",
+   "captions": [
+    {
+     "dev": "उल्टे पैरों के निशान थे।",
+     "roman": "उल्टे पैरों के निशान थे।"
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "पर इस बार, पंजे...",
+   "captions": [
+    {
+     "dev": "पर इस बार,",
+     "roman": "पर इस बार,"
+    },
+    {
+     "dev": "पंजे...",
+     "roman": "पंजे..."
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B8",
+   "text": "आँगन की तरफ़ मुड़े थे।",
+   "captions": [
+    {
+     "dev": "आँगन की तरफ़ मुड़े थे।",
+     "roman": "आँगन की तरफ़ मुड़े थे।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B9",
+   "text": "शाम को आले से धुआँ उठा,",
+   "captions": [
+    {
+     "dev": "शाम को आले से धुआँ उठा,",
+     "roman": "शाम को आले से धुआँ उठा,"
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B9",
+   "text": "और भारी, धीमी आवाज़ में बोला,",
+   "captions": [
+    {
+     "dev": "और भारी,",
+     "roman": "और भारी,"
+    },
+    {
+     "dev": "धीमी आवाज़ में बोला,",
+     "roman": "धीमी आवाज़ में बोला,"
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "J",
+   "scene": "B9",
+   "text": "आज पूरा पैकेट जलाना...",
+   "captions": [
+    {
+     "dev": "आज पूरा पैकेट जलाना...",
+     "roman": "आज पूरा पैकेट जलाना..."
+    }
+   ],
+   "delivery": "the jinn, deep, from the smoke"
+  },
+  {
+   "id": "l42",
+   "speaker": "J",
+   "scene": "B9",
+   "text": "वो इस बार नीचे आएगी।",
+   "captions": [
+    {
+     "dev": "वो इस बार नीचे आएगी।",
+     "roman": "वो इस बार नीचे आएगी।"
+    }
+   ],
+   "delivery": "the jinn, deep, whisper"
+  }
+ ],
+ "anchors": {
+  "WENT": "l03.start",
+  "CH1": "l07.start",
+  "CH2": "l08.start",
+  "LIT": "l09.w7",
+  "STOP": "l15.start",
+  "WOMAN": "l17.w3",
+  "FEET": "l20.start",
+  "HAND": "l22.w3",
+  "THROW": "l23.w2",
+  "AGAIN": "l28.start",
+  "SAVE": "l32.start",
+  "TOES": "l38.start",
+  "EYES": "l41.start",
+  "LAST": "l42.end+0.35",
+  "END": "l42.end+3.4"
+ },
+ "picture": {
+  "shotpack": "jinn-banaam-chudail",
+  "cap_y": 1330,
+  "fade_in": 0.1,
+  "params": {
+   "scares": [
+    "@WENT",
+    "@CH1",
+    "@CH2",
+    "@LIT",
+    "@WOMAN",
+    "@FEET",
+    "@THROW",
+    "@TOES",
+    "@EYES",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l01": [
+    "पायल"
+   ],
+   "l02": [
+    "छत"
+   ],
+   "l03": [
+    "गया।"
+   ],
+   "l05": [
+    "फेंका"
+   ],
+   "l06": [
+    "तीन"
+   ],
+   "l09": [
+    "अगरबत्ती,"
+   ],
+   "l11": [
+    "छत"
+   ],
+   "l12": [
+    "बुझने"
+   ],
+   "l13": [
+    "पैर,"
+   ],
+   "l15": [
+    "रुकी..."
+   ],
+   "l17": [
+    "औरत"
+   ],
+   "l19": [
+    "पंजे"
+   ],
+   "l20": [
+    "उल्टे"
+   ],
+   "l22": [
+    "धुएँ"
+   ],
+   "l23": [
+    "फेंक"
+   ],
+   "l25": [
+    "बुझ"
+   ],
+   "l28": [
+    "फेंका"
+   ],
+   "l31": [
+    "बचपन"
+   ],
+   "l32": [
+    "बचाने"
+   ],
+   "l33": [
+    "उसी"
+   ],
+   "l34": [
+    "चार"
+   ],
+   "l38": [
+    "आँगन"
+   ],
+   "l41": [
+    "पूरा",
+    "पैकेट"
+   ],
+   "l42": [
+    "नीचे"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@WENT",
+    "amt": 0.4,
+    "len": 0.4
+   },
+   {
+    "at": "@CH1",
+    "amt": 0.3,
+    "len": 0.3
+   },
+   {
+    "at": "@CH2",
+    "amt": 0.4,
+    "len": 0.3
+   },
+   {
+    "at": "@WOMAN",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@FEET",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@THROW",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@TOES",
+    "amt": 0.7,
+    "len": 0.7
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "the dark stairwell; cold moonlight in the crack of the roof door is the key",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l03.start",
+    "light": {
+     "source": "moonlight from the roof door down the stairs on a bare foot",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S3",
+    "start": "@l04.start",
+    "light": {
+     "source": "moonlight into the open courtyard, power cut, every window black",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l05.start",
+    "light": {
+     "source": "warm flashback: one lantern on the stairs, sepia, black corners",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l06.start",
+    "light": {
+     "source": "moonlight from the courtyard on Dadi's wall clock at 3:00",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@CH1",
+    "light": {
+     "source": "moonlight through the roof door crack pulses with each chhan",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    },
+    "lead": 0.15
+   },
+   {
+    "id": "S7",
+    "start": "@l09.start",
+    "light": {
+     "source": "the agarbatti ember is the only light in the dark wall niche",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@l10.start",
+    "light": {
+     "source": "warm flashback: evening light at the gate on Dadi",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@l13.start",
+    "light": {
+     "source": "moonlight from the roof door down the stairs on climbing feet",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@STOP",
+    "light": {
+     "source": "moonlight from the roof door, brighter, on the stopped feet",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@l17.start",
+    "light": {
+     "source": "the moon behind her through the roof door: she is a silhouette with a rim light",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l19.start",
+    "light": {
+     "source": "moonlight on the floor at the door: her feet, toes toward camera",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@l21.start",
+    "light": {
+     "source": "moonlight from the roof door ahead; behind him, smoke catches the edge light",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@l23.start",
+    "light": {
+     "source": "the stairwell blurs past, moonlight streaks",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@l24.start",
+    "light": {
+     "source": "moonlight on the courtyard floor, the niche dark, one thread of smoke",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S16",
+    "start": "@l26.start",
+    "light": {
+     "source": "morning sun through the courtyard, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S17",
+    "start": "@l28.start",
+    "light": {
+     "source": "warm morning light on Dadi's face, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S18",
+    "start": "@l33.start",
+    "light": {
+     "source": "a fresh agarbatti ember, warm, Dadi's hand",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S19",
+    "start": "@l34.start",
+    "light": {
+     "source": "daylight in the mirror: the blue bruise of four fingers",
+     "skip": true
+    }
+   },
+   {
+    "id": "S20",
+    "start": "@l35.start",
+    "light": {
+     "source": "grey daylight on the roof parapet, footprints",
+     "skip": true
+    }
+   },
+   {
+    "id": "S21",
+    "start": "@l39.start",
+    "light": {
+     "source": "evening: the agarbatti ember is the only light; the smoke opens two ember eyes",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.56,
+     "lutFloor": 3
+    }
+   },
+   {
+    "id": "S22",
+    "start": "@LAST",
+    "light": {
+     "source": "black",
+     "amb": 0.3,
+     "gain": 2.8,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 83,
+  "voice_fx": [
+   {
+    "line": "l41",
+    "echo": [
+     [
+      0.16,
+      0.35
+     ],
+     [
+      0.32,
+      0.18
+     ],
+     [
+      0.48,
+      0.08
+     ]
+    ],
+    "echo_lp": 1500
+   },
+   {
+    "line": "l42",
+    "echo": [
+     [
+      0.16,
+      0.35
+     ],
+     [
+      0.32,
+      0.18
+     ],
+     [
+      0.48,
+      0.08
+     ]
+    ],
+    "echo_lp": 1500
+   }
+  ],
+  "bed": {
+   "key": 46.0,
+   "seed": 29,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@l06.start",
+     "@l10.start"
+    ],
+    [
+     "@l13.start",
+     "@l25.end"
+    ],
+    [
+     "@l34.start",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l13.start",
+     "@WOMAN"
+    ],
+    [
+     "@l35.start",
+     "@TOES"
+    ]
+   ],
+   "thin_from": "@l26.start",
+   "thin_to": "@l34.start",
+   "thin_keep": 0.9,
+   "drops": [
+    [
+     "@WENT",
+     0.6
+    ],
+    [
+     "@CH1",
+     0.5
+    ],
+    [
+     "@CH2",
+     0.5
+    ],
+    [
+     "@WOMAN",
+     0.6
+    ],
+    [
+     "@FEET",
+     0.7
+    ],
+    [
+     "@THROW",
+     0.6
+    ],
+    [
+     "@TOES",
+     0.7
+    ],
+    [
+     "@EYES",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "events": [
+   {
+    "at": 0,
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     12.0
+    ],
+    "note": "night outside the courtyard"
+   },
+   {
+    "at": 0.6,
+    "fn": "clink",
+    "rel": -22,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": 1.0,
+    "fn": "clink",
+    "rel": -24,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@l06.start",
+    "fn": "crickets",
+    "rel": -30,
+    "args": [
+     5.0
+    ]
+   },
+   {
+    "at": "@CH1-0.02",
+    "fn": "clink",
+    "rel": -8,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@CH2-0.02",
+    "fn": "clink",
+    "rel": -5,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@LIT-0.05",
+    "fn": "switch_click",
+    "rel": -18,
+    "args": [],
+    "note": "the ember catches"
+   },
+   {
+    "at": "@l13.w3",
+    "fn": "bare_steps",
+    "rel": -16,
+    "args": [
+     3,
+     0.45
+    ],
+    "note": "climbing"
+   },
+   {
+    "at": "@l14.w0",
+    "fn": "bare_steps",
+    "rel": -16,
+    "args": [
+     1
+    ]
+   },
+   {
+    "at": "@l14.w1",
+    "fn": "bare_steps",
+    "rel": -15,
+    "args": [
+     1
+    ]
+   },
+   {
+    "at": "@l14.w2",
+    "fn": "bare_steps",
+    "rel": -14,
+    "args": [
+     1
+    ]
+   },
+   {
+    "at": "@l14.w0+0.2",
+    "fn": "clink",
+    "rel": -20,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@l14.w1+0.2",
+    "fn": "clink",
+    "rel": -18,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@l14.w2+0.2",
+    "fn": "clink",
+    "rel": -16,
+    "args": [],
+    "hp": 1800,
+    "note": "payal step"
+   },
+   {
+    "at": "@HAND-0.3",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.2
+    ],
+    "note": "the smoke behind you"
+   },
+   {
+    "at": "@THROW+0.5",
+    "fn": "thud",
+    "rel": -6,
+    "args": [
+     0.4
+    ],
+    "note": "you hit the courtyard floor"
+   },
+   {
+    "at": "@l26.start",
+    "fn": "chirp",
+    "rel": -26,
+    "args": [],
+    "note": "morning birds"
+   },
+   {
+    "at": "@l33.w1",
+    "fn": "switch_click",
+    "rel": -22,
+    "args": [],
+    "note": "matchstick"
+   },
+   {
+    "at": "@EYES-0.8",
+    "fn": "breath_in",
+    "rel": -12,
+    "args": [
+     0.7
+    ]
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      3.0
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ],
+   "reveal_under": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    }
+   ],
+   "after": [
+    {
+     "fn": "stinger",
+     "args": [
+      2.2
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@WENT",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@WOMAN",
+    "rel": 5,
+    "kind": "soft"
+   },
+   {
+    "at": "@FEET",
+    "rel": -4,
+    "kind": "reveal_under"
+   },
+   {
+    "at": "@l20.end+0.05",
+    "rel": 2,
+    "kind": "after"
+   },
+   {
+    "at": "@THROW",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@TOES",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -12,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l03.start-0.1",
+    "@l04.start-0.06",
+    "@l05.start-0.06",
+    "@l06.start-0.06",
+    "@CH1-0.15",
+    "@l09.start-0.06",
+    "@l10.start-0.06",
+    "@l13.start-0.06",
+    "@STOP-0.06",
+    "@l17.start-0.06",
+    "@l19.start-0.06",
+    "@l21.start-0.06",
+    "@l23.start-0.06",
+    "@l24.start-0.06",
+    "@l26.start-0.06",
+    "@l28.start-0.06",
+    "@l33.start-0.06",
+    "@l34.start-0.06",
+    "@l35.start-0.06",
+    "@l39.start-0.06",
+    "@LAST-0.0",
+    "@TOES-0.2"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "रात को *पायल* बजे",
+   "तो छत पर मत जाना"
+  ]
+ },
+ "ship": {
+  "variety_slug": "jinn-banaam-chudail-v1",
+  "posting": "/mnt/project-files/films/originals/jinn/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "पायल",
+   "छत",
+   "उल्टे"
+  ],
+  "key_heard_as": {
+   "छत": [
+    "छट"
+   ]
+  },
+  "variety": {
+   "subgenre": "folk (churel vs house jinn)",
+   "format": "first-person account with three voices (Dadi, the jinn)",
+   "ending": "protector twist + threat"
+  },
+  "twist_t": "@SAVE",
+  "cover_no_twist": "The dark stairwell with moonlight in the roof door crack and the rule text (the hook, first 2 s). No woman, no smoke, no feet, no agarbatti.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "jinn-banaam-chudail",
+   "originals-kit",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 95,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l15.start",
+     "@l23.end"
+    ],
+    [
+     "@l39.start",
+     "@l42.end"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

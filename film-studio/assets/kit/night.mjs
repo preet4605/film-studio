@@ -8,6 +8,10 @@ const [sC, sX] = off(SW, SH);
 const [mC, mX] = off(SW, SH);
 export const LUT = (gam = 0.92, floor = 6) => new Uint8ClampedArray(256).map((_, x) => x < floor ? 0 : Math.round(255 * Math.pow((x - floor) / (255 - floor), gam)));
 const DEF_LUT = LUT();
+// float curve for the dithered lookup: a steep shadow lift (lutGam 0.42 turns input 3 vs 4 into 0 vs 25) bands into flat steps;
+// interpolating between neighbouring levels with per-pixel noise turns those steps into fine grain (no-blur/no-banding rule, Dec 16)
+const FLUT = new Map();
+const lutF = (gam, floor) => { const k = gam + ':' + floor; if (!FLUT.has(k)) { const f = new Float32Array(257); for (let x = 0; x < 257; x++) f[x] = x < floor ? 0 : 255 * Math.pow(Math.min(1, (x - floor) / (255 - floor)), gam); FLUT.set(k, f); } return FLUT.get(k); };
 
 export function flick(t, scares = []) {
   for (const s of scares) { const d = s - t; if (d > 0 && d < 0.6) { const n = noise1(t * 22, 11); return n > 0.15 ? 1 : 0.25 + 0.3 * (n + 1); } }
@@ -44,8 +48,16 @@ export function autoNight(ctx, env, o = {}) {
     const lg = mX.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, `rgba(0,0,0,${k})`); lg.addColorStop(1, 'rgba(0,0,0,0)'); mX.fillStyle = lg; mX.fillRect(0, 0, SW, SH); }
   if (o.extra) { mX.save(); mX.globalCompositeOperation = 'lighter'; for (const l of o.extra) { const gg = mX.createRadialGradient(l.x * SW / W, l.y * SH / H, 0, l.x * SW / W, l.y * SH / H, l.r * SW / W); gg.addColorStop(0, `rgba(${l.c || '150,175,255'},${l.i ?? 0.5})`); gg.addColorStop(1, `rgba(${l.c || '150,175,255'},0)`); mX.fillStyle = gg; mX.fillRect(0, 0, SW, SH); } mX.restore(); }
   ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(mC, 0, 0, W, H); ctx.restore();
-  const lut = o.lut || DEF_LUT;
   const id = ctx.getImageData(0, 0, W, H); const p = id.data;
-  for (let k = 0; k < p.length; k += 4) { p[k] = lut[p[k]]; p[k + 1] = lut[p[k + 1]]; p[k + 2] = lut[p[k + 2]]; }
+  if (o.lut || o.dither === false) { // a hand-made LUT, or dithering switched off: plain lookup
+    const lut = o.lut || (o.lutGam ? LUT(o.lutGam, o.lutFloor ?? 6) : DEF_LUT); // lutGam < 0.92 lifts the shadows (night luma gate)
+    for (let k = 0; k < p.length; k += 4) { p[k] = lut[p[k]]; p[k + 1] = lut[p[k + 1]]; p[k + 2] = lut[p[k + 2]]; }
+  } else {
+    const f = lutF(o.lutGam || 0.92, o.lutFloor ?? 6); let s = (Math.floor((env.t ?? 0) * 24) * 2654435761 + 12345) >>> 0;
+    for (let k = 0; k < p.length; k += 4) {
+      s ^= s << 13; s ^= s >>> 17; s ^= s << 5; const r = (s >>> 0) / 4294967296; // one random offset per pixel, same on all three channels (no colour noise)
+      for (let c = 0; c < 3; c++) { const x = p[k + c], a = f[x], b = f[x + 1]; p[k + c] = a + (b - a) * r; }
+    }
+  }
   ctx.putImageData(id, 0, 0);
 }
