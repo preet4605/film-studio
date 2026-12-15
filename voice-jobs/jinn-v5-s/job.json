@@ -1,0 +1,47 @@
+{
+  "id": "jinn-v5-s",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "l01a",
+      "voice_id": "aditya",
+      "text": "रात को, पायल बजे..."
+    },
+    {
+      "id": "l01b",
+      "voice_id": "aditya",
+      "text": "रात को पायल, बजे..."
+    },
+    {
+      "id": "l01c",
+      "voice_id": "aditya",
+      "text": "रात को पाय-ल बजे..."
+    },
+    {
+      "id": "l01d",
+      "voice_id": "aditya",
+      "text": "रात को पायल बजी..."
+    },
+    {
+      "id": "l15a",
+      "voice_id": "aditya",
+      "text": "पायल... रुकी..."
+    },
+    {
+      "id": "l15b",
+      "voice_id": "aditya",
+      "text": "पायल, रुकी..."
+    },
+    {
+      "id": "l15c",
+      "voice_id": "aditya",
+      "text": "पाय-ल रुकी..."
+    },
+    {
+      "id": "l15d",
+      "voice_id": "aditya",
+      "text": "पायल रुक गई..."
+    }
+  ],
+  "submitted_at": "2026-12-15T20:12:34Z"
+}
