@@ -1,0 +1,5 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/jinn-v3-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/jinn-v3-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v3-k/l11_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v3-k/l11_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v3-k/render_report.json
+
