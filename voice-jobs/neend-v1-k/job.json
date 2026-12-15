@@ -1,0 +1,105 @@
+{
+  "id": "neend-v1-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l06_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "नींद में बोलने वाले से... कोई और बात कर रहा होता है।"
+    },
+    {
+      "id": "l06_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "नींद में बोलने वाले से... कोई और बात कर रहा होता है।"
+    },
+    {
+      "id": "l07_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "जवाब दिया, तो वो तुम्हें भी सुन लेगा।"
+    },
+    {
+      "id": "l07_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "जवाब दिया, तो वो तुम्हें भी सुन लेगा।"
+    },
+    {
+      "id": "l09_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "वो कुछ भी बोले, बस धीरे से हाँ कह देना।"
+    },
+    {
+      "id": "l09_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "वो कुछ भी बोले, बस धीरे से हाँ कह देना।"
+    },
+    {
+      "id": "l10_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "सो जाएगा।"
+    },
+    {
+      "id": "l10_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "सो जाएगा।"
+    },
+    {
+      "id": "l13_t1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.8,
+      "text": "भैया..."
+    },
+    {
+      "id": "l13_t2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.8,
+      "text": "भैया..."
+    },
+    {
+      "id": "l14_t1",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.8,
+      "text": "बस एक बार और हाँ बोल दो।"
+    },
+    {
+      "id": "l14_t2",
+      "engine": "kalpa",
+      "voice": "Sana",
+      "temperature": 0.8,
+      "text": "बस एक बार और हाँ बोल दो।"
+    },
+    {
+      "id": "l28b_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "तुम दोनों रात भर बातें करते हो।"
+    },
+    {
+      "id": "l28b_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "तुम दोनों रात भर बातें करते हो।"
+    }
+  ],
+  "submitted_at": "2026-12-15T15:45:23Z"
+}
