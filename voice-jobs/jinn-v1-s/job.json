@@ -1,0 +1,192 @@
+{
+  "id": "jinn-v1-s",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "l01",
+      "voice_id": "aditya",
+      "text": "रात को पायल बजे..."
+    },
+    {
+      "id": "l02",
+      "voice_id": "aditya",
+      "text": "तो छत पर नहीं जाते।"
+    },
+    {
+      "id": "l03",
+      "voice_id": "aditya",
+      "text": "मैं गया।"
+    },
+    {
+      "id": "l04",
+      "voice_id": "aditya",
+      "text": "दादी के मुरादाबाद वाले घर में, मैं अकेला था।"
+    },
+    {
+      "id": "l05",
+      "voice_id": "aditya",
+      "text": "बचपन में, छत की सीढ़ी से किसी ने मुझे नीचे फेंका था।"
+    },
+    {
+      "id": "l06",
+      "voice_id": "aditya",
+      "text": "रात तीन बजे, छत से आवाज़ आई।"
+    },
+    {
+      "id": "l07",
+      "voice_id": "aditya",
+      "text": "छन..."
+    },
+    {
+      "id": "l08",
+      "voice_id": "aditya",
+      "text": "छन..."
+    },
+    {
+      "id": "l09",
+      "voice_id": "aditya",
+      "text": "और आले में रखी अगरबत्ती, अपने आप जल उठी।"
+    },
+    {
+      "id": "l10",
+      "voice_id": "aditya",
+      "text": "दादी ने जाते वक़्त कहा था,"
+    },
+    {
+      "id": "l13",
+      "voice_id": "aditya",
+      "text": "पर मेरे पैर, अपने आप सीढ़ी चढ़ने लगे।"
+    },
+    {
+      "id": "l14",
+      "voice_id": "aditya",
+      "text": "एक... दो... तीन..."
+    },
+    {
+      "id": "l15",
+      "voice_id": "aditya",
+      "text": "पायल रुकी..."
+    },
+    {
+      "id": "l16",
+      "voice_id": "aditya",
+      "text": "मेरे पैर भी रुक गए।"
+    },
+    {
+      "id": "l17",
+      "voice_id": "aditya",
+      "text": "छत के दरवाज़े पर, एक औरत खड़ी थी।"
+    },
+    {
+      "id": "l18",
+      "voice_id": "aditya",
+      "text": "पीठ मेरी तरफ़।"
+    },
+    {
+      "id": "l19",
+      "voice_id": "aditya",
+      "text": "पर पंजे भी... मेरी तरफ़।"
+    },
+    {
+      "id": "l20",
+      "voice_id": "aditya",
+      "text": "उल्टे पैर।"
+    },
+    {
+      "id": "l21",
+      "voice_id": "aditya",
+      "text": "मैं आख़िरी सीढ़ी पर था,"
+    },
+    {
+      "id": "l22",
+      "voice_id": "aditya",
+      "text": "कि पीछे से धुएँ का एक हाथ आया,"
+    },
+    {
+      "id": "l23",
+      "voice_id": "aditya",
+      "text": "और मुझे नीचे फेंक दिया।"
+    },
+    {
+      "id": "l24",
+      "voice_id": "aditya",
+      "text": "आँख खुली तो मैं आँगन में था।"
+    },
+    {
+      "id": "l25",
+      "voice_id": "aditya",
+      "text": "और अगरबत्ती बुझ चुकी थी।"
+    },
+    {
+      "id": "l26",
+      "voice_id": "aditya",
+      "text": "सुबह दादी लौटीं।"
+    },
+    {
+      "id": "l27",
+      "voice_id": "aditya",
+      "text": "मुझे देखकर मुस्कुराईं।"
+    },
+    {
+      "id": "l29a",
+      "voice_id": "aditya",
+      "text": "मैंने पूछा,"
+    },
+    {
+      "id": "l29b",
+      "voice_id": "aditya",
+      "text": "किसने, दादी?"
+    },
+    {
+      "id": "l30",
+      "voice_id": "aditya",
+      "text": "दादी बोलीं,"
+    },
+    {
+      "id": "l34",
+      "voice_id": "aditya",
+      "text": "मेरी छाती पर नीला निशान था। चार उँगलियों का।"
+    },
+    {
+      "id": "l35",
+      "voice_id": "aditya",
+      "text": "और छत की मुंडेर पर,"
+    },
+    {
+      "id": "l36",
+      "voice_id": "aditya",
+      "text": "उल्टे पैरों के निशान थे।"
+    },
+    {
+      "id": "l37",
+      "voice_id": "aditya",
+      "text": "पर इस बार, पंजे..."
+    },
+    {
+      "id": "l38",
+      "voice_id": "aditya",
+      "text": "आँगन की तरफ़ मुड़े थे।"
+    },
+    {
+      "id": "l39",
+      "voice_id": "aditya",
+      "text": "शाम को आले से धुआँ उठा,"
+    },
+    {
+      "id": "l40",
+      "voice_id": "aditya",
+      "text": "और भारी, धीमी आवाज़ में बोला,"
+    },
+    {
+      "id": "l41",
+      "voice_id": "shlok",
+      "text": "आज पूरा पैकेट जलाना..."
+    },
+    {
+      "id": "l42",
+      "voice_id": "shlok",
+      "text": "वो इस बार नीचे आएगी।"
+    }
+  ],
+  "submitted_at": "2026-12-15T15:46:27Z"
+}
