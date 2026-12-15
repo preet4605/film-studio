@@ -1,0 +1,72 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "l01a",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 194766
+    },
+    {
+      "id": "l01b",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 121038
+    },
+    {
+      "id": "l01c",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 161998
+    },
+    {
+      "id": "l01d",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 171918
+    },
+    {
+      "id": "l15a",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 15,
+      "bytes": 178382
+    },
+    {
+      "id": "l15b",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 13,
+      "bytes": 201678
+    },
+    {
+      "id": "l15c",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 13,
+      "bytes": 112846
+    },
+    {
+      "id": "l15d",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 129230
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
