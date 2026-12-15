@@ -1,0 +1,132 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k",
+  "counts": {
+    "total": 12,
+    "ok": 12,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "hook_kal_aman",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_aman.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "aurat_kal_aman",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_aman.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "hook_kal_dev",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_dev.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "aurat_kal_dev",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_dev.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "hook_kal_arjun",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_arjun.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "aurat_kal_arjun",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_arjun.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "hook_kal_nikhil",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_nikhil.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "aurat_kal_nikhil",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_nikhil.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "kid_kal_sana",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/kid_kal_sana.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "fem_kal_sana",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/fem_kal_sana.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "kid_kal_kiara",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/kid_kal_kiara.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "fem_kal_kiara",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/fem_kal_kiara.wav",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}

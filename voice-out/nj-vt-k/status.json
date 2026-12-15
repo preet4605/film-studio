@@ -1,0 +1,28 @@
+{
+  "id": "nj-vt-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "aurat_kal_aman.wav",
+    "aurat_kal_arjun.wav",
+    "aurat_kal_dev.wav",
+    "aurat_kal_nikhil.wav",
+    "fem_kal_kiara.wav",
+    "fem_kal_sana.wav",
+    "hook_kal_aman.wav",
+    "hook_kal_arjun.wav",
+    "hook_kal_dev.wav",
+    "hook_kal_nikhil.wav",
+    "kid_kal_kiara.wav",
+    "kid_kal_sana.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797349006.9079125,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797349030.3521948
+}

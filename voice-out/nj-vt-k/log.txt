@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_aman.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_aman.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_dev.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_arjun.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/hook_kal_nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/aurat_kal_nikhil.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/kid_kal_sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/fem_kal_sana.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/kid_kal_kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/fem_kal_kiara.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/nj-vt-k/render_report.json
+
