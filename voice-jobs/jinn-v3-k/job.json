@@ -1,0 +1,21 @@
+{
+  "id": "jinn-v3-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l11_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "रात को छत पर नहीं जाना।"
+    },
+    {
+      "id": "l11_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "रात को छत पर नहीं जाना।"
+    }
+  ],
+  "submitted_at": "2026-12-15T16:04:03Z"
+}
