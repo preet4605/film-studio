@@ -1,0 +1,17 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l06_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l06_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l07_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l07_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l09_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l09_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l10_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l10_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l13_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l13_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l14_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l14_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l28b_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l28b_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/render_report.json
+

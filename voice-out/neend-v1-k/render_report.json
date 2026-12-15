@@ -1,0 +1,152 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k",
+  "counts": {
+    "total": 14,
+    "ok": 14,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "l06_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l06_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l06_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l06_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l07_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l07_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l07_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l07_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l09_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l09_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l09_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l09_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l10_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l10_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l10_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l10_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l13_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l13_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l13_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l13_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l14_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l14_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l14_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l14_t2.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l28b_t1",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l28b_t1.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "l28b_t2",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/neend-v1-k/l28b_t2.wav",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}

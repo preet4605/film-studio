@@ -1,0 +1,30 @@
+{
+  "id": "neend-v1-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "l06_t1.wav",
+    "l06_t2.wav",
+    "l07_t1.wav",
+    "l07_t2.wav",
+    "l09_t1.wav",
+    "l09_t2.wav",
+    "l10_t1.wav",
+    "l10_t2.wav",
+    "l13_t1.wav",
+    "l13_t2.wav",
+    "l14_t1.wav",
+    "l14_t2.wav",
+    "l28b_t1.wav",
+    "l28b_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797349557.990649,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797349576.3900864
+}
