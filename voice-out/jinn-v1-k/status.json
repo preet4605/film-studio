@@ -1,0 +1,28 @@
+{
+  "id": "jinn-v1-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "l11_t1.wav",
+    "l11_t2.wav",
+    "l12_t1.wav",
+    "l12_t2.wav",
+    "l28_t1.wav",
+    "l28_t2.wav",
+    "l31_t1.wav",
+    "l31_t2.wav",
+    "l32_t1.wav",
+    "l32_t2.wav",
+    "l33_t1.wav",
+    "l33_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797349773.824142,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797349789.5090127
+}

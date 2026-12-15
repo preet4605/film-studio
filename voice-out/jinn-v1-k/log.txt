@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l11_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l11_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l12_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l12_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l28_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l28_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l31_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l31_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l32_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l32_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l33_t1.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/l33_t2.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/jinn-v1-k/render_report.json
+
