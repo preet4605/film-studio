@@ -1,0 +1,49 @@
+{
+  "id": "jinn-v2-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l11_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "रात को छत पर, मत जाना।"
+    },
+    {
+      "id": "l11_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "रात को छत पर, मत जाना।"
+    },
+    {
+      "id": "l11_t3",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.7,
+      "text": "रात को छत पर, मत जाना।"
+    },
+    {
+      "id": "l28_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "फिर फेंका उसने?"
+    },
+    {
+      "id": "l28_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.6,
+      "text": "फिर फेंका उसने?"
+    },
+    {
+      "id": "l28_t3",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.7,
+      "text": "फिर फेंका उसने?"
+    }
+  ],
+  "submitted_at": "2026-12-15T15:56:43Z"
+}
