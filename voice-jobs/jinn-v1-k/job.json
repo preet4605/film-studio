@@ -1,0 +1,91 @@
+{
+  "id": "jinn-v1-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l11_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "रात को छत पर मत जाना।"
+    },
+    {
+      "id": "l11_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "रात को छत पर मत जाना।"
+    },
+    {
+      "id": "l12_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "और अगरबत्ती बुझने मत देना।"
+    },
+    {
+      "id": "l12_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "और अगरबत्ती बुझने मत देना।"
+    },
+    {
+      "id": "l28_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "फिर फेंका उसने?"
+    },
+    {
+      "id": "l28_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "फिर फेंका उसने?"
+    },
+    {
+      "id": "l31_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "जिसने बचपन में भी फेंका था..."
+    },
+    {
+      "id": "l31_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "जिसने बचपन में भी फेंका था..."
+    },
+    {
+      "id": "l32_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "तुझे छत वाली से बचाने के लिए।"
+    },
+    {
+      "id": "l32_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "तुझे छत वाली से बचाने के लिए।"
+    },
+    {
+      "id": "l33_t1",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "अगरबत्ती उसी के लिए जलती है।"
+    },
+    {
+      "id": "l33_t2",
+      "engine": "kalpa",
+      "voice": "Kiara",
+      "temperature": 0.8,
+      "text": "अगरबत्ती उसी के लिए जलती है।"
+    }
+  ],
+  "submitted_at": "2026-12-15T15:48:48Z"
+}
