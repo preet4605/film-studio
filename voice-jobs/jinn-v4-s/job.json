@@ -1,0 +1,27 @@
+{
+  "id": "jinn-v4-s",
+  "mode": "speechify",
+  "lines": [
+    {
+      "id": "l03a",
+      "voice_id": "aditya",
+      "text": "मैं... गया।"
+    },
+    {
+      "id": "l03b",
+      "voice_id": "aditya",
+      "text": "मैं, गया।"
+    },
+    {
+      "id": "l03c",
+      "voice_id": "aditya",
+      "text": "मैं गया था।"
+    },
+    {
+      "id": "l03d",
+      "voice_id": "shlok",
+      "text": "मैं गया।"
+    }
+  ],
+  "submitted_at": "2026-12-15T17:25:38Z"
+}
