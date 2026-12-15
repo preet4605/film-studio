@@ -20,8 +20,8 @@ Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-
 | 4 | 5.5-8.2 s | B2 | मेरा छोटा भाई छोटू, बचपन से नींद में बोलता है। | 0.4 s |  | Chhotu asleep, blanket to chin |
 | 5 | 8.6-11.2 s | B2 | और उसे सुलाने के लिए, 'हाँ' मैं ही कहता था। | 0.6 s |  |  |
 | 6 | 11.8-14.2 s | B3 | उस रात छोटू ने नींद में, बहुत साफ़ कहा... | 1.6 s | LOW | Close on his lips, side-lit by the moon |
-| 7 | 15.8-16.3 s | B3 | “भैया... | 0.6 s | Chhotu, sleepy, LOW |  |
-| 8 | 16.9-18.0 s | B3 | बस एक बार और।” | 0.8 s | Chhotu, LOW |  |
+| 7 | 15.8-16.3 s | B3 | “भैया... | 0.6 s | Chhotu's own voice (Kalpa boy, decided Dec 15), sleepy, LOW |  |
+| 8 | 16.9-18.0 s | B3 | बस एक बार और।” | 0.8 s | Chhotu's own voice, LOW |  |
 | 9 | 18.8-19.8 s | B4 | मम्मी ने सिखाया था, | 0.4 s |  | Warm flashback: Mummy at the bedside, finger to lips |
 | 10 | 20.2-21.3 s | B4 | “वो कुछ भी बोले, | 0.3 s | Mummy, warm |  |
 | 11 | 21.6-23.1 s | B4 | बस धीरे से 'हाँ' कह देना।” | 0.4 s | Mummy, warm |  |
@@ -64,7 +64,7 @@ Reworked Dec 15 2026 from the Dec 14 version (`research/scripts-2026-12-14/2026-
 - Bed never stops; hits in the gaps; loudest on 36 ("मेरे तकिए से") and the cut to black.
 
 ## Open for Love
-1. **Chhotu's voice (BIBLE section 8, no voice imitation).** Lines 7-8 are Chhotu talking in his sleep in his own voice while something asks through him. Two options: (a) keep them in Chhotu's voice, sleepy; (b) narrate them instead ("छोटू के मुँह से किसी और ने कहा...") so no character voice is borrowed. This draft is written for (a); (b) costs ~4 words.
+1. **Chhotu's voice: decided.** Love, Dec 15 5:04 PM IST: "Yeah shottu speeks". Lines 7-8 stay in Chhotu's own voice, sleepy, while something asks through him. This is an exception to BIBLE section 8 (no voice imitation) for this reel only. The thing's own lines (29, 38, 39) stay in its own processed voice, never Chhotu's.
 2. **Length.** This is ~81 s (Shamshan 79 s). The Dec 14 version is ~2:13 and keeps the three rule cards. Your best night reels ran 55-90 s.
 
 ## Weak spots
