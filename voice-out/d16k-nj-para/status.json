@@ -1,0 +1,26 @@
+{
+  "id": "d16k-nj-para",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "log.txt",
+    "p00.wav",
+    "p01.wav",
+    "p02.wav",
+    "p03.wav",
+    "p04.wav",
+    "p05.wav",
+    "p06.wav",
+    "p07.wav",
+    "p08.wav",
+    "p09.wav",
+    "render_report.json"
+  ],
+  "started": 1797405540.51948,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797405575.8700895
+}

@@ -1,0 +1,102 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para",
+  "counts": {
+    "total": 9,
+    "ok": 9,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "p00",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p00.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p01",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p01.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p02",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p02.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p03",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p03.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p04",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p04.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p05",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p05.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p06",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p06.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p07",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p07.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "p08",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16k-cb-para/p08.wav",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}
