@@ -4697,6 +4697,21 @@
    "thumb": "assets/shotpacks/nimbu-mirchi/thumb.jpg",
    "variants": [],
    "notes": "Drawn shots from Nimbu-mirchi by id: society notice board and flat 704 door, lemon weight counter, Dadi threading nimbu-mirchi, the secretary, bite-marked lemons, thin yellow woman inside the fridge light, padlocked fridge, phone night-vision with REC stamp, the tongue-wringing, the narrator window with a lemon."
+  },
+  {
+   "name": "nimbu-mirchi-v1-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "day",
+    "original",
+    "nimbu-mirchi-v1"
+   ],
+   "from": "nimbu-mirchi-v1",
+   "path": "assets/scene/nimbu-mirchi-v1-kit",
+   "thumb": "assets/scene/nimbu-mirchi-v1-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
   }
  ]
 }

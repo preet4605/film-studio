@@ -237,12 +237,15 @@ def check_voice_sync(c, P, a, work, stage='full'):
     if heard is None:
         res('2 voice', False, 'whisper transcript', 'skipped (--skip-whisper and no cached transcript): run without it'); res('3 sync', False, 'captions vs heard', 'needs the transcript'); return dur
     # per line: words heard
-    lines = tl.get('lines', []); sw = [(li, w) for li, l in enumerate(lines) for w in l['text'].split() if wn(w)]
+    # Dec 16 (Nimbu l41): Whisper hears a hyphenated word as two words ('नींबू-मिर्ची' -> 'नीम्बु मिर्ची'); split script words and key
+    # words on hyphens so each part is matched on its own. key_heard_as entries then name the part ('नींबू': [...]).
+    lines = tl.get('lines', []); sw = [(li, w) for li, l in enumerate(lines) for w in re.split(r'[\s\-]+', l['text']) if wn(w)]
+    KW = [p for k in c.get('key_words', []) for p in re.split(r'[\s\-]+', k) if wn(p)]
     m = align([w for _, w in sw], heard); bad = []; keymiss = []
     for li, l in enumerate(lines):
         ks = [k for k, (lj, _) in enumerate(sw) if lj == li]; got = sum(1 for k in ks if k in m)
         frac = got / max(1, len(ks)); alone = None
-        kmiss = any(wn(kw) and wn(kw) in wn(sw[k][1]) and (k not in m or m[k][1] < 0.8) and not heard_as(kw, heard[m[k][0]][0] if k in m else '') for k in ks for kw in c.get('key_words', []))
+        kmiss = any(wn(kw) and wn(kw) in wn(sw[k][1]) and (k not in m or m[k][1] < 0.8) and not heard_as(kw, heard[m[k][0]][0] if k in m else '') for k in ks for kw in KW)
         if (frac < 0.6 or kmiss) and l.get('end_s', 0) - l.get('start_s', 0) > 0.2:  # Whisper drops short repeated shouts/echoes (and a key word at a line's edge) in the long pass: hear the line's own span alone
             import soundfile as _sf
             x, sr = _sf.read(wav); a0, b0 = max(0, l['start_s'] - 0.15), l['end_s'] + 0.25
@@ -253,7 +256,7 @@ def check_voice_sync(c, P, a, work, stage='full'):
         if frac < 0.6: bad.append(f"{l['id']} {got}/{len(ks)}")
         for j, k in enumerate(ks):
             w = wn(sw[k][1]); mm, hh, kk = (alone[0], alone[1], j) if alone else (m, heard, k)  # a line heard alone is judged on that hearing
-            for kw in c.get('key_words', []):
+            for kw in KW:
                 if wn(kw) and wn(kw) in w and (kk not in mm or mm[kk][1] < 0.8) and not heard_as(kw, hh[mm[kk][0]][0] if kk in mm else ''):
                     keymiss.append(f"{l['id']}: '{sw[k][1]}' heard '{hh[mm[kk][0]][0] if kk in mm else '-'}'")
         mis = [f"{sw[k][1]}->{heard[m[k][0]][0]}" for k in ks if k in m and m[k][1] < 1.0 and len(wn(sw[k][1])) > 2]

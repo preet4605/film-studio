@@ -109,7 +109,7 @@ plan = {
     'ship': {
         'variety_slug': 'nimbu-mirchi-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['नींबू-मिर्ची', 'दादी', 'ताला'],
-        'key_heard_as': {'नींबू-मिर्ची': ['नीम्बू', 'नीम्बू-मिर्ची']},
+        'key_heard_as': {'नींबू': ['नीम्बू', 'नीम्बु'], 'नींबू-मिर्ची': ['नीम्बू', 'नीम्बू-मिर्ची']},
         'variety': {'subgenre': 'household charm horror (nimbu-mirchi)', 'format': 'first-person storyteller, family', 'ending': 'quiet re-read: bite marks on my pillow'},
         'twist_t': '@FEEDING',
         'cover_no_twist': 'Frame 1: the society notice board banning the charm beside a clean door with an empty nail. No Dadi, no woman, no fridge.',

@@ -146,7 +146,7 @@ export default function spec(tl) {
         composeLayers(ctx, [
           { z: 2.4, blur: 8, draw: (x) => { x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#f4ead8'], [1, '#d8c8ac']]); x.fillRect(-300, -300, W + 600, H + 600); x.fillStyle = '#b8a888'; x.fillRect(-300, 1560, W + 600, 700); } },
           { z: 1.3, draw: (x) => door(x, 800, 1060, 0.9, { mark: true }) },
-          { z: 1, draw: (x) => board(x, 400, 600, 1.25) },
+          { z: 1, draw: (x) => board(x, 400, 690, 1.25) }, /* Dec 16: down 90 px so the cover's board text sits inside the y 420-1500 safe zone */
         ], cam(env, 1.0, 1.1, 0, 30, 0, -30), env.t);
         sun(ctx, env, 1000);
       },
@@ -257,7 +257,7 @@ export default function spec(tl) {
           { z: 1.4, draw: (x) => fridge(x, 830, 860, 0.8, { lock: true, tug, t: env.t }) },
           { z: 1, draw: (x) => { rrect(x, 60, 1360, 960, 240, 30); fillStroke(x, '#3a3a44', OUT, 6); // the bed
             if (lie < 1) { x.save(); x.globalAlpha = 1 - lie; drawCharacter(x, dadi({ mouth: 'frown', brows: 'worried', eyes: { lids: 0.5 } }), 640, 820, 1.05); x.restore(); }
-            if (lie > 0) { x.save(); x.globalAlpha = lie; x.translate(380, 1340); x.rotate(-Math.PI / 2); x.scale(1.3, 1.3); drawHead(x, dadi({ mouth: mo > 0.2 ? 'open' : 'neutral', mouthOpen: 0.3 + 0.6 * mo, eyes: { lids: 0.7 } })); x.restore(); } } },
+            if (lie > 0) { x.save(); x.globalAlpha = lie; x.translate(380, 1340 + Math.sin(env.t * 2.2) * 6); x.rotate(-Math.PI / 2 + Math.sin(env.t * 1.3) * 0.015); x.scale(1.3, 1.3); drawHead(x, dadi({ mouth: mo > 0.2 ? 'open' : 'neutral', mouthOpen: 0.3 + 0.6 * mo + 0.06 * Math.sin(env.t * 2.2), eyes: { lids: 0.7 } })); x.restore(); } } },
         ], cam(env, 1.0, 1.06, 0, 0, 0, 0), env.t);
         const s = Math.floor(14 + (env.t - st('l28')));
         nv(ctx, env, `03:00:${String(Math.max(14, s) % 60).padStart(2, '0')}`);
