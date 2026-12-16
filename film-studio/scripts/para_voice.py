@@ -73,6 +73,10 @@ def set_heard_as(G, spec):
 def line_score(G, text, heard, kws):
     sw = [w for w in re.split(r'[\s\-]+', text) if G.wn(w)]; m = G.align(sw, heard)
     score = sum(r for _, r in m.values()) / max(1, len(sw))
+    # A doubled reading ("मम्मी तोड़ती थी, मम्मी तोड़ती थी") matches every script word and scored 1.00 (Dec 16 kaanch l46):
+    # extra heard words beyond one Whisper split now cost the score, so the take goes to retake.txt.
+    hw = [h for h in heard if G.wn(h[0])]
+    if len(hw) > len(sw) + 1: score *= (len(sw) + 1) / len(hw)
     kmiss = [w for k, w in enumerate(sw) for kw in kws if G.wn(kw) and G.wn(kw) in G.wn(w)
              and (k not in m or m[k][1] < 0.8) and not G.heard_as(kw, heard[m[k][0]][0] if k in m else '')]
     return score, kmiss, m, sw
