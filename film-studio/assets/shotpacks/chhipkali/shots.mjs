@@ -124,8 +124,9 @@ export default function spec(tl) {
         const t = env.t - st('l05'), r = smooth(t / 0.3), f = smooth((env.t - st('l06')) / 0.3);
         ctx.fillStyle = '#05060a'; ctx.fillRect(0, 0, W, H);
         ctx.save(); ctx.globalAlpha = r; ctx.fillStyle = linear(ctx, 0, 0, 0, H, [[0, '#123a2a'], [1, '#06140e']]); ctx.fillRect(0, 0, W, H / 2 - 8);
-        lizard(ctx, 540, 520, 1.5, 0, env.t, { glow: true }); glow(ctx, 540, 520, 320, '120,255,170', 0.15);
-        ctx.font = `bold 66px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#9dffc4'; ctx.fillText('तुम्हारा रक्षक', 540, 860); ctx.restore();
+        lizard(ctx, 540, 400 + Math.sin(env.t * 2.2) * 6, 1.25, Math.sin(env.t * 1.3) * 0.04, env.t, { glow: true }); glow(ctx, 540, 400, 300, '120,255,170', 0.15 + 0.04 * Math.sin(env.t * 3)); // breathes, no frozen card
+        // label on a dark stroke so the lizard's tail never cuts through the letters (Dec 16: read as 'तुम्हाग')
+        ctx.font = `bold 66px ${FONT}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#06140e'; ctx.strokeText('तुम्हारा रक्षक', 540, 860); ctx.fillStyle = '#9dffc4'; ctx.fillText('तुम्हारा रक्षक', 540, 860); ctx.restore();
         ctx.save(); ctx.globalAlpha = f; ctx.fillStyle = linear(ctx, 0, H / 2, 0, H, [[0, '#3a0a0a'], [1, '#120404']]); ctx.fillRect(0, H / 2 + 8, W, H / 2);
         patch(ctx, 540, 1380, 1.5, 1, 0.6 + 0.2 * Math.sin(env.t * 2)); glow(ctx, 540, 1380, 320, '255,60,60', 0.12);
         ctx.font = `bold 62px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ff8a7a'; ctx.fillText('तुम्हारा सबसे बड़ा ख़ौफ़', 540, 1760); ctx.restore();

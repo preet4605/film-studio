@@ -75,6 +75,22 @@ def main():
     # only at the very end). Same measure as reel_gate: median pixel of the frame. Prints each night shot's median (mid frame)
     # and their overall median; the gate wants 40-55 overall and in each threat window. Day shots (light source naming
     # day/morning/sun/daylight) and black cards are skipped. Lower a shot's lutGam (0.6-0.7) to lift it, raise it toward 0.92 to darken.
+    # Dec 16: frozen-picture check right after the picture, with reel_gate's measure (10 fps, 270x480 grey, mean frame
+    # difference < 0.35 = still; max 1 s outside the plan's holds). Two reels lost a 15-minute gate run each to a still
+    # shot found only at the end (a clock card, a face under a sheet, a VS card). Give such a shot a breath, a drift or a
+    # ticking hand, then re-render only that shot (render.mjs --only Sx).
+    if 'picture' not in skip and os.path.exists(pic_mp4):
+        import numpy as np
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', pic_mp4, '-vf', 'fps=10,scale=270:480,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+        F = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(np.int16); d = np.abs(np.diff(F, axis=0)).reshape(len(F) - 1, -1).mean(1)
+        H = [(A(str(h[0]).lstrip('@')), A(str(h[1]).lstrip('@'))) for h in (plan.get('ship', {}).get('reel_gate', {}) or {}).get('holds', [])] if isinstance(plan.get('ship', {}).get('reel_gate', {}), dict) else []
+        stills, run_ = [], 0
+        for i, v in enumerate(d):
+            t = (i + 1) / 10; run_ = run_ + 1 if v < 0.35 and not any(a <= t <= b for a, b in H) else 0
+            if run_ == 11: stills.append(round(t - 1.1, 1))
+        sh = json.load(open(os.path.join(build, 'spec.json')))['shots']
+        name = lambda t: [x['id'] for x in sh if x['t0'] <= t][-1]
+        print('still check: ' + ('no frozen picture over 1 s' if not stills else 'FROZEN over 1 s at ' + ', '.join(f'{t} s ({name(t)})' for t in stills) + ' -> give those shots motion, then render.mjs --only them'), flush=True)
     if 'picture' not in skip and plan.get('light') == 'night' and os.path.exists(pic_mp4):
         import numpy as np
         sh_ = pic['shots']; starts = [float(x['start']) for x in sh_] + [tl['duration_s']]; meds = []

@@ -208,7 +208,7 @@ export default function spec(tl) {
           // the sheet over the face, lit at its edge by the window
           x.fillStyle = linear(x, 0, 0, 1080, 0, [[0, '#2a3458'], [1, '#5a6a9a']]); x.beginPath(); x.moveTo(-200, -200); x.lineTo(1300, -200); x.lineTo(1300, 2200); x.lineTo(-200, 2200); x.fill();
           // the face under the sheet (tented)
-          const s = lerp(2.0, 3.0, near);
+          const s = lerp(2.0, 3.0, near) + Math.sin(env.t * 2.4) * 0.06; // it breathes against the sheet (no frozen frame)
           x.save(); x.translate(540, 900); x.scale(s, s);
           ellipse(x, 0, 0, 130, 160); x.fillStyle = 'rgba(120,130,150,0.55)'; x.fill();
           ellipse(x, -48, -20, 30, 18); x.fillStyle = 'rgba(10,12,20,0.85)'; x.fill(); ellipse(x, 48, -20, 30, 18); x.fill();
@@ -230,7 +230,7 @@ export default function spec(tl) {
           composeLayers(ctx, [{ z: 1.4, ...room() }, { z: 1, draw: (x) => {
             rrect(x, 80, 1220, 920, 120, 20); fillStroke(x, '#7a80a8', OUT, 5); rrect(x, 100, 1160, 220, 70, 30); fillStroke(x, '#c8cce0', OUT, 5);
             x.save(); x.translate(230, 1130); x.rotate(-1.35); x.scale(0.62, 0.62); drawHead(x, chhotu()); x.restore();
-            x.beginPath(); x.moveTo(330, 1230); x.quadraticCurveTo(500, 1150, 980, 1200); x.lineTo(980, 1300); x.lineTo(330, 1300); x.closePath(); fillStroke(x, '#7a3a5a', OUT, 6);
+            x.beginPath(); x.moveTo(330, 1230); x.quadraticCurveTo(500, 1150 + Math.sin(env.t * 1.8) * 10, 980, 1200); // slow sleep breath x.lineTo(980, 1300); x.lineTo(330, 1300); x.closePath(); fillStroke(x, '#7a3a5a', OUT, 6);
           } }], cam(env, 1.3, 1.45, -120, -160, 220, 240), env.t);
           moon(ctx, env);
         } else {
@@ -247,7 +247,7 @@ export default function spec(tl) {
         const clock = env.t < st('l23'), shake = env.t >= st('l23') && env.t < st('l24') ? Math.sin(env.t * 30) * 10 : 0;
         const open = smooth((env.t - st('l24')) / 0.4), arm = smooth((env.t - st('l26')) / 0.8), grip = smooth((env.t - word('l27', 2)) / 0.5);
         if (clock) {
-          composeLayers(ctx, [{ z: 1, draw: (x) => { x.fillStyle = '#1a2240'; x.fillRect(-300, -300, W + 600, H + 600); wallClock(x, 540, 820, 300, 3, 0); glow(x, 540, 820, 500, '160,190,255', 0.15); } }], cam(env, 1.0, 1.12), env.t);
+          composeLayers(ctx, [{ z: 1, draw: (x) => { x.fillStyle = '#1a2240'; x.fillRect(-300, -300, W + 600, H + 600); wallClock(x, 540, 820, 300, 3, 0, { seconds: (env.t * 1) % 60 }); glow(x, 540, 820, 500, '160,190,255', 0.15 + 0.06 * Math.sin(env.t * 3)); } }], cam(env, 1.0, 1.12), env.t);
           hud(ctx, ['3:00 AM', 'CHHOTU: SAANS 0'], 300, 1420, 1, 1);
         } else {
           composeLayers(ctx, [{ z: 1, draw: (x) => {

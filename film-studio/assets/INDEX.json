@@ -4712,6 +4712,45 @@
    "thumb": "assets/scene/nimbu-mirchi-v1-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
+  },
+  {
+   "name": "neend-ka-jhatka-v1-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "night",
+    "original",
+    "neend-ka-jhatka-v1"
+   ],
+   "from": "neend-ka-jhatka-v1",
+   "path": "assets/scene/neend-ka-jhatka-v1-kit",
+   "thumb": "assets/scene/neend-ka-jhatka-v1-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
+  },
+  {
+   "name": "neend-ka-jhatka",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "night",
+    "bedroom",
+    "moonlight",
+    "bed",
+    "hypnic jerk",
+    "ecg",
+    "thermal scan",
+    "mattress body",
+    "sheet face",
+    "chhotu",
+    "house plan",
+    "plan engine"
+   ],
+   "from": "neend-ka-jhatka-v1",
+   "path": "assets/shotpacks/neend-ka-jhatka/index.mjs",
+   "thumb": "assets/shotpacks/neend-ka-jhatka/thumb.jpg",
+   "variants": [],
+   "notes": "Drawn shots from Neend ka jhatka by id: moonlit bedroom with you asleep and an ECG strip that marks each jolt, thermal mattress scan with a cold body under you, a grey face pressing through the sheet, Chhotu asleep on a floor mattress, thermal of the cold body inside Chhotu, house plan with jolt counts, your outline sinking through the bed. Night grade lutGam 0.78 (scan shots 0.55-0.63)."
   }
  ]
 }

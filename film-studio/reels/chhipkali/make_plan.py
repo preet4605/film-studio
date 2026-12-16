@@ -66,6 +66,7 @@ sound = {
         ev('@VS', 'slam', -12, note='VS card slams in'),
         ev('@FACE-0.1', 'creature_breath', -16, 1.4, note='the damp face breathes'),
         ev('@PULL', 'sheet_drag', -14, 1.2, note='the pillow corner sinks into the wall'),
+        ev('@PULL+0.03', 'thud', -16, 0.25, note='earshot: the pull lands with no onset'),
         ev('@l13.start', 'scrape', -18, 1.0, note='fingers press out against the paint'),
         ev('@l16.start', 'chirp', -22),
         ev('@SPRAY', 'brush', -12, 1.4, note='the repellent spray hiss'),
@@ -106,7 +107,7 @@ plan = {
     'voice': {'file': '/root/work/chhipkali/voice/voice.wav', 'note': 'Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
-    'cover': {'at': 0.9, 'y': 560, 'lines': ['छिपकली को', '*भगाना मत*']},
+    'cover': {'at': 0.9, 'y': 1040, 'lines': ['छिपकली को', '*भगाना मत*']},
     'ship': {
         'variety_slug': 'chhipkali-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['छिपकली', 'दीवार', 'पूँछ'],

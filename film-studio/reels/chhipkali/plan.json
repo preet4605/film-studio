@@ -1055,6 +1055,15 @@
     "note": "the pillow corner sinks into the wall"
    },
    {
+    "at": "@PULL+0.03",
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ],
+    "note": "earshot: the pull lands with no onset"
+   },
+   {
     "at": "@l13.start",
     "fn": "scrape",
     "rel": -18,
@@ -1371,7 +1380,7 @@
  },
  "cover": {
   "at": 0.9,
-  "y": 560,
+  "y": 1040,
   "lines": [
    "छिपकली को",
    "*भगाना मत*"
