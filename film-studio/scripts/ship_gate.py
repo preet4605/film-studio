@@ -325,7 +325,7 @@ def check_reel_gate(c, P, dur, stage='full'):
     if stage == 'sound': return
     d, mv = parallax(video)
     if stage == 'picture':
-        res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'{100 * d / max(1, mv):.0f}% of moving frame pairs (need >= 40%)'); per_shot(c, P, video)
+        res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'{100 * d / max(1, mv):.0f}% of moving frame pairs (need >= 40%)'); per_shot(c, P, video); check_chars(c, P)
         check_sharp(c, P, video, os.path.join(os.path.dirname(P(c['timeline'])), '.gate')); return
     res('4 picture', mv and d / mv >= 0.4, 'fake-3D parallax', f'depth motion (top and bottom of frame move differently) in {d}/{mv} moving frame pairs = {100 * d / max(1, mv):.0f}% (need >= 40%)')
     ll = c.get('listen_log'); ok = ll and os.path.exists(P(ll)) and os.path.getmtime(P(ll)) >= os.path.getmtime(P(c['video'])) - 60
@@ -362,15 +362,41 @@ def per_shot(c, P, video):
     rg = c.get('reel_gate', []); thr = []
     for i, x in enumerate(rg):
         if x == '--threat': thr = [tuple(map(float, w.split('-'))) for w in rg[i + 1].split(',') if w]
-    lo, hi = 40, 55; bad = []; rows = []
+    lo, hi = 40, 55; bad = []; rows = []; bright = []; horror = c.get('genre', 'horror') == 'horror'; ex = c.get('luma_exempt', {})
     for i, s in enumerate(S['shots']):
         a_, b_ = int(ts[i] * 10), max(int(ts[i] * 10) + 1, int(ts[i + 1] * 10)); mm, bb = float(np.median(med[a_:b_])), float(np.median(blk[a_:b_]))
         hot = any(w0 < ts[i + 1] and w1 > ts[i] for w0, w1 in thr)
-        if hot and c.get('light') == 'night' and not (lo <= mm <= hi + 4 and bb <= 25): bad.append(s['id'])
+        if hot and (c.get('light') == 'night' or horror) and not (lo <= mm <= hi + 4 and bb <= 25): bad.append(s['id'])
+        # Love, Dec 16: "if video is horror then use dark not light". Every horror shot, threat or not, lands at median <= 60
+        # (Neend ka jhatka's shots that read right: 26-58). Over it = a room lit like daytime. luma_exempt {Sx: reason} for a flash.
+        if horror and mm > 60 and s['id'] not in ex and 'black' not in str((s.get('light') or {}).get('source', '')).lower(): bright.append(f"{s['id']} {mm:.0f}")
         rows.append(f"{s['id']} {mm:.0f}/{bb:.0f}%" + ('*' if hot else ''))
     R.append(('4 picture', 'NOTE', 'per shot luma/black (* = threat)', ', '.join(rows)))
     res('4 picture', not bad, 'threat shots seen (per shot)', 'all threat shots inside luma 40-59, black <= 25%' if not bad else
         f'fix light on {bad}, then re-render only those: node engine/plan/render.mjs <build> --only {",".join(bad)}')
+    if horror: res('4 picture', not bright, 'horror is dark (every shot <= 60)', 'every shot at median luma <= 60' if not bright else
+        f'too bright for horror: {", ".join(bright)}. Darken their light presets, re-render only those: render.mjs <build> --only {",".join(b.split()[0] for b in bright)}')
+
+def check_chars(c, P):
+    # Love, Dec 16: "many places characters body is Missing". render.mjs --chars draws 3 frames per shot with kit/chars.mjs
+    # logging lone heads, lone hands (no arm), bodies ending mid-frame and people vanishing mid-shot; flags in shots the plan's
+    # crops declares are allowed. Then the builder looks at chars_sheet.png and writes characters.md (next to the sheet, or
+    # c['characters_review']): one line per shot with people saying what is seen whole. It must be newer than the sheet.
+    build = os.path.dirname(P(c['timeline']))
+    if not os.path.exists(os.path.join(build, 'spec.json')): return res('4 picture', False, 'characters whole', f'no spec.json in {build}')
+    p = sh('node', os.path.join(ROOT, 'engine', 'plan', 'render.mjs'), build, '--chars', cwd=ROOT)
+    try: J = json.load(open(os.path.join(build, 'chars.json')))
+    except Exception: return res('4 picture', False, 'characters whole', (p.stdout + p.stderr)[-300:])
+    und = [r for r in J['shots'] if r['flags'] and not r['declared']]; dec = [r['id'] for r in J['shots'] if r['flags'] and r['declared']]
+    res('4 picture', not und, 'characters whole (no floating heads/hands)', ('every person whole' + (f'; declared crops {dec}' if dec else '')) if not und else
+        '; '.join(f"{r['id']}: {r['flags'][0]}" for r in und[:5]) + ' -> draw them whole (drawCharacter with legs / drawArm / drawSleeper) or declare the crop in plan crops, re-render only those shots')
+    sheet = os.path.join(build, 'chars_sheet.png'); rv = P(c.get('characters_review') or os.path.join(build, 'characters.md'))
+    need = [r['id'] for r in J['shots'] if r['people']]
+    txt = open(rv, encoding='utf-8').read() if os.path.exists(rv) else ''
+    miss = [i for i in need if not re.search(rf'\b{re.escape(i)}\b', txt)]
+    fresh = bool(txt) and os.path.getmtime(rv) >= os.path.getmtime(sheet) - 5
+    res('8 review', fresh and not miss, 'character sheet looked at', f'{rv} lists all {len(need)} shots with people' if fresh and not miss else
+        (f'write {rv} after looking at {sheet}: one line per shot with people' + (f'; missing {miss[:8]}' if miss else '') + ('' if fresh or not txt else '; it is older than the sheet')))
 
 def check_plan(c, P):
     # before rendering: every asset named exists with a thumb, every shot exists in the pack and names its light, cover timing
@@ -498,6 +524,7 @@ def main():
     dur = check_voice_sync(c, P, a, work)
     check_reel_gate(c, P, dur)
     check_sharp(c, P, P(c['video']), work)
+    per_shot(c, P, P(c['video'])); check_chars(c, P)
     check_cover(c, P, dur)
     posting = check_caption(c, P)
     check_review(c, P)

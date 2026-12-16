@@ -14,6 +14,22 @@ export function autoBlink(t, s) { const every = 3.1 + (s % 1.7); const ph = (t +
 const OUT = '#2a1810';
 const LW = 5;
 
+// ---- whole bodies (Love, Dec 16: "many places characters body is Missing") ----
+// Every reel up to Dec 16 built shots from a lone drawHead (a face on a pillow or a slab), a lone drawHand (a mitten with no
+// arm) or a drawCharacter whose torso stopped at local y 720, mid-frame, because drawBody had no legs. Now: drawBody draws
+// legs and feet (c.legs === false to leave them off), drawArm draws a sleeve from a shoulder or the frame edge to the hand,
+// drawSleeper draws a body under a blanket. While globalThis.__charAudit is an array (render.mjs --chars), every lone head,
+// lone hand and body that ends mid-frame is logged with its place on the canvas; the ship gate fails the ones the plan's
+// `crops` doesn't declare.
+let WHOLE = 0;
+export function charAudit(ctx, kind, c, lx = 0, ly = 0, extra = {}) {
+  const A = globalThis.__charAudit; if (!Array.isArray(A)) return;
+  const m = ctx.getTransform(); const X = m.a * lx + m.c * ly + m.e, Y = m.b * lx + m.d * ly + m.f;
+  const W = (ctx.canvas && ctx.canvas.width) || 1080, H = (ctx.canvas && ctx.canvas.height) || 1920;
+  const who = c ? (c.name || c.role || [c.hair, c.clothes, c.skin, c.type].filter(Boolean).join('/') || 'person') : '';
+  A.push({ kind, who, x: Math.round(X), y: Math.round(Y), s: +Math.hypot(m.a, m.b).toFixed(3), W, H, inFrame: X > -40 && X < W + 40 && Y > -40 && Y < H + 40, ...extra });
+}
+
 export const SKIN = { brown: '#c48a5a', light: '#d9a477', old: '#c99a72', pale: '#b9b3ad', dead: '#a9a39a' };
 
 export function eye(ctx, x, y, e, side) {
@@ -138,6 +154,7 @@ export function hairFront(ctx, c) {
 }
 
 export function drawHead(ctx, c) {
+  if (!WHOLE && !c.__inLife) charAudit(ctx, 'lone-head', c);
   const lf = lifeOf(c);
   if (lf && !c.__inLife) {
     const { a, t, hit, s } = lf;
@@ -261,6 +278,8 @@ export function drawBody(ctx, c) {
     fillStroke(ctx, c.sleeve || col, OUT, LW);
     ellipse(ctx, sd * 145, 548, 30, 34); fillStroke(ctx, skin, OUT, LW);
   }
+  // legs and feet (drawn before the torso so the kurta hem covers the top); c.legs === false leaves them off
+  if (c.legs !== false && c.type !== 'barber_cloth') drawLegs(ctx, c, col, skin);
   // torso
   ctx.beginPath(); ctx.moveTo(-50, 140); ctx.quadraticCurveTo(-120, 150, -128, 230); ctx.lineTo(-135, 720); ctx.lineTo(135, 720); ctx.lineTo(128, 230); ctx.quadraticCurveTo(120, 150, 50, 140); ctx.closePath();
   fillStroke(ctx, col, OUT, LW);
@@ -285,10 +304,62 @@ export function drawBody(ctx, c) {
   }
 }
 
+function drawLegs(ctx, c, col, skin) {
+  const pants = c.pants || (c.type === 'saree' ? col : '#3b3a52'), foot = c.feet || skin;
+  if (c.type === 'saree' || c.skirt) { // one long skirt to the ankles, feet under the hem
+    for (const sd of [-1, 1]) { ellipse(ctx, sd * 48, 1158, 52, 24); fillStroke(ctx, foot, OUT, LW); }
+    ctx.beginPath(); ctx.moveTo(-132, 640); ctx.lineTo(-165, 1140); ctx.quadraticCurveTo(0, 1165, 165, 1140); ctx.lineTo(132, 640); ctx.closePath(); fillStroke(ctx, c.skirt || pants, OUT, LW);
+    ctx.beginPath(); ctx.moveTo(-163, 1112); ctx.quadraticCurveTo(0, 1137, 163, 1112); ctx.lineWidth = 12; ctx.strokeStyle = c.border || '#e0b040'; ctx.stroke();
+    return;
+  }
+  for (const sd of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(sd * 8, 690); ctx.lineTo(sd * 128, 690); ctx.lineTo(sd * 112, 1130); ctx.lineTo(sd * 30, 1130); ctx.closePath(); fillStroke(ctx, pants, OUT, LW);
+    ellipse(ctx, sd * 76, 1150, 58, 26); fillStroke(ctx, foot, OUT, LW);
+    ctx.beginPath(); ctx.moveTo(sd * 30, 1146); ctx.lineTo(sd * 122, 1146); ctx.lineWidth = 7; ctx.strokeStyle = c.chappal || '#5a3a22'; ctx.stroke();
+  }
+}
+
+// An arm from a shoulder (or a point off the frame edge) to the hand: use this instead of a lone drawHand. w = sleeve width at
+// the shoulder in canvas px; the hand is sized to the sleeve and turned to point along the arm.
+export function drawArm(ctx, x0, y0, x1, y1, w = 70, { sleeve = '#d8a32a', skin = SKIN.brown, pose = 'open', item = null, bend = 0 } = {}) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  const mx = (x0 + x1) / 2 + nx * bend * L, my = (y0 + y1) / 2 + ny * bend * L, we = w * 0.42;
+  charAudit(ctx, 'arm', null, x1, y1, { from: [Math.round(x0), Math.round(y0)] });
+  ctx.beginPath(); ctx.moveTo(x0 + nx * w / 2, y0 + ny * w / 2); ctx.quadraticCurveTo(mx + nx * w * 0.45, my + ny * w * 0.45, x1 + nx * we, y1 + ny * we);
+  ctx.lineTo(x1 - nx * we, y1 - ny * we); ctx.quadraticCurveTo(mx - nx * w * 0.45, my - ny * w * 0.45, x0 - nx * w / 2, y0 - ny * w / 2); ctx.closePath(); fillStroke(ctx, sleeve, OUT, LW);
+  WHOLE++; try { drawHand(ctx, x1 + dx / L * w * 0.25, y1 + dy / L * w * 0.25, w / 110, { skin, pose, item, rot: Math.atan2(dy, dx) + Math.PI / 2 }); } finally { WHOLE--; }
+}
+
+// Someone asleep or lying in bed, seen from above: head at (x, y), the body under a blanket running down from it (rot turns the
+// whole person, e.g. Math.PI / 2 to lie across the frame). opts.armOut lays one sleeved arm over the blanket.
+export function drawSleeper(ctx, c, x, y, scale = 1, { blanket = '#5b4f7a', len = 1050, rot = 0, armOut = false } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+  charAudit(ctx, 'sleeper', c, 0, 0);
+  const lf = lifeOf(c); const br = lf ? Math.sin(lf.t * 1.75 + lf.s) * lf.a : 0;
+  rrect(ctx, -150, 60, 300, 140, 60); fillStroke(ctx, c.clothes || '#d8a32a', OUT, LW); // shoulders
+  ctx.beginPath(); ctx.moveTo(-215, 150); ctx.quadraticCurveTo(-245 - 6 * br, len * 0.55, -170, len); ctx.quadraticCurveTo(-60, len + 70, 0, len + 30);
+  ctx.quadraticCurveTo(60, len + 70, 170, len); ctx.quadraticCurveTo(245 + 6 * br, len * 0.55, 215, 150); ctx.closePath(); fillStroke(ctx, blanket, OUT, LW);
+  ctx.save(); ctx.clip(); ctx.fillStyle = linear(ctx, -240, 0, 240, 0, [[0, 'rgba(255,240,220,0.10)'], [1, 'rgba(0,0,0,0.32)']]); ctx.fillRect(-260, 140, 520, len + 120);
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.22)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-150 + i * 120, 260 + i * 40); ctx.quadraticCurveTo(-90 + i * 110, len * 0.6, -120 + i * 120, len - 40); ctx.stroke(); }
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-210, 175); ctx.quadraticCurveTo(0, 215, 210, 175); ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.stroke(); // folded hem
+  WHOLE++;
+  try {
+    if (armOut) drawArm(ctx, 150, 150, 120, 520, 70, { sleeve: c.sleeve || c.clothes || '#d8a32a', skin: c.skin || SKIN.brown, pose: 'fist', bend: 0.08 });
+    ctx.save(); ctx.translate(c.headX || 0, c.headY || 0); ctx.rotate(c.headRot || 0); drawHead(ctx, c); ctx.restore();
+  } finally { WHOLE--; }
+  ctx.restore();
+}
+
 export function drawCharacter(ctx, c, x, y, scale = 1, opts = {}) {
   ctx.save();
   ctx.translate(x, y); ctx.scale(scale, scale);
   if (opts.rot) ctx.rotate(opts.rot);
+  if (opts.headOnly) charAudit(ctx, 'lone-head', c);
+  else if (c.legs === false) { const m = ctx.getTransform(), H = (ctx.canvas && ctx.canvas.height) || 1920, Y = m.b * 0 + m.d * 720 + m.f; if (Y < H - 30) charAudit(ctx, 'body-ends-mid-frame', c, 0, 720); else charAudit(ctx, 'character', c); }
+  else { const m = ctx.getTransform(), H = (ctx.canvas && ctx.canvas.height) || 1920, Y = m.d * 1170 + m.f; charAudit(ctx, 'character', c, 0, 0, { feetY: Math.round(Y), feetInFrame: Y < H }); }
+  WHOLE++;
+  try {
   const lf = lifeOf(c);
   const br = lf ? Math.sin(lf.t * 1.75 + lf.s) * lf.a : 0;
   if (!opts.headOnly) { ctx.save(); ctx.translate(0, 720); ctx.scale(1 + 0.006 * br, 1 + 0.014 * br); ctx.translate(0, -720); drawBody(ctx, c); ctx.restore(); }
@@ -296,11 +367,13 @@ export function drawCharacter(ctx, c, x, y, scale = 1, opts = {}) {
   ctx.translate(c.headX || 0, (c.headY || 0) - 6 * br); ctx.rotate(c.headRot || 0);
   drawHead(ctx, c);
   ctx.restore();
+  } finally { WHOLE--; }
   ctx.restore();
 }
 
 // Hand (mitten with fingers), pointing up/forward
 export function drawHand(ctx, x, y, s, { skin = SKIN.brown, rot = 0, pose = 'open', item = null } = {}) {
+  if (!WHOLE) charAudit(ctx, 'lone-hand', null, x, y);
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
   rrect(ctx, -46, -20, 92, 90, 34); fillStroke(ctx, skin, OUT, LW);
   if (pose === 'open') { for (let i = 0; i < 4; i++) { rrect(ctx, -44 + i * 23, -86, 21, 80, 10); fillStroke(ctx, skin, OUT, 4); } }

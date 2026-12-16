@@ -58,10 +58,21 @@ def main():
     for s in pic['shots']:
         st = s['start']; t0 = 0.0 if st == 0 else st - s.get('lead', 0.12)
         shots.append({'id': s['id'], 't0': round(t0, 4), 'light': s['light'], 'override': s.get('override', {})})
+    # Love, Dec 16: "if video is horror then use dark not light" (after the DAY-slot reels came out lit like daytime, luma 130-218,
+    # with night scenes drawn bright). Every reel of this skill is horror unless the plan says genre: 'not-horror'. A horror reel
+    # is graded dark in every shot whatever its posting slot: the DAY slot changes the story type, never the light. An ungraded
+    # shot ({'skip': True}, the old DAY preset) stops the build here, before a render is spent on it.
+    horror = plan.get('genre', 'horror') == 'horror'
+    if horror:
+        if plan.get('light') != 'night': print(f"horror is dark: plan light {plan.get('light')!r} -> 'night' (genre horror)", flush=True); plan['light'] = 'night'
+        ungraded = [s['id'] for s in pic['shots'] if isinstance(s.get('light'), dict) and s['light'].get('skip')]
+        if ungraded: sys.exit(f"STOP horror is dark: {', '.join(ungraded)} have no grade (light preset skip: True, the old DAY look). Give each a night preset "
+                              f"(moonlight/tube/phone/lamp source, lutGam ~0.66-0.8) so it lands at median luma 40-55, max 60 per shot.")
     spec = {'shotpack': pic['shotpack'], 'params': pic.get('params', {}), 'times': T, 'duration': tl['duration_s'], 'fps': plan.get('fps', 30),
             'shots': shots, 'hits': pic.get('hits', []), 'no_captions': pic.get('no_captions', []), 'keywords': pic.get('keywords', {}),
             'cap_y': pic.get('cap_y', 1260), 'fade_in': pic.get('fade_in', 0.25), 'fade_out': pic.get('fade_out', False),
-            'voice_file': P(plan['voice']['file']), 'sound': snd}
+            'voice_file': P(plan['voice']['file']), 'sound': snd,
+            'crops': plan.get('crops', {})}  # {shot id: why a lone head/hand or a body cut by the frame is on purpose}; read by render.mjs --chars
     json.dump(spec, open(os.path.join(build, 'spec.json'), 'w'), ensure_ascii=False, indent=1)
     # script.txt for the gate: id | speaker | delivery marks | text (marks are the script's own direction, e.g. "(low, slow)")
     with open(os.path.join(build, 'script.txt'), 'w', encoding='utf-8') as f:
@@ -70,6 +81,15 @@ def main():
 
     slug = plan['slug']; video = os.path.join(out_dir, f'{slug}.mp4'); pic_mp4 = os.path.join(build, 'picture.mp4')
     node = os.environ.get('NODE', 'node'); env = dict(os.environ, NODE_PATH=os.environ.get('NODE_PATH', '/root/work/node_modules'))
+    # Dec 16 (Love: "many places characters body is Missing"): the whole-character audit runs before the picture is rendered
+    # (it draws 3 frames a shot, ~1 min, so a floating head is fixed before a 10-minute render). It stops the build on any lone
+    # head, lone hand, body ending mid-frame or person vanishing mid-shot that the plan's `crops` doesn't declare. Look at
+    # chars_sheet.png either way and write characters.md (one line per shot with people); the ship gate wants both.
+    if 'chars' not in skip and 'picture' not in skip:
+        t0c = time.time(); r = subprocess.run([node, os.path.join(HERE, 'render.mjs'), build, '--chars'], env=env, capture_output=True, text=True); STAGES['chars'] = round(time.time() - t0c, 1)
+        print(r.stdout.strip()[-3000:], flush=True)
+        if r.returncode: sys.exit('STOP characters not whole: draw them whole (drawCharacter with legs, drawArm, drawSleeper in kit/chars.mjs) or declare '
+                                  'the crop in plan crops {Sx: reason}; then look at build/chars_sheet.png. ' + (r.stderr.strip()[-500:] if r.returncode != 1 else ''))
     if 'picture' not in skip: run('picture', [node, os.path.join(HERE, 'render.mjs'), build, '--workers', workers], env=env)
     # Dec 16: night luma check right after the picture, before sound and the 7-minute gate (a grade that missed used to show up
     # only at the very end). Same measure as reel_gate: median pixel of the frame. Prints each night shot's median (mid frame)
@@ -91,17 +111,25 @@ def main():
         sh = json.load(open(os.path.join(build, 'spec.json')))['shots']
         name = lambda t: [x['id'] for x in sh if x['t0'] <= t][-1]
         print('still check: ' + ('no frozen picture over 1 s' if not stills else 'FROZEN over 1 s at ' + ', '.join(f'{t} s ({name(t)})' for t in stills) + ' -> give those shots motion, then render.mjs --only them'), flush=True)
+    # Horror (Dec 16): every shot is checked, day/morning/sun sources included (they used to be skipped, so night scenes inside
+    # DAY-slot reels went out at luma 150-197). Ceiling 60 per shot (mid frame), from Neend ka jhatka's shots that read right
+    # (26-58); the overall median stays 40-55. Over the ceiling stops the build before sound. plan luma_exempt {Sx: reason} for
+    # a deliberate flash (lightning, a phone screen filling the frame).
     if 'picture' not in skip and plan.get('light') == 'night' and os.path.exists(pic_mp4):
         import numpy as np
-        sh_ = pic['shots']; starts = [float(x['start']) for x in sh_] + [tl['duration_s']]; meds = []
+        sh_ = pic['shots']; starts = [float(x['start']) for x in sh_] + [tl['duration_s']]; meds = []; ex = plan.get('luma_exempt', {})
         for i, x in enumerate(sh_):
-            if re.search(r'\b(day|daylight|morning|sun|black)\b', str((x.get('light') or {}).get('source', '')).lower()): continue
+            if re.search(r'\b(black)\b' if horror else r'\b(day|daylight|morning|sun|black)\b', str((x.get('light') or {}).get('source', '')).lower()) or x['id'] in ex: continue
             r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{(starts[i] + starts[i + 1]) / 2:.2f}', '-i', pic_mp4, '-frames:v', '1', '-vf', 'scale=270:480,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
             if r.stdout: meds.append((x['id'], float(np.median(np.frombuffer(r.stdout, np.uint8)))))
         if meds:
             m = float(np.median([v for _, v in meds])); off = [f'{i} {v:.0f}' for i, v in meds if not 25 <= v <= 70]
             print(f"night luma check: night shots median {m:.0f} (gate 40-55){' WARN' if not 40 <= m <= 55 else ''}; per shot: " + ', '.join(f'{i} {v:.0f}' for i, v in meds)
                   + (f'; far off (outside 25-70): {", ".join(off)}' if off else ''), flush=True)
+            hot = [f'{i} {v:.0f}' for i, v in meds if v > 60]
+            if horror and (hot or not 40 <= m <= 55):
+                sys.exit(f"STOP horror is dark: {'too bright (over 60): ' + ', '.join(hot) + '; ' if hot else ''}shots median {m:.0f} (need 40-55). Darken those shots' presets, "
+                         f"then re-render only them: node engine/plan/render.mjs {build} --only {','.join(h.split()[0] for h in hot) or '<shots>'}, and run build.py again.")
     if 'sound' not in skip:
         run('sound', [sys.executable, os.path.join(HERE, 'sound.py'), build])
         M = plan.get('master', {})
@@ -160,6 +188,9 @@ def main():
         # gate said 'no listen log' and reel_gate missed GATES.md even when both were written. Make them absolute here.
         rg = [os.path.join(out_dir, x) if i and rg[i - 1] == '--gates' and not os.path.isabs(x) else x for i, x in enumerate(rg)]
         if sh.get('listen_log') and not os.path.isabs(sh['listen_log']): sh['listen_log'] = os.path.join(out_dir, sh['listen_log'])
+        if not horror: sh['reel_gate']['genre'] = plan.get('genre')
+        if horror: sh['reel_gate']['night'] = True  # Dec 16: horror is gated as night whatever the slot (the day branch wanted luma >= 110)
+        sh.setdefault('genre', 'horror' if horror else plan.get('genre')); sh.setdefault('luma_exempt', plan.get('luma_exempt', {}))
         ship = {'slug': sh.get('variety_slug', slug), 'kind': plan.get('kind', 'original'), 'light': plan['light'], 'video': video,
                 'script': os.path.join(build, 'script.txt'), 'timeline': os.path.join(build, 'timeline.json'), 'src_dir': base,
                 'reel_gate': rg + ['--hit-windows', ','.join(f"{h['at']:.2f}-{h['at'] + h['len']:.2f}" for h in spec['hits'])] * bool(spec['hits']) + ['--voice', spec['voice_file'], '--sfx', os.path.join(build, 'sfx.wav'), '--cover', cover, '--cover-t', f"{resolve(plan['cover'], A)['at']:.2f}"],

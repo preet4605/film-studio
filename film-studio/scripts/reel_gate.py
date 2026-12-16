@@ -83,6 +83,7 @@ def main():
     ap.add_argument('--setup-frac', type=float, default=0.25, help='cover frame must come from the first N of the reel (no twist)')
     ap.add_argument('--gates', help='GATES.md: every manual box must be [x] with a note')
     ap.add_argument('--only', choices=['picture'], help='stage gate: picture checks only (render before sound)')
+    ap.add_argument('--genre', default='horror', help="horror (default) is always gated dark: run it with --night (Love, Dec 16: 'if video is horror then use dark not light')")
     a = ap.parse_args()
 
     dur = probe_dur(a.video)
@@ -105,7 +106,9 @@ def main():
             share = sum(b - a_ for a_, b in spans(a.threat)) / dur * 100
             res(share >= 22, 'threat screen share', f'{share:.0f}% of runtime (need >= 22%, aim 25-30%)')
     else:
-        m = float(np.median(med)); res(m >= 110, 'day luma', f'median {m:.1f} (day reels read bright, >= 110)')
+        m = float(np.median(med))
+        if a.genre == 'horror': res(False, 'horror is dark', f'median {m:.1f}: a horror reel is gated with --night (40-55) whatever its posting slot (Love, Dec 16)')
+        else: res(m >= 110, 'day luma', f'median {m:.1f} (non-horror day reels read bright, >= 110)')
     d = np.abs(np.diff(F.astype(np.int16), axis=0)).reshape(len(F) - 1, -1).mean(1)
     holds = spans(a.holds); hw = spans(a.hit_windows)
     run = best = 0; best_t = 0

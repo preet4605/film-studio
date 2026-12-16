@@ -46,6 +46,51 @@ if (args.includes('--check')) {
   console.log(`${shots.length} shots from ${S.shotpack} draw, every one names its light`); process.exit(0);
 }
 
+// --chars: the whole-character audit (Love, Dec 16: "many places characters body is Missing"). Draws 3 frames of every shot
+// (15%, 50%, 85%) with globalThis.__charAudit on; kit/chars.mjs logs every lone head, lone hand (no arm), body that ends
+// mid-frame and every whole person. A person seen early in a shot but gone later in it, still inside the shot, = vanished.
+// Flags in a shot the plan lists under `crops` ({S4: 'why the crop is on purpose'}) count as declared. Writes chars.json and
+// chars_sheet.png (red rings on each flag) in the build; the builder must look at the sheet and write characters.md.
+if (args.includes('--chars')) {
+  const ends = [...shots.slice(1).map((s) => s.start), film.duration]; const crops = S.crops || {};
+  const tw = 240, th = 427, cols = 6, per = 3; const rowsN = Math.ceil(shots.length * per / cols);
+  const sheet = createCanvas(cols * tw, rowsN * th + 40); const sx = sheet.getContext('2d'); sx.fillStyle = '#000'; sx.fillRect(0, 0, sheet.width, sheet.height);
+  const c = createCanvas(1080, 1920); const x = c.getContext('2d'); const out = []; let k = 0;
+  const FLAG = { 'lone-head': 'head, no body', 'lone-hand': 'hand, no arm', 'body-ends-mid-frame': 'body ends mid-frame' };
+  for (const [i, s] of shots.entries()) {
+    const frames = [];
+    for (const f of [0.15, 0.5, 0.85]) {
+      const t = s.start + (ends[i] - s.start) * f; globalThis.__charAudit = [];
+      x.clearRect(0, 0, 1080, 1920); film.draw(x, t, c); const items = globalThis.__charAudit; globalThis.__charAudit = null;
+      const snap = snapshot(x); const gx = (k % cols) * tw, gy = Math.floor(k / cols) * th + 40; k++;
+      sx.drawImage(snap, gx, gy, tw, th);
+      for (const it of items) if (FLAG[it.kind] && it.inFrame) {
+        const px = gx + it.x * tw / (it.W || 1080), py = gy + it.y * th / (it.H || 1920);
+        sx.beginPath(); sx.arc(px, py, 16, 0, 7); sx.lineWidth = 3; sx.strokeStyle = crops[s.id] ? '#fc0' : '#f22'; sx.stroke();
+        sx.fillStyle = crops[s.id] ? '#fc0' : '#f22'; sx.font = 'bold 13px sans-serif'; sx.fillText(FLAG[it.kind], Math.min(px - 14, gx + tw - 130), py + 30);
+      }
+      sx.fillStyle = '#ff0'; sx.font = 'bold 18px sans-serif'; sx.fillText(`${s.id} ${t.toFixed(1)}s`, gx + 6, gy + 20);
+      frames.push({ t: +t.toFixed(2), items });
+    }
+    const flags = [];
+    frames.forEach((fr) => fr.items.forEach((it) => { if (FLAG[it.kind] && it.inFrame) flags.push(`${FLAG[it.kind]} at ${fr.t}s (${it.x},${it.y})${it.who ? ' ' + it.who : ''}`); }));
+    // vanished = in frame earlier in the shot, then not drawn at all later in it (walking out of frame is still drawn, so it is not flagged)
+    const drawn = (fr) => new Set(fr.items.filter((it) => it.who).map((it) => it.who)), inF = (fr) => new Set(fr.items.filter((it) => it.who && it.inFrame).map((it) => it.who));
+    const gone = new Set();
+    for (let a = 0; a < frames.length - 1; a++) for (const w of inF(frames[a])) if (!gone.has(w) && frames.slice(a + 1).some((fr) => !drawn(fr).has(w))) { gone.add(w); flags.push(`${w} seen at ${frames[a].t}s, not drawn later in the same shot (vanished)`); }
+    const people = new Set(frames.flatMap((fr) => fr.items.filter((it) => it.inFrame).map((it) => it.kind))).size > 0;
+    out.push({ id: s.id, people, flags: [...new Set(flags)], declared: crops[s.id] || null, frames });
+  }
+  const undeclared = out.filter((r) => r.flags.length && !r.declared);
+  sx.fillStyle = undeclared.length ? '#f44' : '#4f4'; sx.font = 'bold 24px sans-serif';
+  sx.fillText(`CHARACTERS: ${undeclared.length ? 'FIX ' + undeclared.map((r) => r.id).join(' ') : 'whole'}   (red = undeclared, yellow = plan crops)`, 10, 28);
+  fs.writeFileSync(path.join(build, 'chars.json'), JSON.stringify({ when: new Date().toISOString(), shots: out, undeclared: undeclared.map((r) => r.id) }, null, 1));
+  fs.writeFileSync(path.join(build, 'chars_sheet.png'), sheet.toBuffer('image/png'));
+  for (const r of out) if (r.flags.length) console.log(`${r.id}${r.declared ? ' (declared: ' + r.declared + ')' : ''}: ${r.flags.slice(0, 4).join('; ')}`);
+  console.log(`CHARACTERS: ${undeclared.length ? 'FAIL ' + undeclared.map((r) => r.id).join(',') : 'PASS'}  sheet ${path.join(build, 'chars_sheet.png')}`);
+  process.exit(undeclared.length ? 1 : 0);
+}
+
 if (opt('--stills')) {
   const ts = opt('--stills').split(',').map(Number);
   const out = opt('--sheet', path.join(build, 'stills.png'));
