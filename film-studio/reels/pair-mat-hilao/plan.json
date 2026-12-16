@@ -1,0 +1,1294 @@
+{
+ "slug": "pair-mat-hilao-v1",
+ "title": "पैर मत हिलाओ (first build)",
+ "kind": "original",
+ "light": "day",
+ "fps": 30,
+ "build_dir": "/root/work/pair-mat-hilao/build",
+ "out_dir": "/mnt/project-files/films/originals/pair-mat-hilao/v1",
+ "voice": {
+  "file": "/root/work/pair-mat-hilao/voice/voice.wav",
+  "note": "Speechify kathan narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "अगर बैठे-बैठे तुम्हारा पैर हिलता है...",
+   "captions": [
+    {
+     "dev": "अगर बैठे-बैठे तुम्हारा पैर हिलता है...",
+     "roman": "अगर बैठे-बैठे तुम्हारा पैर हिलता है..."
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तो उसे अचानक मत रोकना।",
+   "captions": [
+    {
+     "dev": "तो उसे अचानक मत रोकना।",
+     "roman": "तो उसे अचानक मत रोकना।"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "ये बेचैनी नहीं है।",
+   "captions": [
+    {
+     "dev": "ये बेचैनी नहीं है।",
+     "roman": "ये बेचैनी नहीं है।"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "बस ये तीन नियम याद रखना।",
+   "captions": [
+    {
+     "dev": "बस ये तीन नियम याद रखना।",
+     "roman": "बस ये तीन नियम याद रखना।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तीसरा नियम उस दिन के लिए है...",
+   "captions": [
+    {
+     "dev": "तीसरा नियम उस दिन",
+     "roman": "तीसरा नियम उस दिन"
+    },
+    {
+     "dev": "के लिए है...",
+     "roman": "के लिए है..."
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "जब पैर अपने आप हिलने लगे।",
+   "captions": [
+    {
+     "dev": "जब पैर अपने आप हिलने लगे।",
+     "roman": "जब पैर अपने आप हिलने लगे।"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मेज़ के नीचे, जहाँ धूप नहीं पहुँचती...",
+   "captions": [
+    {
+     "dev": "मेज़ के नीचे,",
+     "roman": "मेज़ के नीचे,"
+    },
+    {
+     "dev": "जहाँ धूप नहीं पहुँचती...",
+     "roman": "जहाँ धूप नहीं पहुँचती..."
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "कोई उकड़ूँ बैठी है।",
+   "captions": [
+    {
+     "dev": "कोई उकड़ूँ बैठी है।",
+     "roman": "कोई उकड़ूँ बैठी है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "उसकी गोद में एक झोली है।",
+   "captions": [
+    {
+     "dev": "उसकी गोद में एक झोली है।",
+     "roman": "उसकी गोद में एक झोली है।"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और झोली की रस्सी...",
+   "captions": [
+    {
+     "dev": "और झोली की रस्सी...",
+     "roman": "और झोली की रस्सी..."
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तुम्हारे पैर के अँगूठे से बँधी है।",
+   "captions": [
+    {
+     "dev": "तुम्हारे पैर के अँगूठे",
+     "roman": "तुम्हारे पैर के अँगूठे"
+    },
+    {
+     "dev": "से बँधी है।",
+     "roman": "से बँधी है।"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तुम पैर हिलाते हो...",
+   "captions": [
+    {
+     "dev": "तुम पैर हिलाते हो...",
+     "roman": "तुम पैर हिलाते हो..."
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "झोली झूलती है।",
+   "captions": [
+    {
+     "dev": "झोली झूलती है।",
+     "roman": "झोली झूलती है।"
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "हर क्लास, हर रील।",
+   "captions": [
+    {
+     "dev": "हर क्लास,",
+     "roman": "हर क्लास,"
+    },
+    {
+     "dev": "हर रील।",
+     "roman": "हर रील।"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "पहला नियम।",
+   "captions": [
+    {
+     "dev": "पहला नियम।",
+     "roman": "पहला नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "अँगूठे पर लाल निशान दिखे...",
+   "captions": [
+    {
+     "dev": "अँगूठे पर लाल निशान दिखे...",
+     "roman": "अँगूठे पर लाल निशान दिखे..."
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "तो मेज़ के नीचे मत झाँकना।",
+   "captions": [
+    {
+     "dev": "तो मेज़ के नीचे मत झाँकना।",
+     "roman": "तो मेज़ के नीचे मत झाँकना।"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "आज तुम्हें निशान दिखा...",
+   "captions": [
+    {
+     "dev": "आज तुम्हें निशान दिखा...",
+     "roman": "आज तुम्हें निशान दिखा..."
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "और तुमने झाँक लिया।",
+   "captions": [
+    {
+     "dev": "और तुमने झाँक लिया।",
+     "roman": "और तुमने झाँक लिया।"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "झोली में कुछ लंबा सो रहा है।",
+   "captions": [
+    {
+     "dev": "झोली में कुछ लंबा",
+     "roman": "झोली में कुछ लंबा"
+    },
+    {
+     "dev": "सो रहा है।",
+     "roman": "सो रहा है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "बच्चे से बहुत लंबा।",
+   "captions": [
+    {
+     "dev": "बच्चे से बहुत लंबा।",
+     "roman": "बच्चे से बहुत लंबा।"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "दूसरा नियम।",
+   "captions": [
+    {
+     "dev": "दूसरा नियम।",
+     "roman": "दूसरा नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "मम्मी डाँटे, तब भी धीरे रोकना।",
+   "captions": [
+    {
+     "dev": "मम्मी डाँटे,",
+     "roman": "मम्मी डाँटे,"
+    },
+    {
+     "dev": "तब भी धीरे रोकना।",
+     "roman": "तब भी धीरे रोकना।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "आज मम्मी ने डाँटा...",
+   "captions": [
+    {
+     "dev": "आज मम्मी ने डाँटा...",
+     "roman": "आज मम्मी ने डाँटा..."
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "\"पैर मत हिला, लक्ष्मी चली जाएगी।\"",
+   "captions": [
+    {
+     "dev": "\"पैर मत हिला,",
+     "roman": "\"पैर मत हिला,"
+    },
+    {
+     "dev": "लक्ष्मी चली जाएगी।\"",
+     "roman": "लक्ष्मी चली जाएगी।\""
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और तुमने एकदम से पैर रोक दिया।",
+   "captions": [
+    {
+     "dev": "और तुमने एकदम से",
+     "roman": "और तुमने एकदम से"
+    },
+    {
+     "dev": "पैर रोक दिया।",
+     "roman": "पैर रोक दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "झोली रुकी।",
+   "captions": [
+    {
+     "dev": "झोली रुकी।",
+     "roman": "झोली रुकी।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "नीचे से रोने की आवाज़ आई।",
+   "captions": [
+    {
+     "dev": "नीचे से रोने की आवाज़ आई।",
+     "roman": "नीचे से रोने की आवाज़ आई।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और रस्सी ने तुम्हारा पैर खींचा।",
+   "captions": [
+    {
+     "dev": "और रस्सी ने तुम्हारा पैर खींचा।",
+     "roman": "और रस्सी ने तुम्हारा पैर खींचा।"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "कुर्सी पीछे गिरी...",
+   "captions": [
+    {
+     "dev": "कुर्सी पीछे गिरी...",
+     "roman": "कुर्सी पीछे गिरी..."
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तुम आधे मेज़ के नीचे थे।",
+   "captions": [
+    {
+     "dev": "तुम आधे मेज़ के नीचे थे।",
+     "roman": "तुम आधे मेज़ के नीचे थे।"
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "नाख़ून फ़र्श पर घिसटते हुए।",
+   "captions": [
+    {
+     "dev": "नाख़ून फ़र्श पर घिसटते हुए।",
+     "roman": "नाख़ून फ़र्श पर घिसटते हुए।"
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "पैर हिलाना ग़रीबी नहीं लाता।",
+   "captions": [
+    {
+     "dev": "पैर हिलाना ग़रीबी नहीं लाता।",
+     "roman": "पैर हिलाना ग़रीबी नहीं लाता।"
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो लोरी है।",
+   "captions": [
+    {
+     "dev": "वो लोरी है।",
+     "roman": "वो लोरी है।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और जिसे लोरी मिल रही थी...",
+   "captions": [
+    {
+     "dev": "और जिसे लोरी मिल रही थी...",
+     "roman": "और जिसे लोरी मिल रही थी..."
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो अब जाग गया है।",
+   "captions": [
+    {
+     "dev": "वो अब जाग गया है।",
+     "roman": "वो अब जाग गया है।"
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "तीसरा नियम।",
+   "captions": [
+    {
+     "dev": "तीसरा नियम।",
+     "roman": "तीसरा नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "जिस दिन पैर अपने आप हिलने लगे...",
+   "captions": [
+    {
+     "dev": "जिस दिन पैर अपने",
+     "roman": "जिस दिन पैर अपने"
+    },
+    {
+     "dev": "आप हिलने लगे...",
+     "roman": "आप हिलने लगे..."
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "समझ जाना, अब वो तुम्हें झुला रही है।",
+   "captions": [
+    {
+     "dev": "समझ जाना,",
+     "roman": "समझ जाना,"
+    },
+    {
+     "dev": "अब वो तुम्हें झुला रही है।",
+     "roman": "अब वो तुम्हें झुला रही है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "घुटने पर उसका ठंडा हाथ होगा।",
+   "captions": [
+    {
+     "dev": "घुटने पर उसका ठंडा हाथ होगा।",
+     "roman": "घुटने पर उसका ठंडा हाथ होगा।"
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "और तुम्हें बहुत नींद आएगी।",
+   "captions": [
+    {
+     "dev": "और तुम्हें बहुत नींद आएगी।",
+     "roman": "और तुम्हें बहुत नींद आएगी।"
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "उस दिन सोना मत।",
+   "captions": [
+    {
+     "dev": "उस दिन सोना मत।",
+     "roman": "उस दिन सोना मत।"
+    }
+   ]
+  },
+  {
+   "id": "l43",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "अब बताओ...",
+   "captions": [
+    {
+     "dev": "अब बताओ...",
+     "roman": "अब बताओ..."
+    }
+   ]
+  },
+  {
+   "id": "l44",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "ये रील देखते हुए, तुम्हारा पैर हिल रहा था ना?",
+   "captions": [
+    {
+     "dev": "ये रील देखते हुए,",
+     "roman": "ये रील देखते हुए,"
+    },
+    {
+     "dev": "तुम्हारा पैर हिल रहा था ना?",
+     "roman": "तुम्हारा पैर हिल रहा था ना?"
+    }
+   ],
+   "delivery": "low"
+  }
+ ],
+ "anchors": {
+  "CRONE": "l08.start",
+  "TOE": "l11.start",
+  "RULE1": "l15.start",
+  "PEEK": "l19.start",
+  "LONG": "l21.start",
+  "RULE2": "l22.start",
+  "STOP": "l26.start",
+  "CRY": "l28.start",
+  "PULL": "l29.start",
+  "NAILS": "l32.start",
+  "TWIST": "l33.start",
+  "RULE3": "l37.start",
+  "HAND": "l40.start",
+  "LAST": "l44.end+0.3",
+  "END": "l44.end+3.6"
+ },
+ "picture": {
+  "shotpack": "pair-mat-hilao",
+  "cap_y": 880,
+  "fade_in": 0.0,
+  "params": {
+   "scares": [
+    "@CRONE",
+    "@LONG",
+    "@CRY",
+    "@PULL",
+    "@HAND",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l02": [
+    "अचानक",
+    "मत"
+   ],
+   "l04": [
+    "तीन",
+    "नियम"
+   ],
+   "l07": [
+    "मेज़"
+   ],
+   "l08": [
+    "उकड़ूँ"
+   ],
+   "l09": [
+    "झोली"
+   ],
+   "l11": [
+    "अँगूठे"
+   ],
+   "l13": [
+    "झूलती"
+   ],
+   "l15": [
+    "पहला"
+   ],
+   "l16": [
+    "लाल"
+   ],
+   "l17": [
+    "झाँकना।"
+   ],
+   "l20": [
+    "लंबा"
+   ],
+   "l21": [
+    "बहुत",
+    "लंबा।"
+   ],
+   "l22": [
+    "दूसरा"
+   ],
+   "l23": [
+    "धीरे"
+   ],
+   "l25": [
+    "लक्ष्मी"
+   ],
+   "l26": [
+    "एकदम"
+   ],
+   "l28": [
+    "रोने"
+   ],
+   "l29": [
+    "खींचा।"
+   ],
+   "l32": [
+    "नाख़ून"
+   ],
+   "l34": [
+    "लोरी"
+   ],
+   "l36": [
+    "जाग"
+   ],
+   "l37": [
+    "तीसरा"
+   ],
+   "l39": [
+    "झुला"
+   ],
+   "l40": [
+    "ठंडा"
+   ],
+   "l42": [
+    "सोना"
+   ],
+   "l44": [
+    "हिल"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@CRONE",
+    "amt": 0.4,
+    "len": 0.5
+   },
+   {
+    "at": "@LONG",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@CRY",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@PULL",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@TWIST",
+    "amt": 0.5,
+    "len": 0.6
+   },
+   {
+    "at": "@HAND",
+    "amt": 0.5,
+    "len": 0.6
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "afternoon sun through the study window, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l04.start",
+    "light": {
+     "source": "afternoon sun, push toward the dark under the desk, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@l07.start",
+    "light": {
+     "source": "afternoon sun on the floor, black under the desk, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l09.start",
+    "light": {
+     "source": "sun on the floor, macro of the foot, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l14.start",
+    "light": {
+     "source": "day montage: class, reels, dinner",
+     "skip": true
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@RULE1",
+    "light": {
+     "source": "sun on the foot, then the desk, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@l20.start",
+    "light": {
+     "source": "POV under the desk, sunlit floor beyond, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@RULE2",
+    "light": {
+     "source": "afternoon sun, Mummy at the door, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@l27.start",
+    "light": {
+     "source": "afternoon sun, red rises",
+     "skip": true
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S10",
+    "start": "@TWIST",
+    "light": {
+     "source": "afternoon sun, the empty jholi",
+     "skip": true
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@RULE3",
+    "light": {
+     "source": "afternoon sun on the textbook, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l43.start",
+    "light": {
+     "source": "another bright room, a viewer at a table, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@LAST",
+    "light": {
+     "source": "black",
+     "skip": true
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 216,
+  "bed": {
+   "key": 46.0,
+   "seed": 37,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@l07.start",
+     "@l14.end"
+    ],
+    [
+     "@l19.start",
+     "@l21.end"
+    ],
+    [
+     "@CRY",
+     "@NAILS+2"
+    ],
+    [
+     "@RULE3",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l24.start",
+     "@CRY"
+    ],
+    [
+     "@HAND",
+     "@l42.end"
+    ]
+   ],
+   "thin_from": "@l05.start",
+   "thin_to": "@l07.start",
+   "thin_keep": 0.9,
+   "drops": [
+    [
+     "@CRONE",
+     0.5
+    ],
+    [
+     "@LONG",
+     0.5
+    ],
+    [
+     "@CRY",
+     0.6
+    ],
+    [
+     "@PULL",
+     0.6
+    ],
+    [
+     "@TWIST",
+     0.6
+    ],
+    [
+     "@HAND",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "events": [
+   {
+    "at": 0,
+    "fn": "chirp",
+    "rel": -28,
+    "args": [],
+    "note": "afternoon birds outside the window"
+   },
+   {
+    "at": "@l09.start",
+    "fn": "creak",
+    "rel": -20,
+    "args": [
+     0.5,
+     140
+    ],
+    "note": "the jholi rope creaks with the swing"
+   },
+   {
+    "at": "@l10.start",
+    "fn": "creak",
+    "rel": -21,
+    "args": [
+     0.5,
+     150
+    ]
+   },
+   {
+    "at": "@l12.start",
+    "fn": "creak",
+    "rel": -20,
+    "args": [
+     0.5,
+     140
+    ]
+   },
+   {
+    "at": "@l13.start",
+    "fn": "creak",
+    "rel": -19,
+    "args": [
+     0.5,
+     145
+    ]
+   },
+   {
+    "at": "@STOP+0.3",
+    "fn": "creak",
+    "rel": -18,
+    "args": [
+     0.8,
+     110
+    ],
+    "note": "the jholi stops"
+   },
+   {
+    "at": "@CRY",
+    "fn": "reversed_scream_riser",
+    "rel": -9,
+    "args": [
+     1.4
+    ],
+    "lp": 2200,
+    "reverse": true,
+    "note": "a wet cry from under the table"
+   },
+   {
+    "at": "@CRY+0.2",
+    "fn": "creature_breath",
+    "rel": -12,
+    "args": [
+     1.4
+    ]
+   },
+   {
+    "at": "@PULL",
+    "fn": "sheet_drag",
+    "rel": -10,
+    "args": [
+     1.2
+    ],
+    "note": "dragged under"
+   },
+   {
+    "at": "@PULL+0.5",
+    "fn": "slam",
+    "rel": -10,
+    "args": [
+     0.7
+    ],
+    "note": "the chair goes back"
+   },
+   {
+    "at": "@NAILS",
+    "fn": "nail_scratch",
+    "rel": -12,
+    "args": [
+     1.0
+    ],
+    "note": "nails on the floor"
+   },
+   {
+    "at": "@NAILS+0.6",
+    "fn": "nail_scratch",
+    "rel": -14,
+    "args": [
+     0.8
+    ]
+   },
+   {
+    "at": "@TWIST+0.2",
+    "fn": "creak",
+    "rel": -22,
+    "args": [
+     1.2,
+     90
+    ],
+    "note": "the empty jholi still swinging"
+   },
+   {
+    "at": "@HAND",
+    "fn": "ear_breath",
+    "rel": -16,
+    "args": [
+     1.2
+    ],
+    "note": "cold hand on the knee"
+   },
+   {
+    "at": "@l43.start",
+    "fn": "phone_reel_audio",
+    "rel": -30,
+    "args": [
+     3.0
+    ],
+    "note": "the viewer's phone"
+   },
+   {
+    "at": "@LAST-0.4",
+    "fn": "creak",
+    "rel": -16,
+    "args": [
+     0.6,
+     120
+    ],
+    "note": "one creak from under the viewer's table"
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ],
+   "after": [
+    {
+     "fn": "stinger",
+     "args": [
+      2.2
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@CRONE",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@LONG",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@l21.end+0.05",
+    "rel": 2,
+    "kind": "after"
+   },
+   {
+    "at": "@CRY",
+    "rel": 3,
+    "kind": "soft"
+   },
+   {
+    "at": "@PULL",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@TWIST",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@HAND",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -12,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l04.start-0.06",
+    "@l07.start-0.06",
+    "@l09.start-0.06",
+    "@l14.start-0.06",
+    "@RULE1-0.06",
+    "@l20.start-0.06",
+    "@RULE2-0.06",
+    "@l27.start-0.1",
+    "@TWIST-0.06",
+    "@RULE3-0.06",
+    "@l43.start-0.06",
+    "@LAST-0.0"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "पैर",
+   "*अचानक मत रोकना*"
+  ]
+ },
+ "ship": {
+  "variety_slug": "pair-mat-hilao-v1",
+  "posting": "/mnt/project-files/films/originals/pair-mat-hilao/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "झोली",
+   "अँगूठे",
+   "लोरी",
+   "मम्मी"
+  ],
+  "key_heard_as": {},
+  "variety": {
+   "subgenre": "everyday-habit horror (leg shaking)",
+   "format": "SHAPE A three rules, second person",
+   "ending": "test question to the viewer"
+  },
+  "twist_t": "@TWIST",
+  "cover_no_twist": "Frame 1: a sunlit study desk, a foot shaking under it, black under the table, nobody visible in it, with the rule text.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "pair-mat-hilao",
+   "originals-kit",
+   "rule-card-slam",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": false,
+   "max": 160,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@CRONE",
+     "@l14.start"
+    ],
+    [
+     "@CRY",
+     "@NAILS"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

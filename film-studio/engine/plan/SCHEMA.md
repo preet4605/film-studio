@@ -29,7 +29,7 @@ Any string that starts with `@` is a time, resolved from the voice as Whisper he
   - `motifs[]` {fn, from, to, every, jitter, floor, close_db, keys[[at, rel]]}
   - `events[]` {at, fn, args, rel, optional lp/hp/bp/gain/slice/reverse/fade_in, mix[layers], bus (fx|hits), note}
   - `hit_kinds {kind: [layers with offset, rel_add, bus]}`, `hits[]` {at, rel, kind}: the big hits; the last one is the loudest
-  - `whoosh` {rel, lead, len, at[]}
+  - `whoosh` {rel, lead, len, at[]}: the swell's peak lands `lead` s before each `at` (it starts len/2 + lead earlier)
   - `music[]` {file, at, until, through: cassette_speaker, slow[[t, rate]], wobble, open[4 times], rel, gain_env[[t, dB]], stem}
 - `master` {lufs, tp}; `cover` {at, y, lines with *yellow*} (a hook frame from the first 25%, never the twist)
 - `ship`: everything tools/ship_gate.sh needs beyond what build.py fills in (variety, key_words, pace_band, twist_t,

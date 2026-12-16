@@ -80,6 +80,8 @@ sound = {
         ev('@l41.w0', 'tick', -18, note='scissors snip'), ev('@l42.w2', 'tick', -18), ev('@l42.w5', 'tick', -18),
         ev('@l44.start', 'crickets', -30, 6.0, note='night again'),
         ev('@LAST+0.65', 'thud', -12, 0.3, note='cut to black'),
+        ev('@l17.start-0.17', 'tick', -16, note='the scale card changes (earshot: unsounded visual event)'),
+        ev('@l35.start+0.43', 'tick', -16, note='the twist frame changes (earshot: unsounded visual event)'),
     ],
     'hit_kinds': {
         'big': [{'fn': 'boom', 'args': [3.0], 'offset': -0.03}, {'fn': 'stinger', 'args': [2.6], 'offset': -0.02, 'bus': 'fx', 'rel_add': -6}],

@@ -1,0 +1,1589 @@
+{
+ "slug": "kaanch-toota-v1",
+ "title": "काँच टूटा, बला टली (first build)",
+ "kind": "original",
+ "light": "day",
+ "fps": 30,
+ "build_dir": "/root/work/kaanch-toota/build",
+ "out_dir": "/mnt/project-files/films/originals/kaanch-toota/v1",
+ "voice": {
+  "file": "/root/work/kaanch-toota/voice/voice.wav",
+  "note": "Speechify shlok narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "इस घर में काँच टूटे, तो कोई नहीं डाँटता।",
+   "captions": [
+    {
+     "dev": "इस घर में काँच टूटे,",
+     "roman": "इस घर में काँच टूटे,"
+    },
+    {
+     "dev": "तो कोई नहीं डाँटता।",
+     "roman": "तो कोई नहीं डाँटता।"
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मम्मी झाड़ू उठाती हैं, और कहती हैं...",
+   "captions": [
+    {
+     "dev": "मम्मी झाड़ू उठाती हैं,",
+     "roman": "मम्मी झाड़ू उठाती हैं,"
+    },
+    {
+     "dev": "और कहती हैं...",
+     "roman": "और कहती हैं..."
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "\"चलो, बला टल गई।\"",
+   "captions": [
+    {
+     "dev": "\"चलो,",
+     "roman": "\"चलो,"
+    },
+    {
+     "dev": "बला टल गई।\"",
+     "roman": "बला टल गई।\""
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "इस महीने छह चीज़ें टूटीं।",
+   "captions": [
+    {
+     "dev": "इस महीने छह चीज़ें टूटीं।",
+     "roman": "इस महीने छह चीज़ें टूटीं।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "गिलास, फ़ोटो फ्रेम, ड्रेसिंग टेबल...",
+   "captions": [
+    {
+     "dev": "गिलास,",
+     "roman": "गिलास,"
+    },
+    {
+     "dev": "फ़ोटो फ्रेम,",
+     "roman": "फ़ोटो फ्रेम,"
+    },
+    {
+     "dev": "ड्रेसिंग टेबल...",
+     "roman": "ड्रेसिंग टेबल..."
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "पापा का चश्मा।",
+   "captions": [
+    {
+     "dev": "पापा का चश्मा।",
+     "roman": "पापा का चश्मा।"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और हर बार, मम्मी मुस्कुराईं।",
+   "captions": [
+    {
+     "dev": "और हर बार,",
+     "roman": "और हर बार,"
+    },
+    {
+     "dev": "मम्मी मुस्कुराईं।",
+     "roman": "मम्मी मुस्कुराईं।"
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "छठी बार किरचें मैंने उठाईं।",
+   "captions": [
+    {
+     "dev": "छठी बार किरचें मैंने उठाईं।",
+     "roman": "छठी बार किरचें मैंने उठाईं।"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और हर किरच में एक औरत थी।",
+   "captions": [
+    {
+     "dev": "और हर किरच में",
+     "roman": "और हर किरच में"
+    },
+    {
+     "dev": "एक औरत थी।",
+     "roman": "एक औरत थी।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "हमारे घर में नहीं।",
+   "captions": [
+    {
+     "dev": "हमारे घर में नहीं।",
+     "roman": "हमारे घर में नहीं।"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "किरच के अंदर।",
+   "captions": [
+    {
+     "dev": "किरच के अंदर।",
+     "roman": "किरच के अंदर।"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "लंबी, गर्दन टेढ़ी, बाल गीले।",
+   "captions": [
+    {
+     "dev": "लंबी,",
+     "roman": "लंबी,"
+    },
+    {
+     "dev": "गर्दन टेढ़ी,",
+     "roman": "गर्दन टेढ़ी,"
+    },
+    {
+     "dev": "बाल गीले।",
+     "roman": "बाल गीले।"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मैंने किरचें लाइन से रखीं...",
+   "captions": [
+    {
+     "dev": "मैंने किरचें लाइन से रखीं...",
+     "roman": "मैंने किरचें लाइन से रखीं..."
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "पहली में, वो दूर थी।",
+   "captions": [
+    {
+     "dev": "पहली में,",
+     "roman": "पहली में,"
+    },
+    {
+     "dev": "वो दूर थी।",
+     "roman": "वो दूर थी।"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "अगली में, थोड़ी पास।",
+   "captions": [
+    {
+     "dev": "अगली में,",
+     "roman": "अगली में,"
+    },
+    {
+     "dev": "थोड़ी पास।",
+     "roman": "थोड़ी पास।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और छठी में...",
+   "captions": [
+    {
+     "dev": "और छठी में...",
+     "roman": "और छठी में..."
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "वो छोटू के बिस्तर पर झुकी थी।",
+   "captions": [
+    {
+     "dev": "वो छोटू के बिस्तर",
+     "roman": "वो छोटू के बिस्तर"
+    },
+    {
+     "dev": "पर झुकी थी।",
+     "roman": "पर झुकी थी।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "मैंने मम्मी को दिखाया।",
+   "captions": [
+    {
+     "dev": "मैंने मम्मी को दिखाया।",
+     "roman": "मैंने मम्मी को दिखाया।"
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "मम्मी ने एक बार देखा...",
+   "captions": [
+    {
+     "dev": "मम्मी ने एक बार देखा...",
+     "roman": "मम्मी ने एक बार देखा..."
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "किरचें डस्टबिन में।",
+   "captions": [
+    {
+     "dev": "किरचें डस्टबिन में।",
+     "roman": "किरचें डस्टबिन में।"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "\"किरचों में देर तक मत देखा कर।\"",
+   "captions": [
+    {
+     "dev": "\"किरचों में देर तक",
+     "roman": "\"किरचों में देर तक"
+    },
+    {
+     "dev": "मत देखा कर।\"",
+     "roman": "मत देखा कर।\""
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "उस रात मम्मी ने...",
+   "captions": [
+    {
+     "dev": "उस रात मम्मी ने...",
+     "roman": "उस रात मम्मी ने..."
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "घर का हर आईना उल्टा कर दिया।",
+   "captions": [
+    {
+     "dev": "घर का हर आईना",
+     "roman": "घर का हर आईना"
+    },
+    {
+     "dev": "उल्टा कर दिया।",
+     "roman": "उल्टा कर दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "अलमारी का, ड्रेसिंग का, गाड़ी का भी।",
+   "captions": [
+    {
+     "dev": "अलमारी का,",
+     "roman": "अलमारी का,"
+    },
+    {
+     "dev": "ड्रेसिंग का,",
+     "roman": "ड्रेसिंग का,"
+    },
+    {
+     "dev": "गाड़ी का भी।",
+     "roman": "गाड़ी का भी।"
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "बस एक छूट गया।",
+   "captions": [
+    {
+     "dev": "बस एक छूट गया।",
+     "roman": "बस एक छूट गया।"
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "बाथरूम का, जो दीवार में जड़ा है।",
+   "captions": [
+    {
+     "dev": "बाथरूम का,",
+     "roman": "बाथरूम का,"
+    },
+    {
+     "dev": "जो दीवार में जड़ा है।",
+     "roman": "जो दीवार में जड़ा है।"
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "सुबह छोटू ब्रश कर रहा था।",
+   "captions": [
+    {
+     "dev": "सुबह छोटू ब्रश कर रहा था।",
+     "roman": "सुबह छोटू ब्रश कर रहा था।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "मैंने पीछे से देखा...",
+   "captions": [
+    {
+     "dev": "मैंने पीछे से देखा...",
+     "roman": "मैंने पीछे से देखा..."
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "आईने में, छोटू के कंधे पर...",
+   "captions": [
+    {
+     "dev": "आईने में,",
+     "roman": "आईने में,"
+    },
+    {
+     "dev": "छोटू के कंधे पर...",
+     "roman": "छोटू के कंधे पर..."
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "एक हाथ था।",
+   "captions": [
+    {
+     "dev": "एक हाथ था।",
+     "roman": "एक हाथ था।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसका अपना नहीं।",
+   "captions": [
+    {
+     "dev": "उसका अपना नहीं।",
+     "roman": "उसका अपना नहीं।"
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "काँच में एक पतली दरार चली...",
+   "captions": [
+    {
+     "dev": "काँच में एक पतली दरार चली...",
+     "roman": "काँच में एक पतली दरार चली..."
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "हाथ गर्दन पर कस गया।",
+   "captions": [
+    {
+     "dev": "हाथ गर्दन पर कस गया।",
+     "roman": "हाथ गर्दन पर कस गया।"
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छोटू आईने की तरफ़ खिंचने लगा।",
+   "captions": [
+    {
+     "dev": "छोटू आईने की तरफ़ खिंचने लगा।",
+     "roman": "छोटू आईने की तरफ़ खिंचने लगा।"
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसका माथा काँच से लगा...",
+   "captions": [
+    {
+     "dev": "उसका माथा काँच से लगा...",
+     "roman": "उसका माथा काँच से लगा..."
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "दरार उसके चेहरे के चारों तरफ़ फैली।",
+   "captions": [
+    {
+     "dev": "दरार उसके चेहरे के",
+     "roman": "दरार उसके चेहरे के"
+    },
+    {
+     "dev": "चारों तरफ़ फैली।",
+     "roman": "चारों तरफ़ फैली।"
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "मम्मी ने बेलन उठाया...",
+   "captions": [
+    {
+     "dev": "मम्मी ने बेलन उठाया...",
+     "roman": "मम्मी ने बेलन उठाया..."
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और आईना तोड़ दिया।",
+   "captions": [
+    {
+     "dev": "और आईना तोड़ दिया।",
+     "roman": "और आईना तोड़ दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छोटू फ़र्श पर गिरा, खाँसता हुआ।",
+   "captions": [
+    {
+     "dev": "छोटू फ़र्श पर गिरा,",
+     "roman": "छोटू फ़र्श पर गिरा,"
+    },
+    {
+     "dev": "खाँसता हुआ।",
+     "roman": "खाँसता हुआ।"
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "गर्दन पर पाँच पतली लाल लकीरें।",
+   "captions": [
+    {
+     "dev": "गर्दन पर पाँच पतली लाल लकीरें।",
+     "roman": "गर्दन पर पाँच पतली लाल लकीरें।"
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "मम्मी किरचें समेट रही थीं...",
+   "captions": [
+    {
+     "dev": "मम्मी किरचें समेट रही थीं...",
+     "roman": "मम्मी किरचें समेट रही थीं..."
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और धीमी आवाज़ में बोलीं...",
+   "captions": [
+    {
+     "dev": "और धीमी आवाज़ में बोलीं...",
+     "roman": "और धीमी आवाज़ में बोलीं..."
+    }
+   ]
+  },
+  {
+   "id": "l43",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "\"बला टल गई।\"",
+   "captions": [
+    {
+     "dev": "\"बला टल गई।\"",
+     "roman": "\"बला टल गई।\""
+    }
+   ]
+  },
+  {
+   "id": "l44",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "तब समझ आया।",
+   "captions": [
+    {
+     "dev": "तब समझ आया।",
+     "roman": "तब समझ आया।"
+    }
+   ]
+  },
+  {
+   "id": "l45",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "घर में काँच अपने आप नहीं टूटते थे।",
+   "captions": [
+    {
+     "dev": "घर में काँच अपने",
+     "roman": "घर में काँच अपने"
+    },
+    {
+     "dev": "आप नहीं टूटते थे।",
+     "roman": "आप नहीं टूटते थे।"
+    }
+   ]
+  },
+  {
+   "id": "l46",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "मम्मी तोड़ती थीं।",
+   "captions": [
+    {
+     "dev": "मम्मी तोड़ती थीं।",
+     "roman": "मम्मी तोड़ती थीं।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l47",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "हर बार, ठीक उस काँच को...",
+   "captions": [
+    {
+     "dev": "हर बार,",
+     "roman": "हर बार,"
+    },
+    {
+     "dev": "ठीक उस काँच को...",
+     "roman": "ठीक उस काँच को..."
+    }
+   ]
+  },
+  {
+   "id": "l48",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "जिससे वो आने वाली होती थी।",
+   "captions": [
+    {
+     "dev": "जिससे वो आने वाली होती थी।",
+     "roman": "जिससे वो आने वाली होती थी।"
+    }
+   ]
+  },
+  {
+   "id": "l49",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "\"बला टल गई\" तसल्ली नहीं थी।",
+   "captions": [
+    {
+     "dev": "\"बला टल गई\" तसल्ली नहीं थी।",
+     "roman": "\"बला टल गई\" तसल्ली नहीं थी।"
+    }
+   ]
+  },
+  {
+   "id": "l50",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो ख़बर थी, कि आज भी बच गए।",
+   "captions": [
+    {
+     "dev": "वो ख़बर थी,",
+     "roman": "वो ख़बर थी,"
+    },
+    {
+     "dev": "कि आज भी बच गए।",
+     "roman": "कि आज भी बच गए।"
+    }
+   ]
+  },
+  {
+   "id": "l51",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और वो उसी काँच से आती है...",
+   "captions": [
+    {
+     "dev": "और वो उसी काँच",
+     "roman": "और वो उसी काँच"
+    },
+    {
+     "dev": "से आती है...",
+     "roman": "से आती है..."
+    }
+   ]
+  },
+  {
+   "id": "l52",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "जिसमें कोई उसे देर तक देखे।",
+   "captions": [
+    {
+     "dev": "जिसमें कोई उसे देर तक देखे।",
+     "roman": "जिसमें कोई उसे देर तक देखे।"
+    }
+   ]
+  },
+  {
+   "id": "l53",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "उस दिन, किरचें लाइन से रखकर... मैंने उसे देर तक देखा था।",
+   "captions": [
+    {
+     "dev": "उस दिन,",
+     "roman": "उस दिन,"
+    },
+    {
+     "dev": "किरचें लाइन से रखकर...",
+     "roman": "किरचें लाइन से रखकर..."
+    },
+    {
+     "dev": "मैंने उसे देर तक देखा था।",
+     "roman": "मैंने उसे देर तक देखा था।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l54",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "अब हमारे घर में एक भी काँच नहीं बचा।",
+   "captions": [
+    {
+     "dev": "अब हमारे घर में एक",
+     "roman": "अब हमारे घर में एक"
+    },
+    {
+     "dev": "भी काँच नहीं बचा।",
+     "roman": "भी काँच नहीं बचा।"
+    }
+   ]
+  },
+  {
+   "id": "l55",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पर तुम्हारी स्क्रीन भी काँच की है।",
+   "captions": [
+    {
+     "dev": "पर तुम्हारी स्क्रीन भी",
+     "roman": "पर तुम्हारी स्क्रीन भी"
+    },
+    {
+     "dev": "काँच की है।",
+     "roman": "काँच की है।"
+    }
+   ]
+  },
+  {
+   "id": "l56",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "और पूरी रील...",
+   "captions": [
+    {
+     "dev": "और पूरी रील...",
+     "roman": "और पूरी रील..."
+    }
+   ]
+  },
+  {
+   "id": "l57",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "तुम उसे देखते रहे।",
+   "captions": [
+    {
+     "dev": "तुम उसे देखते रहे।",
+     "roman": "तुम उसे देखते रहे।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l58",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "अगर स्क्रीन के कोने में...",
+   "captions": [
+    {
+     "dev": "अगर स्क्रीन के कोने में...",
+     "roman": "अगर स्क्रीन के कोने में..."
+    }
+   ]
+  },
+  {
+   "id": "l59",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "बाल जैसी पतली दरार दिखे...",
+   "captions": [
+    {
+     "dev": "बाल जैसी पतली दरार दिखे...",
+     "roman": "बाल जैसी पतली दरार दिखे..."
+    }
+   ]
+  },
+  {
+   "id": "l60",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "तो बला टली नहीं है।",
+   "captions": [
+    {
+     "dev": "तो बला टली नहीं है।",
+     "roman": "तो बला टली नहीं है।"
+    }
+   ]
+  },
+  {
+   "id": "l61",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "वो आ रही है।",
+   "captions": [
+    {
+     "dev": "वो आ रही है।",
+     "roman": "वो आ रही है।"
+    }
+   ],
+   "delivery": "low"
+  }
+ ],
+ "anchors": {
+  "WOMAN": "l09.start",
+  "BED": "l17.start",
+  "HAND": "l30.start",
+  "CRACK": "l32.start",
+  "GRIP": "l33.start",
+  "SMASH": "l38.start",
+  "LINES": "l40.start",
+  "REVEAL": "l46.start",
+  "STARE": "l53.start",
+  "SCREEN": "l55.start",
+  "CRACK2": "l59.start",
+  "LAST": "l61.end+0.3",
+  "END": "l61.end+3.6"
+ },
+ "picture": {
+  "shotpack": "kaanch-toota",
+  "cap_y": 1330,
+  "fade_in": 0.0,
+  "params": {
+   "scares": [
+    "@WOMAN",
+    "@BED",
+    "@HAND",
+    "@GRIP",
+    "@SMASH",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l01": [
+    "काँच"
+   ],
+   "l03": [
+    "बला"
+   ],
+   "l04": [
+    "छह"
+   ],
+   "l06": [
+    "चश्मा।"
+   ],
+   "l07": [
+    "मुस्कुराईं।"
+   ],
+   "l09": [
+    "औरत"
+   ],
+   "l11": [
+    "अंदर।"
+   ],
+   "l12": [
+    "गीले।"
+   ],
+   "l17": [
+    "छोटू"
+   ],
+   "l21": [
+    "देर",
+    "तक"
+   ],
+   "l23": [
+    "उल्टा"
+   ],
+   "l25": [
+    "छूट"
+   ],
+   "l26": [
+    "बाथरूम"
+   ],
+   "l30": [
+    "हाथ"
+   ],
+   "l33": [
+    "गर्दन"
+   ],
+   "l36": [
+    "दरार"
+   ],
+   "l37": [
+    "बेलन"
+   ],
+   "l38": [
+    "तोड़"
+   ],
+   "l40": [
+    "लाल"
+   ],
+   "l43": [
+    "बला"
+   ],
+   "l46": [
+    "तोड़ती"
+   ],
+   "l50": [
+    "बच"
+   ],
+   "l52": [
+    "देर",
+    "तक"
+   ],
+   "l53": [
+    "देखा"
+   ],
+   "l54": [
+    "काँच"
+   ],
+   "l55": [
+    "स्क्रीन"
+   ],
+   "l57": [
+    "देखते"
+   ],
+   "l59": [
+    "दरार"
+   ],
+   "l61": [
+    "आ",
+    "रही"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@WOMAN",
+    "amt": 0.4,
+    "len": 0.5
+   },
+   {
+    "at": "@BED",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@HAND",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@GRIP",
+    "amt": 0.8,
+    "len": 0.8
+   },
+   {
+    "at": "@SMASH",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@REVEAL",
+    "amt": 0.5,
+    "len": 0.6
+   },
+   {
+    "at": "@CRACK2",
+    "amt": 0.4,
+    "len": 0.5
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "bright kitchen floor in afternoon sun, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l04.start",
+    "light": {
+     "source": "bright home, day montage of the breaks",
+     "skip": true
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@l08.start",
+    "light": {
+     "source": "sun on the floor, shard macro, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l10.start",
+    "light": {
+     "source": "sun on the floor, the shard row, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l18.start",
+    "light": {
+     "source": "bright hall, Mummy and the dustbin, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@l22.start",
+    "light": {
+     "source": "warm lamp-lit room, mirrors turned (warm and bright)",
+     "skip": true
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@l27.start",
+    "light": {
+     "source": "bright bathroom tube light, morning",
+     "skip": true
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@CRACK",
+    "light": {
+     "source": "bright bathroom tube light, red rises",
+     "skip": true
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@l37.start",
+    "light": {
+     "source": "bright bathroom, the smash",
+     "skip": true
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S10",
+    "start": "@l39.start",
+    "light": {
+     "source": "bright bathroom floor, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@l44.start",
+    "light": {
+     "source": "bright home, the breaks again, red",
+     "skip": true
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l51.start",
+    "light": {
+     "source": "sun on the floor, the shard row again",
+     "skip": true
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@l54.start",
+    "light": {
+     "source": "bright wall of empty frames, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@SCREEN",
+    "light": {
+     "source": "a phone screen in daylight",
+     "skip": true
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@LAST",
+    "light": {
+     "source": "black",
+     "skip": true
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 316,
+  "bed": {
+   "key": 43.0,
+   "seed": 41,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@l09.start",
+     "@l17.end"
+    ],
+    [
+     "@l27.start",
+     "@l40.end"
+    ],
+    [
+     "@REVEAL",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l29.start",
+     "@SMASH"
+    ],
+    [
+     "@SCREEN",
+     "@l60.end"
+    ]
+   ],
+   "thin_from": "@l07.start",
+   "thin_to": "@l09.start",
+   "thin_keep": 0.9,
+   "drops": [
+    [
+     "@WOMAN",
+     0.5
+    ],
+    [
+     "@BED",
+     0.6
+    ],
+    [
+     "@HAND",
+     0.5
+    ],
+    [
+     "@GRIP",
+     0.6
+    ],
+    [
+     "@SMASH",
+     0.6
+    ],
+    [
+     "@REVEAL",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "events": [
+   {
+    "at": 0.05,
+    "fn": "smash",
+    "rel": -10,
+    "args": [],
+    "note": "the glass breaks on the floor"
+   },
+   {
+    "at": "@l02.start",
+    "fn": "brush",
+    "rel": -22,
+    "args": [
+     1.2
+    ],
+    "note": "broom"
+   },
+   {
+    "at": "@l05.start",
+    "fn": "clink",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l05.w2",
+    "fn": "clink",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l05.w4",
+    "fn": "clink",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l06.start",
+    "fn": "clink",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l08.start",
+    "fn": "clink",
+    "rel": -24,
+    "args": [],
+    "hp": 3500,
+    "note": "shards picked up"
+   },
+   {
+    "at": "@l20.start",
+    "fn": "brush",
+    "rel": -20,
+    "args": [
+     1.0
+    ],
+    "note": "swept into the dustbin"
+   },
+   {
+    "at": "@l23.start",
+    "fn": "thud",
+    "rel": -18,
+    "args": [
+     0.3
+    ],
+    "note": "a mirror turned to the wall"
+   },
+   {
+    "at": "@l24.start",
+    "fn": "thud",
+    "rel": -18,
+    "args": [
+     0.3
+    ]
+   },
+   {
+    "at": "@l27.start",
+    "fn": "brush",
+    "rel": -26,
+    "args": [
+     2.0
+    ],
+    "hp": 2500,
+    "note": "brushing teeth"
+   },
+   {
+    "at": "@CRACK",
+    "fn": "scrape",
+    "rel": -12,
+    "args": [
+     0.6
+    ],
+    "hp": 3000,
+    "note": "the hairline crack runs"
+   },
+   {
+    "at": "@GRIP",
+    "fn": "breath_in",
+    "rel": -10,
+    "args": [
+     0.8
+    ],
+    "note": "choke"
+   },
+   {
+    "at": "@l36.start",
+    "fn": "scrape",
+    "rel": -12,
+    "args": [
+     0.8
+    ],
+    "hp": 2800
+   },
+   {
+    "at": "@SMASH",
+    "fn": "smash",
+    "rel": -4,
+    "args": [],
+    "note": "the belan through the mirror"
+   },
+   {
+    "at": "@l39.start",
+    "fn": "breath_in",
+    "rel": -14,
+    "args": [
+     0.7
+    ],
+    "note": "coughing"
+   },
+   {
+    "at": "@l39.start+0.8",
+    "fn": "breath_in",
+    "rel": -16,
+    "args": [
+     0.6
+    ]
+   },
+   {
+    "at": "@l41.start",
+    "fn": "brush",
+    "rel": -22,
+    "args": [
+     1.2
+    ]
+   },
+   {
+    "at": "@CRACK2",
+    "fn": "scrape",
+    "rel": -16,
+    "args": [
+     1.4
+    ],
+    "hp": 3200,
+    "note": "a crack across your screen"
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ],
+   "after": [
+    {
+     "fn": "stinger",
+     "args": [
+      2.2
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@WOMAN",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@BED",
+    "rel": 3,
+    "kind": "soft"
+   },
+   {
+    "at": "@HAND",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@GRIP",
+    "rel": 5,
+    "kind": "big"
+   },
+   {
+    "at": "@REVEAL",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -12,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l04.start-0.06",
+    "@l08.start-0.06",
+    "@l10.start-0.06",
+    "@l18.start-0.06",
+    "@l22.start-0.06",
+    "@l27.start-0.06",
+    "@CRACK-0.06",
+    "@l37.start-0.1",
+    "@l39.start-0.06",
+    "@l44.start-0.06",
+    "@l51.start-0.06",
+    "@l54.start-0.06",
+    "@SCREEN-0.06",
+    "@LAST-0.0"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "काँच टूटा,",
+   "*बला टली?*"
+  ]
+ },
+ "ship": {
+  "variety_slug": "kaanch-toota-v1",
+  "posting": "/mnt/project-files/films/originals/kaanch-toota/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "काँच",
+   "किरच",
+   "आईना",
+   "बेलन"
+  ],
+  "key_heard_as": {},
+  "variety": {
+   "subgenre": "superstition re-read (broken glass)",
+   "format": "account storyteller, first person",
+   "ending": "turn on the viewer (your screen)"
+  },
+  "twist_t": "@REVEAL",
+  "cover_no_twist": "Frame 1: a broken glass on a bright kitchen floor and a broom, with the title. No woman, no mirror, no Chhotu.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "kaanch-toota",
+   "originals-kit",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": false,
+   "max": 160,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l14.start",
+     "@l18.start"
+    ],
+    [
+     "@GRIP",
+     "@SMASH"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

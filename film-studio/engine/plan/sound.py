@@ -105,7 +105,9 @@ def main():
             put(side, x * e.get('pan', 0.45 * np.sin(e['at'] * 1.7 + 0.6)), e['at'], e['rel'])
     W = snd.get('whoosh')
     if W:
-        for at in W['at']: put(fx, sfx_extra.whoosh(W.get('len', 0.45)), at - W.get('lead', 0.3), W.get('rel', -12))
+        # Dec 16 fix: the whoosh is a sin^2 swell that peaks at len/2, so starting it `lead` before the cut put its peak ~0.1 s AFTER the cut
+        # (earshot: 'no onset within 100 ms, strong sound at +118 ms'). Now `lead` is how far before the cut the PEAK lands.
+        for at in W['at']: put(fx, sfx_extra.whoosh(W.get('len', 0.45)), at - W.get('len', 0.45) / 2 - W.get('lead', 0.04), W.get('rel', -12))
     # ---------- the big hits: each kind is a list of layers placed relative to the hit ----------
     for h in snd.get('hits', []):
         for k in snd['hit_kinds'][h['kind']]:

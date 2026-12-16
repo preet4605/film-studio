@@ -1125,6 +1125,20 @@
      0.3
     ],
     "note": "cut to black"
+   },
+   {
+    "at": "@l17.start-0.17",
+    "fn": "tick",
+    "rel": -16,
+    "args": [],
+    "note": "the scale card changes (earshot: unsounded visual event)"
+   },
+   {
+    "at": "@l35.start+0.43",
+    "fn": "tick",
+    "rel": -16,
+    "args": [],
+    "note": "the twist frame changes (earshot: unsounded visual event)"
    }
   ],
   "hit_kinds": {
