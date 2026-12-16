@@ -1,0 +1,112 @@
+{
+  "out_dir": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k",
+  "counts": {
+    "total": 10,
+    "ok": 10,
+    "skipped_studio": 0,
+    "failed": 0
+  },
+  "needs_studio": [],
+  "lines": [
+    {
+      "id": "trk01am",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk01am.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "trk01ar",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk01ar.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "trk02am",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk02am.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "trk02ar",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk02ar.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "trk13am",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk13am.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "trk13ar",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk13ar.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "tnm01am",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm01am.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "tnm01ar",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm01ar.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "tnm11am",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm11am.wav",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "tnm11ar",
+      "engine": "kalpa",
+      "engine_code": "C",
+      "model": "kalpa-tts-1",
+      "status": "ok",
+      "output_path": "/home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm11ar.wav",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}
