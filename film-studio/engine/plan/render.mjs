@@ -68,10 +68,14 @@ if (opt('--stills')) {
 const f0 = parseInt(opt('--f0', '-1')), f1 = parseInt(opt('--f1', '-1'));
 if (f0 >= 0) {
   const seg = opt('--seg');
-  // one generation only: each shot is encoded once, already inside the hosting budget (95 MB over the reel, <= 14 Mbps), so build.py's mux
-  // copies it. A second capped re-encode of crf-17 shots turned fine grain in dark flat walls into 8x8 blocks (Jinn S6: block 1.44 -> 1.98).
-  const cap = Math.min(14, 95 * 8 / Math.max(1, S.duration) - 0.25);
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', `${FPS}`, '-i', '-', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '17', '-x264-params', 'aq-mode=3',
+  // one generation only: each shot is encoded once, at delivery size, so build.py's mux copies it. A second capped re-encode of crf-17
+  // shots turned fine grain in dark flat walls into 8x8 blocks (Jinn S6: block 1.44 -> 1.98).
+  // Size (Love, Dec 16: "Why video size is near 80MB ? Make it smaller without sacrificing quality"): crf 17 with a cap that filled the
+  // 95 MB hosting budget gave 73-91 MB reels. Measured on Neend ka jhatka (night) and Pair mat hilao (grainy day) masters: crf 20 slow
+  // aq-mode 3 capped at 3.5 Mbps = 34-37 MB for ~90 s, sharp_check PASS on both, encode ~25% faster. A 2.6 Mbps cap (26 MB) made a dark
+  // shot blocky (Neend S4 block 1.35 > 1.25), so 3.5 is the floor. ENCODE_CRF / ENCODE_MBPS override for a test.
+  const cap = Math.min(parseFloat(process.env.ENCODE_MBPS || '3.5'), 95 * 8 / Math.max(1, S.duration) - 0.25);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', `${FPS}`, '-i', '-', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', process.env.ENCODE_CRF || '20', '-x264-params', 'aq-mode=3',
     '-maxrate', `${cap.toFixed(2)}M`, '-bufsize', `${(2 * cap).toFixed(2)}M`, '-pix_fmt', 'yuv420p', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   const c = createCanvas(1080, 1920); const x = c.getContext('2d');
   for (let f = f0; f < f1; f++) {

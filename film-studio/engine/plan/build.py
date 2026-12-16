@@ -108,13 +108,12 @@ def main():
         run('master', [sys.executable, os.path.join(HERE, 'master.py'), os.path.join(build, 'mix_raw.wav'), os.path.join(build, 'mix_m.wav'), str(M.get('lufs', -17)), str(M.get('tp', -1.5))])
     fresh = os.path.exists(video) and all(os.path.getmtime(video) > os.path.getmtime(f) for f in (pic_mp4, os.path.join(build, 'mix_m.wav')) if os.path.exists(f))
     if os.path.exists(pic_mp4) and os.path.exists(os.path.join(build, 'mix_m.wav')) and not fresh:  # x264 output differs run to run: don't re-mux an unchanged film (the hosted copy must match)
-        # delivery: per-shot files are crf 17 (aq-mode 3) for re-cutting. GitHub hosting caps a file at 100 MB, so the video budget is
-        # 95 MB over the reel's length (about 7.3 Mbps for 100 s, 12 Mbps for 60 s, never above 14). Under budget: copy, no second
-        # generation loss. Over it: one High-profile x264 pass, crf 17, slow preset, aq-mode 3 (keeps bits in dark flat areas, where
-        # night reels block and band), capped at the budget. Love, Dec 16: "doesn't feel blurr, pixelated".
+        # delivery: per-shot files are already the delivery encode (render.mjs: crf 20, slow, aq-mode 3, capped at 3.5 Mbps, ~35 MB for
+        # 90 s; Love, Dec 16: "Make it smaller without sacrificing quality"). Under the cap (+10% slack for VBV): copy, no second
+        # generation loss. Over it (shots from an older render): one pass at the same settings. Love, Dec 16: "doesn't feel blurr, pixelated".
         mbps = os.path.getsize(pic_mp4) * 8 / 1e6 / max(1.0, tl['duration_s'])
-        cap = min(14.0, 95 * 8 / max(1.0, tl['duration_s']) - 0.25)
-        vc = ['-c:v', 'copy'] if mbps <= cap else ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '17', '-x264-params', 'aq-mode=3',
+        cap = min(float(os.environ.get('ENCODE_MBPS', '3.5')), 95 * 8 / max(1.0, tl['duration_s']) - 0.25)
+        vc = ['-c:v', 'copy'] if mbps <= cap * 1.1 else ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', os.environ.get('ENCODE_CRF', '20'), '-x264-params', 'aq-mode=3',
                                                     '-maxrate', f'{cap:.2f}M', '-bufsize', f'{2 * cap:.2f}M', '-pix_fmt', 'yuv420p']
         run('mux', ['ffmpeg', '-v', 'error', '-y', '-i', pic_mp4, '-i', os.path.join(build, 'mix_m.wav'), '-map', '0:v', '-map', '1:a', *vc, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', video])
         # Dec 16: AAC adds 0.5-1.0 dB of true peak over the master (Jinn: master -1.9, mp4 -0.9 dBTP, earshot "major"). Measure the
