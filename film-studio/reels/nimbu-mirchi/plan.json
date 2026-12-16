@@ -1,0 +1,1659 @@
+{
+ "slug": "nimbu-mirchi-v1",
+ "title": "नींबू-मिर्ची (first build)",
+ "kind": "original",
+ "light": "day",
+ "fps": 30,
+ "build_dir": "/root/work/nimbu-mirchi/build",
+ "out_dir": "/mnt/project-files/films/originals/nimbu-mirchi/v1",
+ "voice": {
+  "file": "/root/work/nimbu-mirchi/voice/voice.wav",
+  "note": "Speechify kathan narrator (tempo 1.35, pauses x0.7); LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "इस सोसाइटी में दरवाज़े पर नींबू-मिर्ची टाँगो, तो जुर्माना लगता है।",
+   "captions": [
+    {
+     "dev": "इस सोसाइटी में दरवाज़े",
+     "roman": "इस सोसाइटी में दरवाज़े"
+    },
+    {
+     "dev": "पर नींबू-मिर्ची टाँगो,",
+     "roman": "पर नींबू-मिर्ची टाँगो,"
+    },
+    {
+     "dev": "तो जुर्माना लगता है।",
+     "roman": "तो जुर्माना लगता है।"
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और जो घर टाँगना छोड़ दे...",
+   "captions": [
+    {
+     "dev": "और जो घर टाँगना छोड़ दे...",
+     "roman": "और जो घर टाँगना छोड़ दे..."
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "उसके फ़्रिज के नींबू रात में सूख जाते हैं।",
+   "captions": [
+    {
+     "dev": "उसके फ़्रिज के नींबू रात",
+     "roman": "उसके फ़्रिज के नींबू रात"
+    },
+    {
+     "dev": "में सूख जाते हैं।",
+     "roman": "में सूख जाते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "छिलका वैसा ही, अंदर रस नहीं।",
+   "captions": [
+    {
+     "dev": "छिलका वैसा ही,",
+     "roman": "छिलका वैसा ही,"
+    },
+    {
+     "dev": "अंदर रस नहीं।",
+     "roman": "अंदर रस नहीं।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "मेरी दादी ने चालीस साल, हर शनिवार टाँगी।",
+   "captions": [
+    {
+     "dev": "मेरी दादी ने चालीस साल,",
+     "roman": "मेरी दादी ने चालीस साल,"
+    },
+    {
+     "dev": "हर शनिवार टाँगी।",
+     "roman": "हर शनिवार टाँगी।"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "यहाँ आते ही सेक्रेटरी ने उतरवा दी।",
+   "captions": [
+    {
+     "dev": "यहाँ आते ही सेक्रेटरी",
+     "roman": "यहाँ आते ही सेक्रेटरी"
+    },
+    {
+     "dev": "ने उतरवा दी।",
+     "roman": "ने उतरवा दी।"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "पहले हफ़्ते, नींबू सूखे।",
+   "captions": [
+    {
+     "dev": "पहले हफ़्ते,",
+     "roman": "पहले हफ़्ते,"
+    },
+    {
+     "dev": "नींबू सूखे।",
+     "roman": "नींबू सूखे।"
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "दूसरे हफ़्ते, उन पर दाँतों के निशान थे।",
+   "captions": [
+    {
+     "dev": "दूसरे हफ़्ते,",
+     "roman": "दूसरे हफ़्ते,"
+    },
+    {
+     "dev": "उन पर दाँतों के निशान थे।",
+     "roman": "उन पर दाँतों के निशान थे।"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "छोटे-छोटे... बहुत सारे दाँत।",
+   "captions": [
+    {
+     "dev": "छोटे-छोटे...",
+     "roman": "छोटे-छोटे..."
+    },
+    {
+     "dev": "बहुत सारे दाँत।",
+     "roman": "बहुत सारे दाँत।"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "उस रात फ़्रिज खुला था।",
+   "captions": [
+    {
+     "dev": "उस रात फ़्रिज खुला था।",
+     "roman": "उस रात फ़्रिज खुला था।"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "उसकी रोशनी में एक पतली औरत झुकी थी...",
+   "captions": [
+    {
+     "dev": "उसकी रोशनी में एक",
+     "roman": "उसकी रोशनी में एक"
+    },
+    {
+     "dev": "पतली औरत झुकी थी...",
+     "roman": "पतली औरत झुकी थी..."
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "नींबू मुँह में दबाकर चूस रही थी।",
+   "captions": [
+    {
+     "dev": "नींबू मुँह में दबाकर",
+     "roman": "नींबू मुँह में दबाकर"
+    },
+    {
+     "dev": "चूस रही थी।",
+     "roman": "चूस रही थी।"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "मैंने लाइट जलाई, तो फ़्रिज बंद था।",
+   "captions": [
+    {
+     "dev": "मैंने लाइट जलाई,",
+     "roman": "मैंने लाइट जलाई,"
+    },
+    {
+     "dev": "तो फ़्रिज बंद था।",
+     "roman": "तो फ़्रिज बंद था।"
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "और रसोई में दादी खड़ी थीं।",
+   "captions": [
+    {
+     "dev": "और रसोई में दादी खड़ी थीं।",
+     "roman": "और रसोई में दादी खड़ी थीं।"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "होंठ सिकुड़े हुए।",
+   "captions": [
+    {
+     "dev": "होंठ सिकुड़े हुए।",
+     "roman": "होंठ सिकुड़े हुए।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "जैसे किसी ने नींबू निचोड़ा हो।",
+   "captions": [
+    {
+     "dev": "जैसे किसी ने नींबू निचोड़ा हो।",
+     "roman": "जैसे किसी ने नींबू निचोड़ा हो।"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "डॉक्टर ने कहा, उम्र है, भूलने लगी हैं।",
+   "captions": [
+    {
+     "dev": "डॉक्टर ने कहा,",
+     "roman": "डॉक्टर ने कहा,"
+    },
+    {
+     "dev": "उम्र है,",
+     "roman": "उम्र है,"
+    },
+    {
+     "dev": "भूलने लगी हैं।",
+     "roman": "भूलने लगी हैं।"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "रात को उठकर खट्टा खाती होंगी।",
+   "captions": [
+    {
+     "dev": "रात को उठकर खट्टा खाती होंगी।",
+     "roman": "रात को उठकर खट्टा खाती होंगी।"
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "दादी बस दोहरातीं...",
+   "captions": [
+    {
+     "dev": "दादी बस दोहरातीं...",
+     "roman": "दादी बस दोहरातीं..."
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "खट्टा उसे दो, वरना वो ख़ुद ढूँढ लेती है।",
+   "captions": [
+    {
+     "dev": "खट्टा उसे दो,",
+     "roman": "खट्टा उसे दो,"
+    },
+    {
+     "dev": "वरना वो ख़ुद ढूँढ लेती है।",
+     "roman": "वरना वो ख़ुद ढूँढ लेती है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "पापा ने फ़्रिज पर ताला लगा दिया।",
+   "captions": [
+    {
+     "dev": "पापा ने फ़्रिज पर",
+     "roman": "पापा ने फ़्रिज पर"
+    },
+    {
+     "dev": "ताला लगा दिया।",
+     "roman": "ताला लगा दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "चाबी अपनी जेब में।",
+   "captions": [
+    {
+     "dev": "चाबी अपनी जेब में।",
+     "roman": "चाबी अपनी जेब में।"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "फ़्रिज भरा रहा।",
+   "captions": [
+    {
+     "dev": "फ़्रिज भरा रहा।",
+     "roman": "फ़्रिज भरा रहा।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "और दादी का मुँह...",
+   "captions": [
+    {
+     "dev": "और दादी का मुँह...",
+     "roman": "और दादी का मुँह..."
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "हर सुबह थोड़ा और अंदर धँसता गया।",
+   "captions": [
+    {
+     "dev": "हर सुबह थोड़ा और",
+     "roman": "हर सुबह थोड़ा और"
+    },
+    {
+     "dev": "अंदर धँसता गया।",
+     "roman": "अंदर धँसता गया।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "खाना चखतीं... फीका है।",
+   "captions": [
+    {
+     "dev": "खाना चखतीं...",
+     "roman": "खाना चखतीं..."
+    },
+    {
+     "dev": "फीका है।",
+     "roman": "फीका है।"
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "सब कुछ फीका।",
+   "captions": [
+    {
+     "dev": "सब कुछ फीका।",
+     "roman": "सब कुछ फीका।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "शनिवार रात मैंने फ़ोन का कैमरा चालू छोड़ा।",
+   "captions": [
+    {
+     "dev": "शनिवार रात मैंने फ़ोन",
+     "roman": "शनिवार रात मैंने फ़ोन"
+    },
+    {
+     "dev": "का कैमरा चालू छोड़ा।",
+     "roman": "का कैमरा चालू छोड़ा।"
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तीन बजे दादी उठीं।",
+   "captions": [
+    {
+     "dev": "तीन बजे दादी उठीं।",
+     "roman": "तीन बजे दादी उठीं।"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "फ़्रिज तक गईं, ताला खींचा।",
+   "captions": [
+    {
+     "dev": "फ़्रिज तक गईं,",
+     "roman": "फ़्रिज तक गईं,"
+    },
+    {
+     "dev": "ताला खींचा।",
+     "roman": "ताला खींचा।"
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "रोईं।",
+   "captions": [
+    {
+     "dev": "रोईं।",
+     "roman": "रोईं।"
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "फिर वापस लेटीं...",
+   "captions": [
+    {
+     "dev": "फिर वापस लेटीं...",
+     "roman": "फिर वापस लेटीं..."
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और मुँह खोल दिया।",
+   "captions": [
+    {
+     "dev": "और मुँह खोल दिया।",
+     "roman": "और मुँह खोल दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छत से वो उतरी।",
+   "captions": [
+    {
+     "dev": "छत से वो उतरी।",
+     "roman": "छत से वो उतरी।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "लंबी, सूखी, पीली उँगलियाँ।",
+   "captions": [
+    {
+     "dev": "लंबी,",
+     "roman": "लंबी,"
+    },
+    {
+     "dev": "सूखी,",
+     "roman": "सूखी,"
+    },
+    {
+     "dev": "पीली उँगलियाँ।",
+     "roman": "पीली उँगलियाँ।"
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसने दादी की जीभ पकड़ी...",
+   "captions": [
+    {
+     "dev": "उसने दादी की जीभ पकड़ी...",
+     "roman": "उसने दादी की जीभ पकड़ी..."
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और नींबू की तरह निचोड़ने लगी।",
+   "captions": [
+    {
+     "dev": "और नींबू की तरह निचोड़ने लगी।",
+     "roman": "और नींबू की तरह निचोड़ने लगी।"
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "दादी हिलीं नहीं।",
+   "captions": [
+    {
+     "dev": "दादी हिलीं नहीं।",
+     "roman": "दादी हिलीं नहीं।"
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "वो उसे रोक नहीं रही थीं।",
+   "captions": [
+    {
+     "dev": "वो उसे रोक नहीं रही थीं।",
+     "roman": "वो उसे रोक नहीं रही थीं।"
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "वो उसे खिला रही थीं।",
+   "captions": [
+    {
+     "dev": "वो उसे खिला रही थीं।",
+     "roman": "वो उसे खिला रही थीं।"
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "नींबू-मिर्ची उसे भगाती नहीं थी।",
+   "captions": [
+    {
+     "dev": "नींबू-मिर्ची उसे भगाती नहीं थी।",
+     "roman": "नींबू-मिर्ची उसे भगाती नहीं थी।"
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो उसका खाना था।",
+   "captions": [
+    {
+     "dev": "वो उसका खाना था।",
+     "roman": "वो उसका खाना था।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l43",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "घर के बाहर रखा हुआ।",
+   "captions": [
+    {
+     "dev": "घर के बाहर रखा हुआ।",
+     "roman": "घर के बाहर रखा हुआ।"
+    }
+   ]
+  },
+  {
+   "id": "l44",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "हर शनिवार, एक नींबू, सात मिर्ची।",
+   "captions": [
+    {
+     "dev": "हर शनिवार,",
+     "roman": "हर शनिवार,"
+    },
+    {
+     "dev": "एक नींबू,",
+     "roman": "एक नींबू,"
+    },
+    {
+     "dev": "सात मिर्ची।",
+     "roman": "सात मिर्ची।"
+    }
+   ]
+  },
+  {
+   "id": "l45",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "ताकि वो अंदर न आए।",
+   "captions": [
+    {
+     "dev": "ताकि वो अंदर न आए।",
+     "roman": "ताकि वो अंदर न आए।"
+    }
+   ]
+  },
+  {
+   "id": "l46",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और हमने खाना बंद कर दिया।",
+   "captions": [
+    {
+     "dev": "और हमने खाना बंद कर दिया।",
+     "roman": "और हमने खाना बंद कर दिया।"
+    }
+   ]
+  },
+  {
+   "id": "l47",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "फ़्रिज पर ताला लगा...",
+   "captions": [
+    {
+     "dev": "फ़्रिज पर ताला लगा...",
+     "roman": "फ़्रिज पर ताला लगा..."
+    }
+   ]
+  },
+  {
+   "id": "l48",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "तो दादी ने उसे अपनी ज़बान दे दी।",
+   "captions": [
+    {
+     "dev": "तो दादी ने उसे",
+     "roman": "तो दादी ने उसे"
+    },
+    {
+     "dev": "अपनी ज़बान दे दी।",
+     "roman": "अपनी ज़बान दे दी।"
+    }
+   ]
+  },
+  {
+   "id": "l49",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "ताकि वो मेरे कमरे तक न जाए।",
+   "captions": [
+    {
+     "dev": "ताकि वो मेरे कमरे",
+     "roman": "ताकि वो मेरे कमरे"
+    },
+    {
+     "dev": "तक न जाए।",
+     "roman": "तक न जाए।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l50",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "अगली सुबह मैंने जुर्माना भरा।",
+   "captions": [
+    {
+     "dev": "अगली सुबह मैंने जुर्माना भरा।",
+     "roman": "अगली सुबह मैंने जुर्माना भरा।"
+    }
+   ]
+  },
+  {
+   "id": "l51",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पाँच सौ रुपये।",
+   "captions": [
+    {
+     "dev": "पाँच सौ रुपये।",
+     "roman": "पाँच सौ रुपये।"
+    }
+   ]
+  },
+  {
+   "id": "l52",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "और दरवाज़े पर नींबू-मिर्ची फिर टँग गई।",
+   "captions": [
+    {
+     "dev": "और दरवाज़े पर नींबू-मिर्ची",
+     "roman": "और दरवाज़े पर नींबू-मिर्ची"
+    },
+    {
+     "dev": "फिर टँग गई।",
+     "roman": "फिर टँग गई।"
+    }
+   ]
+  },
+  {
+   "id": "l53",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "दादी ने दाल चखी...",
+   "captions": [
+    {
+     "dev": "दादी ने दाल चखी...",
+     "roman": "दादी ने दाल चखी..."
+    }
+   ]
+  },
+  {
+   "id": "l54",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "और बोलीं, नमक तेज़ है।",
+   "captions": [
+    {
+     "dev": "और बोलीं,",
+     "roman": "और बोलीं,"
+    },
+    {
+     "dev": "नमक तेज़ है।",
+     "roman": "नमक तेज़ है।"
+    }
+   ]
+  },
+  {
+   "id": "l55",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "पर उसे अब मेरा कमरा पता है।",
+   "captions": [
+    {
+     "dev": "पर उसे अब मेरा",
+     "roman": "पर उसे अब मेरा"
+    },
+    {
+     "dev": "कमरा पता है।",
+     "roman": "कमरा पता है।"
+    }
+   ]
+  },
+  {
+   "id": "l56",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "इसलिए हर शनिवार...",
+   "captions": [
+    {
+     "dev": "इसलिए हर शनिवार...",
+     "roman": "इसलिए हर शनिवार..."
+    }
+   ]
+  },
+  {
+   "id": "l57",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "मेरी खिड़की पर भी एक नींबू टँगता है।",
+   "captions": [
+    {
+     "dev": "मेरी खिड़की पर भी",
+     "roman": "मेरी खिड़की पर भी"
+    },
+    {
+     "dev": "एक नींबू टँगता है।",
+     "roman": "एक नींबू टँगता है।"
+    }
+   ]
+  },
+  {
+   "id": "l58",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "जिस हफ़्ते भूल जाऊँ...",
+   "captions": [
+    {
+     "dev": "जिस हफ़्ते भूल जाऊँ...",
+     "roman": "जिस हफ़्ते भूल जाऊँ..."
+    }
+   ]
+  },
+  {
+   "id": "l59",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "सुबह मेरे दाँत खट्टे होते हैं।",
+   "captions": [
+    {
+     "dev": "सुबह मेरे दाँत खट्टे होते हैं।",
+     "roman": "सुबह मेरे दाँत खट्टे होते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "l60",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "और तकिये पर...",
+   "captions": [
+    {
+     "dev": "और तकिये पर...",
+     "roman": "और तकिये पर..."
+    }
+   ]
+  },
+  {
+   "id": "l61",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "छोटे-छोटे दाँतों के निशान।",
+   "captions": [
+    {
+     "dev": "छोटे-छोटे दाँतों के निशान।",
+     "roman": "छोटे-छोटे दाँतों के निशान।"
+    }
+   ],
+   "delivery": "low"
+  }
+ ],
+ "anchors": {
+  "BITES": "l08.start",
+  "WOMAN": "l11.w5",
+  "DADI": "l14.start",
+  "LOCK": "l21.start",
+  "CAM": "l28.start",
+  "CRY": "l31.start",
+  "OPEN": "l33.start",
+  "DOWN": "l34.start",
+  "WRING": "l37.start",
+  "FEEDING": "l40.start",
+  "TONGUE": "l48.start",
+  "PILLOW": "l60.start",
+  "LAST": "l61.end+0.3",
+  "END": "l61.end+3.6"
+ },
+ "picture": {
+  "shotpack": "nimbu-mirchi",
+  "cap_y": 1330,
+  "fade_in": 0.0,
+  "params": {
+   "scares": [
+    "@BITES",
+    "@WOMAN",
+    "@DADI",
+    "@DOWN",
+    "@WRING",
+    "@PILLOW",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l01": [
+    "नींबू-मिर्ची",
+    "जुर्माना"
+   ],
+   "l03": [
+    "सूख"
+   ],
+   "l04": [
+    "रस"
+   ],
+   "l05": [
+    "चालीस"
+   ],
+   "l06": [
+    "उतरवा"
+   ],
+   "l08": [
+    "दाँतों"
+   ],
+   "l09": [
+    "बहुत",
+    "सारे"
+   ],
+   "l10": [
+    "खुला"
+   ],
+   "l11": [
+    "पतली",
+    "औरत"
+   ],
+   "l12": [
+    "चूस"
+   ],
+   "l14": [
+    "दादी"
+   ],
+   "l16": [
+    "निचोड़ा"
+   ],
+   "l17": [
+    "उम्र"
+   ],
+   "l20": [
+    "खट्टा"
+   ],
+   "l21": [
+    "ताला"
+   ],
+   "l25": [
+    "धँसता"
+   ],
+   "l27": [
+    "फीका।"
+   ],
+   "l28": [
+    "कैमरा"
+   ],
+   "l29": [
+    "तीन"
+   ],
+   "l31": [
+    "रोईं।"
+   ],
+   "l33": [
+    "मुँह"
+   ],
+   "l34": [
+    "छत"
+   ],
+   "l35": [
+    "पीली"
+   ],
+   "l36": [
+    "जीभ"
+   ],
+   "l37": [
+    "निचोड़ने"
+   ],
+   "l40": [
+    "खिला"
+   ],
+   "l42": [
+    "खाना"
+   ],
+   "l45": [
+    "अंदर"
+   ],
+   "l48": [
+    "ज़बान"
+   ],
+   "l49": [
+    "कमरे"
+   ],
+   "l51": [
+    "पाँच",
+    "सौ"
+   ],
+   "l55": [
+    "कमरा"
+   ],
+   "l57": [
+    "खिड़की"
+   ],
+   "l59": [
+    "खट्टे"
+   ],
+   "l61": [
+    "दाँतों"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@BITES",
+    "amt": 0.4,
+    "len": 0.4
+   },
+   {
+    "at": "@WOMAN",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@DADI",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@DOWN",
+    "amt": 0.7,
+    "len": 0.7
+   },
+   {
+    "at": "@WRING",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@FEEDING",
+    "amt": 0.5,
+    "len": 0.6
+   },
+   {
+    "at": "@PILLOW",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "source": "bright day corridor: notice board and a door with an empty nail",
+     "skip": true
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l03.start",
+    "light": {
+     "source": "day kitchen, macro lemon in morning sun",
+     "skip": true
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@l05.start",
+    "light": {
+     "source": "warm day memory of Dadi threading the charm",
+     "skip": true
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l06.start",
+    "light": {
+     "source": "bright day corridor at the door",
+     "skip": true
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l07.start",
+    "light": {
+     "source": "day kitchen counter, macro lemons",
+     "skip": true
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@l10.start",
+    "light": {
+     "source": "night memory: the open fridge is the only light",
+     "amb": 0.3,
+     "gain": 2.6,
+     "pow": 1.1,
+     "lutGam": 0.66,
+     "lutFloor": 3
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S7",
+    "start": "@l13.start",
+    "light": {
+     "source": "kitchen light on, day-bright",
+     "skip": true
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@l17.start",
+    "light": {
+     "source": "day kitchen, padlock",
+     "skip": true
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@l23.start",
+    "light": {
+     "source": "three mornings, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@CAM",
+    "light": {
+     "source": "phone night vision in the dark room",
+     "amb": 0.34,
+     "gain": 2.8,
+     "pow": 1.05,
+     "lutGam": 0.64,
+     "lutFloor": 3,
+     "tint": [
+      0.82,
+      1.0,
+      0.86
+     ]
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@DOWN",
+    "light": {
+     "source": "phone night vision in the dark room",
+     "amb": 0.34,
+     "gain": 2.8,
+     "pow": 1.05,
+     "lutGam": 0.64,
+     "lutFloor": 3,
+     "tint": [
+      0.82,
+      1.0,
+      0.86
+     ]
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S12",
+    "start": "@l41.start",
+    "light": {
+     "source": "day door with the empty nail; then the night door of my room",
+     "skip": true
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@l50.start",
+    "light": {
+     "source": "morning sun, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@l55.start",
+    "light": {
+     "source": "morning sun on my window and pillow, day",
+     "skip": true
+    }
+   },
+   {
+    "id": "S15",
+    "start": "@LAST",
+    "light": {
+     "source": "black",
+     "skip": true
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 117,
+  "bed": {
+   "key": 43.0,
+   "seed": 33,
+   "rel": -16,
+   "measure": [
+    5,
+    55
+   ],
+   "tense": [
+    [
+     "@l07.start",
+     "@l16.end"
+    ],
+    [
+     "@l24.start",
+     "@l27.end"
+    ],
+    [
+     "@CAM",
+     "@l49.end"
+    ],
+    [
+     "@l55.start",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l10.start",
+     "@WOMAN+1"
+    ],
+    [
+     "@l29.start",
+     "@WRING+1.5"
+    ]
+   ],
+   "thin_from": "@l50.start",
+   "thin_to": "@l55.start",
+   "thin_keep": 0.9,
+   "drops": [
+    [
+     "@BITES",
+     0.5
+    ],
+    [
+     "@WOMAN",
+     0.6
+    ],
+    [
+     "@DADI",
+     0.5
+    ],
+    [
+     "@DOWN",
+     0.6
+    ],
+    [
+     "@WRING",
+     0.7
+    ],
+    [
+     "@FEEDING",
+     0.6
+    ],
+    [
+     "@PILLOW",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "events": [
+   {
+    "at": 0,
+    "fn": "chirp",
+    "rel": -26,
+    "args": [],
+    "note": "morning society"
+   },
+   {
+    "at": "@l04.start",
+    "fn": "sheet_drag",
+    "rel": -20,
+    "args": [
+     0.6
+    ],
+    "note": "dry peel crackle"
+   },
+   {
+    "at": "@l06.w3",
+    "fn": "scrape",
+    "rel": -18,
+    "args": [
+     0.5
+    ],
+    "note": "charm pulled off the nail"
+   },
+   {
+    "at": "@l10.start",
+    "fn": "creak",
+    "rel": -16,
+    "args": [
+     0.9
+    ],
+    "note": "fridge door"
+   },
+   {
+    "at": "@l12.w2",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.0
+    ],
+    "note": "wet suck"
+   },
+   {
+    "at": "@l13.w2",
+    "fn": "switch_click",
+    "rel": -16,
+    "args": [],
+    "note": "light switch"
+   },
+   {
+    "at": "@LOCK+0.3",
+    "fn": "metal_drop",
+    "rel": -18,
+    "args": [],
+    "note": "padlock clicks shut"
+   },
+   {
+    "at": "@l30.w2",
+    "fn": "metal_drop",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l30.w3",
+    "fn": "metal_drop",
+    "rel": -20,
+    "args": [],
+    "note": "tugging the lock"
+   },
+   {
+    "at": "@CRY",
+    "fn": "breath_in",
+    "rel": -16,
+    "args": [
+     0.6
+    ],
+    "note": "a sob"
+   },
+   {
+    "at": "@DOWN-0.4",
+    "fn": "creature_breath",
+    "rel": -12,
+    "args": [
+     1.4
+    ],
+    "note": "she comes down"
+   },
+   {
+    "at": "@WRING",
+    "fn": "joint_click",
+    "rel": -10,
+    "args": [],
+    "note": "the wring"
+   },
+   {
+    "at": "@WRING+0.4",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.0
+    ]
+   },
+   {
+    "at": "@l50.start",
+    "fn": "chirp",
+    "rel": -26,
+    "args": [],
+    "note": "morning again"
+   },
+   {
+    "at": "@l52.w2",
+    "fn": "clink",
+    "rel": -22,
+    "args": [],
+    "note": "charm hung"
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      3.0
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ],
+   "after": [
+    {
+     "fn": "stinger",
+     "args": [
+      2.2
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@BITES",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@WOMAN",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@l11.end+0.05",
+    "rel": 3,
+    "kind": "after"
+   },
+   {
+    "at": "@DADI",
+    "rel": 3,
+    "kind": "soft"
+   },
+   {
+    "at": "@DOWN",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@WRING",
+    "rel": 7,
+    "kind": "big"
+   },
+   {
+    "at": "@FEEDING",
+    "rel": 4,
+    "kind": "soft"
+   },
+   {
+    "at": "@PILLOW",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -12,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l03.start-0.06",
+    "@l05.start-0.06",
+    "@l06.start-0.06",
+    "@l07.start-0.06",
+    "@l10.start-0.1",
+    "@l13.start-0.06",
+    "@l17.start-0.06",
+    "@l23.start-0.06",
+    "@CAM-0.06",
+    "@DOWN-0.1",
+    "@l41.start-0.06",
+    "@l50.start-0.06",
+    "@l55.start-0.06",
+    "@LAST-0.0"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 1150,
+  "lines": [
+   "नींबू-मिर्ची",
+   "*उतरवा दी*"
+  ]
+ },
+ "ship": {
+  "variety_slug": "nimbu-mirchi-v1",
+  "posting": "/mnt/project-files/films/originals/nimbu-mirchi/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "नींबू-मिर्ची",
+   "दादी",
+   "ताला"
+  ],
+  "key_heard_as": {
+   "नींबू-मिर्ची": [
+    "नीम्बू",
+    "नीम्बू-मिर्ची"
+   ]
+  },
+  "variety": {
+   "subgenre": "household charm horror (nimbu-mirchi)",
+   "format": "first-person storyteller, family",
+   "ending": "quiet re-read: bite marks on my pillow"
+  },
+  "twist_t": "@FEEDING",
+  "cover_no_twist": "Frame 1: the society notice board banning the charm beside a clean door with an empty nail. No Dadi, no woman, no fridge.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "nimbu-mirchi",
+   "originals-kit",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": false,
+   "max": 160,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l10.start",
+     "@l13.start"
+    ],
+    [
+     "@DOWN",
+     "@l40.end"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

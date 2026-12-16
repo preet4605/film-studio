@@ -143,7 +143,33 @@ def refine(ed, s0, s_end):
     if len(seg) < 3: return s0
     lo = np.percentile(seg, 10); hi = np.percentile(ed[i0:i1 + 100], 90); thr = max(lo + 0.5 * (hi - lo), np.percentile(ed, 90) - 30)
     k = int(np.argmax(seg > thr)) if (seg > thr).any() else 0
+    # Dec 16: a stretched span (Whisper gave वो 51.06-52.58 over a 0.9 s pause) can open on the previous word's tail. If the
+    # span starts loud and then goes quiet for >= 0.15 s, that was the tail: the word starts at the next rise.
+    if k == 0 and s_end - s0 > 0.7:
+        loud = seg > thr; q = int(np.argmax(~loud)) if (~loud).any() else len(seg)
+        r = q + int(np.argmax(loud[q:])) if loud[q:].any() else len(seg)
+        if q < len(seg) and r < len(seg) and r - q >= 15: k = r
     return min((i0 + k) / 100, s_end - 0.2)
+
+def caption_onsets(caps, heard, ed):
+    """Where each caption's first word is heard (None when none of its words were). One measure for the gate and for
+    timeline.py, which writes caption starts from it (Dec 16: the two used different windows and disagreed by 0.5-1.5 s)."""
+    cw = [(ci, w) for ci, cp in enumerate(caps) for w in (cp.get('text_dev') or cp.get('text', '')).split() if wn(w)]
+    m2 = align([w for _, w in cw], heard); out = []
+    for ci, cp in enumerate(caps):
+        ks = [k for k, (cj, _) in enumerate(cw) if cj == ci]; got = sorted(m2[k][0] for k in ks if k in m2)
+        if not got: out.append(None); continue
+        while len(got) > 1 and heard[got[1]][1] - min(heard[got[0]][2], heard[got[0]][1] + 0.6) > 0.8: got = got[1:]
+        first_k = min(k for k in ks if k in m2 and m2[k][0] == got[0]) if any(k in m2 and m2[k][0] == got[0] for k in ks) else ks[0]
+        i0 = ks.index(first_k); hs = heard[got[0]][1] - 0.3 * i0
+        # the caption's first words were heard but spelled differently (नींद -> मींद): take the start of the unmatched heard
+        # words just before, when they run straight into the first matched one and no other caption claims them
+        if i0:
+            used = {v[0] for v in m2.values()}; j = got[0]
+            while j > 0 and got[0] - j < i0 and (j - 1) not in used and heard[j][1] - heard[j - 1][2] < 0.4: j -= 1
+            if j < got[0]: hs = heard[j][1]
+        out.append(refine(ed, hs, heard[max(got)][2]))
+    return out
 
 def stem_offset(stem, mix):
     # where the voice stem sits in the mix, by cross-correlating band-passed envelopes (10 ms hop, +/- 1 s), refined to 1 ms
@@ -170,7 +196,16 @@ def check_voice_sync(c, P, a, work, stage='full'):
         res('2 voice', s == d, 'remake audio byte-identical', f'source {s[:12]} vs reel {d[:12]}')
     tl = json.load(open(P(c['timeline']))) if c.get('timeline') else {}
     caps = tl.get('captions') or [{'start_s': l['start_s'], 'end_s': l['end_s'], 'text_dev': l['text'], 'line_id': l['id']} for l in tl.get('lines', [])]
-    heard = heard_words(wav, os.path.join(work, 'gate_voice_heard.json' if stage == 'voice' else 'gate_heard.json'), a.skip_whisper)
+    hcache = os.path.join(work, 'gate_voice_heard.json' if stage == 'voice' else 'gate_heard.json')
+    if stage == 'voice' and c.get('timeline'):  # Dec 16: timeline.py has just heard this same stem; reuse its transcript instead of 5 more minutes of Whisper
+        tdir = os.path.dirname(P(c['timeline'])); t16, th = os.path.join(tdir, 'voice16.wav'), os.path.join(tdir, 'voice_heard.json')
+        if os.path.exists(t16) and os.path.exists(th) and os.path.getmtime(th) >= os.path.getmtime(t16) and not (os.path.exists(hcache) and os.path.getmtime(hcache) > os.path.getmtime(wav)):
+            import soundfile as _sf, numpy as _np
+            x1, _ = _sf.read(wav); x2, _ = _sf.read(t16)
+            if len(x1) == len(x2) and _np.allclose(x1, x2, atol=1e-4):
+                shutil.copyfile(th, hcache); os.utime(hcache)
+                R.append(('2 voice', 'NOTE', 'transcript', 'reused timeline.py\'s Whisper pass on the same stem'))
+    heard = heard_words(wav, hcache, a.skip_whisper)
     if heard is None:
         res('2 voice', False, 'whisper transcript', 'skipped (--skip-whisper and no cached transcript): run without it'); res('3 sync', False, 'captions vs heard', 'needs the transcript'); return dur
     # per line: words heard
@@ -214,21 +249,8 @@ def check_voice_sync(c, P, a, work, stage='full'):
         heard = [[h[0], round(h[1] + off, 3), round(h[2] + off, 3)] for h in heard_words(swav, os.path.join(work, 'gate_voice_heard.json'), a.skip_whisper) or []]
         wav = swav; sync_src = 'voice stem'
     else: sync_src = 'mix'
-    ed = energy_onset(wav); cw = [(ci, w) for ci, cp in enumerate(caps) for w in (cp.get('text_dev') or cp.get('text', '')).split() if wn(w)]
-    m2 = align([w for _, w in cw], heard); drifts = []
-    for ci, cp in enumerate(caps):
-        ks = [k for k, (cj, _) in enumerate(cw) if cj == ci]; got = sorted(m2[k][0] for k in ks if k in m2)
-        if not got: continue
-        while len(got) > 1 and heard[got[1]][1] - min(heard[got[0]][2], heard[got[0]][1] + 0.6) > 0.8: got = got[1:]
-        first_k = min(k for k in ks if k in m2 and m2[k][0] == got[0]) if any(k in m2 and m2[k][0] == got[0] for k in ks) else ks[0]
-        i0 = ks.index(first_k); hs = heard[got[0]][1] - 0.3 * i0
-        # the caption's first words were heard but spelled differently (नींद -> मींद): take the start of the unmatched heard
-        # words just before, when they run straight into the first matched one and no other caption claims them
-        if i0:
-            used = {v[0] for v in m2.values()}; j = got[0]
-            while j > 0 and got[0] - j < i0 and (j - 1) not in used and heard[j][1] - heard[j - 1][2] < 0.4: j -= 1
-            if j < got[0]: hs = heard[j][1]
-        hs = refine(ed, hs, heard[max(got)][2]); drifts.append((cp['start_s'] - hs, cp['start_s'], (cp.get('text') or '')[:30]))
+    ed = energy_onset(wav)
+    drifts = [(cp['start_s'] - hs, cp['start_s'], (cp.get('text') or '')[:30]) for cp, hs in zip(caps, caption_onsets(caps, heard, ed)) if hs is not None]
     over = [d for d in drifts if abs(d[0]) > 0.15]
     med = float(np.median([abs(d[0]) for d in drifts])) if drifts else 0
     res('3 sync', drifts and len(over) <= max(1, len(drifts) // 20), 'captions start on the heard word (<= 0.15 s)',

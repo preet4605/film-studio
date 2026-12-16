@@ -11,7 +11,7 @@ set -euo pipefail
 
 REPO_URL=${VOICE_REPO_URL:-https://github.com/preet4605/film-studio.git}
 BRANCH=${VOICE_BRANCH:-claude/project-thread-8m9434}
-CACHE=${VOICE_REPO_CACHE:-/root/.cache/film-studio-voice}
+CACHE=${VOICE_REPO_CACHE:-}
 TIMEOUT=900
 
 [ $# -ge 2 ] || { sed -n '2,9p' "$0"; exit 2; }
@@ -24,6 +24,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -f "$SRC" ] && SRC=$(dirname "$SRC")
+# Dec 16: one small cache per branch. The old shared default cloned every branch of the repo (GBs) and stalled.
+[ -n "$CACHE" ] || CACHE="/root/.cache/film-studio-voice-${BRANCH//\//_}"
+REF="+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
 SRC=$(cd "$SRC" && pwd); mkdir -p "$DEST"; DEST=$(cd "$DEST" && pwd)
 [ -f "$SRC/job.json" ] || { echo "no job.json in $SRC"; exit 2; }
 ID=$(python3 -c "import json,sys,os;j=json.load(open(sys.argv[1]+'/job.json'));print(str(j.get('id') or os.path.basename(os.path.abspath(sys.argv[1]))).strip().lower())" "$SRC")
@@ -34,10 +37,10 @@ retry() { local n=0; until "$@"; do n=$((n+1)); [ $n -ge 4 ] && return 1; sleep 
 
 if [ ! -d "$CACHE/.git" ]; then
   mkdir -p "$(dirname "$CACHE")"
-  retry git clone -q "$REPO_URL" "$CACHE"
+  retry git clone -q --filter=blob:none --single-branch --branch "$BRANCH" "$REPO_URL" "$CACHE"
 fi
 cd "$CACHE"
-retry git fetch -q origin
+retry git fetch -q origin "$REF"
 if git rev-parse -q --verify "origin/$BRANCH" >/dev/null; then
   git checkout -q -B "$BRANCH" "origin/$BRANCH"
 else
@@ -69,7 +72,7 @@ echo "pushed voice job $ID to $BRANCH ($JOBSHA); waiting for voice-out/$ID/statu
 start=$(date +%s)
 while :; do
   sleep 15
-  git fetch -q origin "$BRANCH" || continue
+  git fetch -q origin "$REF" || continue
   # only accept a status written after this job's commit
   if git merge-base --is-ancestor "$JOBSHA" "origin/$BRANCH" 2>/dev/null \
      && git cat-file -e "origin/$BRANCH:voice-out/$ID/status.json" 2>/dev/null \

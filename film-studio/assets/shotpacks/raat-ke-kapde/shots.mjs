@@ -255,7 +255,7 @@ export default function spec(tl) {
           { z: 1.8, draw: (x) => { mirrorFrame(x, 200, 220, 680, 1320); x.save(); x.beginPath(); x.rect(200, 220, 680, 1320); x.clip(); x.globalAlpha = 0.9;
             person(x, 540, 640, 1.5, me({ noArms: true, brows: sw > 0.5 ? 'worried' : 'neutral', eyes: { lookX: 0, lookY: 0.1, open: blink(env.t, 5) } }));
             x.save(); x.translate(540, 640); x.scale(1.5, 1.5); shirtSleevesOnBody(x, a, env.t); x.restore();
-            drawHand(x, 330, 1330, 0.9, { rot: Math.PI }); drawHand(x, 750, 1330, 0.9, { rot: Math.PI }); x.restore(); } },
+            drawHand(x, 330, 1235, 0.9, { rot: Math.PI }); drawHand(x, 750, 1235, 0.9, { rot: Math.PI }); x.restore(); } },
           { z: 0.7, blur: 8, draw: (x) => { ellipse(x, 130, 1900, 330, 420); x.fillStyle = '#3a4048'; x.fill(); } },
         ], cam(env, 1.0, 1.1, 0, 0, -40, 40), env.t);
         card(ctx, env, ctx.canvas);
@@ -267,6 +267,8 @@ export default function spec(tl) {
         const long = smooth((env.t - st('l23')) / 1.2), fold = smooth((env.t - st('l25')) / 0.6), elb = smooth((env.t - st('l26')) / 0.8);
         composeLayers(ctx, [
           { z: 2.2, blur: 10, ...lift },
+          // your own chest and shoulder at the frame edge, so the sleeve reads as yours, not a loose tube
+          { z: 1.1, draw: (x) => { rrect(x, -260, 260, 560, 1900, 120); fillStroke(x, SHIRT, OUT, 6); for (let i = 0; i < 5; i++) { ellipse(x, 230, 520 + i * 260, 12, 12); x.fillStyle = '#e8ecef'; x.fill(); x.strokeStyle = OUT; x.lineWidth = 3; x.stroke(); } } },
           { z: 1, draw: (x) => { x.save(); x.translate(560, 400); x.rotate(-0.25); x.scale(2.4, 2.4);
             x.save(); x.translate(-175, -30); shirtArm(x, 1 + 0.35 * long - 0.15 * fold, elb, env.t, 1, { hand: long < 0.5 }); x.restore(); x.restore();
             if (fold > 0.05 && fold < 0.98) drawHand(x, 300 + 200 * fold, 1300, 1.3, { rot: 0.8, pose: 'fist' }); } },
@@ -285,7 +287,7 @@ export default function spec(tl) {
             // the sleeves come up from the shoulders and cross on the throat
             for (const sd of [-1, 1]) { x.save(); x.translate(sd * 120, -140); x.rotate(sd * lerp(0.2, 2.25, sq)); x.save(); shirtArm(x, 1.25, 0.7 * sq, env.t * 2, sd); x.restore(); x.restore(); }
             x.restore();
-            drawHand(x, 360 + strug, 1520, 1.3, { rot: -0.5, pose: 'open' }); drawHand(x, 720 - strug, 1520, 1.3, { rot: 0.5, pose: 'open' }); } },
+            drawHand(x, 400 + strug, 820, 1.3, { rot: -0.35, pose: 'open' }); drawHand(x, 680 - strug, 820, 1.3, { rot: 0.35, pose: 'open' }); /* clawing at the collar */ } },
         ], cam(env, 1.06, 1.24, 0, 0, -60, -120), env.t);
         card(ctx, env, ctx.canvas);
       },

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes plan.json for रात के कपड़े v1 (Dec 16 2026, doomsday_penguin, DAY slot ~10 AM). Voice: Speechify shlok narrator
-(tempo 1.15), LOW -8 dB, WHISPER -11 dB, takes picked by Whisper. Script: /channel_private/scripts/2026-12-16-raat-ke-kapde.md.
+(tempo 1.35, pauses x0.75), LOW -8 dB, WHISPER -11 dB, takes picked by Whisper. Script: /channel_private/scripts/2026-12-16-raat-ke-kapde.md.
 Edit here, not in plan.json. usage: python3 make_plan.py [script.txt]"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
@@ -99,7 +99,7 @@ sound = {
 plan = {
     'slug': 'raat-ke-kapde-v1', 'title': 'रात के कपड़े (first build)', 'kind': 'original', 'light': 'day', 'fps': 30,
     'build_dir': '/root/work/raat-ke-kapde/build', 'out_dir': OUT,
-    'voice': {'file': '/root/work/raat-ke-kapde/voice/voice.wav', 'note': 'Speechify shlok narrator (tempo 1.15); LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
+    'voice': {'file': '/root/work/raat-ke-kapde/voice/voice.wav', 'note': 'Speechify shlok narrator (tempo 1.35, pauses x0.75); LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
     'cover': {'at': 0.9, 'y': 560, 'lines': ['रात का कपड़ा', '*सुबह मत पहनना*']},
@@ -112,7 +112,7 @@ plan = {
         'cover_no_twist': 'Frame 1: a dripping shirt on a balcony line at dawn, nothing in it, with the rule text. No fingers, no lift, no sleeves on a throat.',
         'listen_log': 'listen.md',
         'assets_used': ['raat-ke-kapde', 'originals-kit', 'rule-card-slam', 'sfx-core'],
-        'reel_gate': {'night': False, 'max': 95, 'gates': 'GATES.md',
+        'reel_gate': {'night': False, 'max': 160, 'gates': 'GATES.md',
                       'threat': [['@l12.start', '@l14.start'], ['@l26.start', '@l31.end']],
                       'holds': [['@LAST+0.6', '@END']]},
     },

@@ -108,6 +108,11 @@ def main():
             if i + n > len(ws): sys.exit(f"TIMELINE FAIL: captions of {l['id']} have more words than the line")
             caps.append({'start_s': ws[i]['start_s'], 'last_end': ws[i + n - 1]['end_s'], 'text': ch['roman'], 'text_dev': ch['dev'], 'line_id': l['id']}); i += n
         if i != len(ws): sys.exit(f"TIMELINE FAIL: captions of {l['id']} cover {i} of {len(ws)} words")
+    # caption starts from the gate's own measure, so a caption the gate would call early or late is never written (Dec 16)
+    for cp, hs in zip(caps, G.caption_onsets(caps, heard, ed)):
+        if hs is not None and abs(cp['start_s'] - hs) > 0.1 and hs < cp['last_end'] - 0.1: cp['start_s'] = round(hs, 3)
+    for a, b in zip(caps, caps[1:]):
+        if b['start_s'] < a['start_s'] + 0.2: b['start_s'] = round(a['start_s'] + 0.2, 3)
     hold = plan.get('captions', {}).get('hold_after_s', 0.6)
     for a, b in zip(caps, caps[1:] + [None]):
         a['end_s'] = round(min(b['start_s'] - 0.01, a['last_end'] + hold) if b else a['last_end'] + hold, 3); a.pop('last_end')
