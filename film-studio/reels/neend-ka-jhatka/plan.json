@@ -1,0 +1,1336 @@
+{
+ "slug": "neend-ka-jhatka-v1",
+ "title": "नींद का झटका (first build)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/neend-ka-jhatka/build",
+ "out_dir": "/mnt/project-files/films/originals/neend-ka-jhatka/v1",
+ "voice": {
+  "file": "/root/work/neend-ka-jhatka/voice/voice.wav",
+  "note": "Kalpa Aman narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "अगर सोते वक़्त झटका लगे...",
+   "captions": [
+    {
+     "dev": "अगर सोते वक़्त झटका लगे...",
+     "roman": "अगर सोते वक़्त झटका लगे..."
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तो आँख मत खोलना।",
+   "captions": [
+    {
+     "dev": "तो आँख मत खोलना।",
+     "roman": "तो आँख मत खोलना।"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "ये गिरने का सपना नहीं है।",
+   "captions": [
+    {
+     "dev": "ये गिरने का सपना नहीं है।",
+     "roman": "ये गिरने का सपना नहीं है।"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "बस ये तीन नियम याद रखना।",
+   "captions": [
+    {
+     "dev": "बस ये तीन नियम याद रखना।",
+     "roman": "बस ये तीन नियम याद रखना।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तीसरा नियम उस रात का है...",
+   "captions": [
+    {
+     "dev": "तीसरा नियम उस रात का है...",
+     "roman": "तीसरा नियम उस रात का है..."
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "जिस रात झटका न लगे।",
+   "captions": [
+    {
+     "dev": "जिस रात झटका न लगे।",
+     "roman": "जिस रात झटका न लगे।"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "सोते वक़्त, एक पल के लिए...",
+   "captions": [
+    {
+     "dev": "सोते वक़्त,",
+     "roman": "सोते वक़्त,"
+    },
+    {
+     "dev": "एक पल के लिए...",
+     "roman": "एक पल के लिए..."
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तुम शरीर से बाहर फिसलते हो।",
+   "captions": [
+    {
+     "dev": "तुम शरीर से बाहर फिसलते हो।",
+     "roman": "तुम शरीर से बाहर फिसलते हो।"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "और गद्दे के अंदर...",
+   "captions": [
+    {
+     "dev": "और गद्दे के अंदर...",
+     "roman": "और गद्दे के अंदर..."
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "कोई तुम्हारे नाप का लेटा है।",
+   "captions": [
+    {
+     "dev": "कोई तुम्हारे नाप का लेटा है।",
+     "roman": "कोई तुम्हारे नाप का लेटा है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "उसी पल वो ऊपर सरकता है।",
+   "captions": [
+    {
+     "dev": "उसी पल वो ऊपर सरकता है।",
+     "roman": "उसी पल वो ऊपर सरकता है।"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "झटका तुम्हारा शरीर है...",
+   "captions": [
+    {
+     "dev": "झटका तुम्हारा शरीर है...",
+     "roman": "झटका तुम्हारा शरीर है..."
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "जो तुम्हें वापस खींच लेता है।",
+   "captions": [
+    {
+     "dev": "जो तुम्हें वापस खींच लेता है।",
+     "roman": "जो तुम्हें वापस खींच लेता है।"
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तुम्हें तो रोज़ लगता है ना?",
+   "captions": [
+    {
+     "dev": "तुम्हें तो रोज़ लगता है ना?",
+     "roman": "तुम्हें तो रोज़ लगता है ना?"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "पहला नियम।",
+   "captions": [
+    {
+     "dev": "पहला नियम।",
+     "roman": "पहला नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "झटके के बाद आँख खोली...",
+   "captions": [
+    {
+     "dev": "झटके के बाद आँख खोली...",
+     "roman": "झटके के बाद आँख खोली..."
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "तो वो वापस नीचे नहीं जाता।",
+   "captions": [
+    {
+     "dev": "तो वो वापस नीचे नहीं जाता।",
+     "roman": "तो वो वापस नीचे नहीं जाता।"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "चादर के नीचे, तुम्हारे चेहरे से सटा रहता है।",
+   "captions": [
+    {
+     "dev": "चादर के नीचे,",
+     "roman": "चादर के नीचे,"
+    },
+    {
+     "dev": "तुम्हारे चेहरे से सटा रहता है।",
+     "roman": "तुम्हारे चेहरे से सटा रहता है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "दूसरा नियम।",
+   "captions": [
+    {
+     "dev": "दूसरा नियम।",
+     "roman": "दूसरा नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "सोते हुए को हिलाकर मत जगाना।",
+   "captions": [
+    {
+     "dev": "सोते हुए को हिलाकर मत जगाना।",
+     "roman": "सोते हुए को हिलाकर मत जगाना।"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "मम्मी कहती है, छोटू घोड़े बेचकर सोता है।",
+   "captions": [
+    {
+     "dev": "मम्मी कहती है,",
+     "roman": "मम्मी कहती है,"
+    },
+    {
+     "dev": "छोटू घोड़े बेचकर सोता है।",
+     "roman": "छोटू घोड़े बेचकर सोता है।"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "आज रात तीन बजे, उसकी साँस रुकी है।",
+   "captions": [
+    {
+     "dev": "आज रात तीन बजे,",
+     "roman": "आज रात तीन बजे,"
+    },
+    {
+     "dev": "उसकी साँस रुकी है।",
+     "roman": "उसकी साँस रुकी है।"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तुम उसे हिला देते हो।",
+   "captions": [
+    {
+     "dev": "तुम उसे हिला देते हो।",
+     "roman": "तुम उसे हिला देते हो।"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसकी आँखें खुलती हैं...",
+   "captions": [
+    {
+     "dev": "उसकी आँखें खुलती हैं...",
+     "roman": "उसकी आँखें खुलती हैं..."
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "पुतलियाँ पूरी पीछे पलटी हुईं।",
+   "captions": [
+    {
+     "dev": "पुतलियाँ पूरी पीछे पलटी हुईं।",
+     "roman": "पुतलियाँ पूरी पीछे पलटी हुईं।"
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसका हाथ उल्टा मुड़ता है...",
+   "captions": [
+    {
+     "dev": "उसका हाथ उल्टा मुड़ता है...",
+     "roman": "उसका हाथ उल्टा मुड़ता है..."
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और तुम्हारी कलाई जकड़ लेता है।",
+   "captions": [
+    {
+     "dev": "और तुम्हारी कलाई जकड़ लेता है।",
+     "roman": "और तुम्हारी कलाई जकड़ लेता है।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छोटू को कभी झटका नहीं लगा।",
+   "captions": [
+    {
+     "dev": "छोटू को कभी झटका नहीं लगा।",
+     "roman": "छोटू को कभी झटका नहीं लगा।"
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "क्योंकि वो कभी लड़ा ही नहीं।",
+   "captions": [
+    {
+     "dev": "क्योंकि वो कभी लड़ा ही नहीं।",
+     "roman": "क्योंकि वो कभी लड़ा ही नहीं।"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "जिसे झटका नहीं लगता...",
+   "captions": [
+    {
+     "dev": "जिसे झटका नहीं लगता...",
+     "roman": "जिसे झटका नहीं लगता..."
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "उसके अंदर कोई और सोता है।",
+   "captions": [
+    {
+     "dev": "उसके अंदर कोई और सोता है।",
+     "roman": "उसके अंदर कोई और सोता है।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "अब सोचो...",
+   "captions": [
+    {
+     "dev": "अब सोचो...",
+     "roman": "अब सोचो..."
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तुम्हारे घर में किसे झटका नहीं लगता?",
+   "captions": [
+    {
+     "dev": "तुम्हारे घर में किसे",
+     "roman": "तुम्हारे घर में किसे"
+    },
+    {
+     "dev": "झटका नहीं लगता?",
+     "roman": "झटका नहीं लगता?"
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "तीसरा नियम।",
+   "captions": [
+    {
+     "dev": "तीसरा नियम।",
+     "roman": "तीसरा नियम।"
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "जिस रात झटका न आए...",
+   "captions": [
+    {
+     "dev": "जिस रात झटका न आए...",
+     "roman": "जिस रात झटका न आए..."
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और लगे कि गिर रहे हो...",
+   "captions": [
+    {
+     "dev": "और लगे कि गिर रहे हो...",
+     "roman": "और लगे कि गिर रहे हो..."
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "तो ख़ुद को झटका देना।",
+   "captions": [
+    {
+     "dev": "तो ख़ुद को झटका देना।",
+     "roman": "तो ख़ुद को झटका देना।"
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "तुम गिर नहीं रहे... खींचे जा रहे हो।",
+   "captions": [
+    {
+     "dev": "तुम गिर नहीं रहे...",
+     "roman": "तुम गिर नहीं रहे..."
+    },
+    {
+     "dev": "खींचे जा रहे हो।",
+     "roman": "खींचे जा रहे हो।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और ऊपर तुम्हारा शरीर...",
+   "captions": [
+    {
+     "dev": "और ऊपर तुम्हारा शरीर...",
+     "roman": "और ऊपर तुम्हारा शरीर..."
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "करवट बदल रहा है।",
+   "captions": [
+    {
+     "dev": "करवट बदल रहा है।",
+     "roman": "करवट बदल रहा है।"
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "आज रात झटका लगे, तो शुक्र मनाना।",
+   "captions": [
+    {
+     "dev": "आज रात झटका लगे,",
+     "roman": "आज रात झटका लगे,"
+    },
+    {
+     "dev": "तो शुक्र मनाना।",
+     "roman": "तो शुक्र मनाना।"
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "ना लगे... तो सुबह उठने वाला तुम नहीं होगे।",
+   "captions": [
+    {
+     "dev": "ना लगे...",
+     "roman": "ना लगे..."
+    },
+    {
+     "dev": "तो सुबह उठने वाला",
+     "roman": "तो सुबह उठने वाला"
+    },
+    {
+     "dev": "तुम नहीं होगे।",
+     "roman": "तुम नहीं होगे।"
+    }
+   ],
+   "delivery": "low"
+  }
+ ],
+ "anchors": {
+  "JOLT1": "l01.w3",
+  "BODY": "l10.start",
+  "RISE": "l11.start",
+  "SNAP": "l13.start",
+  "FACE": "l18.start",
+  "EYES": "l24.start",
+  "GRIP": "l27.start",
+  "CHHOTU": "l28.start",
+  "INSIDE": "l31.start",
+  "THIRD": "l34.start",
+  "PULLED": "l38.start",
+  "TURN": "l40.start",
+  "LAST": "l42.end+0.3",
+  "END": "l42.end+3.6"
+ },
+ "picture": {
+  "shotpack": "neend-ka-jhatka",
+  "cap_y": 1330,
+  "fade_in": 0.0,
+  "params": {
+   "scares": [
+    "@BODY",
+    "@RISE",
+    "@FACE",
+    "@EYES",
+    "@GRIP",
+    "@INSIDE",
+    "@PULLED",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l01": [
+    "झटका"
+   ],
+   "l02": [
+    "आँख"
+   ],
+   "l04": [
+    "तीन",
+    "नियम"
+   ],
+   "l06": [
+    "न",
+    "लगे।"
+   ],
+   "l08": [
+    "बाहर"
+   ],
+   "l10": [
+    "नाप"
+   ],
+   "l11": [
+    "ऊपर"
+   ],
+   "l13": [
+    "वापस"
+   ],
+   "l14": [
+    "रोज़"
+   ],
+   "l17": [
+    "नीचे"
+   ],
+   "l18": [
+    "चेहरे"
+   ],
+   "l20": [
+    "हिलाकर"
+   ],
+   "l21": [
+    "घोड़े"
+   ],
+   "l22": [
+    "साँस"
+   ],
+   "l25": [
+    "पीछे"
+   ],
+   "l26": [
+    "उल्टा"
+   ],
+   "l27": [
+    "कलाई"
+   ],
+   "l28": [
+    "कभी"
+   ],
+   "l31": [
+    "कोई",
+    "और"
+   ],
+   "l33": [
+    "किसे"
+   ],
+   "l37": [
+    "ख़ुद"
+   ],
+   "l38": [
+    "खींचे"
+   ],
+   "l40": [
+    "करवट"
+   ],
+   "l41": [
+    "शुक्र"
+   ],
+   "l42": [
+    "तुम",
+    "नहीं"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@JOLT1",
+    "amt": 0.5,
+    "len": 0.4
+   },
+   {
+    "at": "@BODY",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@RISE",
+    "amt": 0.5,
+    "len": 0.5
+   },
+   {
+    "at": "@FACE",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@EYES",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@GRIP",
+    "amt": 0.7,
+    "len": 0.6
+   },
+   {
+    "at": "@INSIDE",
+    "amt": 1,
+    "len": 0.9
+   },
+   {
+    "at": "@PULLED",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "blue moonlight from the window across your bed; you jolt"
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l04.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight edge on your closed eyes, black around"
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@l07.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "side view, moon shaft on the bed; your pale outline lifts"
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l09.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.5,
+     "lutFloor": 3,
+     "source": "thermal scan: the only light is the scan colours"
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l12.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moon shaft on the bed as the outline snaps back"
+    },
+    "lead": 0.1
+   },
+   {
+    "id": "S6",
+    "start": "@l15.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "edge light from the window through the sheet over a face"
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@l19.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight on Chhotu asleep on the floor mattress; Mummy as a warm memory",
+     "warm": 0.9
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@l22.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight on the wall clock, then on Chhotu's face"
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@CHHOTU",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.5,
+     "lutFloor": 3,
+     "source": "thermal scan of Chhotu: scan colours only"
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@l32.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "house plan from above, moonlit blue"
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@THIRD",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moon shaft on the bed, red under it"
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l41.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight on your bed again; the last jolt"
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@LAST",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "black"
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 162,
+  "bed": {
+   "key": 46.0,
+   "seed": 29,
+   "rel": -17,
+   "measure": [
+    5,
+    50
+   ],
+   "tense": [
+    [
+     "@l09.start",
+     "@l14.end"
+    ],
+    [
+     "@l22.start",
+     "@l31.end"
+    ],
+    [
+     "@THIRD",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l15.start",
+     "@l18.end"
+    ],
+    [
+     "@l22.start",
+     "@GRIP"
+    ],
+    [
+     "@l35.start",
+     "@TURN"
+    ]
+   ],
+   "drops": [
+    [
+     "@BODY",
+     0.6
+    ],
+    [
+     "@FACE",
+     0.6
+    ],
+    [
+     "@EYES",
+     0.6
+    ],
+    [
+     "@INSIDE",
+     0.8
+    ],
+    [
+     "@PULLED",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "motifs": [
+   {
+    "fn": "tick",
+    "from": "@l04.start",
+    "to": "@l09.start",
+    "every": 1.0,
+    "jitter": 0.0,
+    "floor": -34,
+    "close_db": -2,
+    "keys": [
+     [
+      "@l04.start",
+      -32
+     ]
+    ],
+    "note": "the bedroom wall clock"
+   }
+  ],
+  "events": [
+   {
+    "at": 0,
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     10.0
+    ],
+    "note": "night outside the window"
+   },
+   {
+    "at": "@JOLT1",
+    "fn": "bed_creak_weight",
+    "rel": -12,
+    "args": [
+     0.8
+    ],
+    "note": "your body jerks"
+   },
+   {
+    "at": "@l08.start",
+    "fn": "breath_in",
+    "rel": -18,
+    "args": [
+     0.8
+    ],
+    "note": "the outline slips out"
+   },
+   {
+    "at": "@RISE",
+    "fn": "sheet_drag",
+    "rel": -14,
+    "args": [
+     1.4
+    ],
+    "note": "it slides up inside the mattress"
+   },
+   {
+    "at": "@SNAP",
+    "fn": "bed_creak_weight",
+    "rel": -10,
+    "args": [
+     0.8
+    ],
+    "note": "the snap back"
+   },
+   {
+    "at": "@SNAP+0.15",
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": "@l17.start",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.6
+    ],
+    "note": "under the sheet, at your face"
+   },
+   {
+    "at": "@l21.start",
+    "fn": "crickets",
+    "rel": -30,
+    "args": [
+     4.0
+    ]
+   },
+   {
+    "at": "@l23.start",
+    "fn": "sheet_drag",
+    "rel": -16,
+    "args": [
+     0.8
+    ],
+    "note": "you shake him"
+   },
+   {
+    "at": "@EYES-0.2",
+    "fn": "breath_in",
+    "rel": -12,
+    "args": [
+     0.6
+    ]
+   },
+   {
+    "at": "@l26.start",
+    "fn": "joint_click",
+    "rel": -8,
+    "args": [],
+    "note": "his arm bends the wrong way"
+   },
+   {
+    "at": "@GRIP",
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.2
+    ],
+    "note": "the grip"
+   },
+   {
+    "at": "@l36.start",
+    "fn": "sheet_drag",
+    "rel": -14,
+    "args": [
+     2.0
+    ],
+    "note": "sinking through the mattress"
+   },
+   {
+    "at": "@TURN",
+    "fn": "bed_creak_weight",
+    "rel": -14,
+    "args": [
+     1.2
+    ],
+    "note": "your body turns on its side"
+   },
+   {
+    "at": "@l42.start+0.2",
+    "fn": "bed_creak_weight",
+    "rel": -12,
+    "args": [
+     0.8
+    ],
+    "note": "the last jolt"
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal_under": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@BODY",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@RISE",
+    "rel": 2,
+    "kind": "soft"
+   },
+   {
+    "at": "@FACE",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@EYES",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@GRIP",
+    "rel": 5,
+    "kind": "big"
+   },
+   {
+    "at": "@INSIDE",
+    "rel": -4,
+    "kind": "reveal_under"
+   },
+   {
+    "at": "@PULLED",
+    "rel": -5,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -13,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l04.start-0.06",
+    "@l07.start-0.06",
+    "@l09.start-0.06",
+    "@l12.start-0.1",
+    "@l15.start-0.06",
+    "@l19.start-0.06",
+    "@l22.start-0.06",
+    "@CHHOTU-0.06",
+    "@l32.start-0.06",
+    "@THIRD-0.06",
+    "@l41.start-0.06",
+    "@LAST-0.0"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "झटका लगे तो",
+   "*आँख मत खोलना*"
+  ]
+ },
+ "ship": {
+  "variety_slug": "neend-ka-jhatka-v1",
+  "posting": "/mnt/project-files/films/originals/neend-ka-jhatka/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "झटका",
+   "गद्दे",
+   "छोटू"
+  ],
+  "key_heard_as": {
+   "झटका": [
+    "जटका",
+    "जटके"
+   ]
+  },
+  "variety": {
+   "subgenre": "body horror, sleep (hypnic jerk)",
+   "format": "three rules, second person",
+   "ending": "a test the viewer takes tonight"
+  },
+  "twist_t": "@INSIDE",
+  "cover_no_twist": "Frame 1: you in bed in moonlight mid-jolt, with the rule text. No mattress body, no Chhotu.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "neend-ka-jhatka",
+   "originals-kit",
+   "rule-card-slam",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 105,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l09.start",
+     "@l14.start"
+    ],
+    [
+     "@EYES",
+     "@CHHOTU"
+    ],
+    [
+     "@THIRD",
+     "@l40.end"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

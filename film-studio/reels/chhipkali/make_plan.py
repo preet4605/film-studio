@@ -110,7 +110,7 @@ plan = {
     'ship': {
         'variety_slug': 'chhipkali-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['छिपकली', 'दीवार', 'पूँछ'],
-        'key_heard_as': {},
+        'key_heard_as': {'पूँछ': ['पूँच', 'पूंच']},
         'variety': {'subgenre': 'protector vs fear (SHAPE B), wall creature', 'format': 'VS card, second person', 'ending': 'a count the viewer does tonight'},
         'twist_t': '@OMEN',
         'cover_no_twist': 'Frame 1: a lizard on the moonlit wall above the bed, with the rule text. No damp face, no hand, no tail.',

@@ -1,0 +1,1437 @@
+{
+ "slug": "chhipkali-v1",
+ "title": "छिपकली बनाम दीवार वाली (first build)",
+ "kind": "original",
+ "light": "night",
+ "fps": 30,
+ "build_dir": "/root/work/chhipkali/build",
+ "out_dir": "/mnt/project-files/films/originals/chhipkali/v1",
+ "voice": {
+  "file": "/root/work/chhipkali/voice/voice.wav",
+  "note": "narrator by take; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+ },
+ "duration": "@END",
+ "captions": {
+  "hold_after_s": 0.6
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "रात को दीवार पर छिपकली दिखे...",
+   "captions": [
+    {
+     "dev": "रात को दीवार पर छिपकली दिखे...",
+     "roman": "रात को दीवार पर छिपकली दिखे..."
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तो उसे भगाना मत।",
+   "captions": [
+    {
+     "dev": "तो उसे भगाना मत।",
+     "roman": "तो उसे भगाना मत।"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "वो गंदा जानवर नहीं है।",
+   "captions": [
+    {
+     "dev": "वो गंदा जानवर नहीं है।",
+     "roman": "वो गंदा जानवर नहीं है।"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "वो पहरेदार है।",
+   "captions": [
+    {
+     "dev": "वो पहरेदार है।",
+     "roman": "वो पहरेदार है।"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "एक तरफ़, तुम्हारा रक्षक।",
+   "captions": [
+    {
+     "dev": "एक तरफ़,",
+     "roman": "एक तरफ़,"
+    },
+    {
+     "dev": "तुम्हारा रक्षक।",
+     "roman": "तुम्हारा रक्षक।"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "दूसरी तरफ़...",
+   "captions": [
+    {
+     "dev": "दूसरी तरफ़...",
+     "roman": "दूसरी तरफ़..."
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "तुम्हारा सबसे बड़ा ख़ौफ़।",
+   "captions": [
+    {
+     "dev": "तुम्हारा सबसे बड़ा ख़ौफ़।",
+     "roman": "तुम्हारा सबसे बड़ा ख़ौफ़।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l08",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "अपने बिस्तर के पीछे की दीवार देखो।",
+   "captions": [
+    {
+     "dev": "अपने बिस्तर के पीछे",
+     "roman": "अपने बिस्तर के पीछे"
+    },
+    {
+     "dev": "की दीवार देखो।",
+     "roman": "की दीवार देखो।"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "उस पर सीलन का धब्बा है ना?",
+   "captions": [
+    {
+     "dev": "उस पर सीलन का",
+     "roman": "उस पर सीलन का"
+    },
+    {
+     "dev": "धब्बा है ना?",
+     "roman": "धब्बा है ना?"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "वो धब्बा नहीं है।",
+   "captions": [
+    {
+     "dev": "वो धब्बा नहीं है।",
+     "roman": "वो धब्बा नहीं है।"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "speaker": "N",
+   "scene": "B1",
+   "text": "उसका चेहरा है।",
+   "captions": [
+    {
+     "dev": "उसका चेहरा है।",
+     "roman": "उसका चेहरा है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l12",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "दीवार वाली प्लास्टर के अंदर रहती है।",
+   "captions": [
+    {
+     "dev": "दीवार वाली प्लास्टर के",
+     "roman": "दीवार वाली प्लास्टर के"
+    },
+    {
+     "dev": "अंदर रहती है।",
+     "roman": "अंदर रहती है।"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "जो चीज़ दीवार को छूती है...",
+   "captions": [
+    {
+     "dev": "जो चीज़ दीवार को छूती है...",
+     "roman": "जो चीज़ दीवार को छूती है..."
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "वो उसे अंदर खींच लेती है।",
+   "captions": [
+    {
+     "dev": "वो उसे अंदर खींच लेती है।",
+     "roman": "वो उसे अंदर खींच लेती है।"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "और उस दीवार की पहरेदार है छिपकली।",
+   "captions": [
+    {
+     "dev": "और उस दीवार की",
+     "roman": "और उस दीवार की"
+    },
+    {
+     "dev": "पहरेदार है छिपकली।",
+     "roman": "पहरेदार है छिपकली।"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "वो रात भर उसे घूरती है।",
+   "captions": [
+    {
+     "dev": "वो रात भर उसे घूरती है।",
+     "roman": "वो रात भर उसे घूरती है।"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "जब तक कोई देख रहा है...",
+   "captions": [
+    {
+     "dev": "जब तक कोई देख रहा है...",
+     "roman": "जब तक कोई देख रहा है..."
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "वो बाहर नहीं आ सकती।",
+   "captions": [
+    {
+     "dev": "वो बाहर नहीं आ सकती।",
+     "roman": "वो बाहर नहीं आ सकती।"
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "पर इस साल तुमने छिपकली भगाने वाला स्प्रे छिड़का।",
+   "captions": [
+    {
+     "dev": "पर इस साल तुमने छिपकली",
+     "roman": "पर इस साल तुमने छिपकली"
+    },
+    {
+     "dev": "भगाने वाला स्प्रे छिड़का।",
+     "roman": "भगाने वाला स्प्रे छिड़का।"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "speaker": "N",
+   "scene": "B2",
+   "text": "दीवार ख़ाली हो गई।",
+   "captions": [
+    {
+     "dev": "दीवार ख़ाली हो गई।",
+     "roman": "दीवार ख़ाली हो गई।"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "आज रात दो बजे, तकिया गीला है।",
+   "captions": [
+    {
+     "dev": "आज रात दो बजे,",
+     "roman": "आज रात दो बजे,"
+    },
+    {
+     "dev": "तकिया गीला है।",
+     "roman": "तकिया गीला है।"
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तुम्हारे बाल दीवार की तरफ़ खिंचे हैं।",
+   "captions": [
+    {
+     "dev": "तुम्हारे बाल दीवार की",
+     "roman": "तुम्हारे बाल दीवार की"
+    },
+    {
+     "dev": "तरफ़ खिंचे हैं।",
+     "roman": "तरफ़ खिंचे हैं।"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "प्लास्टर से एक हाथ निकलता है...",
+   "captions": [
+    {
+     "dev": "प्लास्टर से एक हाथ निकलता है...",
+     "roman": "प्लास्टर से एक हाथ निकलता है..."
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l24",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "और तुम्हारी उँगलियाँ अंदर खींचने लगता है।",
+   "captions": [
+    {
+     "dev": "और तुम्हारी उँगलियाँ अंदर",
+     "roman": "और तुम्हारी उँगलियाँ अंदर"
+    },
+    {
+     "dev": "खींचने लगता है।",
+     "roman": "खींचने लगता है।"
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तुम्हारा हाथ, कोहनी तक दीवार में।",
+   "captions": [
+    {
+     "dev": "तुम्हारा हाथ,",
+     "roman": "तुम्हारा हाथ,"
+    },
+    {
+     "dev": "कोहनी तक दीवार में।",
+     "roman": "कोहनी तक दीवार में।"
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "तभी छत से...",
+   "captions": [
+    {
+     "dev": "तभी छत से...",
+     "roman": "तभी छत से..."
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "कुछ भारी तुम्हारे सीने पर गिरता है।",
+   "captions": [
+    {
+     "dev": "कुछ भारी तुम्हारे सीने",
+     "roman": "कुछ भारी तुम्हारे सीने"
+    },
+    {
+     "dev": "पर गिरता है।",
+     "roman": "पर गिरता है।"
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "छिपकली।",
+   "captions": [
+    {
+     "dev": "छिपकली।",
+     "roman": "छिपकली।"
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "बिल्ली जितनी बड़ी।",
+   "captions": [
+    {
+     "dev": "बिल्ली जितनी बड़ी।",
+     "roman": "बिल्ली जितनी बड़ी।"
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "हिलना मत।",
+   "captions": [
+    {
+     "dev": "हिलना मत।",
+     "roman": "हिलना मत।"
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "दादी कहती थीं, छिपकली गिरे तो अपशकुन।",
+   "captions": [
+    {
+     "dev": "दादी कहती थीं,",
+     "roman": "दादी कहती थीं,"
+    },
+    {
+     "dev": "छिपकली गिरे तो अपशकुन।",
+     "roman": "छिपकली गिरे तो अपशकुन।"
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "अपशकुन नहीं था।",
+   "captions": [
+    {
+     "dev": "अपशकुन नहीं था।",
+     "roman": "अपशकुन नहीं था।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l33",
+   "speaker": "N",
+   "scene": "B3",
+   "text": "वो कूदकर तुम्हें बचाने आई थी।",
+   "captions": [
+    {
+     "dev": "वो कूदकर तुम्हें बचाने आई थी।",
+     "roman": "वो कूदकर तुम्हें बचाने आई थी।"
+    }
+   ],
+   "delivery": "whisper"
+  },
+  {
+   "id": "l34",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो रेंगकर तुम्हारी कलाई तक जाती है...",
+   "captions": [
+    {
+     "dev": "वो रेंगकर तुम्हारी कलाई",
+     "roman": "वो रेंगकर तुम्हारी कलाई"
+    },
+    {
+     "dev": "तक जाती है...",
+     "roman": "तक जाती है..."
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और अपनी पूँछ छोड़ देती है।",
+   "captions": [
+    {
+     "dev": "और अपनी पूँछ छोड़ देती है।",
+     "roman": "और अपनी पूँछ छोड़ देती है।"
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "पूँछ उसकी मुट्ठी में फड़कती है...",
+   "captions": [
+    {
+     "dev": "पूँछ उसकी मुट्ठी में फड़कती है...",
+     "roman": "पूँछ उसकी मुट्ठी में फड़कती है..."
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "बिल्कुल तुम्हारी उँगली की तरह।",
+   "captions": [
+    {
+     "dev": "बिल्कुल तुम्हारी उँगली की तरह।",
+     "roman": "बिल्कुल तुम्हारी उँगली की तरह।"
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "वो पूँछ खींचती है... और तुम्हारा हाथ छूट जाता है।",
+   "captions": [
+    {
+     "dev": "वो पूँछ खींचती है...",
+     "roman": "वो पूँछ खींचती है..."
+    },
+    {
+     "dev": "और तुम्हारा हाथ छूट जाता है।",
+     "roman": "और तुम्हारा हाथ छूट जाता है।"
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "सुबह, दीवार पर छिपकली है... बिना पूँछ।",
+   "captions": [
+    {
+     "dev": "सुबह,",
+     "roman": "सुबह,"
+    },
+    {
+     "dev": "दीवार पर छिपकली है...",
+     "roman": "दीवार पर छिपकली है..."
+    },
+    {
+     "dev": "बिना पूँछ।",
+     "roman": "बिना पूँछ।"
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "speaker": "N",
+   "scene": "B4",
+   "text": "और दरार में एक पूँछ अब भी हिल रही है।",
+   "captions": [
+    {
+     "dev": "और दरार में एक पूँछ",
+     "roman": "और दरार में एक पूँछ"
+    },
+    {
+     "dev": "अब भी हिल रही है।",
+     "roman": "अब भी हिल रही है।"
+    }
+   ],
+   "delivery": "low"
+  },
+  {
+   "id": "l41",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "आज रात अपनी दीवार पर छिपकली गिनना।",
+   "captions": [
+    {
+     "dev": "आज रात अपनी दीवार",
+     "roman": "आज रात अपनी दीवार"
+    },
+    {
+     "dev": "पर छिपकली गिनना।",
+     "roman": "पर छिपकली गिनना।"
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "speaker": "N",
+   "scene": "B5",
+   "text": "एक भी न दिखे... तो बिस्तर दीवार से हटा लेना।",
+   "captions": [
+    {
+     "dev": "एक भी न दिखे...",
+     "roman": "एक भी न दिखे..."
+    },
+    {
+     "dev": "तो बिस्तर दीवार से हटा लेना।",
+     "roman": "तो बिस्तर दीवार से हटा लेना।"
+    }
+   ],
+   "delivery": "low"
+  }
+ ],
+ "anchors": {
+  "VS": "l06.start",
+  "FACE": "l11.start",
+  "PULL": "l14.start",
+  "SPRAY": "l19.start",
+  "ARM": "l23.start",
+  "ELBOW": "l25.start",
+  "DROP": "l27.start",
+  "OMEN": "l32.start",
+  "TAIL": "l35.start",
+  "YANK": "l38.w2",
+  "CRACK": "l40.start",
+  "LAST": "l42.end+0.3",
+  "END": "l42.end+3.6"
+ },
+ "picture": {
+  "shotpack": "chhipkali",
+  "cap_y": 1330,
+  "fade_in": 0.0,
+  "params": {
+   "scares": [
+    "@FACE",
+    "@PULL",
+    "@ARM",
+    "@ELBOW",
+    "@DROP",
+    "@TAIL",
+    "@CRACK",
+    "@LAST"
+   ]
+  },
+  "keywords": {
+   "l02": [
+    "भगाना",
+    "मत।"
+   ],
+   "l04": [
+    "पहरेदार"
+   ],
+   "l05": [
+    "रक्षक।"
+   ],
+   "l07": [
+    "ख़ौफ़।"
+   ],
+   "l09": [
+    "सीलन"
+   ],
+   "l11": [
+    "चेहरा"
+   ],
+   "l12": [
+    "प्लास्टर"
+   ],
+   "l14": [
+    "अंदर"
+   ],
+   "l16": [
+    "घूरती"
+   ],
+   "l18": [
+    "बाहर"
+   ],
+   "l19": [
+    "स्प्रे"
+   ],
+   "l20": [
+    "ख़ाली"
+   ],
+   "l21": [
+    "गीला"
+   ],
+   "l23": [
+    "हाथ"
+   ],
+   "l25": [
+    "कोहनी"
+   ],
+   "l27": [
+    "सीने"
+   ],
+   "l29": [
+    "बिल्ली"
+   ],
+   "l30": [
+    "हिलना",
+    "मत।"
+   ],
+   "l32": [
+    "अपशकुन"
+   ],
+   "l33": [
+    "बचाने"
+   ],
+   "l35": [
+    "पूँछ"
+   ],
+   "l37": [
+    "उँगली"
+   ],
+   "l38": [
+    "छूट"
+   ],
+   "l39": [
+    "बिना",
+    "पूँछ।"
+   ],
+   "l40": [
+    "दरार"
+   ],
+   "l41": [
+    "गिनना।"
+   ],
+   "l42": [
+    "हटा",
+    "लेना।"
+   ]
+  },
+  "hits": [
+   {
+    "at": "@VS",
+    "amt": 0.5,
+    "len": 0.4
+   },
+   {
+    "at": "@FACE",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@PULL",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@ARM",
+    "amt": 0.8,
+    "len": 0.7
+   },
+   {
+    "at": "@ELBOW",
+    "amt": 0.7,
+    "len": 0.6
+   },
+   {
+    "at": "@DROP",
+    "amt": 1,
+    "len": 0.8
+   },
+   {
+    "at": "@TAIL",
+    "amt": 0.6,
+    "len": 0.5
+   },
+   {
+    "at": "@CRACK",
+    "amt": 0.6,
+    "len": 0.6
+   },
+   {
+    "at": "@LAST",
+    "amt": 1,
+    "len": 0.8
+   }
+  ],
+  "shots": [
+   {
+    "id": "S1",
+    "start": 0,
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight from the window across the wall and the lizard"
+    }
+   },
+   {
+    "id": "S2",
+    "start": "@l05.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.5,
+     "lutFloor": 3,
+     "source": "VS card, its own light"
+    }
+   },
+   {
+    "id": "S3",
+    "start": "@l08.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight raking across the damp patch"
+    }
+   },
+   {
+    "id": "S4",
+    "start": "@l12.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.5,
+     "lutFloor": 3,
+     "source": "thermal scan: the only light is the scan colours"
+    }
+   },
+   {
+    "id": "S5",
+    "start": "@l15.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight on the lizard high on the wall"
+    }
+   },
+   {
+    "id": "S6",
+    "start": "@l19.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "warm bulb memory: the spray",
+     "warm": 0.9
+    }
+   },
+   {
+    "id": "S7",
+    "start": "@l21.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "2 AM blue moonlight on the wet pillow"
+    }
+   },
+   {
+    "id": "S8",
+    "start": "@ARM",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight edge on the arm and your face"
+    }
+   },
+   {
+    "id": "S9",
+    "start": "@l26.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "phone torch from below plus moonlight"
+    }
+   },
+   {
+    "id": "S10",
+    "start": "@l31.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "warm Dadi memory, then dark moonlit wall",
+     "warm": 0.6
+    }
+   },
+   {
+    "id": "S11",
+    "start": "@l34.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight shaft through plaster dust"
+    }
+   },
+   {
+    "id": "S12",
+    "start": "@l39.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "morning blue light from the window"
+    }
+   },
+   {
+    "id": "S13",
+    "start": "@l41.start",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "moonlight on the wall again"
+    }
+   },
+   {
+    "id": "S14",
+    "start": "@LAST",
+    "light": {
+     "amb": 0.35,
+     "gain": 2.9,
+     "pow": 1.05,
+     "lutGam": 0.6,
+     "lutFloor": 3,
+     "source": "black"
+    },
+    "lead": 0.0
+   }
+  ]
+ },
+ "sound": {
+  "seed": 171,
+  "bed": {
+   "key": 44.0,
+   "seed": 31,
+   "rel": -17,
+   "measure": [
+    5,
+    50
+   ],
+   "tense": [
+    [
+     "@l12.start",
+     "@l18.end"
+    ],
+    [
+     "@l21.start",
+     "@l30.end"
+    ],
+    [
+     "@CRACK",
+     "@LAST+1"
+    ]
+   ],
+   "heart": [
+    [
+     "@l21.start",
+     "@ARM"
+    ],
+    [
+     "@DROP",
+     "@l31.start"
+    ],
+    [
+     "@TAIL",
+     "@YANK"
+    ]
+   ],
+   "drops": [
+    [
+     "@FACE",
+     0.6
+    ],
+    [
+     "@ARM",
+     0.6
+    ],
+    [
+     "@DROP",
+     0.8
+    ],
+    [
+     "@OMEN",
+     0.6
+    ],
+    [
+     "@LAST",
+     0.6
+    ]
+   ],
+   "drop_db": -30
+  },
+  "room": {
+   "rel": -30,
+   "gain": 0.18
+  },
+  "stereo": {
+   "bed": 3.6,
+   "room": 2.5
+  },
+  "events": [
+   {
+    "at": 0,
+    "fn": "crickets",
+    "rel": -28,
+    "args": [
+     10.0
+    ],
+    "note": "night outside the window"
+   },
+   {
+    "at": "@l02.start",
+    "fn": "chirp",
+    "rel": -20,
+    "args": [],
+    "note": "the lizard chirps"
+   },
+   {
+    "at": "@VS",
+    "fn": "slam",
+    "rel": -12,
+    "args": [],
+    "note": "VS card slams in"
+   },
+   {
+    "at": "@FACE-0.1",
+    "fn": "creature_breath",
+    "rel": -16,
+    "args": [
+     1.4
+    ],
+    "note": "the damp face breathes"
+   },
+   {
+    "at": "@PULL",
+    "fn": "sheet_drag",
+    "rel": -14,
+    "args": [
+     1.2
+    ],
+    "note": "the pillow corner sinks into the wall"
+   },
+   {
+    "at": "@l13.start",
+    "fn": "scrape",
+    "rel": -18,
+    "args": [
+     1.0
+    ],
+    "note": "fingers press out against the paint"
+   },
+   {
+    "at": "@l16.start",
+    "fn": "chirp",
+    "rel": -22,
+    "args": []
+   },
+   {
+    "at": "@SPRAY",
+    "fn": "brush",
+    "rel": -12,
+    "args": [
+     1.4
+    ],
+    "note": "the repellent spray hiss"
+   },
+   {
+    "at": "@l20.start",
+    "fn": "scrape",
+    "rel": -22,
+    "args": [
+     0.6
+    ],
+    "note": "lizards scatter"
+   },
+   {
+    "at": "@l22.start",
+    "fn": "sheet_drag",
+    "rel": -18,
+    "args": [
+     1.0
+    ],
+    "note": "hair drawn to the wall"
+   },
+   {
+    "at": "@ARM",
+    "fn": "scrape",
+    "rel": -10,
+    "args": [
+     1.6
+    ],
+    "note": "plaster cracks round the arm"
+   },
+   {
+    "at": "@ARM+0.3",
+    "fn": "creature_breath",
+    "rel": -14,
+    "args": [
+     1.6
+    ]
+   },
+   {
+    "at": "@ELBOW",
+    "fn": "joint_click",
+    "rel": -8,
+    "args": [],
+    "note": "the arm goes in to the elbow"
+   },
+   {
+    "at": "@DROP",
+    "fn": "thud",
+    "rel": -8,
+    "args": [
+     0.35
+    ],
+    "note": "the lizard lands on your chest"
+   },
+   {
+    "at": "@l29.start",
+    "fn": "croak_clicks",
+    "rel": -16,
+    "args": [
+     1.0
+    ],
+    "note": "lizard clicks in your face"
+   },
+   {
+    "at": "@l34.start",
+    "fn": "nail_scratch",
+    "rel": -18,
+    "args": [
+     1.4
+    ],
+    "note": "it crawls to your wrist"
+   },
+   {
+    "at": "@TAIL",
+    "fn": "squeal",
+    "rel": -18,
+    "args": [
+     0.4
+    ],
+    "note": "the tail drops"
+   },
+   {
+    "at": "@l36.start",
+    "fn": "tick",
+    "rel": -16,
+    "args": [],
+    "note": "the tail twitches in her fist"
+   },
+   {
+    "at": "@l36.start+0.35",
+    "fn": "tick",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": "@l36.start+0.7",
+    "fn": "tick",
+    "rel": -17,
+    "args": []
+   },
+   {
+    "at": "@YANK",
+    "fn": "whoosh",
+    "rel": -10,
+    "args": [
+     0.5
+    ],
+    "note": "she yanks the tail in"
+   },
+   {
+    "at": "@l38.w5",
+    "fn": "sheet_drag",
+    "rel": -12,
+    "args": [
+     1.0
+    ],
+    "note": "your arm slides free"
+   },
+   {
+    "at": "@CRACK",
+    "fn": "tick",
+    "rel": -18,
+    "args": [],
+    "note": "tail tip twitching in the crack"
+   },
+   {
+    "at": "@CRACK+0.4",
+    "fn": "tick",
+    "rel": -20,
+    "args": []
+   },
+   {
+    "at": "@l41.start",
+    "fn": "crickets",
+    "rel": -30,
+    "args": [
+     4.0
+    ]
+   },
+   {
+    "at": "@LAST+0.65",
+    "fn": "thud",
+    "rel": -12,
+    "args": [
+     0.3
+    ],
+    "note": "cut to black"
+   }
+  ],
+  "hit_kinds": {
+   "big": [
+    {
+     "fn": "boom",
+     "args": [
+      3.0
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      2.6
+     ],
+     "offset": -0.02,
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "soft": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      50
+     ],
+     "offset": -0.03
+    },
+    {
+     "fn": "stinger",
+     "args": [
+      1.8
+     ],
+     "bus": "fx",
+     "rel_add": -6
+    }
+   ],
+   "reveal_under": [
+    {
+     "fn": "riser",
+     "args": [
+      1.8
+     ],
+     "offset": -1.8,
+     "bus": "fx",
+     "rel_add": -14
+    },
+    {
+     "fn": "boom",
+     "args": [
+      3.5,
+      38
+     ],
+     "offset": -0.03
+    }
+   ],
+   "last": [
+    {
+     "fn": "sub_hit",
+     "args": [
+      2.4
+     ]
+    },
+    {
+     "fn": "boom",
+     "args": [
+      2.6,
+      40
+     ],
+     "offset": 0.02
+    }
+   ],
+   "under": [
+    {
+     "fn": "boom",
+     "args": [
+      2.0,
+      45
+     ],
+     "offset": -0.03
+    }
+   ]
+  },
+  "hits": [
+   {
+    "at": "@FACE",
+    "rel": -4,
+    "kind": "soft"
+   },
+   {
+    "at": "@PULL",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@ARM",
+    "rel": 4,
+    "kind": "big"
+   },
+   {
+    "at": "@DROP",
+    "rel": 3,
+    "kind": "big"
+   },
+   {
+    "at": "@OMEN",
+    "rel": -4,
+    "kind": "reveal_under"
+   },
+   {
+    "at": "@CRACK",
+    "rel": -6,
+    "kind": "under"
+   },
+   {
+    "at": "@LAST",
+    "rel": 10.5,
+    "kind": "last"
+   }
+  ],
+  "whoosh": {
+   "rel": -13,
+   "lead": 0.04,
+   "len": 0.4,
+   "at": [
+    "@l05.start-0.06",
+    "@l08.start-0.06",
+    "@l12.start-0.06",
+    "@l15.start-0.06",
+    "@l19.start-0.06",
+    "@l21.start-0.06",
+    "@ARM-0.06",
+    "@l26.start-0.06",
+    "@l31.start-0.06",
+    "@l34.start-0.06",
+    "@l39.start-0.06",
+    "@l41.start-0.06",
+    "@LAST-0.0"
+   ]
+  }
+ },
+ "master": {
+  "lufs": -15.8,
+  "tp": -2.0
+ },
+ "cover": {
+  "at": 0.9,
+  "y": 560,
+  "lines": [
+   "छिपकली को",
+   "*भगाना मत*"
+  ]
+ },
+ "ship": {
+  "variety_slug": "chhipkali-v1",
+  "posting": "/mnt/project-files/films/originals/chhipkali/v1/POSTING.md",
+  "pace_band": [
+   2.2,
+   3.9
+  ],
+  "key_words": [
+   "छिपकली",
+   "दीवार",
+   "पूँछ"
+  ],
+  "key_heard_as": {
+   "पूँछ": [
+    "पूँच",
+    "पूंच"
+   ]
+  },
+  "variety": {
+   "subgenre": "protector vs fear (SHAPE B), wall creature",
+   "format": "VS card, second person",
+   "ending": "a count the viewer does tonight"
+  },
+  "twist_t": "@OMEN",
+  "cover_no_twist": "Frame 1: a lizard on the moonlit wall above the bed, with the rule text. No damp face, no hand, no tail.",
+  "listen_log": "listen.md",
+  "assets_used": [
+   "chhipkali",
+   "originals-kit",
+   "sfx-core"
+  ],
+  "reel_gate": {
+   "night": true,
+   "max": 100,
+   "gates": "GATES.md",
+   "threat": [
+    [
+     "@l12.start",
+     "@l18.start"
+    ],
+    [
+     "@ARM",
+     "@l30.end"
+    ],
+    [
+     "@CRACK",
+     "@LAST"
+    ]
+   ],
+   "holds": [
+    [
+     "@LAST+0.6",
+     "@END"
+    ]
+   ]
+  }
+ }
+}

@@ -94,14 +94,14 @@ sound = {
 plan = {
     'slug': 'neend-ka-jhatka-v1', 'title': 'नींद का झटका (first build)', 'kind': 'original', 'light': 'night', 'fps': 30,
     'build_dir': '/root/work/neend-ka-jhatka/build', 'out_dir': OUT,
-    'voice': {'file': '/root/work/neend-ka-jhatka/voice/voice.wav', 'note': 'Speechify shlok narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
+    'voice': {'file': '/root/work/neend-ka-jhatka/voice/voice.wav', 'note': 'Kalpa Aman narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
     'cover': {'at': 0.9, 'y': 560, 'lines': ['झटका लगे तो', '*आँख मत खोलना*']},
     'ship': {
         'variety_slug': 'neend-ka-jhatka-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['झटका', 'गद्दे', 'छोटू'],
-        'key_heard_as': {},
+        'key_heard_as': {'झटका': ['जटका', 'जटके']},
         'variety': {'subgenre': 'body horror, sleep (hypnic jerk)', 'format': 'three rules, second person', 'ending': 'a test the viewer takes tonight'},
         'twist_t': '@INSIDE',
         'cover_no_twist': 'Frame 1: you in bed in moonlight mid-jolt, with the rule text. No mattress body, no Chhotu.',
