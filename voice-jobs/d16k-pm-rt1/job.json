@@ -1,0 +1,39 @@
+{
+  "id": "d16k-pm-rt1",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l02",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तो उसे अचानक मत रोकना।"
+    },
+    {
+      "id": "l14",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "हर क्लास, हर रील।"
+    },
+    {
+      "id": "l26",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और तुमने एकदम से पैर रोक दिया।"
+    },
+    {
+      "id": "l44",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "ये रील देखते हुए, तुम्हारा पैर हिल रहा था ना?"
+    }
+  ],
+  "submitted_at": "2026-12-16T09:30:50Z"
+}
