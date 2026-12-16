@@ -8,7 +8,7 @@
  "out_dir": "/mnt/project-files/films/originals/pair-mat-hilao/v1",
  "voice": {
   "file": "/root/work/pair-mat-hilao/voice/voice.wav",
-  "note": "Speechify kathan narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+  "note": "Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB"
  },
  "duration": "@END",
  "captions": {
@@ -1091,6 +1091,38 @@
      0.3
     ],
     "note": "cut to black"
+   },
+   {
+    "at": 28.4,
+    "fn": "tick",
+    "rel": -16,
+    "args": [],
+    "note": "cut"
+   },
+   {
+    "at": 28.83,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 29.63,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ],
+    "note": "rule 1 card slam"
+   },
+   {
+    "at": 52.13,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
    }
   ],
   "hit_kinds": {
@@ -1235,7 +1267,7 @@
  },
  "cover": {
   "at": 0.9,
-  "y": 560,
+  "y": 1180,
   "lines": [
    "पैर",
    "*अचानक मत रोकना*"
@@ -1254,7 +1286,16 @@
    "लोरी",
    "मम्मी"
   ],
-  "key_heard_as": {},
+  "key_heard_as": {
+   "झोली": [
+    "जोली",
+    "जोलि"
+   ],
+   "अँगूठे": [
+    "अंगूठे",
+    "अंगुठे"
+   ]
+  },
   "variety": {
    "subgenre": "everyday-habit horror (leg shaking)",
    "format": "SHAPE A three rules, second person",

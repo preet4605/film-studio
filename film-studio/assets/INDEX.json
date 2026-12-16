@@ -4790,6 +4790,77 @@
    "thumb": "assets/scene/chhipkali-v1-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
+  },
+  {
+   "name": "kaanch-toota",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "day",
+    "bright home",
+    "broken glass",
+    "shards",
+    "mirror",
+    "bathroom",
+    "woman in the glass",
+    "phone screen",
+    "belan",
+    "plan engine"
+   ],
+   "from": "kaanch-toota-v1",
+   "path": "assets/shotpacks/kaanch-toota/index.mjs",
+   "thumb": "assets/shotpacks/kaanch-toota/thumb.jpg",
+   "variants": [],
+   "notes": "Drawn shots from Kaanch toota, bala tali by id: bright kitchen floor with a broken glass and broom, a row of six shards each holding a reflection of a wet-haired woman closer each time, mirrors turned to the wall, bathroom mirror with a hand closing on a boy's throat and a crack framing his face, belan smash, the frame turning into a phone screen with a hairline crack. DAY look; the dark lives only inside glass."
+  },
+  {
+   "name": "pair-mat-hilao",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "day",
+    "study table",
+    "shaking leg",
+    "rule cards",
+    "cradle",
+    "under the table",
+    "plan engine"
+   ],
+   "from": "pair-mat-hilao-v1",
+   "path": "assets/shotpacks/pair-mat-hilao/index.mjs",
+   "thumb": "assets/shotpacks/pair-mat-hilao/thumb.jpg",
+   "variants": [],
+   "notes": "Drawn shots from Pair mat hilao by id: daylight study table with a shaking leg, three rule cards slammed on screen (kept above the caption band), the cradle rocking under the table in time with the leg."
+  },
+  {
+   "name": "pair-mat-hilao-v1-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "day",
+    "original",
+    "pair-mat-hilao-v1"
+   ],
+   "from": "pair-mat-hilao-v1",
+   "path": "assets/scene/pair-mat-hilao-v1-kit",
+   "thumb": "assets/scene/pair-mat-hilao-v1-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
+  },
+  {
+   "name": "kaanch-toota-v1-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "day",
+    "original",
+    "kaanch-toota-v1"
+   ],
+   "from": "kaanch-toota-v1",
+   "path": "assets/scene/kaanch-toota-v1-kit",
+   "thumb": "assets/scene/kaanch-toota-v1-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
   }
  ]
 }

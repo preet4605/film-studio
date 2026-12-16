@@ -160,6 +160,11 @@ node $FS/scripts/frames_at.mjs --project films/<name> --size 1080x1920 --sheet 0
 Check against STYLE.md: palette, type, readable text (in the safe zone, never covered by pops or titles), and that every presence or detail the story needs is actually visible. In testing, a silhouette drawn black-on-black was invisible until it got a light behind it.
 For fake-3D films, also run `node $FS/scripts/look_check.mjs --video <draft.mp4> --slug <name> --env <env> --account <handle>`. 'too similar' means change the look before the long render. Record with `--record` after posting.
 
+**Measure before the full render (Dec 16 lessons, plan engine):** `node engine/plan/render.mjs <build> --stills <mid of each shot> --sheet out.png --cols 12` takes about 30 s; read each still's median luma and the duration-weighted median. Fix these on stills, not after a 4-minute render and a gate run:
+- DAY reels need a whole-reel median >= 110. A "dark place" in a day reel (under a desk, inside glass) is a warm shade at luma ~95-130, never near-black: pair-mat-hilao's black cavity put the median at 92.5 and cost a 12-shot re-render. The creature's black hair or outline keeps the threat readable on a lighter shade.
+- Camera speed (gate: mean frame change <= 14 held 0.5 s, 10 fps): no per-frame sine shake (`Math.sin(t*50)*6` flips a tiled wall every frame); use slow `noise1` tremble, and run a push-in over the lines that describe it, not in 1.6 s (kaanch S8: 15.1 -> 12.1).
+- Sound bed: keep the drone key at >= 46 Hz; at 43 Hz Earshot heard music in only 59% of windows (needs 62%), at 46 Hz 85%.
+
 ## 6b. Lights-off check (every night shot)
 Night means the lights are off. Each night shot names its light source in the shot notes (moon through a window, one lantern, a phone screen, a pyre, a streetlight) and is lit only by it: blue moonlight key, at most one warm motivated source, one-side face light, shadow pools, black corners, vignette ≥ 0.86, crushed blacks (p5 luma ≈ 0–3), mean luma ~40–50 for interiors with contrast (dark wides may sit lower if the subject reads), a flicker just before scares, the ghost in darkness shown by its eyes or an edge light.
 - Originals kit: `lib/light.mjs` (`spec.post = lightPost`, per-shot light table, `lamp()` for sources, `keep()` for ghost eyes and doorways).

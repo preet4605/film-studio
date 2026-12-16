@@ -55,7 +55,7 @@ picture = {
 ev = lambda at, fn, rel, *args, **k: {'at': at, 'fn': fn, 'rel': rel, 'args': list(args), **k}
 sound = {
     'seed': 316,
-    'bed': {'key': 43.0, 'seed': 41, 'rel': -16, 'measure': [5, 55],
+    'bed': {'key': 46.0, 'seed': 41, 'rel': -15, 'measure': [5, 55],
             'tense': [['@l09.start', '@l17.end'], ['@l27.start', '@l40.end'], ['@REVEAL', '@LAST+1']],
             'heart': [['@l29.start', '@SMASH'], ['@SCREEN', '@l60.end']],
             'thin_from': '@l07.start', 'thin_to': '@l09.start', 'thin_keep': 0.9,
@@ -73,11 +73,14 @@ sound = {
         {'at': '@CRACK', 'fn': 'scrape', 'rel': -12, 'args': [0.6], 'hp': 3000, 'note': 'the hairline crack runs'},
         ev('@GRIP', 'breath_in', -10, 0.8, note='choke'),
         {'at': '@l36.start', 'fn': 'scrape', 'rel': -12, 'args': [0.8], 'hp': 2800},
-        ev('@SMASH', 'smash', -4, note='the belan through the mirror'),
+        ev('@SMASH+0.2', 'smash', -4, note='the belan through the mirror (the glass bursts at l38+0.2 in S9)'),
         ev('@l39.start', 'breath_in', -14, 0.7, note='coughing'), ev('@l39.start+0.8', 'breath_in', -16, 0.6),
         ev('@l41.start', 'brush', -22, 1.2),
         {'at': '@CRACK2', 'fn': 'scrape', 'rel': -16, 'args': [1.4], 'hp': 3200, 'note': 'a crack across your screen'},
         ev('@LAST+0.65', 'thud', -12, 0.3, note='cut to black'),
+        # earshot NO HIT cuts (Dec 16 v1 timeline): a soft hit on each shot change
+        ev(5.0, 'tick', -18, note='cut'), ev(30.33, 'tick', -18), ev(33.70, 'thud', -14, 0.25), ev(43.10, 'thud', -14, 0.25), ev(67.53, 'thud', -14, 0.25), ev(74.80, 'thud', -14, 0.25), 
+        ev(94.7, 'thud', -16, 0.25), ev(124.37, 'thud', -16, 0.25),
     ],
     'hit_kinds': {
         'big': [{'fn': 'boom', 'args': [3.0], 'offset': -0.03}, {'fn': 'stinger', 'args': [2.6], 'offset': -0.02, 'bus': 'fx', 'rel_add': -6}],
@@ -88,7 +91,7 @@ sound = {
     },
     'hits': [{'at': '@WOMAN', 'rel': -6, 'kind': 'under'}, {'at': '@BED', 'rel': 3, 'kind': 'soft'}, {'at': '@HAND', 'rel': -5, 'kind': 'under'},
              {'at': '@GRIP', 'rel': 5, 'kind': 'big'}, {'at': '@REVEAL', 'rel': -6, 'kind': 'under'}, {'at': '@LAST', 'rel': 10.5, 'kind': 'last'}],
-    'whoosh': {'rel': -12, 'lead': 0.04, 'len': 0.4, 'at': [f"{st}-{0.06 if ld is None else ld}" for _, st, ld, _ in shots if isinstance(st, str)]},
+    'whoosh': {'rel': -12, 'lead': 0.04, 'len': 0.4, 'at': [f"{st}-{0.06 if ld is None else ld}" for _, st, ld, _ in shots if isinstance(st, str)] + ['@SMASH']},  # + the belan swing (Dec 16 earshot NO HIT at 76.3)
 }
 plan = {
     'slug': 'kaanch-toota-v1', 'title': 'काँच टूटा, बला टली (first build)', 'kind': 'original', 'light': 'day', 'fps': 30,
@@ -100,7 +103,7 @@ plan = {
     'ship': {
         'variety_slug': 'kaanch-toota-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['काँच', 'किरच', 'आईना', 'बेलन'],
-        'key_heard_as': {},
+        'key_heard_as': {'आईना': ['आइना'], 'किरच': ['किर्च', 'किर्चे', 'किर्चें', 'किरचे']},
         'variety': {'subgenre': 'superstition re-read (broken glass)', 'format': 'account storyteller, first person', 'ending': 'turn on the viewer (your screen)'},
         'twist_t': '@REVEAL',
         'cover_no_twist': 'Frame 1: a broken glass on a bright kitchen floor and a broom, with the title. No woman, no mirror, no Chhotu.',

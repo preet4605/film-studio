@@ -8,7 +8,7 @@
  "out_dir": "/mnt/project-files/films/originals/kaanch-toota/v1",
  "voice": {
   "file": "/root/work/kaanch-toota/voice/voice.wav",
-  "note": "Speechify shlok narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+  "note": "Kalpa Aman narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB"
  },
  "duration": "@END",
  "captions": {
@@ -1158,9 +1158,9 @@
  "sound": {
   "seed": 316,
   "bed": {
-   "key": 43.0,
+   "key": 46.0,
    "seed": 41,
-   "rel": -16,
+   "rel": -15,
    "measure": [
     5,
     55
@@ -1346,11 +1346,11 @@
     "hp": 2800
    },
    {
-    "at": "@SMASH",
+    "at": "@SMASH+0.2",
     "fn": "smash",
     "rel": -4,
     "args": [],
-    "note": "the belan through the mirror"
+    "note": "the belan through the mirror (the glass bursts at l38+0.2 in S9)"
    },
    {
     "at": "@l39.start",
@@ -1395,6 +1395,67 @@
      0.3
     ],
     "note": "cut to black"
+   },
+   {
+    "at": 5.0,
+    "fn": "tick",
+    "rel": -18,
+    "args": [],
+    "note": "cut"
+   },
+   {
+    "at": 30.33,
+    "fn": "tick",
+    "rel": -18,
+    "args": []
+   },
+   {
+    "at": 33.7,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 43.1,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 67.53,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 74.8,
+    "fn": "thud",
+    "rel": -14,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 94.7,
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ]
+   },
+   {
+    "at": 124.37,
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ]
    }
   ],
   "hit_kinds": {
@@ -1521,7 +1582,8 @@
     "@l51.start-0.06",
     "@l54.start-0.06",
     "@SCREEN-0.06",
-    "@LAST-0.0"
+    "@LAST-0.0",
+    "@SMASH"
    ]
   }
  },
@@ -1550,7 +1612,17 @@
    "आईना",
    "बेलन"
   ],
-  "key_heard_as": {},
+  "key_heard_as": {
+   "आईना": [
+    "आइना"
+   ],
+   "किरच": [
+    "किर्च",
+    "किर्चे",
+    "किर्चें",
+    "किरचे"
+   ]
+  },
   "variety": {
    "subgenre": "superstition re-read (broken glass)",
    "format": "account storyteller, first person",

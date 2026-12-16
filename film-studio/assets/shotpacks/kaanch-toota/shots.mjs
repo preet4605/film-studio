@@ -295,11 +295,13 @@ export default function spec(tl) {
       },
     },
     { // S8 hard moment: a crack runs, the hand closes on his throat, he is pulled to the glass, the crack frames his face
+      // (the grip tremble is slow noise: a 50 rad/s sine flipped the tiled wall +-6 px every frame, frame change 15.1 > 14 at 69.3 s;
+      // the pull to the glass now runs over l34-l35, his forehead touching it as l35 says, not in 1.6 s)
       grade: ['#ffc0a0', 0.06], vig: 0.66,
       draw(ctx, env) {
-        const crack = smooth((env.t - st('l32')) / Math.max(1, en('l36') - st('l32'))), grip = smooth((env.t - st('l33')) / 0.6), pull = smooth((env.t - st('l34')) / 1.6);
+        const crack = smooth((env.t - st('l32')) / Math.max(1, en('l36') - st('l32'))), grip = smooth((env.t - st('l33')) / 0.6), pull = smooth((env.t - st('l34')) / Math.max(1.6, en('l35') - st('l34')));
         composeLayers(ctx, [{ z: 1, draw: (x) => mirrorScene(x, env.t, { hand: 1, grip, pull, crack }) }],
-          { x: Math.sin(env.t * 50) * 6 * grip, y: lerp(-60, -120, pull), zoom: lerp(1.18, 1.5, pull), shakeX: env.shakeX, shakeY: env.shakeY }, env.t);
+          { x: noise1(env.t * 12, 3) * 5 * grip, y: lerp(-60, -120, pull), zoom: lerp(1.18, 1.5, pull), shakeX: env.shakeX, shakeY: env.shakeY }, env.t);
       },
     },
     { // S9 Mummy swings the belan; the mirror shatters

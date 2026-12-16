@@ -74,6 +74,9 @@ sound = {
         ev('@l43.start', 'phone_reel_audio', -30, 3.0, note='the viewer\'s phone'),
         ev('@LAST-0.4', 'creak', -16, 0.6, 120, note='one creak from under the viewer\'s table'),
         ev('@LAST+0.65', 'thud', -12, 0.3, note='cut to black'),
+        # earshot NO HIT cuts (Dec 16 v1 timeline): a soft hit on each picture change
+        ev(28.40, 'tick', -16, note='cut'), ev(28.83, 'thud', -14, 0.25), ev(29.63, 'thud', -14, 0.25, note='rule 1 card slam'),
+        ev(52.13, 'thud', -14, 0.25),
     ],
     'hit_kinds': {
         'big': [{'fn': 'boom', 'args': [3.0], 'offset': -0.03}, {'fn': 'stinger', 'args': [2.6], 'offset': -0.02, 'bus': 'fx', 'rel_add': -6}],
@@ -93,11 +96,11 @@ plan = {
     'voice': {'file': '/root/work/pair-mat-hilao/voice/voice.wav', 'note': 'Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
-    'cover': {'at': 0.9, 'y': 560, 'lines': ['पैर', '*अचानक मत रोकना*']},
+    'cover': {'at': 0.9, 'y': 1180, 'lines': ['पैर', '*अचानक मत रोकना*']},
     'ship': {
         'variety_slug': 'pair-mat-hilao-v1', 'posting': OUT + '/POSTING.md',
         'pace_band': [2.2, 3.9], 'key_words': ['झोली', 'अँगूठे', 'लोरी', 'मम्मी'],
-        'key_heard_as': {},
+        'key_heard_as': {'झोली': ['जोली', 'जोलि'], 'अँगूठे': ['अंगूठे', 'अंगुठे']},
         'variety': {'subgenre': 'everyday-habit horror (leg shaking)', 'format': 'SHAPE A three rules, second person', 'ending': 'test question to the viewer'},
         'twist_t': '@TWIST',
         'cover_no_twist': 'Frame 1: a sunlit study desk, a foot shaking under it, black under the table, nobody visible in it, with the rule text.',

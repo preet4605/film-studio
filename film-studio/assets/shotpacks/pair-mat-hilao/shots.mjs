@@ -48,9 +48,10 @@ export default function spec(tl) {
     x.strokeStyle = 'rgba(120,90,60,0.25)'; x.lineWidth = 3; for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(i * 110, FLOOR_Y); x.lineTo(i * 180 - 400, H + 300); x.stroke(); }
     for (let j = 0; j < 4; j++) { const yy = FLOOR_Y + 60 + j * j * 60; x.beginPath(); x.moveTo(-300, yy); x.lineTo(W + 300, yy); x.stroke(); }
   });
-  // the dark cavity under the desk (drawn after the room, before the legs and the woman)
+  // the shade under the desk (drawn after the room, before the legs and the woman). DAY reel: a warm shade (luma ~95-130) like real afternoon shade under a desk, not
+  // black; the first build's near-black cavity put the reel's median at 93 (day gate >= 110, Dec 16). The grey thing reads by its outlines.
   function cavity(x) {
-    x.fillStyle = linear(x, 0, CAV_Y, 0, FLOOR_Y + 40, [[0, '#040405'], [0.75, '#0b0a0b'], [1, '#231c16']]); x.fillRect(110, CAV_Y, 860, FLOOR_Y - CAV_Y + 40);
+    x.fillStyle = linear(x, 0, CAV_Y, 0, FLOOR_Y + 40, [[0, '#6e604f'], [0.75, '#786854'], [1, '#9a8468']]); x.fillRect(110, CAV_Y, 860, FLOOR_Y - CAV_Y + 40);
     // sun bounce at the mouth of the cavity
     x.fillStyle = linear(x, 0, FLOOR_Y - 80, 0, FLOOR_Y + 40, [[0, 'rgba(120,90,60,0)'], [1, 'rgba(120,90,60,0.45)']]); x.fillRect(110, FLOOR_Y - 80, 860, 120);
   }
@@ -196,8 +197,8 @@ export default function spec(tl) {
   }
   const rules = (t) => (t >= st('l37') ? 3 : t >= st('l22') ? 2 : t >= st('l15') ? 1 : 0);
   const card = (ctx, env) => {
-    for (const [id, n, text, keys] of [['l15', 1, 'अँगूठे पर लाल निशान दिखे, तो मेज़ के नीचे मत झाँकना', ['झाँकना']], ['l22', 2, 'मम्मी डाँटे, तब भी पैर धीरे रोकना', ['धीरे']], ['l37', 3, 'पैर अपने आप हिले, तो उस दिन सोना मत', ['सोना']]])
-      ruleCard(ctx, { t: env.t - st(id), n, text, keys, y: 640, dur: 2.0, canvas: ctx.canvas, title: n === 3 ? 'तीसरा नियम' : undefined });
+    for (const [id, n, text, keys] of [['l15', 1, 'अँगूठे पर लाल निशान दिखे, तो मेज़ के नीचे मत झाँकना', ['झाँकना']], ['l22', 2, 'मम्मी डाँटे, तब भी पैर धीरे रोकना', ['धीरे']], ['l37', 3, 'पैर अपने आप हिले, तो सोना मत', ['सोना']]])
+      ruleCard(ctx, { t: env.t - st(id), n, text, keys, y: 420, dur: 2.0, canvas: ctx.canvas, title: n === 3 ? 'तीसरा नियम' : undefined });
     if (env.t >= st('l04')) tag(ctx, rules(env.t));
   };
   function hud(ctx, lines, x0, y0, a = 1, hi = -1) {
@@ -210,7 +211,7 @@ export default function spec(tl) {
   // big macro of the right foot with the rope from the big toe into the dark (S4, S5 lower half, S6)
   function footMacro(x, t, o = {}) {
     const k = o.shake ?? shakeAt(t), b = bounce(t, 34 * k);
-    x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#050506'], [0.55, '#0e0c0b'], [0.72, '#5a4630'], [1, '#e2c9a0']]); x.fillRect(-300, -300, W + 600, H + 600);
+    x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#7a6a58'], [0.55, '#887560'], [0.72, '#b49670'], [1, '#f2dfb8']]); x.fillRect(-300, -300, W + 600, H + 600);
     // floor tiles where the sun comes in
     x.strokeStyle = 'rgba(120,90,60,0.3)'; x.lineWidth = 4; for (let i = -4; i < 10; i++) { x.beginPath(); x.moveTo(i * 200, 1380); x.lineTo(i * 320 - 600, H + 300); x.stroke(); }
     // shin
@@ -304,7 +305,7 @@ export default function spec(tl) {
         const sw = 0.14 * Math.sin(2 * Math.PI * HZ * env.t - 0.6);
         const ft = smooth((env.t - st('l21')) / 0.5);
         composeLayers(ctx, [
-          { z: 2.0, blur: 8, draw: (x) => { x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#050506'], [0.7, '#0e0c0b'], [1, '#6a5238']]); x.fillRect(-300, -300, W + 600, H + 600); x.fillStyle = '#e8d2aa'; x.fillRect(-300, 1640, W + 600, 600); } },
+          { z: 2.0, blur: 8, draw: (x) => { x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#7a6a58'], [0.7, '#887560'], [1, '#b49670']]); x.fillRect(-300, -300, W + 600, H + 600); x.fillStyle = '#e8d2aa'; x.fillRect(-300, 1640, W + 600, 600); } },
           { z: 1, draw: (x) => { x.save(); x.translate(-200, -2330); x.scale(2.6, 2.6); jholi(x, 330, 560, CAV_Y + 2, sw, { foot: 0.45 + 0.55 * ft, t: env.t }); x.restore(); } },
         ], cam(env, 1.0, 1.14, 0, -40, 0, 40), env.t);
         glow(ctx, 330, 980, 420, '255,220,170', 0.08); card(ctx, env);
@@ -332,7 +333,7 @@ export default function spec(tl) {
         if (nails) { // close: your fingernails scraping the bright floor, the dark under the table pulling
           const k = clamp((env.t - st('l32')) / Math.max(0.6, en('l32') - st('l32')));
           composeLayers(ctx, [{ z: 1, draw: (x) => {
-            x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#040405'], [0.32, '#0c0a09'], [0.45, '#b89a70'], [1, '#ead4ae']]); x.fillRect(-300, -300, W + 600, H + 600);
+            x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#6e604f'], [0.32, '#7a6a56'], [0.45, '#b89a70'], [1, '#ead4ae']]); x.fillRect(-300, -300, W + 600, H + 600);
             x.strokeStyle = 'rgba(120,90,60,0.3)'; x.lineWidth = 4; for (let i = -4; i < 10; i++) { x.beginPath(); x.moveTo(i * 200, 860); x.lineTo(i * 320 - 600, H + 300); x.stroke(); }
             for (const [hx, sd] of [[340, -1], [740, 1]]) {
               const y = lerp(1500, 900, easeOut(k)) + sd * 20;
@@ -389,7 +390,7 @@ export default function spec(tl) {
         composeLayers(ctx, [{ z: 1, draw: (x) => {
           x.fillStyle = linear(x, 0, 0, 0, H, [[0, '#dfe9f2'], [0.5, '#cfdce8']]); x.fillRect(-300, -300, W + 600, H + 600);
           x.fillStyle = '#e9e0d0'; x.fillRect(-300, 1500, W + 600, 700);
-          x.fillStyle = linear(x, 0, 1000, 0, 1540, [[0, '#040405'], [1, '#1e1a16']]); x.fillRect(80, 1000, 920, 540);
+          x.fillStyle = linear(x, 0, 1000, 0, 1540, [[0, '#6e604f'], [1, '#8e7a60']]); x.fillRect(80, 1000, 920, 540);
           rrect(x, 30, 950, 1020, 56, 8); fillStroke(x, '#f4f4f4', OUT, 5); for (const lx of [50, 990]) { x.fillStyle = '#9aa2aa'; x.fillRect(lx, 1006, 30, 520); }
           // the phone on the table playing this reel (a tiny desk and a dark gap)
           x.save(); x.translate(560, 720); x.rotate(-0.12); rrect(x, -120, -220, 240, 430, 28); fillStroke(x, '#111', OUT, 5);
