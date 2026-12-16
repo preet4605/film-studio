@@ -44,6 +44,16 @@ def main():
     # ---------- spec: the picture and sound sections with every time resolved ----------
     pic = resolve(plan['picture'], A); snd = resolve(plan.get('sound', {}), A)
     for m in snd.get('music', []): m['file'] = P(m['file'])
+    # Dec 16 (नींद का झटका): the night grade stutters the light in the 0.6 s before each scare (kit/night.mjs flick); earshot heard
+    # those stutters as cuts with no sound (11 NO HIT). Each scare gets a quiet electric crackle on the stutter unless the plan
+    # says sound.flicker_sfx: false.
+    if plan.get('light') == 'night' and snd.get('flicker_sfx', True):
+        for sc in pic.get('params', {}).get('scares', []):
+            if isinstance(sc, (int, float)) and sc > 0.6:
+                ev = snd.setdefault('events', [])
+                ev.append({'at': round(sc - 0.6, 3), 'fn': 'tube_buzz', 'args': [0.6], 'rel': -26, 'note': 'light stutter before a scare (auto)'})
+                for d in (0.6, 0.45, 0.33, 0.18):
+                    ev.append({'at': round(sc - d, 3), 'fn': 'tick', 'rel': -20, 'hp': 1500, 'note': 'stutter tick (auto)'})
     shots = []
     for s in pic['shots']:
         st = s['start']; t0 = 0.0 if st == 0 else st - s.get('lead', 0.12)

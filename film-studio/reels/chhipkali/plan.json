@@ -8,7 +8,7 @@
  "out_dir": "/mnt/project-files/films/originals/chhipkali/v1",
  "voice": {
   "file": "/root/work/chhipkali/voice/voice.wav",
-  "note": "narrator by take; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper"
+  "note": "Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB"
  },
  "duration": "@END",
  "captions": {
@@ -776,7 +776,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.45,
      "lutFloor": 3,
      "source": "moonlight from the window across the wall and the lizard"
     }
@@ -800,7 +800,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.5,
      "lutFloor": 3,
      "source": "moonlight raking across the damp patch"
     }
@@ -812,7 +812,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.5,
+     "lutGam": 0.6,
      "lutFloor": 3,
      "source": "thermal scan: the only light is the scan colours"
     }
@@ -824,7 +824,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.5,
      "lutFloor": 3,
      "source": "moonlight on the lizard high on the wall"
     }
@@ -836,7 +836,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.0,
      "lutFloor": 3,
      "source": "warm bulb memory: the spray",
      "warm": 0.9
@@ -849,7 +849,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.3,
      "lutFloor": 3,
      "source": "2 AM blue moonlight on the wet pillow"
     }
@@ -861,7 +861,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.35,
      "lutFloor": 3,
      "source": "moonlight edge on the arm and your face"
     }
@@ -885,7 +885,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.4,
      "lutFloor": 3,
      "source": "warm Dadi memory, then dark moonlit wall",
      "warm": 0.6
@@ -898,7 +898,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.15,
      "lutFloor": 3,
      "source": "moonlight shaft through plaster dust"
     }
@@ -910,7 +910,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.9,
      "lutFloor": 3,
      "source": "morning blue light from the window"
     }
@@ -922,7 +922,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.5,
      "lutFloor": 3,
      "source": "moonlight on the wall again"
     }
@@ -934,7 +934,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 1.3,
      "lutFloor": 3,
      "source": "black"
     },

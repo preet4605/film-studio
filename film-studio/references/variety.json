@@ -58,5 +58,11 @@
   "subgenre": "everyday-object body horror (night-dried clothes)",
   "format": "SHAPE A three rules, second person",
   "ending": "test question to the viewer"
+ },
+ {
+  "slug": "nimbu-mirchi-v1",
+  "subgenre": "household charm horror (nimbu-mirchi)",
+  "format": "first-person storyteller, family",
+  "ending": "quiet re-read: bite marks on my pillow"
  }
 ]

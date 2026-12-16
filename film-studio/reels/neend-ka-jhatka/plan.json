@@ -767,7 +767,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.55,
+     "lutGam": 0.63,
      "lutFloor": 3,
      "source": "thermal scan: the only light is the scan colours"
     }
@@ -1015,6 +1015,13 @@
     "note": "it slides up inside the mattress"
    },
    {
+    "at": "@RISE+0.37",
+    "fn": "tick",
+    "rel": -18,
+    "args": [],
+    "note": "earshot: in-shot change as it rises"
+   },
+   {
     "at": "@SNAP",
     "fn": "bed_creak_weight",
     "rel": -10,
@@ -1082,6 +1089,29 @@
     "note": "the grip"
    },
    {
+    "at": "@GRIP+0.45",
+    "fn": "tick",
+    "rel": -18,
+    "args": [],
+    "note": "earshot: unsounded in-shot change after the grip"
+   },
+   {
+    "at": "@THIRD-0.11",
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ],
+    "note": "earshot: cut to the third rule"
+   },
+   {
+    "at": "@THIRD+0.32",
+    "fn": "tick",
+    "rel": -18,
+    "args": [],
+    "note": "earshot: in-shot change"
+   },
+   {
     "at": "@l36.start",
     "fn": "sheet_drag",
     "rel": -14,
@@ -1109,13 +1139,13 @@
     "note": "the last jolt"
    },
    {
-    "at": "@LAST+0.65",
+    "at": "@LAST+0.41",
     "fn": "thud",
     "rel": -12,
     "args": [
      0.3
     ],
-    "note": "cut to black"
+    "note": "cut to black (earshot: the picture goes black at +0.41)"
    }
   ],
   "hit_kinds": {

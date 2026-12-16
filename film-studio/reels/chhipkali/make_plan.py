@@ -17,22 +17,22 @@ anchors = {'VS': 'l06.start', 'FACE': 'l11.start', 'PULL': 'l14.start', 'SPRAY':
            'LAST': 'l42.end+0.3', 'END': 'l42.end+3.6'}
 L = lambda src, **o: {'source': src, **o}
 shots = [
-    ('S1', 0, None, L('moonlight from the window across the wall and the lizard')),
+    ('S1', 0, None, L('moonlight from the window across the wall and the lizard', lutGam=1.45)),
     ('S2', '@l05.start', None, L('VS card, its own light', lutGam=0.5)),
-    ('S3', '@l08.start', None, L('moonlight raking across the damp patch')),
-    ('S4', '@l12.start', None, L('thermal scan: the only light is the scan colours', lutGam=0.5)),
-    ('S5', '@l15.start', None, L('moonlight on the lizard high on the wall')),
-    ('S6', '@l19.start', None, L('warm bulb memory: the spray', warm=0.9)),
+    ('S3', '@l08.start', None, L('moonlight raking across the damp patch', lutGam=1.5)),
+    ('S4', '@l12.start', None, L('thermal scan: the only light is the scan colours', lutGam=0.6)),
+    ('S5', '@l15.start', None, L('moonlight on the lizard high on the wall', lutGam=1.5)),
+    ('S6', '@l19.start', None, L('warm bulb memory: the spray', warm=0.9, lutGam=1.0)),
     ('S7', '@l21.start', None, L('2 AM blue moonlight on the wet pillow')),
-    ('S8', '@ARM', None, L('moonlight edge on the arm and your face')),
-    ('S9', '@l26.start', None, L('phone torch from below plus moonlight')),
-    ('S10', '@l31.start', None, L('warm Dadi memory, then dark moonlit wall', warm=0.6)),
-    ('S11', '@l34.start', None, L('moonlight shaft through plaster dust')),
-    ('S12', '@l39.start', None, L('morning blue light from the window')),
-    ('S13', '@l41.start', None, L('moonlight on the wall again')),
+    ('S8', '@ARM', None, L('moonlight edge on the arm and your face', lutGam=1.35)),
+    ('S9', '@l26.start', None, L('phone torch from below plus moonlight', lutGam=0.6)),
+    ('S10', '@l31.start', None, L('warm Dadi memory, then dark moonlit wall', warm=0.6, lutGam=1.4)),
+    ('S11', '@l34.start', None, L('moonlight shaft through plaster dust', lutGam=1.15)),
+    ('S12', '@l39.start', None, L('morning blue light from the window', lutGam=0.9)),
+    ('S13', '@l41.start', None, L('moonlight on the wall again', lutGam=1.5)),
     ('S14', '@LAST', 0.0, L('black')),
 ]
-GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 0.78, 'lutFloor': 3}
+GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 1.3, 'lutFloor': 3}
 pshots = []
 for i, st, lead, li in shots:
     s = {'id': i, 'start': st, 'light': {**GRADE, **li}}

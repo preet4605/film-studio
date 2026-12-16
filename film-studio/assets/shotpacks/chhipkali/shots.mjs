@@ -143,7 +143,7 @@ export default function spec(tl) {
     { // S4 (AUDIT window) thermal wall scan: a cold woman inside the plaster; the pillow corner sinks; fingers press out
       draw(ctx, env) {
         const sink = smooth((env.t - st('l14')) / 1.2), press = smooth((env.t - st('l13')) / 1.6);
-        ctx.fillStyle = '#100828'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(80,120,255,0.05)'; for (let y = 0; y < H; y += 8) ctx.fillRect(0, y, W, 3);
+        ctx.fillStyle = '#221c48'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(80,120,255,0.05)'; for (let y = 0; y < H; y += 8) ctx.fillRect(0, y, W, 3);
         composeLayers(ctx, [{ z: 1, draw: (x) => {
           // warm room air, wall a cool band
           x.fillStyle = linear(x, 0, 0, W, 0, [[0, '#2a1a6a'], [1, '#3a2a8a']]); x.fillRect(0, 200, W, 1100);
