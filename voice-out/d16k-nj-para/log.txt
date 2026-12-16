@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p00.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p01.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p02.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p03.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p04.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p05.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p06.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p07.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p08.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/p09.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-nj-para/render_report.json
+
