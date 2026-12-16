@@ -2,7 +2,8 @@
 """One command from plan.json to a finished reel: timeline from the heard voice -> spec (every "@anchor" resolved) -> picture
 (library shot pack) -> sound (library sfx) -> master -> mux -> cover -> contact sheet + beat frames -> ship.json for the gate.
 Anchors: any string that starts with "@" is a time expression (see anchors.py): "@n6.w0+0.45", "@SNAP-0.9", "@END".
-usage: build.py <plan.json> [--skip picture,sound,cover,review] [--workers 4]"""
+usage: build.py <plan.json> [--skip timeline,picture,sound,cover,review] [--workers 4] [--draft]
+--draft: timeline from the script's planned seconds (lines[].plan_t), for drawing a pack before the voice exists; never ship a draft build"""
 import json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
@@ -33,7 +34,10 @@ def main():
     out_dir = P(plan.get('out_dir', build)); os.makedirs(out_dir, exist_ok=True)
     T0 = time.time()
 
-    run('timeline', [sys.executable, os.path.join(HERE, 'timeline.py'), plan_path])
+    # Dec 16: --skip timeline reuses build/timeline.json (e.g. a draft one from timeline.py --draft, so a shot pack can be drawn and
+    # checked before the voice exists); --draft writes that planned timeline from each line's plan_t (script seconds)
+    if '--draft' in sys.argv: run('timeline', [sys.executable, os.path.join(HERE, 'timeline.py'), plan_path, '--draft'])
+    elif not ('timeline' in skip and os.path.exists(os.path.join(build, 'timeline.json'))): run('timeline', [sys.executable, os.path.join(HERE, 'timeline.py'), plan_path])
     tl = json.load(open(os.path.join(build, 'timeline.json'))); T = json.load(open(os.path.join(build, 'times.json')))
     A = Anchors(tl, T)
 

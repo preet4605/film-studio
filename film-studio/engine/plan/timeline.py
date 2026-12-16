@@ -26,8 +26,31 @@ def offset(ed, s0, h_end):
     return round((i0 + above[-1]) / 100 + 0.03, 3) if len(above) else min(h_end, s0 + 0.9)
 
 
+def draft(plan, build):
+    """Planned timeline from the script's seconds (lines[].plan_t, else 2.65 words/s), words spread by length. For drawing and
+    checking a shot pack before the voice exists (Dec 16). Never ship from it: build.py --draft marks it."""
+    lines = plan['lines']; t = 0.0; words = []; TL = []; caps = []
+    for i, l in enumerate(lines):
+        ws = l['text'].split(); st = float(l.get('plan_t', t)); nxt = float(lines[i + 1].get('plan_t', st + len(ws) / 2.65 + 0.5)) if i + 1 < len(lines) else st + len(ws) / 2.65
+        en = max(st + 0.3, nxt - float(l.get('pause', 0.4))); tot = sum(len(w) for w in ws); c = st; lw = []
+        for w in ws:
+            d = (en - st) * len(w) / tot; lw.append({'word': w, 'start_s': round(c, 3), 'end_s': round(c + d * 0.9, 3), 'line_id': l['id'], 'speaker': l.get('speaker', 'N')}); c += d
+        words += lw; t = nxt
+        TL.append({'id': l['id'], 'speaker': l.get('speaker', 'N'), 'text': l['text'], 'start_s': lw[0]['start_s'], 'end_s': lw[-1]['end_s'], 'scene_id': l.get('scene', '')})
+        k = 0
+        for ch in l.get('captions') or [{'dev': l['text'], 'roman': l['text']}]:
+            n = len(ch['dev'].split()); caps.append({'start_s': lw[k]['start_s'], 'end_s': lw[k + n - 1]['end_s'] + 0.4, 'text': ch['roman'], 'text_dev': ch['dev'], 'line_id': l['id']}); k += n
+    tl = {'version': '1.0', 'slug': plan['slug'], 'width': 1080, 'height': 1920, 'fps': plan.get('fps', 30), 'source': 'DRAFT planned times',
+          'lines': TL, 'words': words, 'captions': caps, 'cues': [], 'scenes': []}
+    A = Anchors(tl); T = A.resolve_named(plan.get('anchors', {})); tl['duration_s'] = A(str(plan['duration']).lstrip('@'))
+    json.dump(tl, open(os.path.join(build, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(T, open(os.path.join(build, 'times.json'), 'w'), indent=1)
+    print(f"timeline DRAFT: {len(TL)} lines, duration {tl['duration_s']:.2f} s")
+
+
 def main():
     plan, P, build = load(sys.argv[1])
+    if '--draft' in sys.argv: return draft(plan, build)
     voice = P(plan['voice']['file']); wav16 = os.path.join(build, 'voice16.wav')
     if not os.path.exists(wav16) or os.path.getmtime(wav16) < os.path.getmtime(voice):
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', voice, '-ac', '1', '-ar', '16000', wav16], check=True)

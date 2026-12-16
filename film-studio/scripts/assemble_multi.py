@@ -5,7 +5,8 @@ Builds <project>/voice/voice.wav + timeline.json from script.txt using per-line 
 Word timings are spread over each trimmed line by grapheme weight (no provider gives word marks here)."""
 import json, sys, subprocess, re, importlib.util
 from pathlib import Path
-spec = importlib.util.spec_from_file_location("v", "/root/.cache/film-studio-voice/film-studio/scripts/voice.py")
+import os  # voice.py sits beside this script (Dec 16 fix: the old fixed /root/.cache path broke on a fresh container)
+spec = importlib.util.spec_from_file_location("v", os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.py"))
 v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v)
 proj = Path(sys.argv[1]).resolve(); cfg = json.load(open(sys.argv[2]))
 FX = {"radio": "highpass=f=320,lowpass=f=3200,acompressor=threshold=-20dB:ratio=4,volume=2dB",
@@ -53,6 +54,7 @@ for it in items:
         if scenes: scenes[-1]["end_s"] = v.r3(cursor)
         scenes.append({"id": it["id"], "start_s": v.r3(cursor), "end_s": None, "mood": it["mood"], "ambient_motion": True})
     elif it["type"] == "line":
+        if not scenes: scenes.append({"id": "S1", "start_s": 0.0, "end_s": None, "mood": "tense", "ambient_motion": True})  # Dec 16: a script.txt with no [SCENE] line crashed here
         info = prepared[it["id"]]; cursor += it["pause_before_s"] * cfg["lines"][it["id"]].get("pause_scale", ps); s0 = cursor; cursor += info["dur"]
         lines_out.append({"id": it["id"], "speaker": info["speaker"], "text": it["text"], "start_s": v.r3(s0), "end_s": v.r3(cursor), "scene_id": scenes[-1]["id"]})
         aw = [{"word": w["word"], "start_s": s0 + w["start_s"], "end_s": s0 + w["end_s"]} for w in info["words"]]
