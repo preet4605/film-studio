@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes plan.json for काँच टूटा, बला टली v1 (Dec 16 2026, doomsday_penguin, DAY slot ~4 PM). Voice: Speechify shlok narrator
+"""Writes plan.json for काँच टूटा, बला टली v1 (Dec 16 2026, doomsday_penguin, DAY slot ~4 PM). Voice: Kalpa Aman narrator, a paragraph per call
 (tempo/pauses in /root/work/kaanch-toota/cfg.json), LOW -8 dB, WHISPER -11 dB, takes picked by Whisper.
 Script: /channel_private/scripts/2026-12-16-kaanch-toota-bala-tali.md. Edit here, not in plan.json. usage: python3 make_plan.py [script.txt]"""
 import json, os, sys
@@ -93,7 +93,7 @@ sound = {
 plan = {
     'slug': 'kaanch-toota-v1', 'title': 'काँच टूटा, बला टली (first build)', 'kind': 'original', 'light': 'day', 'fps': 30,
     'build_dir': '/root/work/kaanch-toota/build', 'out_dir': OUT,
-    'voice': {'file': '/root/work/kaanch-toota/voice/voice.wav', 'note': 'Speechify shlok narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
+    'voice': {'file': '/root/work/kaanch-toota/voice/voice.wav', 'note': 'Kalpa Aman narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
     'cover': {'at': 0.9, 'y': 560, 'lines': ['काँच टूटा,', '*बला टली?*']},

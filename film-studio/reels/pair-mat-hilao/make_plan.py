@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes plan.json for पैर मत हिलाओ v1 (Dec 16 2026, horrorbypreet, DAY slot ~4 PM). Voice: Speechify kathan narrator
+"""Writes plan.json for पैर मत हिलाओ v1 (Dec 16 2026, horrorbypreet, DAY slot ~4 PM). Voice: Kalpa Arjun narrator, a paragraph per call
 (tempo/pauses in /root/work/pair-mat-hilao/cfg.json), LOW -8 dB, WHISPER -11 dB, takes picked by Whisper.
 Script: /channel_private/scripts/2026-12-16-pair-mat-hilao.md. Edit here, not in plan.json. usage: python3 make_plan.py [script.txt]"""
 import json, os, sys
@@ -90,7 +90,7 @@ sound = {
 plan = {
     'slug': 'pair-mat-hilao-v1', 'title': 'पैर मत हिलाओ (first build)', 'kind': 'original', 'light': 'day', 'fps': 30,
     'build_dir': '/root/work/pair-mat-hilao/build', 'out_dir': OUT,
-    'voice': {'file': '/root/work/pair-mat-hilao/voice/voice.wav', 'note': 'Speechify kathan narrator; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
+    'voice': {'file': '/root/work/pair-mat-hilao/voice/voice.wav', 'note': 'Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
     'cover': {'at': 0.9, 'y': 560, 'lines': ['पैर', '*अचानक मत रोकना*']},
