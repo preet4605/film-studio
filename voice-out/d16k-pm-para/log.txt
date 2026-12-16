@@ -1,0 +1,12 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p00.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p01.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p02.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p03.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p04.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p05.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p06.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p07.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/p08.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16k-pm-para/render_report.json
+
