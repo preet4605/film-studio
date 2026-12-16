@@ -1,0 +1,72 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "rk1516_a",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 290190
+    },
+    {
+      "id": "rk1516_b",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 30,
+      "bytes": 272846
+    },
+    {
+      "id": "rk3839_a",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 47,
+      "bytes": 372558
+    },
+    {
+      "id": "rk3839_b",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 49,
+      "bytes": 371150
+    },
+    {
+      "id": "rk3435_a",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 257422
+    },
+    {
+      "id": "rk3435_b",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 257422
+    },
+    {
+      "id": "rk17_t4",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 30,
+      "bytes": 273806
+    },
+    {
+      "id": "rk17_t5",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 276686
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
