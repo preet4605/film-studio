@@ -88,11 +88,11 @@ export default function spec(tl) {
   }
   // thermal mattress cross-section; rise 0..1 = the grey body sliding up toward you
   function thermal(x, t, rise, o = {}) {
-    x.fillStyle = '#06041a'; x.fillRect(-300, -300, W + 600, H + 600);
+    x.fillStyle = '#221c48'; x.fillRect(-300, -300, W + 600, H + 600);
     // scanlines
     x.fillStyle = 'rgba(80,120,255,0.05)'; for (let y = 0; y < H; y += 8) x.fillRect(0, y, W, 3);
     // the mattress box
-    rrect(x, 60, 760, 960, 560, 20); x.fillStyle = '#14104a'; x.fill(); x.lineWidth = 4; x.strokeStyle = 'rgba(120,160,255,0.6)'; x.stroke();
+    rrect(x, 60, 760, 960, 560, 20); x.fillStyle = '#302868'; x.fill(); x.lineWidth = 4; x.strokeStyle = 'rgba(120,160,255,0.6)'; x.stroke();
     // you: warm body on top (lying, head left)
     const warm = (cx, cy, k) => { x.save(); x.translate(cx, cy); x.scale(k, k);
       const g = linear(x, -100, 0, 800, 0, [[0, '#ffd040'], [0.3, '#ff7a20'], [1, '#d82a40']]);
@@ -278,7 +278,7 @@ export default function spec(tl) {
       draw(ctx, env) {
         const cold = smooth((env.t - st('l29')) / 1.6);
         composeLayers(ctx, [{ z: 1, draw: (x) => {
-          x.fillStyle = '#06041a'; x.fillRect(-300, -300, W + 600, H + 600); x.fillStyle = 'rgba(80,120,255,0.05)'; for (let y = 0; y < H; y += 8) x.fillRect(0, y, W, 3);
+          x.fillStyle = '#221c48'; x.fillRect(-300, -300, W + 600, H + 600); x.fillStyle = 'rgba(80,120,255,0.05)'; for (let y = 0; y < H; y += 8) x.fillRect(0, y, W, 3);
           // Chhotu sitting up, warm outline
           x.save(); x.translate(540, 560); x.scale(1.2, 1.2);
           const g = linear(x, 0, -200, 0, 700, [[0, '#ffd040'], [0.4, '#ff7a20'], [1, '#d82a40']]);

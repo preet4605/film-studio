@@ -731,7 +731,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "blue moonlight from the window across your bed; you jolt"
     }
@@ -743,7 +743,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "moonlight edge on your closed eyes, black around"
     }
@@ -755,7 +755,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "side view, moon shaft on the bed; your pale outline lifts"
     }
@@ -767,7 +767,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.5,
+     "lutGam": 0.55,
      "lutFloor": 3,
      "source": "thermal scan: the only light is the scan colours"
     }
@@ -779,7 +779,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "moon shaft on the bed as the outline snaps back"
     },
@@ -792,7 +792,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.95,
      "lutFloor": 3,
      "source": "edge light from the window through the sheet over a face"
     }
@@ -804,7 +804,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "moonlight on Chhotu asleep on the floor mattress; Mummy as a warm memory",
      "warm": 0.9
@@ -817,7 +817,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.66,
      "lutFloor": 3,
      "source": "moonlight on the wall clock, then on Chhotu's face"
     }
@@ -829,7 +829,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.5,
+     "lutGam": 0.55,
      "lutFloor": 3,
      "source": "thermal scan of Chhotu: scan colours only"
     }
@@ -853,7 +853,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.64,
      "lutFloor": 3,
      "source": "moon shaft on the bed, red under it"
     }
@@ -865,7 +865,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "moonlight on your bed again; the last jolt"
     }
@@ -877,7 +877,7 @@
      "amb": 0.35,
      "gain": 2.9,
      "pow": 1.05,
-     "lutGam": 0.6,
+     "lutGam": 0.78,
      "lutFloor": 3,
      "source": "black"
     },

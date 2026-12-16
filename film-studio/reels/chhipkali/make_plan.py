@@ -32,7 +32,7 @@ shots = [
     ('S13', '@l41.start', None, L('moonlight on the wall again')),
     ('S14', '@LAST', 0.0, L('black')),
 ]
-GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 0.6, 'lutFloor': 3}
+GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 0.78, 'lutFloor': 3}
 pshots = []
 for i, st, lead, li in shots:
     s = {'id': i, 'start': st, 'light': {**GRADE, **li}}
@@ -103,7 +103,7 @@ sound = {
 plan = {
     'slug': 'chhipkali-v1', 'title': 'छिपकली बनाम दीवार वाली (first build)', 'kind': 'original', 'light': 'night', 'fps': 30,
     'build_dir': '/root/work/chhipkali/build', 'out_dir': OUT,
-    'voice': {'file': '/root/work/chhipkali/voice/voice.wav', 'note': 'narrator by take; LOW -8 dB, WHISPER -11 dB; takes picked by Whisper'},
+    'voice': {'file': '/root/work/chhipkali/voice/voice.wav', 'note': 'Kalpa Arjun narrator, voiced a paragraph per call (scripts/para_voice.py) and cut by Whisper; LOW -8 dB, WHISPER -11 dB'},
     'duration': '@END', 'captions': {'hold_after_s': 0.6}, 'lines': lines, 'anchors': anchors,
     'picture': picture, 'sound': sound, 'master': {'lufs': -15.8, 'tp': -2.0},
     'cover': {'at': 0.9, 'y': 560, 'lines': ['छिपकली को', '*भगाना मत*']},

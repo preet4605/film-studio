@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes plan.json for नींद का झटका v1 (Dec 16 2026, doomsday_penguin, NIGHT 9-10 PM). Voice: Speechify shlok narrator
+"""Writes plan.json for नींद का झटका v1 (Dec 16 2026, doomsday_penguin, NIGHT 9-10 PM). Voice: Kalpa Aman narrator, a paragraph per call
 (tempo/pauses in /root/work/neend-ka-jhatka/cfg.json), LOW -8 dB, WHISPER -11 dB, takes picked by Whisper.
 Script: /channel_private/scripts/2026-12-16-neend-ka-jhatka.md. Edit here, not in plan.json. usage: python3 make_plan.py [script.txt]"""
 import json, os, sys
@@ -20,18 +20,18 @@ shots = [
     ('S1', 0, None, L('blue moonlight from the window across your bed; you jolt')),
     ('S2', '@l04.start', None, L('moonlight edge on your closed eyes, black around')),
     ('S3', '@l07.start', None, L('side view, moon shaft on the bed; your pale outline lifts')),
-    ('S4', '@l09.start', None, L('thermal scan: the only light is the scan colours', lutGam=0.5)),
+    ('S4', '@l09.start', None, L('thermal scan: the only light is the scan colours', lutGam=0.55)),
     ('S5', '@l12.start', 0.1, L('moon shaft on the bed as the outline snaps back')),
-    ('S6', '@l15.start', None, L('edge light from the window through the sheet over a face')),
+    ('S6', '@l15.start', None, L('edge light from the window through the sheet over a face', lutGam=0.95)),
     ('S7', '@l19.start', None, L('moonlight on Chhotu asleep on the floor mattress; Mummy as a warm memory', warm=0.9)),
-    ('S8', '@l22.start', None, L('moonlight on the wall clock, then on Chhotu\'s face')),
-    ('S9', '@CHHOTU', None, L('thermal scan of Chhotu: scan colours only', lutGam=0.5)),
-    ('S10', '@l32.start', None, L('house plan from above, moonlit blue')),
-    ('S11', '@THIRD', None, L('moon shaft on the bed, red under it')),
+    ('S8', '@l22.start', None, L('moonlight on the wall clock, then on Chhotu\'s face', lutGam=0.66)),
+    ('S9', '@CHHOTU', None, L('thermal scan of Chhotu: scan colours only', lutGam=0.55)),
+    ('S10', '@l32.start', None, L('house plan from above, moonlit blue', lutGam=0.6)),
+    ('S11', '@THIRD', None, L('moon shaft on the bed, red under it', lutGam=0.64)),
     ('S12', '@l41.start', None, L('moonlight on your bed again; the last jolt')),
     ('S13', '@LAST', 0.0, L('black')),
 ]
-GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 0.6, 'lutFloor': 3}
+GRADE = {'amb': 0.35, 'gain': 2.9, 'pow': 1.05, 'lutGam': 0.78, 'lutFloor': 3}
 pshots = []
 for i, st, lead, li in shots:
     s = {'id': i, 'start': st, 'light': {**GRADE, **li}}
