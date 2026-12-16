@@ -1,0 +1,984 @@
+{
+  "secret_name": "SPEECHIFY_API_KEY",
+  "lines": [
+    {
+      "id": "rk01",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 272846
+    },
+    {
+      "id": "rk02",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 159118
+    },
+    {
+      "id": "rk03",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 208270
+    },
+    {
+      "id": "rk04",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 191886
+    },
+    {
+      "id": "rk05",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 211150
+    },
+    {
+      "id": "rk06",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 241038
+    },
+    {
+      "id": "rk07",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 45,
+      "bytes": 346638
+    },
+    {
+      "id": "rk08",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 40,
+      "bytes": 289230
+    },
+    {
+      "id": "rk09",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 33,
+      "bytes": 257422
+    },
+    {
+      "id": "rk10",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 208270
+    },
+    {
+      "id": "rk11",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 11,
+      "bytes": 128270
+    },
+    {
+      "id": "rk12",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 21,
+      "bytes": 175502
+    },
+    {
+      "id": "rk13",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 208270
+    },
+    {
+      "id": "rk14",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 20,
+      "bytes": 243918
+    },
+    {
+      "id": "rk15",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 10,
+      "bytes": 105678
+    },
+    {
+      "id": "rk16",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 17,
+      "bytes": 161998
+    },
+    {
+      "id": "rk17",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 27,
+      "bytes": 226574
+    },
+    {
+      "id": "rk18",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 161038
+    },
+    {
+      "id": "rk19",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 11,
+      "bytes": 112846
+    },
+    {
+      "id": "rk20",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 178382
+    },
+    {
+      "id": "rk21",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 194766
+    },
+    {
+      "id": "rk22",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 11,
+      "bytes": 129230
+    },
+    {
+      "id": "rk23",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 224654
+    },
+    {
+      "id": "rk24",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 17,
+      "bytes": 145614
+    },
+    {
+      "id": "rk25",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 12,
+      "bytes": 112846
+    },
+    {
+      "id": "rk26",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 241038
+    },
+    {
+      "id": "rk27",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 11,
+      "bytes": 97038
+    },
+    {
+      "id": "rk28",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 224654
+    },
+    {
+      "id": "rk29",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 208270
+    },
+    {
+      "id": "rk30",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 27,
+      "bytes": 233358
+    },
+    {
+      "id": "rk31",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 208270
+    },
+    {
+      "id": "rk32",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 176462
+    },
+    {
+      "id": "rk33",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 227534
+    },
+    {
+      "id": "rk34",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 7,
+      "bytes": 108558
+    },
+    {
+      "id": "rk35",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 194766
+    },
+    {
+      "id": "rk36",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 21,
+      "bytes": 241998
+    },
+    {
+      "id": "rk37",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 33,
+      "bytes": 241038
+    },
+    {
+      "id": "rk38",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 11,
+      "bytes": 129230
+    },
+    {
+      "id": "rk39",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 35,
+      "bytes": 257422
+    },
+    {
+      "id": "rk40",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 10,
+      "bytes": 148878
+    },
+    {
+      "id": "rk41",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 243918
+    },
+    {
+      "id": "rk42",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 36,
+      "bytes": 305614
+    },
+    {
+      "id": "rk43",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 34,
+      "bytes": 244878
+    },
+    {
+      "id": "rk44",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 10,
+      "bytes": 110926
+    },
+    {
+      "id": "rk45",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 22,
+      "bytes": 178382
+    },
+    {
+      "id": "rk46",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 23,
+      "bytes": 208270
+    },
+    {
+      "id": "nm01",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 66,
+      "bytes": 435918
+    },
+    {
+      "id": "nm02",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 191886
+    },
+    {
+      "id": "nm03",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 42,
+      "bytes": 293838
+    },
+    {
+      "id": "nm04",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 272846
+    },
+    {
+      "id": "nm05",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 40,
+      "bytes": 321998
+    },
+    {
+      "id": "nm06",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 34,
+      "bytes": 253518
+    },
+    {
+      "id": "nm07",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 224654
+    },
+    {
+      "id": "nm08",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 39,
+      "bytes": 293838
+    },
+    {
+      "id": "nm09",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 28,
+      "bytes": 244878
+    },
+    {
+      "id": "nm10",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 22,
+      "bytes": 178382
+    },
+    {
+      "id": "nm11",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 292878
+    },
+    {
+      "id": "nm12",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 32,
+      "bytes": 241038
+    },
+    {
+      "id": "nm13",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 34,
+      "bytes": 272846
+    },
+    {
+      "id": "nm14",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 191886
+    },
+    {
+      "id": "nm15",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 17,
+      "bytes": 142734
+    },
+    {
+      "id": "nm16",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 30,
+      "bytes": 282318
+    },
+    {
+      "id": "nm17",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 38,
+      "bytes": 309198
+    },
+    {
+      "id": "nm18",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 209358
+    },
+    {
+      "id": "nm19",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 176462
+    },
+    {
+      "id": "nm20",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 40,
+      "bytes": 308238
+    },
+    {
+      "id": "nm21",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 32,
+      "bytes": 233358
+    },
+    {
+      "id": "nm22",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 163278
+    },
+    {
+      "id": "nm23",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 15,
+      "bytes": 126798
+    },
+    {
+      "id": "nm24",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 187278
+    },
+    {
+      "id": "nm25",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 32,
+      "bytes": 267918
+    },
+    {
+      "id": "nm26",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 22,
+      "bytes": 249678
+    },
+    {
+      "id": "nm27",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 12,
+      "bytes": 144654
+    },
+    {
+      "id": "nm28",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 42,
+      "bytes": 350478
+    },
+    {
+      "id": "nm29",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 161998
+    },
+    {
+      "id": "nm30",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 224654
+    },
+    {
+      "id": "nm31",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 5,
+      "bytes": 96462
+    },
+    {
+      "id": "nm32",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 17,
+      "bytes": 145614
+    },
+    {
+      "id": "nm33",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 17,
+      "bytes": 145614
+    },
+    {
+      "id": "nm34",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 146574
+    },
+    {
+      "id": "nm35",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 292878
+    },
+    {
+      "id": "nm36",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 25,
+      "bytes": 211150
+    },
+    {
+      "id": "nm37",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 223694
+    },
+    {
+      "id": "nm38",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 16,
+      "bytes": 154638
+    },
+    {
+      "id": "nm39",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 24,
+      "bytes": 184398
+    },
+    {
+      "id": "nm40",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 20,
+      "bytes": 160078
+    },
+    {
+      "id": "nm41",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 241038
+    },
+    {
+      "id": "nm42",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 16,
+      "bytes": 186318
+    },
+    {
+      "id": "nm43",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 19,
+      "bytes": 178382
+    },
+    {
+      "id": "nm44",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 32,
+      "bytes": 307534
+    },
+    {
+      "id": "nm45",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 178382
+    },
+    {
+      "id": "nm46",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 25,
+      "bytes": 191886
+    },
+    {
+      "id": "nm47",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 21,
+      "bytes": 151758
+    },
+    {
+      "id": "nm48",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 32,
+      "bytes": 240078
+    },
+    {
+      "id": "nm49",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 27,
+      "bytes": 209230
+    },
+    {
+      "id": "nm50",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 207310
+    },
+    {
+      "id": "nm51",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 129230
+    },
+    {
+      "id": "nm52",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 38,
+      "bytes": 293838
+    },
+    {
+      "id": "nm53",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 176462
+    },
+    {
+      "id": "nm54",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 22,
+      "bytes": 223694
+    },
+    {
+      "id": "nm55",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 27,
+      "bytes": 207310
+    },
+    {
+      "id": "nm56",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 18,
+      "bytes": 161998
+    },
+    {
+      "id": "nm57",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 36,
+      "bytes": 265038
+    },
+    {
+      "id": "nm58",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 22,
+      "bytes": 175502
+    },
+    {
+      "id": "nm59",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 30,
+      "bytes": 224654
+    },
+    {
+      "id": "nm60",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 129230
+    },
+    {
+      "id": "nm61",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 26,
+      "bytes": 195726
+    },
+    {
+      "id": "trk01ka",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 240078
+    },
+    {
+      "id": "trk01sh",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 272846
+    },
+    {
+      "id": "trk01ad",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 31,
+      "bytes": 241998
+    },
+    {
+      "id": "trk02ka",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 150798
+    },
+    {
+      "id": "trk02sh",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 159118
+    },
+    {
+      "id": "trk02ad",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 14,
+      "bytes": 144654
+    },
+    {
+      "id": "trk13ka",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 208270
+    },
+    {
+      "id": "trk13sh",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 208270
+    },
+    {
+      "id": "trk13ad",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 29,
+      "bytes": 211150
+    },
+    {
+      "id": "tnm01ka",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 66,
+      "bytes": 435918
+    },
+    {
+      "id": "tnm01sh",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 66,
+      "bytes": 431118
+    },
+    {
+      "id": "tnm01ad",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 66,
+      "bytes": 421262
+    },
+    {
+      "id": "tnm11ka",
+      "voice_id": "kathan",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 292878
+    },
+    {
+      "id": "tnm11sh",
+      "voice_id": "shlok",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 289230
+    },
+    {
+      "id": "tnm11ad",
+      "voice_id": "aditya",
+      "status": 200,
+      "ssml": false,
+      "billable": 37,
+      "bytes": 260302
+    }
+  ],
+  "voices_status": 200,
+  "voices_total": 50,
+  "models_status": 200
+}
