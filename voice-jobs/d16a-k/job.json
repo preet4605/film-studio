@@ -1,0 +1,67 @@
+{
+  "id": "d16a-k",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "trk01am",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "text": "रात भर बालकनी में सूखा कपड़ा..."
+    },
+    {
+      "id": "trk01ar",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "रात भर बालकनी में सूखा कपड़ा..."
+    },
+    {
+      "id": "trk02am",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "text": "सुबह मत पहनना।"
+    },
+    {
+      "id": "trk02ar",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "सुबह मत पहनना।"
+    },
+    {
+      "id": "trk13am",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "text": "दो गीली उँगलियाँ बाहर झाँकीं।"
+    },
+    {
+      "id": "trk13ar",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "दो गीली उँगलियाँ बाहर झाँकीं।"
+    },
+    {
+      "id": "tnm01am",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "text": "इस सोसाइटी में दरवाज़े पर नींबू-मिर्ची टाँगो, तो जुर्माना लगता है।"
+    },
+    {
+      "id": "tnm01ar",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "इस सोसाइटी में दरवाज़े पर नींबू-मिर्ची टाँगो, तो जुर्माना लगता है।"
+    },
+    {
+      "id": "tnm11am",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "text": "उसकी रोशनी में एक पतली औरत झुकी थी..."
+    },
+    {
+      "id": "tnm11ar",
+      "engine": "kalpa",
+      "voice": "Arjun",
+      "text": "उसकी रोशनी में एक पतली औरत झुकी थी..."
+    }
+  ],
+  "submitted_at": "2026-12-16T02:53:13Z"
+}
