@@ -39,7 +39,7 @@ def main():
         voice[a:b] = 0; place(voice, out, a / SR, 0)
 
     def seg_rms(x, a, b):
-        s = x[int(a * SR):int(b * SR)]; return 20 * np.log10(np.sqrt(np.mean(s ** 2)) + 1e-12)
+        s = x[max(0, int(a * SR)):max(0, int(b * SR))]; return 20 * np.log10(np.sqrt(np.mean(s ** 2)) + 1e-12) if len(s) else -120.0  # Dec 16: never NaN on a negative or empty span
     VREF = float(np.median([seg_rms(voice, l['start_s'], l['end_s']) for l in tl['lines']]))
 
     def peak400(x):
@@ -140,8 +140,12 @@ def main():
     if snd.get('stereo'):  # width from the bed's own top end, delayed 15 ms against the mid, a separate room noise, and the panned fx
         st = snd['stereo']; d = int(0.015 * SR); bs = np.zeros(N); bs[d:] = hp(bed, 300)[:-d]
         side = side + bs * st.get('bed', 0.6) + lp(noise(DUR, 'pink'), 900) * 10 ** ((VREF + R['rel'] + 15) / 20) * R.get('gain', 0.18) * st.get('room', 1.0)
-        M = sfx_bus + voice; sf.write(os.path.join(build, 'mix_raw.wav'), np.stack([M + side, M - side], 1), SR, subtype='FLOAT')
-    else: write(os.path.join(build, 'mix_raw.wav'), sfx_bus + voice)
+        M = sfx_bus + voice
+        if not (np.isfinite(M).all() and np.isfinite(side).all()): sys.exit('SOUND FAIL: the mix has NaN/inf samples (check VREF and every level in sound_meta); refusing to write a broken mix')
+        sf.write(os.path.join(build, 'mix_raw.wav'), np.stack([M + side, M - side], 1), SR, subtype='FLOAT')
+    else:
+        if not np.isfinite(sfx_bus + voice).all(): sys.exit('SOUND FAIL: the mix has NaN/inf samples (check VREF and every level in sound_meta); refusing to write a broken mix')
+        write(os.path.join(build, 'mix_raw.wav'), sfx_bus + voice)
     w = int(0.4 * SR)
     def m400(x, at):
         s = x[max(0, int(at * SR) - int(0.1 * SR)):int(at * SR) + int(0.5 * SR)]; return 10 * np.log10(np.convolve(s ** 2, np.ones(w) / w, mode='valid').max() + 1e-12)

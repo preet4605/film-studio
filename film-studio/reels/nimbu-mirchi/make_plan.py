@@ -69,6 +69,7 @@ sound = {
     'room': {'rel': -30, 'gain': 0.18},
     'stereo': {'bed': 3.6, 'room': 2.5},
     'events': [
+        ev('@TONGUE-0.03', 'thud', -16, 0.25, note='Dadi presses my door shut (earshot: unsounded in-shot cut at l48)'),
         ev(0, 'chirp', -26, note='morning society'),
         ev('@l04.start', 'sheet_drag', -20, 0.6, note='dry peel crackle'),
         ev('@l06.w3', 'scrape', -18, 0.5, note='charm pulled off the nail'),

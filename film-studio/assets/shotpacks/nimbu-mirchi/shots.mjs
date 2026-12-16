@@ -24,7 +24,7 @@ export default function spec(tl) {
     ctx.save(); ctx.globalAlpha = 0.08; ctx.fillStyle = '#000'; for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 2); ctx.restore();
     ctx.save(); ctx.font = `bold 44px ${FONT}`; ctx.textBaseline = 'middle';
     if (Math.floor(env.t * 2) % 2 === 0) { ellipse(ctx, 92, 300, 16, 16); ctx.fillStyle = '#ff3030'; ctx.fill(); }
-    ctx.fillStyle = '#e8ffe8'; ctx.fillText('REC', 122, 300); ctx.fillText(stamp, 700, 300); ctx.restore();
+    ctx.fillStyle = '#e8ffe8'; ctx.fillText('REC', 122, 300); ctx.font = `bold 38px ${FONT}`; ctx.fillText(stamp, 82, 356); ctx.restore();
   };
 
   // ---------- props ----------

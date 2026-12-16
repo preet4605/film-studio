@@ -94,6 +94,9 @@ def main():
     if problems: sys.exit('TIMELINE FAIL (voice not heard; re-voice these lines): ' + '; '.join(problems))
     for k in range(len(toks) - 1):  # monotonic inside the voice
         if toks[k + 1][0] == toks[k][0] and starts[k + 1] < starts[k] + 0.05: starts[k + 1] = starts[k] + 0.05
+    # Dec 16 fix: an unheard first word is placed 0.3 s per word before the next heard one, which could go below 0 (nimbu l01 at -0.08 s);
+    # a negative start made sound.py slice an empty array, VREF became NaN and the whole mix went NaN (silent reel that still 'built').
+    starts = [max(0.0, x) for x in starts]; ends = [max(0.08, x) for x in ends]
     words = [{'word': w, 'start_s': round(starts[k], 3), 'end_s': round(max(ends[k], starts[k] + 0.08), 3), 'line_id': lines[li]['id'], 'speaker': lines[li].get('speaker', 'N')} for k, (li, w) in enumerate(toks)]
     TL = []
     for li, l in enumerate(lines):

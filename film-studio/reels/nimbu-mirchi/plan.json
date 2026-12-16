@@ -1294,6 +1294,15 @@
   },
   "events": [
    {
+    "at": "@TONGUE-0.03",
+    "fn": "thud",
+    "rel": -16,
+    "args": [
+     0.25
+    ],
+    "note": "Dadi presses my door shut (earshot: unsounded in-shot cut at l48)"
+   },
+   {
     "at": 0,
     "fn": "chirp",
     "rel": -26,

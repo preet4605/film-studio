@@ -95,8 +95,36 @@ def heard_as(kw, got):
     too). Only spellings proven that way belong in ship.json "key_heard_as"; a real mispronunciation is re-voiced, never listed."""
     return bool(got) and wn(got) in {wn(x) for x in KEY_HEARD_AS.get(kw, [])}
 
+_HI_N = {0: 'शून्य', 1: 'एक', 2: 'दो', 3: 'तीन', 4: 'चार', 5: 'पाँच', 6: 'छह', 7: 'सात', 8: 'आठ', 9: 'नौ', 10: 'दस', 11: 'ग्यारह', 12: 'बारह', 13: 'तेरह',
+         14: 'चौदह', 15: 'पंद्रह', 16: 'सोलह', 17: 'सत्रह', 18: 'अठारह', 19: 'उन्नीस', 20: 'बीस', 25: 'पच्चीस', 30: 'तीस', 40: 'चालीस', 50: 'पचास',
+         60: 'साठ', 70: 'सत्तर', 80: 'अस्सी', 90: 'नब्बे'}
+
+
+def _hi_words(n):
+    """Hindi words for the numbers a narrator says (0-20, round tens, N hundred/thousand/lakh + those); None if not covered."""
+    if n in _HI_N: return [_HI_N[n]]
+    for base, w in ((100000, 'लाख'), (1000, 'हज़ार'), (100, 'सौ')):
+        if n >= base:
+            q, r = divmod(n, base); hq = _hi_words(q); hr = _hi_words(r) if r else []
+            return None if hq is None or hr is None else hq + [w] + hr
+    return None
+
+
+def expand_nums(heard):
+    """Dec 16: Whisper writes a spoken number as digits ('पाँच सौ रुपये' -> '500 रुपे'), which aligned 0/3 words and failed the timeline.
+    Split each digit token into its Hindi words, sharing the token's time evenly."""
+    out = []
+    for w, s, e in heard:
+        d = re.sub(r'[,.।]', '', w)
+        hw = _hi_words(int(d)) if d.isdigit() and len(d) < 7 else None
+        if not hw: out.append([w, s, e]); continue
+        step = (e - s) / len(hw)
+        out += [[x, round(s + i * step, 3), round(s + (i + 1) * step, 3)] for i, x in enumerate(hw)]
+    return out
+
+
 def heard_words(wav, cache, skip):
-    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(wav): return json.load(open(cache))
+    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(wav): return expand_nums(json.load(open(cache)))
     if skip: return None
     os.environ.setdefault('HF_HUB_OFFLINE', '1')
     import soundfile as sf, torch
@@ -114,7 +142,7 @@ def heard_words(wav, cache, skip):
             s, e = ch['timestamp']; s = a + (s or 0); e = a + (e if e is not None else (s - a) + 0.3)
             if t0 <= s < t0 + W or (t0 + W >= dur and s >= t0): heard.append([ch['text'].strip(), round(s, 3), round(e, 3)])
         t0 += W
-    json.dump(heard, open(cache, 'w'), ensure_ascii=False); return heard
+    json.dump(heard, open(cache, 'w'), ensure_ascii=False); return expand_nums(heard)
 
 def wn(w): return norm(re.sub(r'[*।,.!?…"“”‘’\'\-—:;()]', '', w)).replace('ॉ', 'ा').strip()
 
