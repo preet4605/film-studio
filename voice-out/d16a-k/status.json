@@ -1,0 +1,26 @@
+{
+  "id": "d16a-k",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "log.txt",
+    "render_report.json",
+    "tnm01am.wav",
+    "tnm01ar.wav",
+    "tnm11am.wav",
+    "tnm11ar.wav",
+    "trk01am.wav",
+    "trk01ar.wav",
+    "trk02am.wav",
+    "trk02ar.wav",
+    "trk13am.wav",
+    "trk13ar.wav"
+  ],
+  "started": 1797389884.115699,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797389895.728276
+}

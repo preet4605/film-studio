@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/runner/work/film-studio/film-studio/film-studio/scripts/voice.py directed --spec /home/runner/work/film-studio/film-studio/voice-out/d16a-k/_spec.json --out-dir /home/runner/work/film-studio/film-studio/voice-out/d16a-k
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk01am.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk01ar.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk02am.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk02ar.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk13am.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/trk13ar.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm01am.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm01ar.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm11am.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/tnm11ar.wav
+Wrote /home/runner/work/film-studio/film-studio/voice-out/d16a-k/render_report.json
+
