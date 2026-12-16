@@ -1,0 +1,28 @@
+{
+  "id": "d16k-pm-rt1",
+  "status": "ok",
+  "error": null,
+  "files": [
+    "l02.wav",
+    "l02_t1.wav",
+    "l02_t2.wav",
+    "l14.wav",
+    "l14_t1.wav",
+    "l14_t2.wav",
+    "l26.wav",
+    "l26_t1.wav",
+    "l26_t2.wav",
+    "l44.wav",
+    "l44_t1.wav",
+    "l44_t2.wav",
+    "log.txt",
+    "render_report.json"
+  ],
+  "started": 1797413488.5879517,
+  "mode": "directed",
+  "dry_run": false,
+  "engines": [
+    "kalpa"
+  ],
+  "finished": 1797413498.6203828
+}

@@ -1,0 +1,55 @@
+{
+  "id": "d16k-kt-rt1",
+  "mode": "directed",
+  "lines": [
+    {
+      "id": "l20",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "किरचें डस्टबिन में।"
+    },
+    {
+      "id": "l25",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "बस एक छूट गया।"
+    },
+    {
+      "id": "l44",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "तब समझ आया।"
+    },
+    {
+      "id": "l46",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "मम्मी तोड़ती थीं।"
+    },
+    {
+      "id": "l53",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "उस दिन, किरचें लाइन से रखकर... मैंने उसे देर तक देखा था।"
+    },
+    {
+      "id": "l56",
+      "engine": "kalpa",
+      "voice": "Aman",
+      "temperature": 1.0,
+      "takes": 2,
+      "text": "और पूरी रील..."
+    }
+  ],
+  "submitted_at": "2026-12-16T09:25:17Z"
+}
