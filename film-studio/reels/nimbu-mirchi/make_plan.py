@@ -61,7 +61,7 @@ picture = {
 ev = lambda at, fn, rel, *args, **k: {'at': at, 'fn': fn, 'rel': rel, 'args': list(args), **k}
 sound = {
     'seed': 117,
-    'bed': {'key': 43.0, 'seed': 33, 'rel': -16, 'measure': [5, 55],
+    'bed': {'key': 43.0, 'seed': 33, 'rel': -14.5, 'measure': [5, 55],
             'tense': [['@l07.start', '@l16.end'], ['@l24.start', '@l27.end'], ['@CAM', '@l49.end'], ['@l55.start', '@LAST+1']],
             'heart': [['@l10.start', '@WOMAN+1'], ['@l29.start', '@WRING+1.5']],
             'thin_from': '@l50.start', 'thin_to': '@l55.start', 'thin_keep': 0.9,

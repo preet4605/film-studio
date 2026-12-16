@@ -42,10 +42,13 @@ def main():
         s = x[max(0, int(a * SR)):max(0, int(b * SR))]; return 20 * np.log10(np.sqrt(np.mean(s ** 2)) + 1e-12) if len(s) else -120.0  # Dec 16: never NaN on a negative or empty span
     VREF = float(np.median([seg_rms(voice, l['start_s'], l['end_s']) for l in tl['lines']]))
 
+    def boxmean(x, w, mode):  # Dec 16: np.convolve with a 0.4 s box is O(n*w) and made one sound pass take 20 min; FFT gives the same numbers
+        return np.maximum(signal.fftconvolve(x, np.ones(w) / w, mode=mode), 0)
+
     def peak400(x):
         w = int(0.4 * SR)
         if len(x) <= w: return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
-        return 10 * np.log10(np.convolve(x ** 2, np.ones(w) / w, mode='valid').max() + 1e-12)
+        return 10 * np.log10(boxmean(x ** 2, w, 'valid').max() + 1e-12)
 
     def put(bus, s, at, rel): place(bus, s, at, VREF + rel - peak400(s))
 
@@ -148,8 +151,8 @@ def main():
         write(os.path.join(build, 'mix_raw.wav'), sfx_bus + voice)
     w = int(0.4 * SR)
     def m400(x, at):
-        s = x[max(0, int(at * SR) - int(0.1 * SR)):int(at * SR) + int(0.5 * SR)]; return 10 * np.log10(np.convolve(s ** 2, np.ones(w) / w, mode='valid').max() + 1e-12)
-    e = np.convolve(sfx_bus ** 2, np.ones(int(0.05 * SR)) / int(0.05 * SR), mode='same'); dead = 10 * np.log10(e + 1e-15) < VREF - 40
+        s = x[max(0, int(at * SR) - int(0.1 * SR)):int(at * SR) + int(0.5 * SR)]; return 10 * np.log10(boxmean(s ** 2, w, 'valid').max() + 1e-12)
+    e = boxmean(sfx_bus ** 2, int(0.05 * SR), 'same'); dead = 10 * np.log10(e + 1e-15) < VREF - 40
     runs, cur = [], 0
     for dv in dead[::int(0.01 * SR)]: cur = cur + 1 if dv else 0; runs.append(cur)
     meta = {'VREF_db': round(VREF, 2), 'bed_re_voice_db': round(seg_rms(bed, *B.get('measure', [5, 60])) - VREF, 1),

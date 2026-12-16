@@ -4636,6 +4636,67 @@
    "thumb": "assets/scene/jinn-banaam-chudail-v1-kit/thumb.jpg",
    "variants": [],
    "notes": "Auto-registered by ship_gate 2026-12-15: 1 source files. Functions: "
+  },
+  {
+   "name": "raat-ke-kapde-v1-kit",
+   "type": "scene",
+   "tags": [
+    "reel kit",
+    "day",
+    "original",
+    "raat-ke-kapde-v1"
+   ],
+   "from": "raat-ke-kapde-v1",
+   "path": "assets/scene/raat-ke-kapde-v1-kit",
+   "thumb": "assets/scene/raat-ke-kapde-v1-kit/thumb.jpg",
+   "variants": [],
+   "notes": "Auto-registered by ship_gate 2026-12-16: 1 source files. Functions: "
+  },
+  {
+   "name": "raat-ke-kapde",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "day",
+    "balcony",
+    "clothesline",
+    "shirt",
+    "wet fingers",
+    "collar",
+    "dadi",
+    "office",
+    "crowd",
+    "plan engine"
+   ],
+   "from": "raat-ke-kapde-v1",
+   "path": "assets/shotpacks/raat-ke-kapde/index.mjs",
+   "thumb": "assets/shotpacks/raat-ke-kapde/thumb.jpg",
+   "variants": [],
+   "notes": "Drawn shots from Raat ke kapde by id: sunny balcony clothesline, a shirt left out overnight on a moonlit line, wet grey fingers out of a collar, a scale card, sleeves tightening at the throat, the street crowd seeing one man. DAY reel with two moonlit night inserts."
+  },
+  {
+   "name": "nimbu-mirchi",
+   "type": "shotpack",
+   "tags": [
+    "shot pack",
+    "day",
+    "society notice",
+    "door",
+    "fridge",
+    "lemon",
+    "bite marks",
+    "dadi",
+    "padlock",
+    "night vision",
+    "phone recording",
+    "tongue",
+    "plan engine"
+   ],
+   "from": "nimbu-mirchi-v1",
+   "path": "assets/shotpacks/nimbu-mirchi/index.mjs",
+   "thumb": "assets/shotpacks/nimbu-mirchi/thumb.jpg",
+   "variants": [],
+   "notes": "Drawn shots from Nimbu-mirchi by id: society notice board and flat 704 door, lemon weight counter, Dadi threading nimbu-mirchi, the secretary, bite-marked lemons, thin yellow woman inside the fridge light, padlocked fridge, phone night-vision with REC stamp, the tongue-wringing, the narrator window with a lemon."
   }
  ]
 }

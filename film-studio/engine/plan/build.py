@@ -126,10 +126,15 @@ def main():
             sh['reel_gate']['lufs'] = round(plan['master']['lufs']); sh['reel_gate'].setdefault('lufs-tol', 1)
         for k, v in sh.pop('reel_gate').items():
             if v is True: rg.append(f'--{k}')
+            elif v is False or v is None: continue  # Dec 16: 'night': False used to pass '--night False' and reel_gate.py refused it
             elif isinstance(v, list) and v and isinstance(v[0], list): rg += [f'--{k}', ','.join(f'{a:.2f}-{b:.2f}' for a, b in v)]
             elif isinstance(v, list): rg += sum([[f'--{k}', x] for x in v], [])
             else: rg += [f'--{k}', str(v)]
         cover = os.path.join(out_dir, f'{slug}-cover.jpg')
+        # Dec 16: listen.md and GATES.md live next to the mp4 in out_dir; relative names used to resolve against the build dir, so the
+        # gate said 'no listen log' and reel_gate missed GATES.md even when both were written. Make them absolute here.
+        rg = [os.path.join(out_dir, x) if i and rg[i - 1] == '--gates' and not os.path.isabs(x) else x for i, x in enumerate(rg)]
+        if sh.get('listen_log') and not os.path.isabs(sh['listen_log']): sh['listen_log'] = os.path.join(out_dir, sh['listen_log'])
         ship = {'slug': sh.get('variety_slug', slug), 'kind': plan.get('kind', 'original'), 'light': plan['light'], 'video': video,
                 'script': os.path.join(build, 'script.txt'), 'timeline': os.path.join(build, 'timeline.json'), 'src_dir': base,
                 'reel_gate': rg + ['--hit-windows', ','.join(f"{h['at']:.2f}-{h['at'] + h['len']:.2f}" for h in spec['hits'])] * bool(spec['hits']) + ['--voice', spec['voice_file'], '--sfx', os.path.join(build, 'sfx.wav'), '--cover', cover, '--cover-t', f"{resolve(plan['cover'], A)['at']:.2f}"],
